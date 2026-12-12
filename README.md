@@ -30,4 +30,4 @@ Abra o endereço informado no terminal. A página técnica é provisória e perm
 - Conteúdo — [estratégia editorial](docs/CONTENT-STRATEGY.md), [licenciamento](docs/CONTENT-LICENSING.md), [modelo de dados](docs/DATA-MODEL.md), [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) e [SEO](docs/SEO.md).
 - Colaboração — [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [privacidade](docs/PRIVACY.md).
 
-O uso do GitHub Pages está previsto para a publicação inicial, sujeita à confirmação do repositório, da visibilidade e da compatibilidade com os termos do serviço. A licença do código, a política de reutilização do conteúdo e o endereço público serão definidos pelo proprietário.
+O [workflow de CI](.github/workflows/ci.yml) verifica o build na raiz e sob um prefixo de teste. O [workflow de publicação](.github/workflows/pages.yml) é manual. A publicação inicial no GitHub Pages depende da confirmação do repositório, da visibilidade e da autorização do proprietário. A licença do código, a política de reutilização do conteúdo e o endereço público serão definidos pelo proprietário.

@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A fundação foi concluída nas etapas **0.1** e **0.2**. A etapa **1.1 — Infraestrutura local** foi concluída e verificada. A próxima etapa é **1.2 — CI e preparação do GitHub Pages**, sujeita à autorização.
+Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas. A parte local da etapa **1.2 — CI e preparação do GitHub Pages** está pronta. O aceite remoto aguarda a confirmação do repositório.
 
 ## Entregas da 0.1
 
@@ -23,16 +23,29 @@ Atualizado em 12/12/2026. A fundação foi concluída nas etapas **0.1** e **0.2
 - Página técnica em pt-BR, 404 com retorno à página inicial e uma folha CSS local. As páginas técnicas estão com `noindex`.
 - Prettier, ESLint, checagem de tipos e três testes automatizados da saída estática.
 
+## Entregas da 1.2
+
+- [CI](.github/workflows/ci.yml) para pushes e PRs de `main`, com builds na raiz e sob prefixo simulado e auditoria de dependências.
+- [Workflow de publicação](.github/workflows/pages.yml) manual, limitado à branch padrão e com artefato de `dist/`. A origem e o caminho base vêm da configuração real do Pages.
+- Canônica da home gerada com origem configurada, folha de estilos e link da 404 ajustados ao prefixo e procedimento de reversão documentado.
+
 ## Pendências
 
 | Pendência | Onde tratar |
 | --- | --- |
-| Autorização expressa para iniciar 1.2 | [Recorte da fase 1](docs/ARCHITECTURE.md#recorte-da-fase-1) |
 | Repositório, conta e visibilidade no GitHub, destino do primeiro push, licenças e metadados públicos de autoria | [CONTRIBUTING.md](CONTRIBUTING.md) e [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Reavaliar os alertas de auditoria da cadeia de otimização SVG em 1.2 e antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
+| Confirmar execução do CI remoto. Para publicação e verificação de HTTPS e endereço real, obter autorização própria | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Logo oficial e aprovação da identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Verificações da 1.2
+
+- Os dois workflows passaram no actionlint 1.7.12. Conferidos gatilhos, SHAs das ações, permissões, branch padrão e empacotamento exclusivo de `dist/`.
+- Em cópia limpa extraída do índice Git, `npm ci --engine-strict` com cache e `npm run verify` passaram na raiz e em `/projeto-teste/`. Um terceiro build verificou origem configurada na raiz. Nos três cenários, a pré-visualização local retornou 200 para home e CSS e 404 personalizada para rota inexistente, com links e canônica esperados.
+- A auditoria repetida com limite alto retornou quatro pacotes moderados na mesma cadeia de SVG da etapa 1.1 e nenhum alerta alto ou crítico. Os arquivos de aplicação e o lockfile foram validados junto aos links e ao diff.
+- O Git segue sem remoto e a busca na integração não encontrou um destino correspondente. A execução dos workflows no GitHub, a publicação e os testes de HTTPS na URL real estão pendentes.
 
 ## Verificações da 1.1
 

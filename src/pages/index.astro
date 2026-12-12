@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
-<BaseLayout title="InvestProfit">
+<BaseLayout title="InvestProfit" canonical={canonical}>
   <h1>InvestProfit</h1>
   <p>
     Plataforma brasileira de educação financeira, investimentos e simulações.

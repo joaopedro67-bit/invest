@@ -31,6 +31,8 @@
 
 A base local usa Node.js 26.15.0, npm 11.21.3 e Astro 7.5.1. O manifesto fixa as dependências diretas e o lockfile registra a resolução completa. TypeScript 6.0.3 atende aos intervalos de compatibilidade do verificador Astro e do parser de lint instalados. [Requisitos de instalação do Astro](https://docs.astro.build/en/install-and-setup/) · [Versões do Node.js](https://nodejs.org/en/about/previous-releases).
 
+A configuração do Astro recebe `PAGES_ORIGIN` e `PAGES_BASE_PATH` no build. O workflow manual usa os valores retornados pelo GitHub Pages. O CI simula um prefixo com o domínio reservado `example.invalid`. Os links de CSS e de retorno da 404 usam a base do Astro, e a canônica da home usa a origem configurada.
+
 O escopo da fase 1 termina na infraestrutura e na verificação técnica. Homepage editorial, identidade visual, coleções do catálogo, cotações, busca e calculadoras ficam nas respectivas etapas do [roadmap](../ROADMAP.md). A [estratégia de publicação](DEPLOYMENT.md) registra as condições para usar o endereço público.
 
 ## Diretórios propostos

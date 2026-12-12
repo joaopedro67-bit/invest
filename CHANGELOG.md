@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Etapa 1.2
+
+- Preparados os workflows de verificação estática e publicação manual no GitHub Pages, com ações fixadas por SHA.
+- O build passou a aceitar origem e prefixo definidos pelo Pages. Os testes verificam a canônica da home, o caminho do CSS e o retorno da 404.
+- Documentados a configuração remota, as verificações de publicação e o procedimento de reversão. Execução remota pendente de destino confirmado.
+
 ## 2026-12-12 — Etapa 1.1
 
 - Criada a base Astro estática com página técnica em pt-BR, página 404 e folha CSS compartilhada.
