@@ -15,7 +15,7 @@ Abra o endereço informado no terminal. A home local inclui navegação por obje
 
 | Comando | Resultado |
 | --- | --- |
-| `npm run verify` | Confere formatação, lint e tipos, gera `dist/` e executa os testes do artefato. |
+| `npm run verify` | Confere formatação, lint, tipos e metadados editoriais, gera `dist/` e executa os testes. |
 | `npm run format` | Aplica a formatação aos arquivos da aplicação e à configuração das ferramentas. |
 | `npm run build` | Gera a saída estática em `dist/`. |
 | `npm run preview` | Abre o build local para testar a página inicial, recursos e rotas inexistentes. Execute após o build. |
@@ -28,6 +28,7 @@ Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de 
 - Planejamento — [roadmap](ROADMAP.md), [backlog](BACKLOG.md), [produto](docs/PRODUCT.md) e [arquitetura](docs/ARCHITECTURE.md).
 - Operação — [deploy](docs/DEPLOYMENT.md), [testes](docs/TESTING.md), [desempenho](docs/PERFORMANCE.md), [acessibilidade](docs/ACCESSIBILITY.md) e [custos](docs/COSTS.md).
 - Aplicação — `src/pages/` contém as rotas, `src/layouts/` a estrutura compartilhada, `public/` os recursos estáticos e `tests/` os testes do artefato.
+- Catálogo — [arquivos editoriais em Markdown](src/content/README.md) e [registro de taxonomia e autoria](src/data/editorial-registry.json).
 - Design — [logo](Logo/README.md), [referências](Referências/README.md), [design system](docs/DESIGN-SYSTEM.md) e [UX](docs/UX.md).
 - Conteúdo — [estratégia editorial](docs/CONTENT-STRATEGY.md), [licenciamento](docs/CONTENT-LICENSING.md), [modelo de dados](docs/DATA-MODEL.md), [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) e [SEO](docs/SEO.md).
 - Colaboração — [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [privacidade](docs/PRIVACY.md).

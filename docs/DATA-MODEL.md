@@ -1,23 +1,26 @@
 # Modelo de dados inicial
 
-**Estado:** as cotações e o conversor estão implementados na etapa 3.2. Os modelos de conteúdo e de simulação são propostas para as fases 4 e 6.
+As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas. Glossário e simulações seguem como propostas para as fases 5 e 6.
 
 ## Artigos, guias e trilhas
 
-| Campo | Tipo ou regra proposta |
+| Campo | Regra implementada |
 | --- | --- |
-| `id`, `kind`, `slug` | ID estável, tipo artigo/guia/trilha e slug único por tipo. Referências internas por ID. Mudança de rota publicada exige estratégia de redirecionamento. |
-| `title`, `summary` | Título e descrição editorial em pt-BR. |
-| `categoryId`, `subcategoryId`, `tagIds` | Taxonomia com IDs existentes. Subcategoria vinculada à categoria. |
-| `level`, `readingMinutes` | Iniciante, intermediário ou avançado. Tempo de leitura positivo, com método documentado. |
-| `trackIds`, `steps` | Trilhas opcionais para guias e artigos. A trilha define objetivo, pré-requisitos e sequência de referências. Manter a ordem em um só lugar. |
-| `body`, `faq` | Markdown com seções, exemplos e tabelas quando úteis. FAQ opcional com perguntas e respostas que apareçam na página. |
-| `sources`, `educationalNotice` | Fontes com órgão/autor, título, URL, vigência ou data de consulta quando aplicável. Aviso educacional visível e ajustado ao contexto. |
-| `authorId`, `reviewerIds`, `origin`, `license` | Autoria e revisão reais, origem e direitos aplicáveis, com procedência dos ativos. |
-| `publishedAt`, `updatedAt`, `reviewedAt` | Datas ISO. Data de publicação ausente em rascunho. Revisão sem mudança editorial substantiva não altera a data pública de atualização. |
-| `seo`, `status` | Título, descrição e imagem social licenciada. Canônica derivada da rota final. Estados rascunho, em revisão, aprovado, publicado e arquivado. |
+| ID, `kind`, `slug` | O nome do arquivo fornece o ID único no catálogo. Use minúsculas, dígitos e hífens. O tipo corresponde ao diretório e o slug é único por tipo. Referências usam o ID. Mudança de rota já publicada exige redirecionamento. |
+| `title`, `summary` | Título e resumo em pt-BR, exigidos desde o rascunho. |
+| `categoryId`, `subcategoryId`, `tagIds` | IDs cadastrados no [registro editorial](../src/data/editorial-registry.json). A subcategoria deve pertencer à categoria da entrada. |
+| `level`, `readingMinutes` | `iniciante`, `intermediario` ou `avancado`, com tempo inteiro positivo em minutos. |
+| `objective`, `prerequisites`, `steps` | Campos de trilha. `steps` é a lista ordenada de IDs de artigos ou guias, sem repetição. A associação inversa vem dessa lista. Trilhas públicas exigem que todos os passos estejam publicados. |
+| Corpo, `faq` | Corpo em Markdown com seções, exemplos e tabelas. FAQ opcional com pares `question` e `answer`. |
+| `sources`, `educationalNotice` | Cada fonte tem `title`, `publisher`, `url` HTTPS e `accessedAt` opcional. O aviso registra o caráter educacional e a ausência de recomendação individualizada. |
+| `authorId`, `reviewerIds` | IDs de pessoas com função de autoria ou revisão no registro editorial. Cadastre o nome público autorizado e as funções `author` e/ou `reviewer`. |
+| `origin`, `license` | Origem com `kind` (`original` ou `adaptado`), `description` e `sourceUrl` HTTPS para adaptações. Em `license`, registre a licença ou a condição de uso confirmada. |
+| `publishedAt`, `updatedAt`, `reviewedAt` | Use strings entre aspas no formato `YYYY-MM-DD`. O build rejeita datas futuras e atualização anterior à publicação. Revisão sem mudança substantiva permite atualizar apenas `reviewedAt`. |
+| `seo`, `status` | `seo` contém `title` e `description`. Os estados são `rascunho`, `em-revisao`, `aprovado`, `publicado` e `arquivado`. Canônica e imagem social seguem na implementação das páginas e do SEO. |
 
-O build deve validar unicidade, referências, ordem das datas e campos obrigatórios para publicação. Imagens, fontes, notas de revisão e rascunhos seguem a [estratégia editorial](CONTENT-STRATEGY.md).
+Do rascunho à revisão, o mínimo é `kind`, `slug`, `title`, `summary` e `status`. Qualquer referência já informada deve ser válida. Para aprovação, cadastre categoria, nível, tempo de leitura, corpo, fontes, aviso educacional, autoria, revisão datada, origem, licença e SEO. Trilhas também precisam de objetivo e passos. A publicação exige `publishedAt`. Arquivos arquivados que tiveram publicação mantêm os metadados de revisão.
+
+O build valida estrutura e relações na pré-renderização. O [módulo editorial](../src/lib/editorial-content.ts) retorna somente entradas em estado `publicado` para as futuras páginas, listagens e sitemap. A decisão de publicar exige o fluxo humano da [estratégia editorial](CONTENT-STRATEGY.md). Confira os diretórios no [guia de arquivos](../src/content/README.md).
 
 ## Glossário
 

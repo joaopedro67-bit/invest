@@ -33,3 +33,5 @@ A etapa 2.2 consolidou os [tokens e componentes](docs/DESIGN-SYSTEM.md). A galer
 A etapa 3.1 organizou a página inicial em torno dos objetivos de organizar as finanças, sair das dívidas, montar uma reserva e começar a investir. `/objetivos/` é a rota compartilhada para os primeiros passos. [Produto](docs/PRODUCT.md) · [UX](docs/UX.md).
 
 A etapa 3.2 adotou a PTAX de venda de fechamento para dólar e euro, com atribuição ao Banco Central e ODbL 1.0. Os valores digitados no conversor ficam na página. BTC/BRL permanece no backlog até a validação de uma fonte. [Modelo](docs/DATA-MODEL.md#cotações) · [Privacidade](docs/PRIVACY.md#requisições-do-widget).
+
+A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID estável e `getPublicEditorialEntries()` nas futuras páginas, listagens e sitemap. As entradas passam pelo esquema e pela checagem de referências no build. O registro editorial começa vazio. [Modelo editorial](docs/DATA-MODEL.md#artigos-guias-e-trilhas).

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Coleções e validação editorial da etapa 4.1
+
+- Adicionadas coleções de artigos, guias e trilhas em Markdown e registro de taxonomia, autores e revisores.
+- Adicionadas verificações de estado, campos obrigatórios, datas, unicidade e vínculos no build, com consulta pública filtrada pelo estado editorial.
+- Adicionados testes com cópias isoladas do site e entradas sintéticas.
+
 ## 2026-12-12 — Cotações e conversão da etapa 3.2
 
 - Adicionado à home o widget de dólar e euro pela PTAX de venda de fechamento, com atualização manual, cache por aba e estados de desatualização e indisponibilidade.

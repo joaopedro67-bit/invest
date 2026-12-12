@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **3.2 — Cotações e conversão** foi concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **4.1 — Coleções e validação editorial** foi concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -35,9 +35,16 @@ Atualizado em 12/12/2026. A etapa **3.2 — Cotações e conversão** foi conclu
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização para iniciar a etapa 4.1 — Coleções e validação editorial | [ROADMAP.md](ROADMAP.md) |
+| Autorização para iniciar a etapa 4.2 — Páginas e piloto revisado | [ROADMAP.md](ROADMAP.md) |
+| Cadastros reais de categoria, autoria e revisão para o primeiro piloto | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md) |
 | Fonte compatível para BTC/BRL e validação de busca em pt-BR | [Backlog](BACKLOG.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 4.1
+
+- Coleções Markdown de artigos, guias e trilhas, com esquema, registro editorial e verificações de datas, identificadores, referências e estado durante a pré-renderização. [Modelo editorial](docs/DATA-MODEL.md#artigos-guias-e-trilhas).
+- O seletor para futuras páginas, listagens e sitemap retorna apenas publicações. O catálogo do projeto está vazio. O Astro informa que as três coleções estão vazias, e o build termina com as rotas existentes. O sitemap XML do site está previsto na fase de SEO.
+- Formatação, lint, tipos, build e 18 testes passaram na raiz. Os 18 testes também passaram sob `/invest/` com a origem do GitHub Pages. Três testes editoriais executaram builds isolados com dados sintéticos e conferiram filtragem no artefato, rejeição de estado inválido e validação de datas, identificadores e vínculos.
 
 ## Entregas e verificações da 3.2
 
