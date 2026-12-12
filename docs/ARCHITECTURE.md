@@ -1,6 +1,6 @@
 # Arquitetura inicial
 
-**Estado: proposta para aprovação em 0.2.** A fundação define requisitos e compara opções. A implementação e a seleção de versões ficam na fase 1.
+**Arquitetura aprovada na etapa 0.2.** A implementação e a seleção das versões exatas ficam na fase 1.
 
 | Alternativa | Adequação | Implicação para o InvestProfit |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 
 [Astro e coleções](https://docs.astro.build/en/guides/content-collections/) · [Eleventy](https://www.11ty.dev/docs/) · [Hugo](https://gohugo.io/about/introduction/).
 
-## Proposta recomendada
+## Arquitetura aprovada
 
 - Gerar HTML semântico no build e usar CSS moderno. Usar TypeScript para modelos, cálculos puros e integrações. Hidratar apenas recursos que precisem de JavaScript. Validar conteúdo no build.
 - Começar com Markdown e frontmatter. Adotar MDX apenas se a edição exigir componentes incorporados e houver um processo de revisão para código misturado a conteúdo.
@@ -21,6 +21,17 @@
 - Considerar `localStorage` para favoritos, preferências e salvamento opcional de simulações não sensíveis. Usar esquema versionado, limites e tratamento de armazenamento indisponível. Ver [privacidade](PRIVACY.md).
 - Avaliar chamadas client-side sem chave a fontes públicas de cotações, conforme [modelo de dados](DATA-MODEL.md). Se o acesso direto falhar, avaliar snapshot público com licença, horário e atraso visíveis. Uma API autenticada exigiria decisão de arquitetura posterior.
 - Adiar backend, autenticação e banco remoto. Se surgir demanda validada, integrar por módulos com contratos explícitos. Reservar avaliação de custo, segurança e privacidade para essa decisão.
+
+## Recorte da fase 1
+
+| Subetapa | Entrega | Critério de aceite |
+| --- | --- | --- |
+| 1.1 — Infraestrutura local | Projeto Astro estático em TypeScript, página técnica mínima em pt-BR, 404, ambiente Node/npm fixado, lockfile e instruções locais. Configurar formatação, lint e verificação de tipos para os arquivos que existirem. | Em checkout limpo, instalar pelo lockfile, executar as verificações e gerar `dist/`. Conferir página inicial, 404 e um recurso estático local. O artefato contém apenas arquivos do site. |
+| 1.2 — CI e preparação do GitHub Pages | Workflow de verificação e build, artefato estático, configuração de origem e prefixo pelo destino confirmado e procedimento de publicação e reversão. | Validar build e links com caminho base. Quando houver destino, confirmar o CI no GitHub. Em publicação autorizada, verificar HTTPS, resposta 404, recursos e canônicas na URL real. |
+
+Usar Node 26 LTS como versão principal candidata para a fase 1 e fixar o patch compatível com a versão estável de Astro escolhida na implementação. O ambiente local já dispõe de Node 26 e npm. A verificação de compatibilidade e instalação pelo lockfile será feita em 1.1. [Requisitos de instalação do Astro](https://docs.astro.build/en/install-and-setup/) · [Versões do Node.js](https://nodejs.org/en/about/previous-releases).
+
+O escopo da fase 1 termina na infraestrutura e na verificação técnica. Homepage editorial, identidade visual, coleções do catálogo, cotações, busca e calculadoras ficam nas respectivas etapas do [roadmap](../ROADMAP.md). A [estratégia de publicação](DEPLOYMENT.md) registra as condições para usar o endereço público.
 
 ## Diretórios propostos
 

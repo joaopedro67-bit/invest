@@ -1,6 +1,6 @@
 # Acessibilidade
 
-**Meta proposta: WCAG 2.2 nível AA.** [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+**Meta aprovada na etapa 0.2 — WCAG 2.2 nível AA.** [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 - Usar regiões semânticas, ordem de títulos, link para pular navegação e idioma `pt-BR`. Manter teclado, foco visível, ordem lógica e interação sem armadilhas.
 - Medir contraste de texto e controles. Diferenciar cotação positiva/negativa por sinais e texto além da cor. Oferecer alternativa textual a gráficos e nomes acessíveis para ícones funcionais.

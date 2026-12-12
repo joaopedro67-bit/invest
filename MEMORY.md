@@ -20,4 +20,4 @@
 | Hipótese | Suposição a validar por pesquisa, protótipo ou teste. |
 | Pendência | Informação, entrega ou decisão ainda em aberto. |
 
-Astro, TypeScript e Markdown estruturado compõem a proposta recomendada. A confirmação da stack, a escolha de pesquisa, o provedor de cotações e a aprovação visual constam no [registro de decisões](DECISIONS.md).
+Na etapa 0.2, o proprietário aprovou Astro estático, TypeScript, Markdown em coleções com esquema, CSS sem framework e JavaScript pontual. Também aprovou o roadmap das fases 0 a 11, a meta WCAG 2.2 AA e a fase 1 limitada à estrutura local, ao CI e à preparação do GitHub Pages. Consulte o [registro de decisões](DECISIONS.md).

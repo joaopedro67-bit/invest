@@ -3,11 +3,13 @@
 | Etapa | Verificação planejada |
 | --- | --- |
 | 0.1 | Conferir manifesto de arquivos e pastas, links Markdown relativos, codificação e espaços, tópicos das sete referências, cobertura do roadmap, diff Git e sinais de credenciais. Registrar limitações de acesso a fontes. |
-| 1 | Em checkout limpo, instalar pelo lockfile, rodar formatação, lint e tipos configurados e compilar. Inspecionar artefato, rotas, links, 404, imagens e metadados sob o prefixo real. No ambiente autorizado, confirmar HTTPS e status HTTP. |
+| 0.2 | Conferir coerência entre arquitetura, roadmap e critérios de aceite da fase 1. Verificar documentação oficial do ambiente candidato e do Pages, Git local, destino remoto, links modificados e estado das decisões. |
+| 1.1 | Em checkout limpo, instalar pelo lockfile, rodar formatação, lint e tipos configurados e compilar. Validar página técnica, 404, recursos locais e conteúdo de `dist/`. |
+| 1.2 | Validar workflow, artefato, rotas, links, 404, recursos e metadados com caminho base. Com destino confirmado, verificar CI remoto. Em publicação autorizada, confirmar HTTPS, status HTTP e URLs canônicas na origem real. |
 | 2 a 5 | Checar teclado, leitor de tela, contraste, navegação móvel, semântica, conteúdo, glossário e busca. Para cotações, simular payload inválido, indisponibilidade, timeout, cache e atualização parcial. |
 | 6 e 7 | Testar fórmulas puras com exemplos calculados independentemente, taxa zero, limites, unidades, arredondamento, aportes e mensagens de erro. Inspecionar rede para verificar que entradas não saem do navegador. Testar persistência, versão, dado inválido, cota excedida e exclusão. |
 | 8 a 11 | Verificar fontes, direitos, validade editorial, SEO, desempenho, acessibilidade e regressões sob o recorte aprovado. |
 
 Cada verificação deve relatar comando ou procedimento, evidência e ambiente, além de falhas e pontos pendentes. Separe casos sintéticos de medições reais e revise o resultado antes de publicar.
 
-A fase 0.1 ainda não tem aplicação executável. O resultado da verificação documental está em [STATUS.md](../STATUS.md).
+O resultado da verificação das etapas de fundação está em [STATUS.md](../STATUS.md).

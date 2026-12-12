@@ -1,6 +1,6 @@
-# Roadmap preliminar
+# Roadmap do InvestProfit
 
-A sequência, o recorte das fases futuras e os critérios abaixo dependem de aprovação do proprietário. A etapa 0.1 é o escopo autorizado nesta sessão. Cada avanço requer autorização expressa. As dependências são propostas e devem ser revisadas quando o escopo mudar.
+O proprietário aprovou este roadmap na etapa 0.2, concluída após a fundação em 0.1. A execução de cada etapa exige autorização expressa. As dependências devem ser revisadas quando o escopo mudar.
 
 ## Fase 0 — Fundação, planejamento e arquitetura
 
@@ -13,8 +13,10 @@ A sequência, o recorte das fases futuras e os critérios abaixo dependem de apr
 
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregáveis |
 | --- | --- | --- | --- | --- |
-| 1.1 | Montar o projeto estático e padronizar o ambiente | 0.2 e stack aprovada | Build reproduzível a partir de checkout limpo. Lint, tipos e formatação executáveis conforme a configuração aprovada | Esqueleto, dependências travadas e comandos locais |
-| 1.2 | Configurar CI e preparar a publicação autorizada | 1.1 e metadados reais do GitHub com acesso de administração | Build e artefato verificados sob o caminho base. HTTPS, links, recursos e 404 verificados no ambiente aprovado | Workflows, critérios de deploy e procedimento de reversão |
+| 1.1 | Montar o projeto estático e padronizar o ambiente | 0.2 concluída, stack aprovada e autorização para iniciar | Instalação e build a partir de checkout limpo. Lint, tipos e formatação executáveis. Página técnica, 404 e recurso estático verificados localmente | Esqueleto, dependências travadas e comandos locais |
+| 1.2 | Configurar CI e preparar a publicação | 1.1 e autorização para iniciar. GitHub real e acessos necessários para verificar o serviço remoto | Build e artefato verificados sob o caminho base. CI remoto verificado quando houver destino. Verificações públicas dependem de publicação autorizada | Workflows, critérios de deploy e procedimento de reversão |
+
+O recorte, as evidências de aceite e o ambiente candidato estão em [ARCHITECTURE.md](docs/ARCHITECTURE.md#recorte-da-fase-1).
 
 ## Fase 2 — Identidade visual e design system
 
@@ -28,7 +30,7 @@ A sequência, o recorte das fases futuras e os critérios abaixo dependem de apr
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregáveis |
 | --- | --- | --- | --- | --- |
 | 3.1 | Implementar entrada por objetivos e navegação principal | 1.1 e 2.2 | Tarefas prioritárias acessíveis em celular e teclado. Rotas reais e links válidos | Página inicial e navegação |
-| 3.2 | Validar provedor e integrar widget e conversão, se aprovados | 3.1, termos da fonte, CORS, metodologia e limite de requisições verificados | Fonte, par, horário e estados de falha validados. Conversão mantém entradas locais | Widget com cache e conversor conforme recorte aprovado |
+| 3.2 | Validar provedor e integrar widget e conversão, se aprovados | 3.1 e fontes candidatas documentadas | Termos, CORS, metodologia e limites verificados antes da integração. Fonte, par, horário e estados de falha validados. Conversão mantém entradas locais | Avaliação da fonte, widget com cache e conversor conforme recorte aprovado |
 
 ## Fase 4 — Estrutura de artigos, guias, trilhas e páginas individuais
 

@@ -1,6 +1,6 @@
 # Publicação estática
 
-**Estado: estratégia da fase 1.** A etapa 0.1 não configura workflow nem publica o site.
+**Estado: estratégia revisada em 0.2 para execução na fase 1.** A configuração local pode ser testada com um prefixo temporário. A verificação remota depende da confirmação do destino, e a publicação depende da autorização correspondente.
 
 ## Endereço e build
 

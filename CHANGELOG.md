@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 2026-12-12 — Etapa 0.2
+
+- Revisadas a recomendação de arquitetura estática e a compatibilidade do ambiente Node.
+- Detalhados os marcos de infraestrutura local, CI e preparação da publicação no GitHub Pages.
+- Registrada a aprovação de Astro estático, TypeScript, Markdown em coleções com esquema, roadmap das fases 0 a 11, meta WCAG 2.2 AA e recorte da fase 1.
+- Atualizados os critérios de verificação, o status e a passagem de contexto. A execução de 1.1 aguarda autorização.
+
 ## 2026-12-12 — Etapa 0.1
 
 - Adicionada a documentação inicial, incluindo memória persistente, continuidade, políticas e roteiro preliminar de 0 a 11.

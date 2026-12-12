@@ -4,12 +4,12 @@ O InvestProfit é um projeto brasileiro de educação financeira, finanças pess
 
 ## Execução local
 
-A etapa 0.1 entrega documentação. Abra este arquivo no visualizador Markdown do editor e siga os links abaixo. Para verificar o histórico local, execute `git status --short --branch` e `git log -5 --oneline`. Os comandos de instalação, desenvolvimento, teste de aplicação e build serão adicionados com a infraestrutura técnica autorizada.
+A fase 0 entrega documentação. Abra este arquivo no visualizador Markdown do editor e siga os links abaixo. Para verificar o histórico local, execute `git status --short --branch` e `git log -5 --oneline`. Os comandos de instalação, desenvolvimento, teste de aplicação e build serão adicionados com a infraestrutura técnica autorizada.
 
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).
-- Planejamento — [roadmap preliminar](ROADMAP.md), [backlog](BACKLOG.md), [produto](docs/PRODUCT.md) e [arquitetura](docs/ARCHITECTURE.md).
+- Planejamento — [roadmap](ROADMAP.md), [backlog](BACKLOG.md), [produto](docs/PRODUCT.md) e [arquitetura](docs/ARCHITECTURE.md).
 - Operação — [deploy](docs/DEPLOYMENT.md), [testes](docs/TESTING.md), [desempenho](docs/PERFORMANCE.md), [acessibilidade](docs/ACCESSIBILITY.md) e [custos](docs/COSTS.md).
 - Design — [logo](Logo/README.md), [referências](Referências/README.md), [design system](docs/DESIGN-SYSTEM.md) e [UX](docs/UX.md).
 - Conteúdo — [estratégia editorial](docs/CONTENT-STRATEGY.md), [licenciamento](docs/CONTENT-LICENSING.md), [modelo de dados](docs/DATA-MODEL.md), [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) e [SEO](docs/SEO.md).

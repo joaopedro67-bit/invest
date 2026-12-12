@@ -15,7 +15,7 @@ O InvestProfit é uma plataforma brasileira de educação financeira. A memória
 
 ## Regras de trabalho
 
-- Avance de etapa ou fase somente com autorização expressa. Ideias do roadmap e do backlog são propostas.
+- Avance de etapa ou fase somente com autorização expressa. As ideias do backlog são propostas.
 - Preserve o trabalho do proprietário e os originais em [Logo](Logo/README.md). Qualquer alteração do logotipo requer autorização.
 - Mantenha compatibilidade móvel, acessibilidade, legibilidade e desempenho. Evite refatorações sem escopo, dependências desnecessárias e serviços pagos sem autorização.
 - Use as referências como pesquisa conceitual. Produza código, textos e identidade próprios. Respeite permissões e licenças.
