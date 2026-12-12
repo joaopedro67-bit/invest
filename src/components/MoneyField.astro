@@ -1,0 +1,104 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  value?: string;
+  help?: string;
+  error?: string;
+  disabled?: boolean;
+}
+
+const { id, label, value, help, error, disabled = false } = Astro.props;
+const description = [help && `${id}-help`, error && `${id}-error`]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  <div class="input-group">
+    <span aria-hidden="true">R$</span>
+    <input
+      {id}
+      type="text"
+      inputmode="decimal"
+      {value}
+      {disabled}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={description || undefined}
+    />
+  </div>
+  {help && (
+    <p class="meta" id={`${id}-help`}>
+      {help}
+    </p>
+  )}
+  {error && (
+    <p class="field-error" id={`${id}-error`}>
+      {error}
+    </p>
+  )}
+</div>
+
+<style>
+  .field {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  label {
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .input-group {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+  }
+
+  .input-group:has([aria-invalid="true"]) {
+    border-color: var(--error);
+  }
+
+  .input-group:has(:disabled) {
+    background: var(--surface-muted);
+    border-color: var(--border);
+  }
+
+  .input-group span {
+    padding-inline: var(--space-3) var(--space-1);
+    color: var(--ink-muted);
+  }
+
+  input {
+    width: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--target);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+    border: 0;
+    border-radius: var(--radius-interactive);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input:disabled {
+    opacity: 1;
+    color: var(--ink-muted);
+  }
+
+  .field-error {
+    color: var(--error);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+</style>

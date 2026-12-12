@@ -27,3 +27,5 @@ A infraestrutura local fixa o ambiente em `.nvmrc` e `package.json`. As dependê
 O CI verifica a raiz e um subdiretório simulado. O repositório aprovado é [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), público, com branch padrão `main`. A [página técnica](https://joaopedro67-bit.github.io/invest/) usa HTTPS e `noindex`. A publicação usa workflow manual, com origem e caminho base lidos do GitHub Pages. Veja [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 O proprietário autorizou a criação de um logotipo e aprovou a marca v1 em azul-marinho e verde-petróleo como base oficial na etapa 2.1. O original gerado está preservado em [Logo/](Logo/README.md).
+
+A etapa 2.2 consolidou os [tokens e componentes](docs/DESIGN-SYSTEM.md). A galeria roda em `/design-system/componentes/` no servidor de desenvolvimento. Os valores da galeria são ilustrativos.

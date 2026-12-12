@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  tone?: "info" | "success" | "warning" | "error";
+}
+
+const { title, tone = "info" } = Astro.props;
+---
+
+<div class:list={["notice", tone]}>
+  <p>
+    <strong>{title}</strong>
+  </p>
+  <div>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .notice {
+    --notice-ink: var(--ink);
+    --notice-surface: var(--surface-muted);
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    color: var(--notice-ink);
+    background: var(--notice-surface);
+    border-inline-start: 4px solid var(--notice-ink);
+    border-radius: var(--radius-interactive);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .success {
+    --notice-ink: var(--success);
+    --notice-surface: var(--accent-soft);
+  }
+
+  .warning {
+    --notice-ink: var(--warning);
+    --notice-surface: var(--warning-soft);
+  }
+
+  .error {
+    --notice-ink: var(--error);
+    --notice-surface: var(--error-soft);
+  }
+</style>

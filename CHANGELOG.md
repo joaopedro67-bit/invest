@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Design system da etapa 2.2
+
+- Implementados tokens de cor, tipografia e espaçamento, cabeçalho com a marca, favicon, links de ação, cards, avisos, campos monetários e tabela de resultados.
+- Criada uma galeria de desenvolvimento com estados e dados ilustrativos. A página técnica e a 404 passaram a usar o layout compartilhado.
+- Verificados builds na raiz e sob prefixo, navegação por teclado, densidade móvel e formatação de valores em pt-BR.
+
 ## 2026-12-12 — Identidade visual da etapa 2.1
 
 - Criada e preservada a proposta de logotipo v1 autorizada pelo proprietário, em PNG transparente.

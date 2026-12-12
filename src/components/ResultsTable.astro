@@ -1,0 +1,70 @@
+---
+import { formatBRL } from "../lib/format-number";
+
+interface Props {
+  caption: string;
+  rows: { label: string; amount: number }[];
+}
+
+const { caption, rows } = Astro.props;
+---
+
+<div class="panel">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Descrição</th>
+        <th scope="col">Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(({ label, amount }) => (
+        <tr>
+          <th scope="row">{label}</th>
+          <td class="numeric">{formatBRL(amount)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--size-small);
+  }
+
+  caption {
+    padding-block-end: var(--space-3);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 750;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding-block: var(--space-2);
+    border-block-end: 1px solid var(--border);
+  }
+
+  th {
+    text-align: start;
+  }
+
+  th[scope="row"] {
+    font-weight: 500;
+  }
+
+  th:last-child,
+  td {
+    padding-inline-start: var(--space-2);
+    text-align: end;
+  }
+
+  td {
+    white-space: nowrap;
+  }
+</style>

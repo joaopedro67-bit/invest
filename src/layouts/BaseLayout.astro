@@ -1,11 +1,22 @@
 ---
+import { getImage } from "astro:assets";
+import SiteHeader from "../components/SiteHeader.astro";
+import symbol from "../../Logo/investprofit-simbolo-v1.png";
+
 interface Props {
   title: string;
   canonical?: URL;
+  links?: { href: string; label: string }[];
 }
 
-const { title, canonical } = Astro.props;
+const { title, canonical, links } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const icon = await getImage({
+  src: symbol,
+  width: 64,
+  height: 64,
+  format: "png",
+});
 ---
 
 <!doctype html>
@@ -16,10 +27,15 @@ const base = import.meta.env.BASE_URL;
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     {canonical && <link rel="canonical" href={canonical.href} />}
+    <link rel="icon" type="image/png" sizes="64x64" href={icon.src} />
     <link rel="stylesheet" href={`${base}styles/base.css`} />
   </head>
   <body>
-    <main>
+    <a href="#conteudo" class="skip-link">
+      Pular para o conteúdo
+    </a>
+    <SiteHeader {links} />
+    <main class="container page" id="conteudo" tabindex="-1">
       <slot />
     </main>
   </body>

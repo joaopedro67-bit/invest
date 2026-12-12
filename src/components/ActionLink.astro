@@ -1,0 +1,46 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary" } = Astro.props;
+---
+
+<a class:list={["action", variant]} {href}>
+  <slot />
+</a>
+
+<style>
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-interactive);
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .primary {
+    color: var(--surface);
+    background: var(--accent);
+  }
+
+  .primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .secondary {
+    color: var(--accent);
+    background: var(--surface);
+  }
+
+  .secondary:hover {
+    background: var(--accent-soft);
+  }
+</style>

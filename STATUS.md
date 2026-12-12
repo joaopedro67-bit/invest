@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A página técnica foi publicada e verificada no GitHub Pages. A **2.1 — Identidade visual** foi concluída com aprovação da marca v1 e da direção visual.
+Atualizado em 12/12/2026. A fundação, a infraestrutura, a aprovação da marca e a etapa **2.2 — Design system e componentes reutilizáveis** foram concluídas. A atualização do site público segue o procedimento de publicação manual.
 
 ## Entregas da 0.1
 
@@ -35,9 +35,15 @@ Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas 
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização para iniciar a etapa 2.2 e especificar os componentes e aplicações da marca | [Design system](docs/DESIGN-SYSTEM.md) |
+| Autorização para iniciar a etapa 3.1 — Página inicial e navegação | [ROADMAP.md](ROADMAP.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 2.2
+
+- Tokens, marca no cabeçalho, favicon, cards editoriais, avisos, cotações, campos monetários e tabelas reutilizáveis. A galeria de desenvolvimento em `/design-system/componentes/` demonstra os estados com dados ilustrativos. [Design system](docs/DESIGN-SYSTEM.md).
+- No Chromium, a galeria foi verificada na largura desktop observada e com viewports de 768 e 320 px. O conteúdo coube nas três larguras. O atalho de teclado levou o foco para o conteúdo, e a tecla Tab levou o foco do aporte ao campo inválido, com contorno visível. Verificados rótulos, descrição do erro e campo indisponível.
+- A tabela usou numerais tabulares e exibiu milhares e centavos em pt-BR. O build estático gerou a home e a 404 com a marca otimizada e manteve a galeria restrita ao modo de desenvolvimento.
 
 ## Aprovação e verificações da 2.1
 

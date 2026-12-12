@@ -5,9 +5,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <BaseLayout title="InvestProfit" canonical={canonical}>
-  <h1>InvestProfit</h1>
-  <p>
-    Plataforma brasileira de educação financeira, investimentos e simulações.
-  </p>
-  <p>O site está em preparação.</p>
+  <div class="panel intro">
+    <h1>InvestProfit</h1>
+    <p>
+      Plataforma brasileira de educação financeira, investimentos e simulações.
+    </p>
+    <p class="meta">O site está em preparação.</p>
+  </div>
 </BaseLayout>

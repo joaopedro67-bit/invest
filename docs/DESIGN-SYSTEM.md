@@ -14,7 +14,7 @@ Adotar uma hierarquia editorial clara, com superfícies claras para leitura e á
 
 Essas combinações superam 4,5:1 para texto regular. Links no corpo do texto devem continuar identificáveis pelo sublinhado. Estados de foco, erro e variações em dados terão suas próprias verificações de contraste e rótulos. [Contraste mínimo WCAG 2.2](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [Contraste de elementos não textuais](https://www.w3.org/TR/WCAG22/#non-text-contrast).
 
-Proposta tipográfica: testar Inter com alternativa `system-ui`, corpo inicial de 16 px e entrelinha de 1,6 para guias. Em tabelas e resultados, testar numerais tabulares, alinhamento à direita e formatação em pt-BR. A forma das letras do logotipo faz parte do arquivo da marca. [Inter e numerais tabulares](https://rsms.me/inter/#features).
+A tipografia inicial usa `system-ui`, corpo de 16 px e entrelinha de 1,6. Tabelas e cotações usam numerais tabulares, e os valores monetários se alinham à direita na tabela. Inter permanece como alternativa para uma futura comparação de legibilidade. A forma das letras do logotipo faz parte do arquivo da marca. [Inter e numerais tabulares](https://rsms.me/inter/#features).
 
 ## Aplicações para avaliação
 
@@ -25,6 +25,20 @@ Proposta tipográfica: testar Inter com alternativa `system-ui`, corpo inicial d
 | Guias e artigos | Títulos em marinho, coluna de leitura e ritmo de espaçamento consistente. | Conferir acentos, leitura longa e reflow a 320 CSS px. |
 | Cotações e ferramentas | Números em destaque, fonte e data próximas, tabelas alinhadas e sinais textuais de mudança. | Conferir teclado, foco, valores em BRL e feedback de erro e indisponibilidade. |
 
-Na escala proposta de 160 a 200 px, a área visível da marca horizontal mede aproximadamente 148 a 185 px de largura e 29 a 37 px de altura. O protótipo de cabeçalho vai confirmar o encaixe com a navegação. A etapa 2.2 especificará espaçamentos, tokens, componentes e estados. Veja [acessibilidade](ACCESSIBILITY.md), [UX](UX.md) e o [estudo de referências](../Referências/README.md).
+## Implementação da etapa 2.2
+
+Os tokens estão em [`base.css`](../public/styles/base.css). A escala de espaçamento é 4, 8, 12, 16, 24, 32 e 48 px com a raiz padrão. A largura máxima do conteúdo é 70 rem e os alvos das principais ações têm pelo menos 44 px de altura. O texto de sucesso, alerta e erro tem contraste de 6,53:1, 7,38:1 e 6,70:1 sobre os respectivos fundos. A borda do campo tem 3,88:1 sobre branco. Esses resultados cobrem as combinações medidas, e a auditoria geral continua prevista no roadmap.
+
+| Componente | Aplicação |
+| --- | --- |
+| [SiteHeader](../src/components/SiteHeader.astro) e [BaseLayout](../src/layouts/BaseLayout.astro) | Marca vinculada à inicial, navegação opcional, atalho de teclado e favicon. |
+| [ActionLink](../src/components/ActionLink.astro) | Navegação primária ou secundária, com aparência de botão. |
+| [ArticleCard](../src/components/ArticleCard.astro) e [Notice](../src/components/Notice.astro) | Conteúdo editorial e mensagens informativas, de sucesso, alerta ou erro. |
+| [QuoteCard](../src/components/QuoteCard.astro) | Cotação disponível, desatualizada, carregando ou indisponível. Os dados entram pelo componente; a integração com uma fonte segue na etapa 3.2. |
+| [MoneyField](../src/components/MoneyField.astro) e [ResultsTable](../src/components/ResultsTable.astro) | Campo monetário rotulado, mensagens associadas, estado indisponível e tabela semântica em BRL. |
+
+Rode `npm run dev` e abra `/design-system/componentes/`. A galeria usa exemplos identificados como ilustrativos e sua rota existe no modo de desenvolvimento. O build estático publica apenas a página técnica e a 404, com CSS, logo otimizado em WebP e favicon em PNG. O [logo original](../Logo/README.md) está preservado.
+
+As verificações em navegador cobriram layout desktop, larguras de 768 e 320 px, navegação por teclado, foco visível e estados de formulário. O plano geral está em [ACCESSIBILITY.md](ACCESSIBILITY.md) e [TESTING.md](TESTING.md).
 
 O [estudo de referências](../Referências/README.md) serve para discutir hierarquia, clareza e padrões funcionais. A produção visual deve nascer do material oficial e das necessidades de leitura do InvestProfit.

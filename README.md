@@ -20,6 +20,8 @@ Abra o endereço informado no terminal. A página técnica é provisória e perm
 | `npm run build` | Gera a saída estática em `dist/`. |
 | `npm run preview` | Abre o build local para testar a página inicial, recursos e rotas inexistentes. Execute após o build. |
 
+Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de componentes com dados ilustrativos.
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).

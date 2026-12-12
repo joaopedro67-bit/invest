@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ActionLink from "../../components/ActionLink.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import MoneyField from "../../components/MoneyField.astro";
+import Notice from "../../components/Notice.astro";
+import QuoteCard from "../../components/QuoteCard.astro";
+import ResultsTable from "../../components/ResultsTable.astro";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { view: "componentes" } }] : [];
+}
+
+const links = [
+  { href: "#leitura", label: "Leitura" },
+  { href: "#cotacoes", label: "Cotações" },
+  { href: "#formularios", label: "Formulários" },
+];
+
+const timestamp = {
+  value: "2000-01-01T12:00:00-03:00",
+  label: "01/01/2000 às 12h",
+};
+---
+
+<BaseLayout title="Galeria de componentes | InvestProfit" {links}>
+  <div class="gallery">
+    <header class="panel gallery-intro">
+      <h1>Galeria de componentes</h1>
+      <p>Cotações e valores ilustrativos.</p>
+      <div class="actions">
+        <ActionLink href="#leitura">Ver leitura</ActionLink>
+        <ActionLink href="#formularios" variant="secondary">
+          Ver formulários
+        </ActionLink>
+      </div>
+    </header>
+
+    <section id="leitura" aria-labelledby="leitura-titulo">
+      <h2 id="leitura-titulo">Leitura e avisos</h2>
+      <div class="grid two-columns">
+        <ArticleCard
+          href="#exemplo-guia"
+          category="Finanças pessoais"
+          title="Organize seu orçamento"
+          description="Reúna despesas e receitas para entender o que cabe no mês."
+          readingMinutes={4}
+        />
+        <article class="panel" id="exemplo-guia">
+          <h3>Exemplo de guia</h3>
+          <p>
+            Comece anotando os vencimentos das despesas fixas. Deixe uma linha
+            separada para os gastos que variam de um mês para o outro.
+          </p>
+        </article>
+      </div>
+      <div class="grid two-columns notices">
+        <Notice title="Material educativo">
+          Confira as premissas antes de comparar cenários.
+        </Notice>
+        <Notice title="Validação concluída" tone="success">
+          Os campos estão no formato esperado.
+        </Notice>
+        <Notice title="Dados desatualizados" tone="warning">
+          A última consulta está indicada no cartão.
+        </Notice>
+        <Notice title="Valor inválido" tone="error">
+          Use vírgula para separar os centavos.
+        </Notice>
+      </div>
+    </section>
+
+    <section id="cotacoes" aria-labelledby="cotacoes-titulo">
+      <h2 id="cotacoes-titulo">Estados das cotações</h2>
+      <div class="grid quote-grid">
+        <QuoteCard
+          pair="USD/BRL"
+          quote={{
+            state: "ready",
+            amount: 5.1,
+            change: 0.0125,
+            source: "Exemplo ilustrativo",
+            timestamp,
+          }}
+        />
+        <QuoteCard
+          pair="EUR/BRL"
+          quote={{
+            state: "stale",
+            amount: 5.84,
+            change: -0.008,
+            source: "Exemplo ilustrativo",
+            timestamp,
+          }}
+        />
+        <QuoteCard pair="BTC/BRL" quote={{ state: "loading" }} />
+        <QuoteCard pair="USD/BRL" quote={{ state: "unavailable" }} />
+      </div>
+    </section>
+
+    <section id="formularios" aria-labelledby="formularios-titulo">
+      <h2 id="formularios-titulo">Formulários e resultados</h2>
+      <div class="grid two-columns">
+        <div class="panel inputs">
+          <MoneyField
+            id="aporte"
+            label="Aporte mensal em reais"
+            help="Use vírgula para separar os centavos."
+            value="250,00"
+          />
+          <MoneyField
+            id="meta"
+            label="Meta em reais"
+            error="Informe a meta com até duas casas decimais."
+            value="100,999"
+          />
+          <MoneyField
+            id="saldo"
+            label="Saldo estimado em reais"
+            help="Campo indisponível neste estado."
+            disabled
+          />
+        </div>
+        <ResultsTable
+          caption="Resultado ilustrativo"
+          rows={[
+            { label: "Valor inicial", amount: 1000 },
+            { label: "Aportes acumulados", amount: 3050.2 },
+            { label: "Resultado estimado", amount: 12345.67 },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .gallery-intro {
+    padding: clamp(var(--space-5), 5vw, var(--space-7));
+    border-block-start: 4px solid var(--accent);
+  }
+
+  .gallery-intro p {
+    max-inline-size: 54ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .grid,
+  .inputs {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 44rem) {
+    .two-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .quote-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.25rem), 1fr));
+  }
+
+  .notices {
+    margin-block-start: var(--space-3);
+  }
+</style>

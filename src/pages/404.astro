@@ -1,13 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ActionLink from "../components/ActionLink.astro";
 
 const home = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Página não encontrada | InvestProfit">
-  <h1>Página não encontrada</h1>
-  <p>Confira o endereço ou volte à página inicial.</p>
-  <p>
-    <a href={home}>Voltar à página inicial</a>
-  </p>
+  <div class="panel intro">
+    <h1>Página não encontrada</h1>
+    <p>Confira o endereço ou volte à página inicial.</p>
+    <p>
+      <ActionLink href={home}>Voltar à página inicial</ActionLink>
+    </p>
+  </div>
 </BaseLayout>

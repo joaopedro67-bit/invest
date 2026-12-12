@@ -1,0 +1,35 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  category: string;
+  readingMinutes?: number;
+}
+
+const { href, title, description, category, readingMinutes } = Astro.props;
+---
+
+<article class="panel">
+  <p class="meta">
+    {category}
+    {readingMinutes != null && ` · ${readingMinutes} min de leitura`}
+  </p>
+  <h3>
+    <a {href}>{title}</a>
+  </h3>
+  <p>{description}</p>
+</article>
+
+<style>
+  article {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  p,
+  h3 {
+    margin: 0;
+  }
+</style>
