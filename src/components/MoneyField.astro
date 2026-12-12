@@ -7,6 +7,7 @@ interface Props {
   error?: string;
   disabled?: boolean;
   unit?: string;
+  feedback?: boolean;
 }
 
 const {
@@ -17,8 +18,9 @@ const {
   error,
   disabled = false,
   unit = "R$",
+  feedback = false,
 } = Astro.props;
-const description = [help && `${id}-help`, error && `${id}-error`]
+const description = [help && `${id}-help`, (error || feedback) && `${id}-error`]
   .filter(Boolean)
   .join(" ");
 ---
@@ -45,8 +47,8 @@ const description = [help && `${id}-help`, error && `${id}-error`]
       {help}
     </p>
   )}
-  {error && (
-    <p class="field-error" id={`${id}-error`}>
+  {(error || feedback) && (
+    <p class="field-error" id={`${id}-error`} hidden={!error}>
       {error}
     </p>
   )}

@@ -50,6 +50,14 @@ const entries: Result[] = [
     kind: "ferramenta" as const,
     href: `${base}#cotacoes`,
   },
+  {
+    title: "Calculadora de juros compostos",
+    description:
+      "Simule o saldo e os juros com valor inicial, taxa efetiva e aportes mensais.",
+    terms: "ferramenta matemática financeira capitalização investimento",
+    kind: "ferramenta" as const,
+    href: `${base}ferramentas/juros-compostos/`,
+  },
   ...Object.values(catalog)
     .flat()
     .map((entry): Result => {

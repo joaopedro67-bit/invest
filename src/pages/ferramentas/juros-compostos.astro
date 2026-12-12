@@ -1,0 +1,336 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import MoneyField from "../../components/MoneyField.astro";
+import Notice from "../../components/Notice.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title="Calculadora de juros compostos | InvestProfit"
+  description="Simule juros compostos com valor inicial, aportes mensais e taxa efetiva mensal ou anual."
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Juros compostos" }]}
+  />
+  <header class="intro">
+    <h1>Calculadora de juros compostos</h1>
+    <p>
+      Estime o saldo ao longo do tempo e veja quanto do resultado vem dos
+      aportes e dos juros.
+    </p>
+  </header>
+
+  <form
+    class="panel simulator"
+    data-compound-form
+    aria-labelledby="dados-simulacao"
+  >
+    <h2 id="dados-simulacao">Dados da simulação</h2>
+    <p class="meta">
+      O valor inicial e o aporte mensal valem zero quando deixados em branco.
+    </p>
+    <noscript>
+      <p>Ative o JavaScript para calcular no navegador.</p>
+    </noscript>
+    <fieldset disabled>
+      <div class="amounts">
+        <MoneyField id="juros-inicial" label="Valor inicial" feedback />
+        <MoneyField id="juros-aporte" label="Aporte mensal" feedback />
+      </div>
+      <div class="pair">
+        <div>
+          <label for="juros-taxa">Taxa efetiva (%)</label>
+          <input
+            id="juros-taxa"
+            inputmode="decimal"
+            type="text"
+            autocomplete="off"
+            aria-describedby="juros-taxa-error"
+          />
+          <p class="field-error" id="juros-taxa-error" hidden></p>
+        </div>
+        <div>
+          <label for="juros-periodo">Periodicidade da taxa</label>
+          <select id="juros-periodo">
+            <option value="month">Mensal</option>
+            <option value="year">Anual</option>
+          </select>
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <label for="juros-prazo">Prazo</label>
+          <input
+            id="juros-prazo"
+            inputmode="numeric"
+            type="text"
+            autocomplete="off"
+            aria-describedby="juros-prazo-error"
+          />
+          <p class="field-error" id="juros-prazo-error" hidden></p>
+        </div>
+        <div>
+          <label for="juros-unidade">Unidade do prazo</label>
+          <select id="juros-unidade">
+            <option value="month">Meses</option>
+            <option value="year">Anos</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="juros-momento">Momento do aporte</label>
+        <select id="juros-momento" aria-describedby="juros-momento-ajuda">
+          <option value="start">Início do mês</option>
+          <option value="end">Fim do mês</option>
+        </select>
+        <p class="meta" id="juros-momento-ajuda">
+          No início, o aporte rende já no mês do depósito.
+        </p>
+      </div>
+      <div class="actions">
+        <button type="submit">Simular</button>
+        <button type="reset" class="secondary">
+          Limpar
+        </button>
+      </div>
+    </fieldset>
+    <p class="field-error" data-compound-limit role="alert" hidden>
+      O total investido ou o saldo estimado excede o limite de R$ 1 bilhão.
+      Reduza os valores, a taxa ou o prazo.
+    </p>
+  </form>
+
+  <p class="sr-text" data-compound-status role="status"></p>
+  <section
+    class="panel outcome"
+    data-compound-result
+    aria-labelledby="resultado-simulacao"
+    hidden
+  >
+    <h2 id="resultado-simulacao">Resultado da simulação</h2>
+    <p class="meta" data-scenario></p>
+    <dl>
+      <div class="balance">
+        <dt>Saldo estimado</dt>
+        <dd data-balance></dd>
+      </div>
+      <div>
+        <dt>Total investido</dt>
+        <dd data-contributed></dd>
+      </div>
+      <div>
+        <dt>Juros simulados</dt>
+        <dd data-interest></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="method" aria-labelledby="como-calculamos">
+    <h2 id="como-calculamos">Como calculamos</h2>
+    <p>
+      A cada mês, aplicamos os juros ao saldo. Se o aporte for no início, ele
+      entra antes dos juros daquele mês. Se for no fim, ele entra depois. Com
+      taxa zero, o saldo é a soma do valor inicial com os aportes.
+    </p>
+    <p>
+      Para uma taxa anual efetiva, usamos a taxa mensal equivalente, calculada
+      pela raiz décima segunda de um mais a taxa anual, menos um. Os valores são
+      arredondados para centavos ao apresentar o resultado.
+    </p>
+    <p>
+      O prazo pode ir de zero a 1.200 meses. Para manter a precisão em centavos,
+      o valor inicial, o aporte mensal, o total investido e o saldo estimado têm
+      limite de R$ 1 bilhão.
+    </p>
+    <p>
+      As fórmulas de referência do Banco Central explicam o
+      <a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaValorFuturoCapital.do?method=exibirMetodologiaValorFuturoCapital">
+        valor futuro de um capital
+      </a>
+      e os
+      <a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaAplicacaoDepositosRegulares.do?method=exibirMetodologiaAplicacaoDepositosRegulares">
+        depósitos no início do mês
+      </a>
+      .
+    </p>
+    <Notice title="Simulação educacional">
+      A projeção usa taxa constante e valores nominais, antes de impostos,
+      tarifas e efeitos da inflação. Os valores digitados ficam no navegador e o
+      resultado não constitui recomendação de investimento.
+    </Notice>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../scripts/compound-interest";
+</script>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  .intro {
+    max-inline-size: 43rem;
+    padding: 0;
+    margin-block-end: var(--space-6);
+  }
+
+  .intro p,
+  .method p {
+    color: var(--ink-muted);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    text-wrap: balance;
+  }
+
+  .simulator,
+  .outcome,
+  .method {
+    max-inline-size: 48rem;
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--space-4);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .amounts,
+  .pair,
+  .actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  label {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-weight: 650;
+  }
+
+  input,
+  select,
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-interactive);
+    font: inherit;
+  }
+
+  input,
+  select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  input {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+
+  button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  button:not(:disabled):hover {
+    background: var(--accent-hover);
+    color: var(--surface);
+  }
+
+  .secondary {
+    border-color: var(--control-border);
+    background: var(--surface);
+    color: var(--accent-hover);
+  }
+
+  fieldset:disabled button {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .field-error {
+    margin-block: var(--space-2) 0;
+    color: var(--error);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+
+  .outcome,
+  .method {
+    margin-block-start: var(--space-6);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  dt {
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+  }
+
+  .balance dd {
+    color: var(--accent-hover);
+    font-size: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  .sr-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 36rem) {
+    .amounts,
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions {
+      display: flex;
+    }
+
+    dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

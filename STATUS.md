@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **5.2 — Busca e filtros** está concluída no ambiente local. Os quatro verbetes estão em revisão editorial. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **6.1 — Calculadora de juros compostos** está concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -37,9 +37,16 @@ Atualizado em 12/12/2026. A etapa **5.2 — Busca e filtros** está concluída n
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
-| Aprovação da fórmula e autorização para iniciar a etapa 6.1 | [ROADMAP.md](ROADMAP.md) |
+| Seleção e autorização individual da primeira ferramenta da etapa 6.2 | [ROADMAP.md](ROADMAP.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 6.1
+
+- Calculadora local com valor inicial, prazo em meses ou anos, taxa efetiva mensal ou anual e aportes no início ou no fim do mês. O resultado mostra taxa mensal equivalente, total investido, juros e saldo. O proprietário escolheu oferecer as duas opções de aporte. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
+- Conferência independente por simulação mês a mês com aritmética decimal em 640 cenários. Os testes incluem taxa zero e negativa, equivalência anual, prazo zero, arredondamento de meio centavo, limites e entradas inválidas.
+- No Chromium, conferidos os dois momentos do aporte, taxa anual, mensagens de validação, foco no campo inválido e limpeza. Em viewport de 320 px, a tela coube sem rolagem horizontal. O endereço permaneceu igual ao simular. O teste do artefato verifica campos sem envio e script sem chamadas de rede ou armazenamento.
+- Formatação, lint, tipos, build e 30 testes passaram na raiz. Os 30 testes passaram sob `/invest/`.
 
 ## Entregas e verificações da 5.2
 

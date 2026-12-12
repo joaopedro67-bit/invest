@@ -26,7 +26,7 @@
 
 A etapa 5.2 adotou a lista pré-renderizada como índice. A página usa títulos, resumos ou definições e termos de apoio, como categorias, tags e passos dos objetivos. O motor normaliza acentos, caixa e pontuação, pede correspondência de todas as palavras relevantes e prioriza coincidências no título. Os filtros combinam tipo, categoria e nível conforme os metadados disponíveis. [Motor de busca](../src/lib/catalog-search.ts).
 
-O build de produção inclui os quatro objetivos, o conversor e eventuais entradas editoriais publicadas. A prévia de desenvolvimento inclui também o conteúdo aprovado ou em revisão. Os links usam o caminho base do Astro. O índice, a interface e os resultados são servidos na própria página.
+O build de produção inclui os quatro objetivos, as ferramentas disponíveis e eventuais entradas editoriais publicadas. A prévia de desenvolvimento inclui também o conteúdo aprovado ou em revisão. Os links usam o caminho base do Astro. O índice, a interface e os resultados são servidos na própria página.
 
 Na avaliação documental, o Pagefind lê HTML após o build e gera assets estáticos de busca, com suporte a filtros e redução de palavras à raiz em português. A busca atual usa os metadados já disponíveis e dispensa instalação adicional. Reavaliar Pagefind quando a procura pelo texto integral ou o volume do catálogo justificar uma comparação de relevância, tamanho e tempo de resposta em pt-BR. [Execução do Pagefind](https://pagefind.app/docs/running-pagefind/) · [Suporte a idiomas](https://pagefind.app/docs/multilingual/) · [Filtros](https://pagefind.app/docs/filtering/).
 

@@ -67,20 +67,24 @@ const goalsHref = `${base}objetivos/`;
         </li>
       ))}
     </ul>
-    {(hasCategories || catalog.glossary.length > 0) && (
-      <nav class="catalog-links" aria-label="Explorar conteúdo">
-        {hasCategories && (
-          <ActionLink href={`${base}categorias/`} variant="secondary">
-            Categorias
-          </ActionLink>
-        )}
-        {catalog.glossary.length > 0 && (
-          <ActionLink href={`${base}glossario/`} variant="secondary">
-            Glossário
-          </ActionLink>
-        )}
-      </nav>
-    )}
+    <nav class="catalog-links" aria-label="Explorar conteúdo">
+      {hasCategories && (
+        <ActionLink href={`${base}categorias/`} variant="secondary">
+          Categorias
+        </ActionLink>
+      )}
+      {catalog.glossary.length > 0 && (
+        <ActionLink href={`${base}glossario/`} variant="secondary">
+          Glossário
+        </ActionLink>
+      )}
+      <ActionLink
+        href={`${base}ferramentas/juros-compostos/`}
+        variant="secondary"
+      >
+        Simular juros compostos
+      </ActionLink>
+    </nav>
   </section>
   <ExchangeWidget />
 </BaseLayout>

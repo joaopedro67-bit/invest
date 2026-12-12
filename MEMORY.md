@@ -41,3 +41,5 @@ A etapa 4.2 adicionou páginas de leitura e listagens por tipo. O proprietário 
 A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoal e adicionou quatro verbetes relacionados ao guia. Categorias com conteúdo visível aparecem na home. Os termos novos aguardam revisão humana e a publicação segue o fluxo autorizado. [Taxonomia e glossário](docs/DATA-MODEL.md#taxonomia).
 
 A etapa 5.2 adicionou a busca em `/busca/` com índice de metadados incorporado ao HTML, normalização de acentos e filtros locais. O Pagefind permanece como alternativa para texto integral quando o catálogo justificar. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
+
+A etapa 6.1 adicionou a calculadora de juros compostos. O proprietário escolheu oferecer aportes no início ou no fim do mês. O cálculo usa a taxa efetiva mensal equivalente, e os dados digitados ficam no navegador. [Metodologia](docs/DATA-MODEL.md#juros-compostos).

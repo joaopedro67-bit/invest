@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Calculadora de juros compostos da etapa 6.1
+
+- Adicionada a calculadora local de juros compostos com aportes no início ou no fim do mês e taxa efetiva mensal ou anual.
+- Documentadas as fórmulas, os limites e a conferência independente. Adicionados testes do motor e da saída estática.
+- Integrada a calculadora à página inicial e à busca.
+
 ## 2026-12-12 — Busca e filtros da etapa 5.2
 
 - Adicionada a rota de busca, com índice estático de objetivos, conversor e conteúdos editoriais visíveis, filtros por tipo, categoria e nível e processamento local em pt-BR.

@@ -1,6 +1,6 @@
 # Modelo de dados inicial
 
-As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas, e a etapa 5.1 acrescentou categorias e glossário. O modelo de simulações segue como proposta para a fase 6.
+As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas, e a etapa 5.1 acrescentou categorias e glossário. A etapa 6.1 implementou a calculadora piloto de juros compostos.
 
 ## Artigos, guias e trilhas
 
@@ -39,6 +39,31 @@ Outras áreas da visão do produto ficam no planejamento até terem conteúdo as
 `id`, `name`, `slug`, `description` e objetivo. Cada entrada tem identificador, tipo, unidade, frequência, domínio e valor padrão declarado quando necessário. Definir fórmula e versão, premissas, método de arredondamento, cenários verificáveis, limitações, aviso educacional e estado de validação técnica. Campos de taxa podem começar vazios. Qualquer premissa ilustrativa deve ser rotulada como tal.
 
 Guardas de domínio e casos de teste devem cobrir prazo, periodicidade de aportes, taxa zero, negativos válidos, limites e arredondamento conforme a ferramenta. Persistência opcional e local segue [PRIVACY.md](PRIVACY.md).
+
+### Juros compostos
+
+Ferramenta `juros-compostos`, metodologia v1. Estima saldo nominal, total investido e juros acumulados com taxa constante. O valor inicial `P` e o aporte mensal `A` são em reais, com precisão de centavos. Ambos valem zero se deixados em branco. O prazo `n` é medido em meses inteiros e aceita entrada equivalente em anos inteiros. A taxa efetiva exige entrada explícita, aceita valores acima de −100% e pode ser mensal ou anual. O aporte ocorre no início do mês por padrão e a pessoa pode mudar para o fim do mês.
+
+Para a taxa anual em fração `iₐ`, a mensal equivalente é `i = (1 + iₐ)^(1/12) − 1`. Para `F = (1 + i)^n`:
+
+| Momento do aporte | Saldo final |
+| --- | --- |
+| Início do mês | `P × F + A × (1 + i) × (F − 1) / i` |
+| Fim do mês | `P × F + A × (F − 1) / i` |
+| Taxa zero, em ambos os momentos | `P + n × A` |
+
+Com prazo zero, o resultado é o valor inicial. O total investido é `P + n × A`. Os juros simulados são a diferença entre o saldo arredondado e o total investido em centavos. O motor usa precisão dupla, funções estáveis perto de taxa zero e arredondamento na saída. Valida prazo de zero a 1.200 meses e valores de entrada, total investido e saldo até R$ 1 bilhão. As entradas permanecem na página.
+
+A estimativa é bruta e nominal, antes de impostos, tarifas e efeitos da inflação. O Banco Central documenta separadamente a capitalização do valor inicial e os depósitos no início do período. A opção de fim do mês remove um período de juros de cada aporte, preservando a capitalização do valor inicial. [Valor futuro de um capital](https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaValorFuturoCapital.do?method=exibirMetodologiaValorFuturoCapital) · [Depósitos regulares](https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaAplicacaoDepositosRegulares.do?method=exibirMetodologiaAplicacaoDepositosRegulares).
+
+**Conferência independente.** A tabela registra saldo final em BRL, calculado mês a mês com aritmética decimal e arredondamento apenas no fim. Os valores são ilustrativos.
+
+| Inicial | Aporte | Taxa mensal | Meses | Início | Fim |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| R$ 0,00 | R$ 150,00 | 1,2% | 8 | R$ 1.266,65 | R$ 1.251,63 |
+| R$ 1.000,00 | R$ 100,00 | 1% | 12 | R$ 2.407,76 | R$ 2.395,08 |
+| R$ 1.000,00 | R$ 100,00 | 0% | 12 | R$ 2.200,00 | R$ 2.200,00 |
+| R$ 1.000,00 | R$ 100,00 | −1% | 12 | R$ 2.011,17 | R$ 2.022,54 |
 
 ## Cotações
 

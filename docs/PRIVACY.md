@@ -22,3 +22,7 @@ O cache da aba armazena somente o fechamento público, a variação e o horário
 ## Busca do catálogo
 
 Os termos digitados e os filtros ficam na memória da página durante a consulta. A navegação para um resultado usa o endereço estático do catálogo, sem anexar a consulta. [Arquitetura da busca](ARCHITECTURE.md#busca-estática).
+
+## Calculadora de juros compostos
+
+Os valores digitados e os resultados ficam na memória da página. O formulário executa a simulação no navegador, e a ação de limpar restaura os campos e apaga o resultado. [Metodologia](DATA-MODEL.md#juros-compostos).

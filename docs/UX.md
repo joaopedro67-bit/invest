@@ -10,6 +10,8 @@ Com entradas visíveis, a home oferece acesso a Categorias e Glossário. Em Plan
 
 A navegação principal oferece Busca. O formulário aceita consultas com ou sem acento e permite combinar os filtros disponíveis. O total de resultados é anunciado ao mudar. Limpar busca redefine o termo e os filtros e devolve o foco ao campo. Sem JavaScript, a lista de links continua acessível.
 
+A calculadora de juros compostos é acessível pela home e pela busca. O formulário apresenta a periodicidade da taxa, a unidade do prazo e o momento do aporte. A simulação informa saldo, total investido, juros e a taxa mensal equivalente. Erros indicam como corrigir o primeiro campo inválido, e alterações nos dados pedem novo cálculo. [Metodologia](DATA-MODEL.md#juros-compostos).
+
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
 - Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.

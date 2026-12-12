@@ -26,6 +26,8 @@ As páginas `/categorias/` e `/glossario/` reúnem o piloto e seus termos relaci
 
 A página `/busca/` reúne objetivos, ferramentas e conteúdos visíveis. Os filtros disponíveis variam conforme o catálogo de cada ambiente. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 
+A calculadora em `/ferramentas/juros-compostos/` simula aportes no início ou no fim do mês, com taxa efetiva mensal ou anual. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).
