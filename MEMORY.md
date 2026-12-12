@@ -45,3 +45,5 @@ A etapa 5.2 adicionou a busca em `/busca/` com índice de metadados incorporado 
 A etapa 6.1 adicionou a calculadora de juros compostos. O proprietário escolheu oferecer aportes no início ou no fim do mês. O cálculo usa a taxa efetiva mensal equivalente, e os dados digitados ficam no navegador. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
 
 Na etapa 6.2, o proprietário escolheu a calculadora de meta financeira por prazo e aporte. A ferramenta considera o valor já guardado e calcula o aporte mínimo ou o prazo em meses com aportes constantes. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
+
+Na etapa 7.1, o proprietário aprovou a política de favoritos locais. A lista registra apenas identificadores de conteúdo e ferramenta após ação explícita. O perfil do navegador mantém a lista, com remoção individual ou geral em `/favoritos/`. [Política de favoritos locais](docs/PRIVACY.md#política-de-favoritos-locais).

@@ -14,6 +14,8 @@ A calculadora de juros compostos é acessível pela home e pela busca. O formul�
 
 A calculadora de meta financeira troca o campo entre prazo em meses e aporte mensal conforme o modo escolhido. O resultado mostra o que falta para a meta, o aporte mínimo ou o prazo estimado. A ferramenta informa quando a meta já foi atingida ou quando o aporte zero deixa o prazo em aberto. [Metodologia](DATA-MODEL.md#meta-financeira).
 
+Guias, artigos, trilhas, verbetes e ferramentas podem ser salvos pela ação **Salvar nos favoritos**. A página Favoritos fica na navegação principal e oferece remoção individual e da lista inteira. Ao remover um item por teclado, o foco passa para o próximo botão de remoção ou para o título quando a lista fica vazia. [Política de favoritos locais](PRIVACY.md#política-de-favoritos-locais).
+
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
 - Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.

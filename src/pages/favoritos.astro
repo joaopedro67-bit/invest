@@ -1,0 +1,147 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { tools } from "../data/tools";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  editorialHref,
+  getEditorialPageEntries,
+} from "../lib/editorial-content";
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const editorial = await getEditorialPageEntries();
+const catalog = [
+  ...Object.values(tools).map(({ id, title, path }) => ({
+    id,
+    title,
+    href: `${base}${path}`,
+  })),
+  ...Object.values(editorial)
+    .flat()
+    .map((entry) => ({
+      id: `conteudo:${entry.id}`,
+      title: entry.data.title,
+      href: editorialHref(entry),
+    })),
+];
+---
+
+<BaseLayout
+  title="Favoritos | InvestProfit"
+  description="Consulte e gerencie os seus favoritos neste navegador."
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Favoritos" }]}
+  />
+  <section data-favorite-manager aria-labelledby="titulo-favoritos">
+    <header>
+      <h1 id="titulo-favoritos" tabindex="-1">
+        Favoritos
+      </h1>
+      <p>
+        Seus favoritos ficam neste navegador. Outras pessoas que usam o mesmo
+        perfil podem ver a lista.
+      </p>
+    </header>
+    <noscript>
+      <p>Ative o JavaScript para acessar seus favoritos no navegador.</p>
+    </noscript>
+    <div data-favorites-content hidden>
+      <p class="meta" data-favorite-status role="status"></p>
+      <p data-favorite-empty hidden>
+        Sua lista está vazia. Abra um conteúdo ou ferramenta e escolha Salvar
+        nos favoritos.
+        <a href={`${base}busca/`}>Explorar conteúdos</a>
+      </p>
+      <ul class="favorites" data-favorite-list hidden></ul>
+      <button type="button" class="clear" data-favorite-clear hidden>
+        Remover todos os favoritos
+      </button>
+      <p class="meta" data-favorite-feedback role="status"></p>
+    </div>
+    <template data-favorite-catalog>
+      {catalog.map(({ id, href, title }) => (
+        <a data-favorite-id={id} {href}>
+          {title}
+        </a>
+      ))}
+    </template>
+    <template data-favorite-row>
+      <li class="panel row">
+        <a></a>
+        <span data-favorite-missing hidden></span>
+        <button type="button" data-favorite-remove>
+          Remover
+        </button>
+      </li>
+    </template>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/favorites";
+</script>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  section {
+    max-inline-size: 48rem;
+  }
+
+  header p {
+    color: var(--ink-muted);
+  }
+
+  .favorites {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .favorites[hidden] {
+    display: none;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .row a {
+    font-weight: 650;
+  }
+
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent-soft);
+  }
+
+  button:focus-visible,
+  h1:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  p:empty {
+    margin: 0;
+  }
+</style>

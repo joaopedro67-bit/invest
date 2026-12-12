@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **6.2 — Calculadora de meta financeira** está concluída no recorte autorizado e no ambiente local. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **7.1 — Favoritos locais** está concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -37,10 +37,17 @@ Atualizado em 12/12/2026. A etapa **6.2 — Calculadora de meta financeira** est
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
-| Aprovação da política de armazenamento local e autorização para iniciar a etapa 7.1 | [ROADMAP.md](ROADMAP.md) |
+| Autorização e definição dos campos, limites e retenção para o histórico opcional da etapa 7.2 | [ROADMAP.md](ROADMAP.md) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 7.1
+
+- A lista em `/favoritos/` reúne conteúdos elegíveis e ferramentas salvos após ação explícita. A remoção pode ser individual ou geral. O navegador guarda até 100 identificadores por caminho base. [Política de privacidade](docs/PRIVACY.md#política-de-favoritos-locais).
+- No Chromium, conferidos o salvamento, a persistência após recarga, a sincronização entre abas, a remoção por teclado, o foco após remover um item e a limpeza da lista. Em viewport de 320 px, a página coube sem rolagem horizontal.
+- Os testes cobrem armazenamento bloqueado, falha de gravação, estado incompatível, isolamento por caminho base e inclusão exclusiva das publicações disponíveis no catálogo de produção.
+- Formatação, lint, tipos, build e 40 testes passaram na raiz. Os 40 testes também passaram sob `/invest/`. A página de favoritos e a calculadora de juros compostos responderam HTTP 200 na prévia de produção sob `/invest/`.
 
 ## Entregas e verificações da 6.2
 

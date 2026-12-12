@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Favoritos locais da etapa 7.1
+
+- Adicionadas a ação de salvar conteúdos e ferramentas e a página de favoritos com remoção individual e geral.
+- Implementados armazenamento versionado, atualização entre abas e mensagens diante de dados incompatíveis ou falhas de gravação.
+
 ## 2026-12-12 — Calculadora de meta financeira da etapa 6.2
 
 - Adicionados os modos de aporte mensal mínimo e prazo estimado, com valor já guardado, validação local e tratamento para meta atingida ou aporte zero.

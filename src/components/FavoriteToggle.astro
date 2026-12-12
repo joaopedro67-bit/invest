@@ -1,0 +1,61 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div data-favorite-control={id} class="favorite-control" hidden>
+  <button type="button" class="favorite-button" data-favorite-toggle>
+    Salvar nos favoritos
+  </button>
+  <p role="status" class="meta" data-favorite-feedback></p>
+</div>
+
+<script>
+  import "../scripts/favorites";
+</script>
+
+<style>
+  .favorite-control {
+    margin-block: var(--space-3) var(--space-4);
+  }
+
+  .favorite-button {
+    min-block-size: var(--target);
+    max-inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    color: var(--accent-hover);
+    background: var(--surface);
+    font: inherit;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .favorite-button:hover,
+  .favorite-button[data-saved] {
+    background: var(--accent-soft);
+  }
+
+  .favorite-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .favorite-button[aria-disabled="true"] {
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+    cursor: default;
+  }
+
+  p {
+    margin-block: var(--space-1) 0;
+  }
+
+  p:empty {
+    margin: 0;
+  }
+</style>

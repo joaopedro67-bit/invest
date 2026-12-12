@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import Notice from "../../components/Notice.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
@@ -139,6 +140,7 @@ function shortDate(date: string) {
         )}
       </ul>
     </header>
+    <FavoriteToggle id={`conteudo:${entry.id}`} />
     {preview && (
       <Notice title="Prévia editorial" tone="warning">
         {data.status === "aprovado"

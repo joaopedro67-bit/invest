@@ -30,6 +30,8 @@ A calculadora em `/ferramentas/juros-compostos/` simula aportes no início ou no
 
 A calculadora em `/ferramentas/meta-financeira/` estima o aporte mensal mínimo ou o número de meses até a meta. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
 
+A página `/favoritos/` reúne conteúdos e ferramentas salvos no próprio navegador. [Política de favoritos locais](docs/PRIVACY.md#política-de-favoritos-locais).
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).

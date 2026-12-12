@@ -7,6 +7,58 @@ import { URL } from "node:url";
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
 
+async function getModule(html, marker) {
+  const modules = [];
+  for (const script of html.matchAll(
+    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/g,
+  )) {
+    const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
+    if (client) assert.ok(client.startsWith(`${base}_astro/`));
+    modules.push(
+      client ? new URL(client.slice(base.length), output) : script[2],
+    );
+  }
+  const visited = new Set();
+  for (const item of modules) {
+    if (item instanceof URL) {
+      if (visited.has(item.href)) continue;
+      visited.add(item.href);
+    }
+    const code = item instanceof URL ? await readFile(item, "utf8") : item;
+    if (code.includes(marker)) return code;
+    for (const [, dependency] of code.matchAll(
+      /\b(?:import|from)\s*["'](\.\/[\w.-]+\.js)["']/g,
+    )) {
+      modules.push(new URL(dependency, item instanceof URL ? item : output));
+    }
+  }
+  assert.fail(`Módulo esperado ausente: ${marker}`);
+}
+
+test("favoritos usam o caminho base e o catálogo associado ao artefato", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  const favorites = await readFile(
+    new URL("favoritos/index.html", output),
+    "utf8",
+  );
+  const tool = await readFile(
+    new URL("ferramentas/meta-financeira/index.html", output),
+    "utf8",
+  );
+  assert.ok(home.includes(`href="${base}favoritos/"`));
+  assert.match(home, /data-favorite-control="ferramenta:conversor-de-moedas"/);
+  assert.match(tool, /data-favorite-control="ferramenta:meta-financeira"/);
+  assert.ok(favorites.includes(`href="${base}ferramentas/juros-compostos/"`));
+  assert.match(favorites, /<template\b[^>]*data-favorite-catalog/);
+  assert.doesNotMatch(favorites, /primeiro-orcamento|saldo-do-orcamento/);
+  const code = await getModule(favorites, "data-favorite-manager");
+  assert.match(code, /\blocalStorage\b/);
+  assert.doesNotMatch(
+    code,
+    /\b(?:fetch|XMLHttpRequest|sendBeacon|sessionStorage)\b/,
+  );
+});
+
 test("a busca estática preserva os links e começa com navegação funcional sem JavaScript", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");
   const search = await readFile(new URL("busca/index.html", output), "utf8");
@@ -22,16 +74,7 @@ test("a busca estática preserva os links e começa com navegação funcional se
     search.match(/<form[\s\S]+?<\/form>/)?.[0] ?? "",
     /\bname=/,
   );
-  const script = search.match(
-    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/,
-  );
-  assert.ok(script);
-  const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
-  if (client) assert.ok(client.startsWith(`${base}_astro/`));
-  const code = client
-    ? await readFile(new URL(client.slice(base.length), output), "utf8")
-    : script[2];
-  assert.match(code, /data-search-query/);
+  await getModule(search, "data-search-query");
 });
 
 test("a calculadora de meta oferece dois modos e processa os campos localmente", async () => {
@@ -61,16 +104,7 @@ test("a calculadora de meta oferece dois modos e processa os campos localmente",
   assert.match(form, /\bdata-goal-monthly\b[^>]*\bhidden\b/);
   assert.doesNotMatch(form, /\b(?:action|name)=/);
   assert.match(html, /\bdata-goal-result\b[^>]*\bhidden\b/);
-  const script = html.match(
-    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/,
-  );
-  assert.ok(script);
-  const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
-  if (client) assert.ok(client.startsWith(`${base}_astro/`));
-  const code = client
-    ? await readFile(new URL(client.slice(base.length), output), "utf8")
-    : script[2];
-  assert.match(code, /data-goal-form/);
+  const code = await getModule(html, "data-goal-form");
   assert.doesNotMatch(
     code,
     /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/,
@@ -97,16 +131,7 @@ test("a calculadora está no caminho base e os campos ficam restritos à página
   }
   assert.doesNotMatch(form, /\b(?:action|name)=/);
   assert.match(html, /\bdata-compound-result\b[^>]*\bhidden\b/);
-  const script = html.match(
-    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/,
-  );
-  assert.ok(script);
-  const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
-  if (client) assert.ok(client.startsWith(`${base}_astro/`));
-  const code = client
-    ? await readFile(new URL(client.slice(base.length), output), "utf8")
-    : script[2];
-  assert.match(code, /data-compound-form/);
+  const code = await getModule(html, "data-compound-form");
   assert.doesNotMatch(
     code,
     /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/,

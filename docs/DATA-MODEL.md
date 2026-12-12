@@ -105,3 +105,9 @@ O conversor multiplica o valor em moeda estrangeira pela PTAX para estimar reais
 Em 12/12/2026, o endpoint público Olinda do BCB devolveu USD e EUR com HTTP 200, CORS para a origem esperada do GitHub Pages e o esquema necessário. A fonte publica boletins e fecha por dia útil. A atribuição no widget aponta para a base oficial e para sua licença ODbL 1.0. As respostas verificadas não informaram cota numérica de requisições. A implementação reduz chamadas com cache, consulta sob demanda e fallback local. [Base oficial](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) · [Documentação dos boletins](https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/gnastportal-dados-abertostaxas-de-cambio---todos-os-boletins-diarios.pdf) · [Licença ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 A AwesomeAPI respondeu para os três pares com CORS aberto e informa cache de um minuto sem chave. A permissão de reutilização no widget ficou sem confirmação. BTC/BRL permanece no backlog, sujeito a uma fonte com condições verificadas de exibição, cobertura, frequência, CORS e limites. [Documentação da AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas).
+
+## Favoritos locais
+
+A chave `investprofit:favoritos:{base}` guarda um objeto com `version: 1` e `ids`, uma lista de até 100 identificadores únicos. Os IDs têm prefixo `conteudo:` ou `ferramenta:`. Títulos e rotas vêm do catálogo incluído no build, preservando o vínculo quando o slug muda. Um item cujo destino deixa de fazer parte do catálogo fica marcado como indisponível e pode ser removido.
+
+O leitor valida o formato e preserva versões incompatíveis até uma ação explícita de limpeza. A remoção do último favorito elimina a chave da lista. [Política de armazenamento](PRIVACY.md#política-de-favoritos-locais).

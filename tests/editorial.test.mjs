@@ -251,6 +251,10 @@ export async function GET() {
   );
   const home = await readFile(join(dist, "index.html"), "utf8");
   const search = await readFile(join(dist, "busca/index.html"), "utf8");
+  const favorites = await readFile(join(dist, "favoritos/index.html"), "utf8");
+  assert.match(guide, /data-favorite-control="conteudo:guia-publico"/);
+  assert.match(favorites, /data-favorite-id="conteudo:guia-publico"/);
+  assert.doesNotMatch(favorites, /termo-oculto|guia-oculto|primeiro-orcamento/);
   assert.match(term, /Definição sintética\./);
   assert.match(term, /Exemplo sintético com R\$ 10/);
   assert.ok(guide.includes(`href="${base}glossario/termo-publico/"`));

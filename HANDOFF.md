@@ -16,8 +16,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 5.2 adicionou busca e filtros. O índice público incorpora objetivos, conversor e publicações editoriais. A prévia de desenvolvimento inclui também entradas aprovadas e em revisão. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 - A etapa 6.1 adicionou a calculadora de juros compostos com os dois momentos de aporte aprovados pelo proprietário. O motor é usado apenas no navegador e tem referências recalculadas por aritmética decimal. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
 - A etapa 6.2 entregou a calculadora de meta financeira no recorte aprovado. Os dados ficam na página e as opções calculam aporte mensal ou prazo. A calculadora de reserva de emergência segue no backlog. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
+- A etapa 7.1 adicionou favoritos de conteúdos e ferramentas. Os identificadores são versionados, isolados por caminho base e gerenciados em `/favoritos/`. [Política aprovada](docs/PRIVACY.md#política-de-favoritos-locais) · [Modelo](docs/DATA-MODEL.md#favoritos-locais).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-A etapa 7.1 depende da aprovação da política de armazenamento local e da autorização para iniciar favoritos. A inclusão de outra calculadora na etapa 6.2 exige autorização individual. O glossário aguarda revisão humana e a publicação segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Privacidade](docs/PRIVACY.md).
+Aguardar autorização da etapa 7.2 e definir quais campos, limites e retenção serão usados no histórico opcional de simulações. A inclusão de outra calculadora exige autorização individual. O glossário aguarda revisão humana e a publicação segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Privacidade](docs/PRIVACY.md).

@@ -2,6 +2,7 @@
 import ArticleCard from "../components/ArticleCard.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { goals } from "../data/goals";
+import { tools } from "../data/tools";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { titleOrder, type SearchItem } from "../lib/catalog-search";
 import {
@@ -43,28 +44,28 @@ const entries: Result[] = [
     href: `${base}objetivos/#${goal.id}`,
   })),
   {
-    title: "Cotações e conversor de moedas",
+    title: tools.exchange.title,
     description:
       "Consulte o fechamento da PTAX para dólar e euro e converta valores em reais.",
     terms: "câmbio PTAX USD EUR BRL",
     kind: "ferramenta" as const,
-    href: `${base}#cotacoes`,
+    href: `${base}${tools.exchange.path}`,
   },
   {
-    title: "Calculadora de juros compostos",
+    title: tools.compoundInterest.title,
     description:
       "Simule o saldo e os juros com valor inicial, taxa efetiva e aportes mensais.",
     terms: "ferramenta matemática financeira capitalização investimento",
     kind: "ferramenta" as const,
-    href: `${base}ferramentas/juros-compostos/`,
+    href: `${base}${tools.compoundInterest.path}`,
   },
   {
-    title: "Calculadora de meta financeira",
+    title: tools.savingsGoal.title,
     description:
       "Veja quanto guardar por mês ou em quanto tempo seu aporte alcança uma meta.",
     terms: "planejamento financeiro objetivo prazo poupança economia",
     kind: "ferramenta" as const,
-    href: `${base}ferramentas/meta-financeira/`,
+    href: `${base}${tools.savingsGoal.path}`,
   },
   ...Object.values(catalog)
     .flat()

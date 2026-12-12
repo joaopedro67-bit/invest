@@ -1,6 +1,8 @@
 ---
+import FavoriteToggle from "./FavoriteToggle.astro";
 import MoneyField from "./MoneyField.astro";
 import QuoteCard from "./QuoteCard.astro";
+import { tools } from "../data/tools";
 import { currencies } from "../lib/ptax";
 ---
 
@@ -10,6 +12,7 @@ import { currencies } from "../lib/ptax";
     Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação
     compara os dois fechamentos mais recentes disponíveis.
   </p>
+  <FavoriteToggle id={tools.exchange.id} />
   <div class="quote-grid">
     {currencies.map((currency) => (
       <QuoteCard
