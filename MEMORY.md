@@ -34,4 +34,6 @@ A etapa 3.1 organizou a página inicial em torno dos objetivos de organizar as f
 
 A etapa 3.2 adotou a PTAX de venda de fechamento para dólar e euro, com atribuição ao Banco Central e ODbL 1.0. Os valores digitados no conversor ficam na página. BTC/BRL permanece no backlog até a validação de uma fonte. [Modelo](docs/DATA-MODEL.md#cotações) · [Privacidade](docs/PRIVACY.md#requisições-do-widget).
 
-A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID estável e `getPublicEditorialEntries()` nas futuras páginas, listagens e sitemap. As entradas passam pelo esquema e pela checagem de referências no build. O registro editorial começa vazio. [Modelo editorial](docs/DATA-MODEL.md#artigos-guias-e-trilhas).
+A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID estável e `getPublicEditorialEntries()` nas consultas públicas e no futuro sitemap. As entradas passam pelo esquema e pela checagem de referências no build. [Modelo editorial](docs/DATA-MODEL.md#artigos-guias-e-trilhas).
+
+A etapa 4.2 adicionou páginas de leitura e listagens por tipo. Os conteúdos em revisão aparecem no servidor de desenvolvimento com aviso. O piloto de orçamento está nessa condição até o aceite humano e o registro da autoria, da revisão e dos direitos de uso. [Piloto de orçamento](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).

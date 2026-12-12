@@ -2,10 +2,25 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import registryData from "../data/editorial-registry.json";
 import { editorialId, registrySchema } from "./editorial-schema";
 
-type EditorialEntry =
+export type EditorialEntry =
   | CollectionEntry<"articles">
   | CollectionEntry<"guides">
   | CollectionEntry<"tracks">;
+
+export const editorialSections = {
+  artigo: { slug: "artigos", title: "Artigos" },
+  guia: { slug: "guias", title: "Guias" },
+  trilha: { slug: "trilhas", title: "Trilhas" },
+} as const;
+
+export function editorialHref(entry: EditorialEntry) {
+  const section = editorialSections[entry.data.kind].slug;
+  return `${import.meta.env.BASE_URL}${section}/${entry.data.slug}/`;
+}
+
+export function getEditorialRegistry() {
+  return registrySchema.parse(registryData);
+}
 
 const publicationDate = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "America/Sao_Paulo",
@@ -23,7 +38,7 @@ function reportDuplicates(values: string[], field: string, errors: string[]) {
 }
 
 function validateEditorial(entries: EditorialEntry[]) {
-  const registry = registrySchema.parse(registryData);
+  const registry = getEditorialRegistry();
   const errors: string[] = [];
   for (const [field, rows] of Object.entries(registry)) {
     reportDuplicates(
@@ -180,17 +195,32 @@ function validateEditorial(entries: EditorialEntry[]) {
   }
 }
 
-export async function getPublicEditorialEntries() {
+async function getEditorialEntries(
+  visible: (entry: EditorialEntry) => boolean,
+) {
   const [articles, guides, tracks] = await Promise.all([
     getCollection("articles"),
     getCollection("guides"),
     getCollection("tracks"),
   ]);
   validateEditorial([...articles, ...guides, ...tracks]);
-  const published = ({ data }: EditorialEntry) => data.status === "publicado";
   return {
-    articles: articles.filter(published),
-    guides: guides.filter(published),
-    tracks: tracks.filter(published),
+    articles: articles.filter(visible),
+    guides: guides.filter(visible),
+    tracks: tracks.filter(visible),
   };
+}
+
+export function getPublicEditorialEntries() {
+  return getEditorialEntries(({ data }) => data.status === "publicado");
+}
+
+export function getEditorialPageEntries() {
+  if (!import.meta.env.DEV) return getPublicEditorialEntries();
+  return getEditorialEntries(
+    ({ data }) =>
+      data.status === "publicado" ||
+      data.status === "em-revisao" ||
+      data.status === "aprovado",
+  );
 }

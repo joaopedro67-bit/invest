@@ -1,8 +1,10 @@
 # Experiência de uso
 
-**Estado:** página inicial e navegação por objetivos implementadas na etapa 3.1. Widget e conversor implementados na etapa 3.2.
+Página inicial e navegação por objetivos implementadas na etapa 3.1. Widget e conversor implementados na etapa 3.2. A etapa 4.2 acrescenta listagens, páginas de leitura e navegação entre guias e trilhas.
 
 A home permite saltar para quatro cartões de objetivos. Cada cartão aponta para uma seção em `/objetivos/`, com passos iniciais e uma fonte institucional. A navegação oferece retorno à home e indica a página atual. Os caminhos usam links nativos, fragmentos e leitura por teclado.
+
+No piloto de orçamento, a entrada em Organizar as finanças leva à trilha Monte seu primeiro orçamento. A lista de passos leva ao guia, que oferece retorno à trilha e acesso à listagem de guias pelo breadcrumb. As rotas de leitura e listagem usam o caminho base do Astro. [Revisão do piloto](CONTENT-STRATEGY.md#piloto-de-orçamento).
 
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.

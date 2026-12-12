@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Páginas editoriais e piloto da etapa 4.2
+
+- Adicionadas listagens e páginas de leitura por tipo, breadcrumb, autoria e revisão declaradas, aviso educacional e fontes.
+- Adicionado à prévia de desenvolvimento o guia de orçamento mensal com vínculo de ida e volta para a trilha, ambos em revisão.
+- Ampliados os testes de build para verificar rotas editoriais, prefixos e exclusão do piloto da saída de produção.
+
 ## 2026-12-12 — Coleções e validação editorial da etapa 4.1
 
 - Adicionadas coleções de artigos, guias e trilhas em Markdown e registro de taxonomia, autores e revisores.

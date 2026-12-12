@@ -20,7 +20,7 @@ As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 
 
 Do rascunho à revisão, o mínimo é `kind`, `slug`, `title`, `summary` e `status`. Qualquer referência já informada deve ser válida. Para aprovação, cadastre categoria, nível, tempo de leitura, corpo, fontes, aviso educacional, autoria, revisão datada, origem, licença e SEO. Trilhas também precisam de objetivo e passos. A publicação exige `publishedAt`. Arquivos arquivados que tiveram publicação mantêm os metadados de revisão.
 
-O build valida estrutura e relações na pré-renderização. O [módulo editorial](../src/lib/editorial-content.ts) retorna somente entradas em estado `publicado` para as futuras páginas, listagens e sitemap. A decisão de publicar exige o fluxo humano da [estratégia editorial](CONTENT-STRATEGY.md). Confira os diretórios no [guia de arquivos](../src/content/README.md).
+O build valida estrutura e relações na pré-renderização. As páginas e listagens de produção usam apenas entradas em estado `publicado`. O servidor de desenvolvimento permite a leitura de entradas em revisão ou aprovadas com aviso de prévia. O futuro sitemap deve usar `getPublicEditorialEntries()` do [módulo editorial](../src/lib/editorial-content.ts). A decisão de publicar segue o fluxo humano da [estratégia editorial](CONTENT-STRATEGY.md). Confira os diretórios no [guia de arquivos](../src/content/README.md).
 
 ## Glossário
 

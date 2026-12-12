@@ -20,7 +20,7 @@ Abra o endereço informado no terminal. A home local inclui navegação por obje
 | `npm run build` | Gera a saída estática em `dist/`. |
 | `npm run preview` | Abre o build local para testar a página inicial, recursos e rotas inexistentes. Execute após o build. |
 
-Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de componentes com dados ilustrativos.
+Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de componentes com dados ilustrativos. Abra `/objetivos/#organizar-financas` para seguir até a prévia editorial do guia e da trilha de orçamento.
 
 ## Organização
 

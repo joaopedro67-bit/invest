@@ -23,7 +23,7 @@ export const goals = [
     ],
     source: {
       label: "Administração de dívidas no Banco Central",
-      href: "https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf#page=21",
+      href: "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf#page=41",
     },
   },
   {

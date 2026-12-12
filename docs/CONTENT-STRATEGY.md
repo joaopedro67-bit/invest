@@ -22,3 +22,9 @@ Use `rascunho` durante a preparação e `em-revisao` ao encaminhar a versão par
 Rascunhos versionados ficam acessíveis a quem pode ler o repositório, mesmo quando ausentes do site. Mantenha material sensível, fontes privadas e notas internas em armazenamento autorizado fora do Git.
 
 [Banco Central](https://www.bcb.gov.br/) · [B3](https://www.b3.com.br/) · [Tesouro Direto](https://www.tesourodireto.com.br/) · [CVM](https://www.gov.br/cvm/pt-br) · [Receita Federal](https://www.gov.br/receitafederal/pt-br) · [IBGE](https://www.ibge.gov.br/).
+
+## Piloto de orçamento
+
+O piloto reúne [Como montar seu primeiro orçamento mensal](../src/content/guias/montar-orcamento-mensal.md) e [Monte seu primeiro orçamento](../src/content/trilhas/primeiro-orcamento.md). Os textos têm elaboração original pelo Codex para o InvestProfit e citam fontes institucionais. O exemplo usa valores ilustrativos. A conferência técnica verificou totais de R$ 2.600 em despesas, saldo de R$ 200 e R$ 50 livres após a separação de R$ 150.
+
+Abra `/objetivos/#organizar-financas` no servidor de desenvolvimento para ler o piloto em contexto. As páginas em revisão têm aviso visível, ficam sem URL canônica e o build de produção as exclui. O registro de autoria pública, revisão humana e condição de uso aguarda os dados do responsável. Após o aceite, registre os metadados, a data e o estado `aprovado`. A publicação autorizada é uma ação posterior.

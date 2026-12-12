@@ -1,0 +1,31 @@
+---
+kind: trilha
+slug: primeiro-orcamento
+title: Monte seu primeiro orçamento
+summary: Organize as contas de um mês e use o resultado para decidir o que ajustar no próximo.
+status: em-revisao
+categoryId: planejamento-financeiro
+level: iniciante
+readingMinutes: 1
+objective: Chegar ao fim com o total de entradas, o total de despesas, o saldo do mês e uma ação para o próximo.
+prerequisites:
+  - Tenha em mãos os registros de um mês, como extratos, recibos e faturas.
+steps:
+  - montar-orcamento-mensal
+educationalNotice: Esta trilha tem finalidade educativa e informativa. Ela não constitui consultoria financeira personalizada nem recomendação de investimento.
+origin:
+  kind: original
+  description: Redação preliminar pelo Codex para o InvestProfit.
+seo:
+  title: Trilha do primeiro orçamento mensal
+  description: Organize as entradas e despesas de um mês e planeje seu próximo passo.
+sources:
+  - title: O que é um orçamento pessoal?
+    publisher: Banco Central do Brasil
+    url: https://www.bcb.gov.br/meubc/faqs/p/o-que-e-um-orcamento-pessoal
+    accessedAt: "2026-12-12"
+---
+
+Use o guia abaixo com os seus próprios registros. Ao terminar, anote o saldo e escolha uma conta ou categoria para acompanhar até a próxima conferência.
+
+Se faltarem dados de algum gasto, registre o que já sabe e marque o restante como estimativa. Assim você pode voltar ao orçamento para trocar a estimativa pelo valor confirmado.

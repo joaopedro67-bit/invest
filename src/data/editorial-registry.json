@@ -1,5 +1,10 @@
 {
-  "categories": [],
+  "categories": [
+    {
+      "id": "planejamento-financeiro",
+      "title": "Planejamento financeiro"
+    }
+  ],
   "subcategories": [],
   "tags": [],
   "contributors": []

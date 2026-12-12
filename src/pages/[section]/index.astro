@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths } from "astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Notice from "../../components/Notice.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  editorialHref,
+  editorialSections,
+  getEditorialPageEntries,
+  getEditorialRegistry,
+} from "../../lib/editorial-content";
+
+export const getStaticPaths = (async () => {
+  const catalog = await getEditorialPageEntries();
+  const listings = [
+    { section: editorialSections.artigo, entries: catalog.articles },
+    { section: editorialSections.guia, entries: catalog.guides },
+    { section: editorialSections.trilha, entries: catalog.tracks },
+  ];
+  return listings
+    .filter(({ entries }) => entries.length)
+    .map(({ section, entries }) => ({
+      params: { section: section.slug },
+      props: { section, entries },
+    }));
+}) satisfies GetStaticPaths;
+
+const { section, entries } = Astro.props;
+const registry = getEditorialRegistry();
+const hasPreview = entries.some(({ data }) => data.status !== "publicado");
+const canonical =
+  !hasPreview && Astro.site
+    ? new URL(Astro.url.pathname, Astro.site)
+    : undefined;
+const descriptions = {
+  artigos: "Leia sobre finanças pessoais e investimentos.",
+  guias:
+    "Encontre orientações para tarefas de finanças pessoais e investimentos.",
+  trilhas:
+    "Siga uma sequência de leituras e atividades para cada objetivo financeiro.",
+};
+const previewLabels: Partial<
+  Record<(typeof entries)[number]["data"]["status"], string>
+> = {
+  "em-revisao": "Em revisão",
+  aprovado: "Aprovado para publicação",
+};
+---
+
+<BaseLayout
+  title={`${section.title} | InvestProfit`}
+  description={descriptions[section.slug]}
+  {canonical}
+>
+  <Breadcrumb
+    items={[
+      { label: "Início", href: import.meta.env.BASE_URL },
+      { label: section.title },
+    ]}
+  />
+  <header>
+    <h1>{section.title}</h1>
+    <p>{descriptions[section.slug]}</p>
+  </header>
+  {hasPreview && (
+    <Notice title="Prévia editorial" tone="warning">
+      Esta prévia de desenvolvimento inclui entradas disponíveis para
+      conferência editorial.
+    </Notice>
+  )}
+  <ul class="catalog">
+    {entries.map((entry) => (
+      <li>
+        <ArticleCard
+          heading="h2"
+          title={entry.data.title}
+          href={editorialHref(entry)}
+          description={entry.data.summary}
+          readingMinutes={entry.data.readingMinutes}
+          category={
+            previewLabels[entry.data.status] ??
+            registry.categories.find(({ id }) => id === entry.data.categoryId)
+              ?.title ??
+            section.title
+          }
+        />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  header p {
+    color: var(--ink-muted);
+  }
+
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

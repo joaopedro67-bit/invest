@@ -1,0 +1,304 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Notice from "../../components/Notice.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  editorialHref,
+  editorialSections,
+  getEditorialPageEntries,
+  getEditorialRegistry,
+} from "../../lib/editorial-content";
+
+export const getStaticPaths = (async () => {
+  const { articles, guides, tracks } = await getEditorialPageEntries();
+  const entries = [...articles, ...guides, ...tracks];
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  return entries.map((entry) => {
+    const section = editorialSections[entry.data.kind];
+    const steps =
+      entry.data.kind === "trilha"
+        ? entry.data.steps.flatMap((id) => {
+            const step = byId.get(id);
+            return step ? [step] : [];
+          })
+        : [];
+    const relatedTracks = tracks.filter(({ data }) =>
+      data.steps.includes(entry.id),
+    );
+    return {
+      params: { section: section.slug, slug: entry.data.slug },
+      props: { entry, section, steps, relatedTracks },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { entry, section, steps, relatedTracks } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const registry = getEditorialRegistry();
+const home = import.meta.env.BASE_URL;
+const preview = data.status !== "publicado";
+const canonical =
+  !preview && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const category = registry.categories.find(
+  ({ id }) => id === data.categoryId,
+)?.title;
+const author = registry.contributors.find(
+  ({ id }) => id === data.authorId,
+)?.displayName;
+const reviewers = data.reviewerIds.map(
+  (reviewerId) =>
+    registry.contributors.find(({ id }) => id === reviewerId)?.displayName,
+);
+
+function shortDate(date: string) {
+  return date.split("-").reverse().join("/");
+}
+---
+
+<BaseLayout
+  title={`${data.seo?.title ?? data.title} | InvestProfit`}
+  description={data.seo?.description ?? data.summary}
+  {canonical}
+>
+  <Breadcrumb
+    items={[
+      { label: "Início", href: home },
+      { label: section.title, href: `${home}${section.slug}/` },
+      { label: data.title },
+    ]}
+  />
+  <article class="entry">
+    <header>
+      {category && <p class="category">{category}</p>}
+      <h1>{data.title}</h1>
+      <p class="summary">{data.summary}</p>
+      <ul class="metadata meta">
+        {author && (
+          <li>
+            Autoria <strong>{author}</strong>
+          </li>
+        )}
+        {preview && !author && (
+          <li>{data.origin?.description ?? "Autoria editorial pendente"}</li>
+        )}
+        {reviewers.length > 0 && (
+          <li>
+            Revisão <strong>{reviewers.join(", ")}</strong>
+          </li>
+        )}
+        {data.reviewedAt && (
+          <li>
+            Revisado em{" "}
+            <time datetime={data.reviewedAt}>{shortDate(data.reviewedAt)}</time>
+          </li>
+        )}
+        {data.publishedAt && (
+          <li>
+            Publicado em{" "}
+            <time datetime={data.publishedAt}>
+              {shortDate(data.publishedAt)}
+            </time>
+          </li>
+        )}
+        {data.updatedAt && (
+          <li>
+            Atualizado em{" "}
+            <time datetime={data.updatedAt}>{shortDate(data.updatedAt)}</time>
+          </li>
+        )}
+        {data.readingMinutes && <li>{data.readingMinutes} min de leitura</li>}
+      </ul>
+    </header>
+    {preview && (
+      <Notice title="Prévia editorial" tone="warning">
+        {data.status === "aprovado"
+          ? "Texto aprovado. A publicação aguarda autorização."
+          : "Texto em revisão. A publicação depende da revisão humana."}
+      </Notice>
+    )}
+    {data.educationalNotice && (
+      <Notice title="Conteúdo educacional">{data.educationalNotice}</Notice>
+    )}
+    {data.kind === "trilha" &&
+      (data.objective || data.prerequisites.length > 0) && (
+        <section aria-labelledby="objetivo-trilha" class="panel">
+          <h2 id="objetivo-trilha">Objetivo da trilha</h2>
+          {data.objective && <p>{data.objective}</p>}
+          {data.prerequisites.length > 0 && (
+            <ul>
+              {data.prerequisites.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+    <div class="prose">
+      <Content />
+    </div>
+    {steps.length > 0 && (
+      <section class="panel" aria-labelledby="passos-trilha">
+        <h2 id="passos-trilha">Passos da trilha</h2>
+        <ol class="step-list">
+          {steps.map((step) => (
+            <li>
+              <a href={editorialHref(step)}>{step.data.title}</a>
+              <p>{step.data.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    {relatedTracks.length > 0 && (
+      <nav class="panel" aria-labelledby="trilhas-relacionadas">
+        <h2 id="trilhas-relacionadas">Continue na trilha</h2>
+        <ul>
+          {relatedTracks.map((track) => (
+            <li>
+              <a href={editorialHref(track)}>{track.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    {data.faq.length > 0 && (
+      <section aria-labelledby="perguntas">
+        <h2 id="perguntas">Perguntas frequentes</h2>
+        {data.faq.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+    )}
+    {data.sources.length > 0 && (
+      <section aria-labelledby="fontes" class="sources">
+        <h2 id="fontes">Fontes consultadas</h2>
+        <ul>
+          {data.sources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+              <span class="meta">
+                {source.publisher}
+                {source.accessedAt && (
+                  <>
+                    {" "}
+                    · consulta em{" "}
+                    <time datetime={source.accessedAt}>
+                      {shortDate(source.accessedAt)}
+                    </time>
+                  </>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: grid;
+    gap: var(--space-5);
+    min-inline-size: 0;
+    max-inline-size: 69ch;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .category {
+    margin-block-end: var(--space-2);
+    color: var(--accent-hover);
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    text-wrap: balance;
+  }
+
+  .summary {
+    margin-block: var(--space-3);
+    color: var(--ink-muted);
+    font-size: 1.125rem;
+  }
+
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .entry ul:not(.metadata),
+  .entry ol {
+    padding-inline-start: 1.3rem;
+    margin-block-end: 0;
+  }
+
+  .prose :global(h2) {
+    margin-block: var(--space-6) var(--space-3);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-block-start: 0;
+  }
+
+  .prose :global(li + li),
+  .step-list li + li,
+  .sources li + li {
+    margin-block-start: var(--space-2);
+  }
+
+  .prose :global(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--size-small);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--space-2);
+    border-block-end: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    background: var(--accent-soft);
+  }
+
+  .step-list a,
+  .sources a {
+    font-weight: 650;
+  }
+
+  .step-list p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .sources span {
+    display: block;
+  }
+
+  summary {
+    display: list-item;
+    min-block-size: var(--target);
+    padding-block: var(--space-2);
+    cursor: pointer;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+</style>

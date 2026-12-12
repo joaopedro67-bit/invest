@@ -5,9 +5,17 @@ interface Props {
   description: string;
   category: string;
   readingMinutes?: number;
+  heading?: "h2" | "h3";
 }
 
-const { href, title, description, category, readingMinutes } = Astro.props;
+const {
+  href,
+  title,
+  description,
+  category,
+  readingMinutes,
+  heading: Heading = "h3",
+} = Astro.props;
 ---
 
 <article class="panel">
@@ -15,9 +23,9 @@ const { href, title, description, category, readingMinutes } = Astro.props;
     {category}
     {readingMinutes != null && ` · ${readingMinutes} min de leitura`}
   </p>
-  <h3>
+  <Heading>
     <a {href}>{title}</a>
-  </h3>
+  </Heading>
   <p>{description}</p>
 </article>
 
@@ -29,7 +37,12 @@ const { href, title, description, category, readingMinutes } = Astro.props;
   }
 
   p,
+  h2,
   h3 {
     margin: 0;
+  }
+
+  h2 {
+    font-size: 1.125rem;
   }
 </style>

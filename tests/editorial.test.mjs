@@ -36,13 +36,18 @@ async function project(t) {
       'output: "static", cacheDir: "./.cache",',
     ),
   );
+  const registryPath = join(dir, "src/data/editorial-registry.json");
+  const registry = JSON.parse(await readFile(registryPath, "utf8"));
   await writeFile(
-    join(dir, "src/data/editorial-registry.json"),
+    registryPath,
     JSON.stringify({
-      categories: [{ id: "categoria-teste", title: "Categoria de teste" }],
-      subcategories: [],
-      tags: [],
+      ...registry,
+      categories: [
+        ...registry.categories,
+        { id: "categoria-teste", title: "Categoria de teste" },
+      ],
       contributors: [
+        ...registry.contributors,
         {
           id: "autoria-teste",
           displayName: "Autoria de teste",
@@ -115,6 +120,10 @@ async function entry(dir, folder, id, kind, status, extra = {}) {
 test("o build usa as coleções e expõe apenas entradas publicadas ao catálogo", async (t) => {
   const dir = await project(t);
   const entries = [
+    entry(dir, "artigos", "artigo-publico", "artigo", "publicado", {
+      ...approvedFields,
+      publishedAt: "2020-01-02",
+    }),
     entry(dir, "guias", "guia-publico", "guia", "publicado", {
       ...approvedFields,
       publishedAt: "2020-01-02",
@@ -153,14 +162,42 @@ export async function GET() {
   await build(dir);
   const dist = join(dir, "dist");
   const manifest = await readFile(join(dist, "editorial-test.json"), "utf8");
-  assert.deepEqual(JSON.parse(manifest), ["guia-publico", "trilha-publica"]);
+  assert.deepEqual(JSON.parse(manifest), [
+    "artigo-publico",
+    "guia-publico",
+    "trilha-publica",
+  ]);
+  const base = (process.env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
+  const guide = await readFile(
+    join(dist, "guias/guia-publico/index.html"),
+    "utf8",
+  );
+  const track = await readFile(
+    join(dist, "trilhas/trilha-publica/index.html"),
+    "utf8",
+  );
+  const guideList = await readFile(join(dist, "guias/index.html"), "utf8");
+  const article = await readFile(
+    join(dist, "artigos/artigo-publico/index.html"),
+    "utf8",
+  );
+  assert.match(article, /Texto editorial de teste: artigo-publico\./);
+  assert.match(guide, /aria-label="Caminho da página"/);
+  assert.match(guide, /Autoria de teste/);
+  assert.match(guide, /Revisão de teste/);
+  assert.match(guide, /Conteúdo educacional/);
+  assert.match(guide, /https:\/\/example\.invalid/);
+  assert.ok(guide.includes(`href="${base}trilhas/trilha-publica/"`));
+  assert.ok(track.includes(`href="${base}guias/guia-publico/"`));
+  assert.ok(guideList.includes(`href="${base}guias/guia-publico/"`));
+  assert.doesNotMatch(guide + track + guideList, /Prévia editorial/);
   const paths = await readdir(dist, { recursive: true });
   for (const path of paths.filter((name) =>
     /\.(html|json|js|xml|md)$/.test(name),
   )) {
     assert.doesNotMatch(
       await readFile(join(dist, path), "utf8"),
-      /artigo-(em-rascunho|em-revisao|aprovado|arquivado)/,
+      /artigo-(em-rascunho|em-revisao|aprovado|arquivado)|montar-orcamento-mensal|primeiro-orcamento/,
       path,
     );
   }
