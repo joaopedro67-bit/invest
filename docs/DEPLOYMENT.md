@@ -1,6 +1,6 @@
 # Publicação estática
 
-**Estado: workflows preparados na etapa 1.2.** O destino confirmado é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. Com a configuração padrão do GitHub Pages, o endereço esperado é `https://joaopedro67-bit.github.io/invest/`. A publicação e a verificação desse endereço dependem da autorização correspondente.
+**Estado: CI remoto validado na etapa 1.2.** O destino confirmado é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. Com a configuração padrão do GitHub Pages, o endereço esperado é `https://joaopedro67-bit.github.io/invest/`. A publicação e a verificação desse endereço dependem da autorização correspondente.
 
 ## Verificação e configuração do destino
 

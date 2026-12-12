@@ -5,7 +5,7 @@
 - Preparados os workflows de verificação estática e publicação manual no GitHub Pages, com ações fixadas por SHA.
 - O build passou a aceitar origem e prefixo definidos pelo Pages. Os testes verificam a canônica da home, o caminho do CSS e o retorno da 404.
 - Documentados a configuração remota, as verificações de publicação e o procedimento de reversão.
-- Confirmado o destino público `joaopedro67-bit/invest`. O histórico do primeiro push foi preparado com e-mail `noreply`.
+- Realizado o primeiro push para o destino público `joaopedro67-bit/invest` com e-mail `noreply`. Os dois jobs do CI remoto passaram.
 
 ## 2026-12-12 — Etapa 1.1
 

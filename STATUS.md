@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas. Na etapa **1.2 — CI e preparação do GitHub Pages**, o destino público foi confirmado e a validação do CI remoto está em andamento.
+Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A etapa 1.2 teve aceite no GitHub com a primeira execução do CI.
 
 ## Entregas da 0.1
 
@@ -34,7 +34,7 @@ Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas
 | Pendência | Onde tratar |
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
-| Confirmar execução do CI remoto. Para publicação e verificação de HTTPS e endereço real, obter autorização própria | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Obter autorização para publicar e verificar HTTPS e endereço real | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Logo oficial e aprovação da identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
@@ -45,7 +45,8 @@ Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas
 - Os dois workflows passaram no actionlint 1.7.12. Conferidos gatilhos, SHAs das ações, permissões, branch padrão e empacotamento exclusivo de `dist/`.
 - Em cópia limpa extraída do índice Git, `npm ci --engine-strict` com cache e `npm run verify` passaram na raiz e em `/projeto-teste/`. Um terceiro build verificou origem configurada na raiz. Nos três cenários, a pré-visualização local retornou 200 para home e CSS e 404 personalizada para rota inexistente, com links e canônica esperados.
 - A auditoria repetida com limite alto retornou quatro pacotes moderados na mesma cadeia de SVG da etapa 1.1 e nenhum alerta alto ou crítico. Os arquivos de aplicação e o lockfile foram validados junto aos links e ao diff.
-- Confirmado o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), inicialmente vazio, com branch padrão `main`. O primeiro push prepara a verificação do CI. A publicação e os testes de HTTPS na URL real seguem pendentes.
+- Primeiro push para o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest) com a `main` local acompanhando `origin/main`. A verificação remota passou nos dois jobs, na raiz e no subdiretório. A publicação e os testes de HTTPS na URL real seguem pendentes. [Execução do CI](https://github.com/joaopedro67-bit/invest/actions/runs/48995399604).
+- Com a origem esperada `https://joaopedro67-bit.github.io` e o prefixo `/invest`, o build local passou nos testes. A pré-visualização em loopback confirmou a home e o CSS com HTTP 200, a rota inexistente com HTTP 404 e a canônica com o endereço esperado.
 
 ## Verificações da 1.1
 
