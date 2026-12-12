@@ -45,6 +45,20 @@ async function project(t) {
       categories: [
         ...registry.categories,
         { id: "categoria-teste", title: "Categoria de teste" },
+        { id: "categoria-vazia", title: "Categoria sem publicações" },
+      ],
+      subcategories: [
+        ...registry.subcategories,
+        {
+          id: "subcategoria-teste",
+          title: "Subcategoria de teste",
+          categoryId: "categoria-teste",
+        },
+        {
+          id: "subcategoria-vazia",
+          title: "Subcategoria sem publicações",
+          categoryId: "categoria-teste",
+        },
       ],
       contributors: [
         ...registry.contributors,
@@ -77,11 +91,8 @@ function build(dir) {
 }
 
 // A massa abaixo é sintética e só existe no projeto temporário do teste.
-const approvedFields = {
+const approvedMetadata = {
   categoryId: "categoria-teste",
-  level: "iniciante",
-  readingMinutes: 2,
-  educationalNotice: "Aviso de teste",
   authorId: "autoria-teste",
   reviewerIds: ["revisao-teste"],
   reviewedAt: "2020-01-01",
@@ -97,6 +108,13 @@ const approvedFields = {
   ],
 };
 
+const approvedFields = {
+  ...approvedMetadata,
+  level: "iniciante",
+  readingMinutes: 2,
+  educationalNotice: "Aviso de teste",
+};
+
 async function entry(dir, folder, id, kind, status, extra = {}) {
   const contentDir = join(dir, "src/content", folder);
   await mkdir(contentDir, { recursive: true });
@@ -104,7 +122,12 @@ async function entry(dir, folder, id, kind, status, extra = {}) {
     kind,
     slug: id,
     title: `Entrada ${id}`,
-    summary: "Resumo de teste",
+    ...(kind === "termo"
+      ? {
+          definition: "Definição sintética.",
+          example: "Exemplo sintético com R$ 10.",
+        }
+      : { summary: "Resumo de teste" }),
     status,
     ...extra,
   };
@@ -126,7 +149,11 @@ test("o build usa as coleções e expõe apenas entradas publicadas ao catálogo
     }),
     entry(dir, "guias", "guia-publico", "guia", "publicado", {
       ...approvedFields,
+      subcategoryId: "subcategoria-teste",
       publishedAt: "2020-01-02",
+    }),
+    entry(dir, "guias", "guia-oculto", "guia", "em-revisao", {
+      categoryId: "categoria-vazia",
     }),
     entry(dir, "artigos", "artigo-em-rascunho", "artigo", "rascunho"),
     entry(dir, "artigos", "artigo-em-revisao", "artigo", "em-revisao"),
@@ -148,6 +175,22 @@ test("o build usa as coleções e expõe apenas entradas publicadas ao catálogo
       objective: "Objetivo de teste",
       steps: ["guia-publico"],
     }),
+    entry(dir, "glossario", "termo-publico", "termo", "publicado", {
+      ...approvedMetadata,
+      subcategoryId: "subcategoria-teste",
+      publishedAt: "2020-01-02",
+      relatedTermIds: ["outro-termo-publico", "termo-oculto"],
+      relatedGuideIds: ["guia-publico", "guia-oculto"],
+    }),
+    entry(dir, "glossario", "outro-termo-publico", "termo", "publicado", {
+      ...approvedMetadata,
+      title: "Álgebra de teste",
+      publishedAt: "2020-01-02",
+    }),
+    entry(dir, "glossario", "termo-oculto", "termo", "em-revisao", {
+      categoryId: "categoria-teste",
+      subcategoryId: "subcategoria-vazia",
+    }),
   ];
   await Promise.all(entries);
   await writeFile(
@@ -166,6 +209,8 @@ export async function GET() {
     "artigo-publico",
     "guia-publico",
     "trilha-publica",
+    "outro-termo-publico",
+    "termo-publico",
   ]);
   const base = (process.env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
   const guide = await readFile(
@@ -191,13 +236,48 @@ export async function GET() {
   assert.ok(track.includes(`href="${base}guias/guia-publico/"`));
   assert.ok(guideList.includes(`href="${base}guias/guia-publico/"`));
   assert.doesNotMatch(guide + track + guideList, /Prévia editorial/);
+  const term = await readFile(
+    join(dist, "glossario/termo-publico/index.html"),
+    "utf8",
+  );
+  const glossary = await readFile(join(dist, "glossario/index.html"), "utf8");
+  const category = await readFile(
+    join(dist, "categorias/categoria-teste/index.html"),
+    "utf8",
+  );
+  const categories = await readFile(
+    join(dist, "categorias/index.html"),
+    "utf8",
+  );
+  const home = await readFile(join(dist, "index.html"), "utf8");
+  assert.match(term, /Definição sintética\./);
+  assert.match(term, /Exemplo sintético com R\$ 10/);
+  assert.ok(guide.includes(`href="${base}glossario/termo-publico/"`));
+  assert.ok(term.includes(`href="${base}guias/guia-publico/"`));
+  assert.ok(term.includes(`href="${base}glossario/outro-termo-publico/"`));
+  assert.ok(term.includes(`href="${base}categorias/categoria-teste/"`));
+  assert.ok(categories.includes(`href="${base}categorias/categoria-teste/"`));
+  assert.match(category, /<h2 id="subcategoria-teste"/);
+  assert.ok(category.includes(`href="${base}glossario/termo-publico/"`));
+  assert.doesNotMatch(category, /subcategoria-vazia/);
+  assert.doesNotMatch(categories, /categoria-vazia/);
+  assert.ok(
+    glossary.indexOf("Álgebra de teste") <
+      glossary.indexOf("Entrada termo-publico"),
+  );
+  assert.ok(home.includes(`href="${base}categorias/"`));
+  assert.ok(home.includes(`href="${base}glossario/"`));
+  await assert.rejects(
+    readFile(join(dist, "categorias/categoria-vazia/index.html")),
+    { code: "ENOENT" },
+  );
   const paths = await readdir(dist, { recursive: true });
   for (const path of paths.filter((name) =>
     /\.(html|json|js|xml|md)$/.test(name),
   )) {
     assert.doesNotMatch(
       await readFile(join(dist, path), "utf8"),
-      /artigo-(em-rascunho|em-revisao|aprovado|arquivado)|montar-orcamento-mensal|primeiro-orcamento/,
+      /artigo-(em-rascunho|em-revisao|aprovado|arquivado)|montar-orcamento-mensal|primeiro-orcamento|termo-oculto|guia-oculto|saldo-do-orcamento/,
       path,
     );
   }
@@ -230,7 +310,13 @@ test("a geração falha com metadados, duplicações e vínculos incoerentes", a
     entry(dir, "trilhas", "trilha-invalida", "trilha", "publicado", {
       ...approvedFields,
       objective: "Objetivo de teste",
-      steps: ["entrada-repetida", "guia-inexistente"],
+      steps: ["entrada-repetida", "guia-inexistente", "termo-invalido"],
+    }),
+    entry(dir, "glossario", "termo-invalido", "termo", "em-revisao", {
+      categoryId: "categoria-vazia",
+      subcategoryId: "subcategoria-teste",
+      relatedTermIds: ["termo-invalido", "segundo-guia", "termo-invalido"],
+      relatedGuideIds: ["trilha-invalida", "guia-inexistente"],
     }),
   ]);
   await assert.rejects(build(dir), (error) => {
@@ -244,6 +330,13 @@ test("a geração falha com metadados, duplicações e vínculos incoerentes", a
       /trilha-invalida\.publishedAt: obrigatório/,
       /"entrada-repetida" precisa estar publicado/,
       /"guia-inexistente" deve identificar um artigo ou guia existente/,
+      /"termo-invalido" deve identificar um artigo ou guia existente/,
+      /termo-invalido\.subcategoryId: a subcategoria deve pertencer/,
+      /termo-invalido\.relatedTermIds: valor repetido/,
+      /"termo-invalido" deve identificar outro termo existente/,
+      /"segundo-guia" deve identificar outro termo existente/,
+      /"trilha-invalida" deve identificar um guia existente/,
+      /"guia-inexistente" deve identificar um guia existente/,
     ]) {
       assert.match(output, message);
     }

@@ -30,3 +30,7 @@ O piloto reúne [Como montar seu primeiro orçamento mensal](../src/content/guia
 O proprietário confirmou a revisão em 12/12/2026. O registro usa o identificador público `joaopedro67-bit` para a revisão e o crédito InvestProfit, com redação do Codex. A condição registrada é uso editorial no site InvestProfit.
 
 Abra `/objetivos/#organizar-financas` no servidor de desenvolvimento para ler o piloto aprovado em contexto. As páginas têm aviso de prévia. O build de produção gera apenas rotas no estado `publicado`. [Procedimento de publicação](DEPLOYMENT.md).
+
+## Primeiro conjunto do glossário
+
+Os verbetes [Orçamento pessoal](../src/content/glossario/orcamento-pessoal.md), [Receita](../src/content/glossario/receita.md), [Despesa](../src/content/glossario/despesa.md) e [Saldo do orçamento](../src/content/glossario/saldo-do-orcamento.md) usam conceitos presentes no guia. As definições são originais e os exemplos reutilizam os valores ilustrativos do piloto. Os verbetes estão em revisão humana e podem ser lidos em `/glossario/` no servidor de desenvolvimento. [Modelo de entradas e vínculos](DATA-MODEL.md#glossário).

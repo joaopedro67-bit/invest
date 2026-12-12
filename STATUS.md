@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **4.2 — Páginas e piloto revisado** está concluída com o aceite editorial registrado. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **5.1 — Categorias e glossário** está concluída no ambiente local. Os quatro verbetes estão em revisão editorial. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -36,9 +36,17 @@ Atualizado em 12/12/2026. A etapa **4.2 — Páginas e piloto revisado** está c
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Aprovação da taxonomia e autorização para iniciar a etapa 5.1 | [ROADMAP.md](ROADMAP.md) |
+| Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
+| Autorização para iniciar a 5.2, catálogo suficiente e avaliação de busca em pt-BR | [ROADMAP.md](ROADMAP.md) |
 | Fonte compatível para BTC/BRL e validação de busca em pt-BR | [Backlog](BACKLOG.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 5.1
+
+- Adicionadas as páginas de categorias e glossário. O recorte inicial é Planejamento financeiro → Orçamento pessoal. Os quatro verbetes são Orçamento pessoal, Receita, Despesa e Saldo do orçamento, cada um com definição, exemplo, fontes e vínculos ao guia. [Taxonomia](docs/DATA-MODEL.md#taxonomia) · [Verbetes](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário).
+- No Chromium, conferido por teclado o percurso da home à categoria, ao termo, ao guia e à listagem do glossário. A página do verbete coube em viewport de 320 px sem rolagem horizontal.
+- Formatação, lint, tipos, build e 18 testes passaram na raiz. Os 18 testes passaram sob `/invest/`. Builds isolados validaram ordenação, vínculos por tipo, exemplos, caminho base e a exclusão de entradas em revisão, categorias vazias e subcategorias sem conteúdo público.
+- Os índices de categorias e glossário, a página de Planejamento financeiro e o verbete Saldo do orçamento retornaram HTTP 200 na prévia de desenvolvimento e HTTP 404 na prévia de produção.
 
 ## Entregas e verificações da 4.2
 

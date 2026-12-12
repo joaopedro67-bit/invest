@@ -37,3 +37,5 @@ A etapa 3.2 adotou a PTAX de venda de fechamento para dólar e euro, com atribui
 A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID estável e `getPublicEditorialEntries()` nas consultas públicas e no futuro sitemap. As entradas passam pelo esquema e pela checagem de referências no build. [Modelo editorial](docs/DATA-MODEL.md#artigos-guias-e-trilhas).
 
 A etapa 4.2 adicionou páginas de leitura e listagens por tipo. O proprietário confirmou a revisão do piloto de orçamento, que está aprovado para uso editorial no InvestProfit. A prévia de desenvolvimento exibe os textos com autoria e revisão. A publicação segue o fluxo manual e autorizado. [Piloto de orçamento](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
+
+A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoal e adicionou quatro verbetes relacionados ao guia. Categorias com conteúdo visível aparecem na home. Os termos novos aguardam revisão humana e a publicação segue o fluxo autorizado. [Taxonomia e glossário](docs/DATA-MODEL.md#taxonomia).

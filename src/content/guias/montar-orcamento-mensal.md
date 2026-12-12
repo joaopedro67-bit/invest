@@ -5,6 +5,7 @@ title: Como montar seu primeiro orçamento mensal
 summary: Reúna o que entra e o que sai, compare os valores e escolha um ajuste para o próximo mês.
 status: aprovado
 categoryId: planejamento-financeiro
+subcategoryId: orcamento-pessoal
 level: iniciante
 readingMinutes: 3
 educationalNotice: Este material é educativo e informativo. As orientações são gerais e não constituem consultoria financeira personalizada nem recomendação de investimento.

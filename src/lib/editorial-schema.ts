@@ -20,16 +20,13 @@ const source = z.strictObject({
   accessedAt: date.optional(),
 });
 
-const fields = {
+const commonFields = {
   slug: editorialId,
   title: text,
-  summary: text,
   status,
   categoryId: editorialId.optional(),
   subcategoryId: editorialId.optional(),
   tagIds: z.array(editorialId).default([]),
-  level: z.enum(["iniciante", "intermediario", "avancado"]).optional(),
-  readingMinutes: z.number().int().positive().optional(),
   sources: z.array(source).default([]),
   educationalNotice: text.optional(),
   authorId: editorialId.optional(),
@@ -46,6 +43,13 @@ const fields = {
   publishedAt: date.optional(),
   updatedAt: date.optional(),
   seo: z.strictObject({ title: text, description: text }).optional(),
+};
+
+const fields = {
+  ...commonFields,
+  summary: text,
+  level: z.enum(["iniciante", "intermediario", "avancado"]).optional(),
+  readingMinutes: z.number().int().positive().optional(),
   faq: z.array(z.strictObject({ question: text, answer: text })).default([]),
 };
 
@@ -67,9 +71,20 @@ export const trackSchema = z.strictObject({
   steps: z.array(editorialId).default([]),
 });
 
+export const termSchema = z.strictObject({
+  ...commonFields,
+  kind: z.literal("termo"),
+  definition: text,
+  example: text,
+  relatedTermIds: z.array(editorialId).default([]),
+  relatedGuideIds: z.array(editorialId).default([]),
+});
+
 const labeledId = { id: editorialId, title: text };
 export const registrySchema = z.strictObject({
-  categories: z.array(z.strictObject(labeledId)),
+  categories: z.array(
+    z.strictObject({ ...labeledId, description: text.optional() }),
+  ),
   subcategories: z.array(
     z.strictObject({ ...labeledId, categoryId: editorialId }),
   ),

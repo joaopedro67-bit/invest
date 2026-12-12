@@ -2,8 +2,8 @@
 interface Props {
   href: string;
   title: string;
-  description: string;
-  category: string;
+  description?: string;
+  category?: string;
   readingMinutes?: number;
   heading?: "h2" | "h3";
 }
@@ -19,14 +19,17 @@ const {
 ---
 
 <article class="panel">
-  <p class="meta">
-    {category}
-    {readingMinutes != null && ` · ${readingMinutes} min de leitura`}
-  </p>
+  {(category || readingMinutes != null) && (
+    <p class="meta">
+      {category}
+      {category && readingMinutes != null && " · "}
+      {readingMinutes != null && `${readingMinutes} min de leitura`}
+    </p>
+  )}
   <Heading>
     <a {href}>{title}</a>
   </Heading>
-  <p>{description}</p>
+  {description && <p>{description}</p>}
 </article>
 
 <style>

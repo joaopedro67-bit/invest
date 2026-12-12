@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Categorias e glossário da etapa 5.1
+
+- Adicionadas as listagens de categorias e glossário e o agrupamento Planejamento financeiro → Orçamento pessoal.
+- Adicionados quatro verbetes em revisão, com definições, exemplos, fontes e vínculos com o guia de orçamento.
+- Ampliados os testes de build para categorias sem conteúdo público, ordenação de termos e integridade de referências.
+
 ## 2026-12-12 — Páginas editoriais e piloto da etapa 4.2
 
 - Adicionadas listagens e páginas de leitura por tipo, breadcrumb, autoria e revisão declaradas, aviso educacional e fontes.

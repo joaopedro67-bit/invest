@@ -5,17 +5,23 @@ import { editorialId, registrySchema } from "./editorial-schema";
 export type EditorialEntry =
   | CollectionEntry<"articles">
   | CollectionEntry<"guides">
-  | CollectionEntry<"tracks">;
+  | CollectionEntry<"tracks">
+  | CollectionEntry<"glossary">;
 
 export const editorialSections = {
   artigo: { slug: "artigos", title: "Artigos" },
   guia: { slug: "guias", title: "Guias" },
   trilha: { slug: "trilhas", title: "Trilhas" },
+  termo: { slug: "glossario", title: "Glossário" },
 } as const;
 
 export function editorialHref(entry: EditorialEntry) {
   const section = editorialSections[entry.data.kind].slug;
   return `${import.meta.env.BASE_URL}${section}/${entry.data.slug}/`;
+}
+
+export function categoryHref(id: string) {
+  return `${import.meta.env.BASE_URL}categorias/${id}/`;
 }
 
 export function getEditorialRegistry() {
@@ -115,6 +121,12 @@ function validateEditorial(entries: EditorialEntry[]) {
       tagIds: data.tagIds,
       reviewerIds: data.reviewerIds,
       ...(data.kind === "trilha" ? { steps: data.steps } : {}),
+      ...(data.kind === "termo"
+        ? {
+            relatedTermIds: data.relatedTermIds,
+            relatedGuideIds: data.relatedGuideIds,
+          }
+        : {}),
     };
     for (const [field, ids] of Object.entries(fields)) {
       reportDuplicates(ids, `${entry.collection}/${id}.${field}`, errors);
@@ -149,18 +161,22 @@ function validateEditorial(entries: EditorialEntry[]) {
       (data.status === "arquivado" && data.publishedAt)
     ) {
       const required = {
-        body: body?.trim(),
         categoryId: data.categoryId,
-        level: data.level,
-        readingMinutes: data.readingMinutes,
         sources: data.sources.length,
-        educationalNotice: data.educationalNotice,
         authorId: data.authorId,
         reviewerIds: data.reviewerIds.length,
         reviewedAt: data.reviewedAt,
         origin: data.origin,
         license: data.license,
         seo: data.seo,
+        ...(data.kind !== "termo"
+          ? {
+              body: body?.trim(),
+              level: data.level,
+              readingMinutes: data.readingMinutes,
+              educationalNotice: data.educationalNotice,
+            }
+          : {}),
         ...(data.kind === "trilha"
           ? { objective: data.objective, steps: data.steps.length }
           : {}),
@@ -170,10 +186,29 @@ function validateEditorial(entries: EditorialEntry[]) {
       }
     }
 
+    if (data.kind === "termo") {
+      for (const termId of data.relatedTermIds) {
+        if (termId === id || byId.get(termId)?.data.kind !== "termo") {
+          problem(
+            "relatedTermIds",
+            `"${termId}" deve identificar outro termo existente`,
+          );
+        }
+      }
+      for (const guideId of data.relatedGuideIds) {
+        if (byId.get(guideId)?.data.kind !== "guia") {
+          problem(
+            "relatedGuideIds",
+            `"${guideId}" deve identificar um guia existente`,
+          );
+        }
+      }
+    }
+
     if (data.kind === "trilha") {
       for (const step of data.steps) {
         const target = byId.get(step);
-        if (!target || target.data.kind === "trilha") {
+        if (target?.data.kind !== "artigo" && target?.data.kind !== "guia") {
           problem(
             "steps",
             `"${step}" deve identificar um artigo ou guia existente`,
@@ -198,17 +233,42 @@ function validateEditorial(entries: EditorialEntry[]) {
 async function getEditorialEntries(
   visible: (entry: EditorialEntry) => boolean,
 ) {
-  const [articles, guides, tracks] = await Promise.all([
+  const [articles, guides, tracks, glossary] = await Promise.all([
     getCollection("articles"),
     getCollection("guides"),
     getCollection("tracks"),
+    getCollection("glossary"),
   ]);
-  validateEditorial([...articles, ...guides, ...tracks]);
+  validateEditorial([...articles, ...guides, ...tracks, ...glossary]);
   return {
     articles: articles.filter(visible),
     guides: guides.filter(visible),
     tracks: tracks.filter(visible),
+    glossary: glossary.filter(visible),
   };
+}
+
+export function getCategoryListings(entries: EditorialEntry[]) {
+  const registry = getEditorialRegistry();
+  return registry.categories.flatMap((category) => {
+    const items = entries.filter(({ data }) => data.categoryId === category.id);
+    if (!items.length) return [];
+    const subcategories = registry.subcategories
+      .filter(({ categoryId }) => categoryId === category.id)
+      .map(({ id, title }) => ({
+        id,
+        title,
+        entries: items.filter(({ data }) => data.subcategoryId === id),
+      }))
+      .filter(({ entries }) => entries.length);
+    return [
+      {
+        ...category,
+        directEntries: items.filter(({ data }) => !data.subcategoryId),
+        subcategories,
+      },
+    ];
+  });
 }
 
 export function getPublicEditorialEntries() {

@@ -1,6 +1,6 @@
 # Modelo de dados inicial
 
-As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas. Glossário e simulações seguem como propostas para as fases 5 e 6.
+As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas, e a etapa 5.1 acrescentou categorias e glossário. O modelo de simulações segue como proposta para a fase 6.
 
 ## Artigos, guias e trilhas
 
@@ -24,7 +24,15 @@ O build valida estrutura e relações na pré-renderização. As páginas e list
 
 ## Glossário
 
-`id`, `term` e `slug` estáveis, `definition` direta, `example` aplicado, `relatedTermIds` e `relatedGuideIds`. Acrescentar referências, responsável pela revisão e datas quando o termo envolver regras ou fatos que possam mudar.
+As entradas em `src/content/glossario/` usam `kind: termo`, ID derivado do arquivo, `slug`, `title` com o nome do termo, `definition`, `example` e `status`. A definição e o exemplo aparecem na página. O índice em `/glossario/` usa ordem alfabética em pt-BR.
+
+`relatedTermIds` aponta para outros termos e `relatedGuideIds` para guias. O build rejeita IDs inexistentes, duplicados, autorreferência e tipo de destino incorreto. Cada guia exibe os termos relacionados a partir dos vínculos do glossário. As páginas incluem somente destinos visíveis no ambiente atual. Para aprovar um verbete, registre categoria, fontes, autoria, revisão datada, origem, condição de uso e SEO.
+
+## Taxonomia
+
+O [registro editorial](../src/data/editorial-registry.json) mantém identificadores de categorias, subcategorias e temas. A taxonomia inicial usa **Planejamento financeiro → Orçamento pessoal** para o piloto de guia e trilha e para os primeiros verbetes. As subcategorias agrupam entradas no detalhe da categoria. O índice `/categorias/` e as páginas `/categorias/{id}/` são gerados a partir de entradas visíveis. Entradas aprovadas ou em revisão pertencem à prévia de desenvolvimento, e a listagem de produção exige conteúdo publicado.
+
+Outras áreas da visão do produto ficam no planejamento até terem conteúdo associado. Atualize o registro antes de vincular uma nova categoria ou subcategoria. [Backlog](../BACKLOG.md).
 
 ## Calculadoras e simuladores
 

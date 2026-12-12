@@ -5,6 +5,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import Notice from "../../components/Notice.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
+  categoryHref,
   editorialHref,
   editorialSections,
   getEditorialPageEntries,
@@ -12,14 +13,16 @@ import {
 } from "../../lib/editorial-content";
 
 export const getStaticPaths = (async () => {
-  const { articles, guides, tracks } = await getEditorialPageEntries();
-  const entries = [...articles, ...guides, ...tracks];
+  const { articles, guides, tracks, glossary } =
+    await getEditorialPageEntries();
+  const entries = [...articles, ...guides, ...tracks, ...glossary];
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   return entries.map((entry) => {
-    const section = editorialSections[entry.data.kind];
+    const { data } = entry;
+    const section = editorialSections[data.kind];
     const steps =
-      entry.data.kind === "trilha"
-        ? entry.data.steps.flatMap((id) => {
+      data.kind === "trilha"
+        ? data.steps.flatMap((id) => {
             const step = byId.get(id);
             return step ? [step] : [];
           })
@@ -27,24 +30,42 @@ export const getStaticPaths = (async () => {
     const relatedTracks = tracks.filter(({ data }) =>
       data.steps.includes(entry.id),
     );
+    const relatedGuides =
+      data.kind === "termo"
+        ? guides.filter(({ id }) => data.relatedGuideIds.includes(id))
+        : [];
+    const relatedTerms =
+      data.kind === "termo"
+        ? glossary.filter(({ id }) => data.relatedTermIds.includes(id))
+        : glossary.filter((term) =>
+            term.data.relatedGuideIds.includes(entry.id),
+          );
     return {
-      params: { section: section.slug, slug: entry.data.slug },
-      props: { entry, section, steps, relatedTracks },
+      params: { section: section.slug, slug: data.slug },
+      props: {
+        entry,
+        section,
+        steps,
+        relatedTracks,
+        relatedGuides,
+        relatedTerms,
+      },
     };
   });
 }) satisfies GetStaticPaths;
 
-const { entry, section, steps, relatedTracks } = Astro.props;
+const { entry, section, steps, relatedTracks, relatedGuides, relatedTerms } =
+  Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const Content =
+  data.kind === "termo" ? undefined : (await render(entry)).Content;
 const registry = getEditorialRegistry();
 const home = import.meta.env.BASE_URL;
 const preview = data.status !== "publicado";
 const canonical =
   !preview && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const category = registry.categories.find(
-  ({ id }) => id === data.categoryId,
-)?.title;
+const category = registry.categories.find(({ id }) => id === data.categoryId);
+const summary = data.kind === "termo" ? data.definition : data.summary;
 const author = registry.contributors.find(
   ({ id }) => id === data.authorId,
 )?.displayName;
@@ -60,7 +81,7 @@ function shortDate(date: string) {
 
 <BaseLayout
   title={`${data.seo?.title ?? data.title} | InvestProfit`}
-  description={data.seo?.description ?? data.summary}
+  description={data.seo?.description ?? summary}
   {canonical}
 >
   <Breadcrumb
@@ -72,9 +93,13 @@ function shortDate(date: string) {
   />
   <article class="entry">
     <header>
-      {category && <p class="category">{category}</p>}
+      {category && (
+        <p class="category">
+          <a href={categoryHref(category.id)}>{category.title}</a>
+        </p>
+      )}
       <h1>{data.title}</h1>
-      <p class="summary">{data.summary}</p>
+      <p class="summary">{summary}</p>
       <ul class="metadata meta">
         {author && (
           <li>
@@ -109,7 +134,9 @@ function shortDate(date: string) {
             <time datetime={data.updatedAt}>{shortDate(data.updatedAt)}</time>
           </li>
         )}
-        {data.readingMinutes && <li>{data.readingMinutes} min de leitura</li>}
+        {data.kind !== "termo" && data.readingMinutes && (
+          <li>{data.readingMinutes} min de leitura</li>
+        )}
       </ul>
     </header>
     {preview && (
@@ -136,9 +163,17 @@ function shortDate(date: string) {
           )}
         </section>
       )}
-    <div class="prose">
-      <Content />
-    </div>
+    {Content && (
+      <div class="prose">
+        <Content />
+      </div>
+    )}
+    {data.kind === "termo" && (
+      <section class="panel" aria-labelledby="exemplo">
+        <h2 id="exemplo">Exemplo ilustrativo</h2>
+        <p>{data.example}</p>
+      </section>
+    )}
     {steps.length > 0 && (
       <section class="panel" aria-labelledby="passos-trilha">
         <h2 id="passos-trilha">Passos da trilha</h2>
@@ -146,7 +181,7 @@ function shortDate(date: string) {
           {steps.map((step) => (
             <li>
               <a href={editorialHref(step)}>{step.data.title}</a>
-              <p>{step.data.summary}</p>
+              {step.data.kind !== "termo" && <p>{step.data.summary}</p>}
             </li>
           ))}
         </ol>
@@ -164,7 +199,35 @@ function shortDate(date: string) {
         </ul>
       </nav>
     )}
-    {data.faq.length > 0 && (
+    {relatedTerms.length > 0 && (
+      <nav class="panel" aria-labelledby="termos-relacionados">
+        <h2 id="termos-relacionados">
+          {data.kind === "termo"
+            ? "Termos relacionados"
+            : "Termos do glossário"}
+        </h2>
+        <ul>
+          {relatedTerms.map((term) => (
+            <li>
+              <a href={editorialHref(term)}>{term.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    {relatedGuides.length > 0 && (
+      <nav class="panel" aria-labelledby="guias-relacionados">
+        <h2 id="guias-relacionados">Guias relacionados</h2>
+        <ul>
+          {relatedGuides.map((guide) => (
+            <li>
+              <a href={editorialHref(guide)}>{guide.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    {data.kind !== "termo" && data.faq.length > 0 && (
       <section aria-labelledby="perguntas">
         <h2 id="perguntas">Perguntas frequentes</h2>
         {data.faq.map(({ question, answer }) => (
@@ -236,6 +299,10 @@ function shortDate(date: string) {
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .metadata:empty {
+    display: none;
   }
 
   .entry ul:not(.metadata),

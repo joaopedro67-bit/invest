@@ -1,0 +1,68 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import {
+  editorialHref,
+  getEditorialRegistry,
+  type EditorialEntry,
+} from "../lib/editorial-content";
+
+interface Props {
+  entries: EditorialEntry[];
+  heading?: "h2" | "h3";
+  showKind?: boolean;
+}
+
+const { entries, heading = "h2", showKind = false } = Astro.props;
+const { categories } = getEditorialRegistry();
+const kindLabels = {
+  artigo: "Artigo",
+  guia: "Guia",
+  trilha: "Trilha",
+  termo: "Glossário",
+};
+
+function label({ data }: EditorialEntry) {
+  const kind = kindLabels[data.kind];
+  const category = categories.find(({ id }) => id === data.categoryId)?.title;
+  const caption = showKind ? kind : (category ?? kind);
+  if (data.status === "em-revisao") return `${caption} · Em revisão`;
+  if (data.status === "aprovado") return `${caption} · Aprovado`;
+  return caption;
+}
+---
+
+<ul class="catalog">
+  {entries.map((entry) => (
+    <li>
+      <ArticleCard
+        {heading}
+        title={entry.data.title}
+        href={editorialHref(entry)}
+        description={
+          entry.data.kind === "termo"
+            ? entry.data.definition
+            : entry.data.summary
+        }
+        readingMinutes={
+          entry.data.kind === "termo" ? undefined : entry.data.readingMinutes
+        }
+        category={label(entry)}
+      />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    min-inline-size: 0;
+  }
+</style>

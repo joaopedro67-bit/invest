@@ -2,10 +2,17 @@
   "categories": [
     {
       "id": "planejamento-financeiro",
-      "title": "Planejamento financeiro"
+      "title": "Planejamento financeiro",
+      "description": "Entenda suas entradas e despesas e organize o orçamento do mês."
     }
   ],
-  "subcategories": [],
+  "subcategories": [
+    {
+      "id": "orcamento-pessoal",
+      "title": "Orçamento pessoal",
+      "categoryId": "planejamento-financeiro"
+    }
+  ],
   "tags": [],
   "contributors": [
     {

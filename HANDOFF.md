@@ -12,8 +12,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 3.2 adicionou USD/BRL, EUR/BRL e conversão local pela PTAX. O BTC/BRL aguarda uma fonte compatível. [Modelo e avaliação de fontes](docs/DATA-MODEL.md#cotações).
 - A etapa 4.1 adicionou três coleções Markdown e validação no build. Use a consulta de publicações do [módulo editorial](src/lib/editorial-content.ts) em novas consultas públicas.
 - A etapa 4.2 foi concluída após o proprietário confirmar a revisão do guia e da trilha de orçamento. Os textos estão em estado `aprovado` e podem ser consultados no servidor de desenvolvimento. As rotas e os links públicos são gerados no estado `publicado`. [Aceite do piloto](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
+- A etapa 5.1 adicionou a categoria Planejamento financeiro, a subcategoria Orçamento pessoal e quatro verbetes em revisão. As listagens só aparecem quando existem entradas visíveis. [Taxonomia](docs/DATA-MODEL.md#taxonomia) · [Verbetes](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Definir a taxonomia inicial e obter autorização para a etapa 5.1, que conecta categorias e termos do glossário aos guias. A publicação do piloto no GitHub Pages segue o fluxo de autorização e publicação manual. [Roadmap](ROADMAP.md) · [Publicação](docs/DEPLOYMENT.md).
+A etapa 5.2 depende de autorização, catálogo suficiente e avaliação de busca estática em pt-BR. O glossário aguarda revisão humana, e a publicação do piloto no GitHub Pages segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Publicação](docs/DEPLOYMENT.md).

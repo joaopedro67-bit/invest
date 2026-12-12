@@ -2,13 +2,14 @@
 import type { GetStaticPaths } from "astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import EditorialGrid from "../../components/EditorialGrid.astro";
 import Notice from "../../components/Notice.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
-  editorialHref,
+  categoryHref,
   editorialSections,
+  getCategoryListings,
   getEditorialPageEntries,
-  getEditorialRegistry,
 } from "../../lib/editorial-content";
 
 export const getStaticPaths = (async () => {
@@ -17,17 +18,36 @@ export const getStaticPaths = (async () => {
     { section: editorialSections.artigo, entries: catalog.articles },
     { section: editorialSections.guia, entries: catalog.guides },
     { section: editorialSections.trilha, entries: catalog.tracks },
+    {
+      section: editorialSections.termo,
+      entries: catalog.glossary.sort((left, right) =>
+        left.data.title.localeCompare(right.data.title, "pt-BR"),
+      ),
+    },
   ];
-  return listings
+  const paths = listings
     .filter(({ entries }) => entries.length)
     .map(({ section, entries }) => ({
       params: { section: section.slug },
-      props: { section, entries },
+      props: { section, entries, categories: [] },
     }));
+  const entries = Object.values(catalog).flat();
+  const categories = getCategoryListings(entries);
+  if (!categories.length) return paths;
+  return [
+    ...paths,
+    {
+      params: { section: "categorias" },
+      props: {
+        section: { slug: "categorias" as const, title: "Categorias" },
+        entries,
+        categories,
+      },
+    },
+  ];
 }) satisfies GetStaticPaths;
 
-const { section, entries } = Astro.props;
-const registry = getEditorialRegistry();
+const { section, entries, categories } = Astro.props;
 const hasPreview = entries.some(({ data }) => data.status !== "publicado");
 const canonical =
   !hasPreview && Astro.site
@@ -39,12 +59,9 @@ const descriptions = {
     "Encontre orientações para tarefas de finanças pessoais e investimentos.",
   trilhas:
     "Siga uma sequência de leituras e atividades para cada objetivo financeiro.",
-};
-const previewLabels: Partial<
-  Record<(typeof entries)[number]["data"]["status"], string>
-> = {
-  "em-revisao": "Em revisão",
-  aprovado: "Aprovado para publicação",
+  glossario:
+    "Entenda os termos de finanças pessoais com definições e exemplos.",
+  categorias: "Encontre guias, trilhas e termos por assunto.",
 };
 ---
 
@@ -69,25 +86,22 @@ const previewLabels: Partial<
       conferência editorial.
     </Notice>
   )}
-  <ul class="catalog">
-    {entries.map((entry) => (
-      <li>
-        <ArticleCard
-          heading="h2"
-          title={entry.data.title}
-          href={editorialHref(entry)}
-          description={entry.data.summary}
-          readingMinutes={entry.data.readingMinutes}
-          category={
-            previewLabels[entry.data.status] ??
-            registry.categories.find(({ id }) => id === entry.data.categoryId)
-              ?.title ??
-            section.title
-          }
-        />
-      </li>
-    ))}
-  </ul>
+  {section.slug === "categorias" ? (
+    <ul class="category-list">
+      {categories.map((category) => (
+        <li>
+          <ArticleCard
+            heading="h2"
+            title={category.title}
+            description={category.description}
+            href={categoryHref(category.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EditorialGrid {entries} />
+  )}
 </BaseLayout>
 
 <style>
@@ -95,7 +109,7 @@ const previewLabels: Partial<
     color: var(--ink-muted);
   }
 
-  .catalog {
+  .category-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-4);

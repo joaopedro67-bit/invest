@@ -22,6 +22,8 @@ Abra o endereço informado no terminal. A home local inclui navegação por obje
 
 Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de componentes com dados ilustrativos. Abra `/objetivos/#organizar-financas` para seguir até a prévia editorial do guia e da trilha de orçamento.
 
+As páginas `/categorias/` e `/glossario/` reúnem o piloto e seus termos relacionados no servidor de desenvolvimento. [Modelo do catálogo](docs/DATA-MODEL.md#taxonomia).
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).

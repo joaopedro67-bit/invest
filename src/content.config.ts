@@ -3,6 +3,7 @@ import { glob } from "astro/loaders";
 import {
   articleSchema,
   guideSchema,
+  termSchema,
   trackSchema,
 } from "./lib/editorial-schema";
 
@@ -26,5 +27,9 @@ export const collections = {
   tracks: defineCollection({
     loader: markdown("trilhas"),
     schema: trackSchema,
+  }),
+  glossary: defineCollection({
+    loader: markdown("glossario"),
+    schema: termSchema,
   }),
 };

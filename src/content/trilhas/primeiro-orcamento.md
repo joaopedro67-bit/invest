@@ -5,6 +5,7 @@ title: Monte seu primeiro orçamento
 summary: Organize as contas de um mês e use o resultado para decidir o que ajustar no próximo.
 status: aprovado
 categoryId: planejamento-financeiro
+subcategoryId: orcamento-pessoal
 level: iniciante
 readingMinutes: 1
 objective: Chegar ao fim com o total de entradas, o total de despesas, o saldo do mês e uma ação para o próximo.
