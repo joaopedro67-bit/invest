@@ -1,0 +1,287 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import MoneyField from "../../components/MoneyField.astro";
+import Notice from "../../components/Notice.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title="Calculadora de meta financeira | InvestProfit"
+  description="Descubra quanto guardar por mês ou estime o prazo para atingir uma meta financeira."
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Meta financeira" }]}
+  />
+  <header class="tool-intro">
+    <h1>Calculadora de meta financeira</h1>
+    <p>
+      Descubra quanto guardar por mês ou estime em quanto tempo seu aporte
+      alcança a meta.
+    </p>
+  </header>
+
+  <form class="panel planner" data-goal-form aria-labelledby="dados-da-meta">
+    <h2 id="dados-da-meta">Dados da meta</h2>
+    <noscript>
+      <p>Ative o JavaScript para calcular no navegador.</p>
+    </noscript>
+    <fieldset disabled>
+      <div>
+        <label for="meta-modo">O que você quer calcular?</label>
+        <select id="meta-modo">
+          <option value="contribution">Quanto guardar por mês</option>
+          <option value="duration">Em quanto tempo atinjo a meta</option>
+        </select>
+      </div>
+      <div class="amounts">
+        <MoneyField id="meta-valor" label="Valor da meta" feedback />
+        <MoneyField
+          id="meta-guardado"
+          label="Valor já guardado"
+          help="Em branco, vale zero."
+          feedback
+        />
+      </div>
+      <div data-goal-months>
+        <label for="meta-prazo">Prazo em meses</label>
+        <input
+          id="meta-prazo"
+          inputmode="numeric"
+          type="text"
+          autocomplete="off"
+          aria-describedby="meta-prazo-error"
+        />
+        <p class="field-error" id="meta-prazo-error" hidden></p>
+      </div>
+      <div data-goal-monthly hidden>
+        <MoneyField
+          id="meta-aporte"
+          label="Aporte mensal"
+          help="Informe quanto você consegue guardar por mês."
+          feedback
+          disabled
+        />
+      </div>
+      <div class="actions">
+        <button type="submit">Calcular</button>
+        <button type="button" class="secondary" data-goal-reset>
+          Limpar
+        </button>
+      </div>
+    </fieldset>
+  </form>
+
+  <p class="sr-text" data-goal-status role="status"></p>
+  <section
+    class="panel outcome"
+    data-goal-result
+    aria-labelledby="resultado-da-meta"
+    hidden
+  >
+    <h2 id="resultado-da-meta">Resultado</h2>
+    <dl>
+      <div>
+        <dt data-goal-primary-label></dt>
+        <dd class="primary-value" data-goal-primary></dd>
+      </div>
+      <div>
+        <dt>Falta para a meta</dt>
+        <dd data-goal-remaining></dd>
+      </div>
+    </dl>
+    <p class="meta" data-goal-note></p>
+  </section>
+
+  <section class="method" aria-labelledby="calculo-da-meta">
+    <h2 id="calculo-da-meta">Como calculamos</h2>
+    <p>
+      Subtraímos o que você já guardou do valor da meta. Para calcular o aporte,
+      dividimos o restante pelo prazo e arredondamos para cima ao centavo. Para
+      estimar o prazo, dividimos o restante pelo aporte mensal e arredondamos
+      para cima ao mês inteiro.
+    </p>
+    <p>
+      <strong>Exemplo ilustrativo.</strong> Se faltam R$ 1.000 e o prazo é de 12
+      meses, o aporte mensal mínimo é de R$ 83,34. Com um aporte de R$ 300 por
+      mês, a mesma meta é alcançada em quatro meses.
+    </p>
+    <p>
+      O simulador aceita valores de até R$ 1 bilhão. No modo de aporte mensal, o
+      prazo pode ir de 1 a 1.200 meses.
+    </p>
+    <p>
+      A CVM explica como definir uma meta de poupança com valor e prazo no
+      <a href="https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/livros-cvm/livro-top-planejamento-financeiro-pessoal/#page=47">
+        livro de planejamento financeiro pessoal
+      </a>
+      .
+    </p>
+    <Notice title="Simulação educacional">
+      A projeção usa aportes constantes e valores nominais, sem rendimentos,
+      impostos, tarifas ou ajuste pela inflação. Os valores digitados ficam no
+      navegador.
+    </Notice>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../scripts/savings-goal";
+</script>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  .tool-intro,
+  .planner,
+  .outcome,
+  .method {
+    max-inline-size: 48rem;
+  }
+
+  .tool-intro {
+    margin-block-end: var(--space-6);
+  }
+
+  .tool-intro p,
+  .method p {
+    color: var(--ink-muted);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    text-wrap: balance;
+  }
+
+  fieldset,
+  .amounts,
+  .actions,
+  dl {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  fieldset {
+    min-inline-size: 0;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-weight: 650;
+  }
+
+  input,
+  select,
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-interactive);
+    font: inherit;
+  }
+
+  input,
+  select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+
+  button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  button:not(:disabled):hover {
+    background: var(--accent-hover);
+    color: var(--surface);
+  }
+
+  .secondary {
+    border-color: var(--control-border);
+    background: var(--surface);
+    color: var(--accent-hover);
+  }
+
+  fieldset:disabled button {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .field-error {
+    margin-block: var(--space-2) 0;
+    color: var(--error);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+
+  .outcome,
+  .method {
+    margin-block-start: var(--space-6);
+  }
+
+  dl {
+    margin-block: var(--space-3);
+  }
+
+  dt {
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+  }
+
+  .primary-value {
+    color: var(--accent-hover);
+    font-size: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  .sr-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 36rem) {
+    .amounts,
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions {
+      display: flex;
+    }
+  }
+</style>

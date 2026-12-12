@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Calculadora de meta financeira da etapa 6.2
+
+- Adicionados os modos de aporte mensal mínimo e prazo estimado, com valor já guardado, validação local e tratamento para meta atingida ou aporte zero.
+- Integrada a calculadora à home e à busca. Documentados as premissas, os limites e os testes.
+
 ## 2026-12-12 — Calculadora de juros compostos da etapa 6.1
 
 - Adicionada a calculadora local de juros compostos com aportes no início ou no fim do mês e taxa efetiva mensal ou anual.

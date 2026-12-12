@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **6.1 — Calculadora de juros compostos** está concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **6.2 — Calculadora de meta financeira** está concluída no recorte autorizado e no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -37,9 +37,17 @@ Atualizado em 12/12/2026. A etapa **6.1 — Calculadora de juros compostos** est
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
-| Seleção e autorização individual da primeira ferramenta da etapa 6.2 | [ROADMAP.md](ROADMAP.md) |
+| Aprovação da política de armazenamento local e autorização para iniciar a etapa 7.1 | [ROADMAP.md](ROADMAP.md) |
+| Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 6.2
+
+- Calculadora de meta financeira com aporte mínimo, prazo estimado, valor já guardado e estados de meta atingida ou aporte zero. A home e a busca incluem links para a ferramenta. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
+- Conferência independente em aritmética decimal para 640 cenários, com checagem de que um centavo a menos no aporte ou um mês a menos no prazo ficaria abaixo do valor necessário.
+- No Chromium, conferidos os dois modos, a meta atingida, o aporte zero, a indicação do erro e o foco por teclado. Em viewport de 320 px, a página coube sem rolagem horizontal. O endereço permaneceu igual ao calcular.
+- Formatação, lint, tipos, build e 35 testes passaram na raiz. Os 35 testes também passaram sob `/invest/`. O teste do artefato verifica os campos locais e o script sem chamadas de rede ou armazenamento.
 
 ## Entregas e verificações da 6.1
 

@@ -1,6 +1,6 @@
 # Modelo de dados inicial
 
-As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas, e a etapa 5.1 acrescentou categorias e glossário. A etapa 6.1 implementou a calculadora piloto de juros compostos.
+As cotações e o conversor estão implementados desde a etapa 3.2. A etapa 4.1 implementou o modelo editorial de artigos, guias e trilhas, e a etapa 5.1 acrescentou categorias e glossário. As etapas 6.1 e 6.2 implementaram as calculadoras de juros compostos e meta financeira.
 
 ## Artigos, guias e trilhas
 
@@ -64,6 +64,29 @@ A estimativa é bruta e nominal, antes de impostos, tarifas e efeitos da inflaç
 | R$ 1.000,00 | R$ 100,00 | 1% | 12 | R$ 2.407,76 | R$ 2.395,08 |
 | R$ 1.000,00 | R$ 100,00 | 0% | 12 | R$ 2.200,00 | R$ 2.200,00 |
 | R$ 1.000,00 | R$ 100,00 | −1% | 12 | R$ 2.011,17 | R$ 2.022,54 |
+
+### Meta financeira
+
+Ferramenta `meta-financeira`, metodologia v1. A pessoa informa o valor da meta `M` e, opcionalmente, quanto já guardou `G`. A diferença é `F = max(0, M − G)`. Ao faltar dinheiro para a meta, a pessoa informa o prazo em meses ou o aporte mensal, conforme o modo.
+
+| Modo | Cálculo |
+| --- | --- |
+| Quanto guardar por mês | Dividir `F` pelo prazo em meses e arredondar o aporte para cima ao próximo centavo quando houver fração de centavo. |
+| Em quanto tempo atinjo a meta | Dividir `F` pelo aporte mensal e arredondar para cima ao mês inteiro quando houver fração de mês. |
+
+Os valores monetários são calculados em centavos inteiros. O valor da meta é positivo, e os montantes informados podem chegar a R$ 1 bilhão. No modo de aporte mensal, o prazo informado vai de 1 a 1.200 meses. Com `F = 0`, a meta já está atingida. Com `F > 0` e aporte zero, o saldo fica igual e a projeção fica sem prazo estimado. As entradas e os resultados ficam na página.
+
+O modelo usa aportes mensais de mesmo valor e preços nominais. A projeção exclui rendimentos, impostos, tarifas e ajustes de inflação. O livro da CVM apresenta a definição de uma meta por prazo e poupança mensal, incluindo um exemplo de R$ 400 ao mês durante 24 meses. [Livro TOP Planejamento Financeiro Pessoal, seção 1.4.3](https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/livros-cvm/livro-top-planejamento-financeiro-pessoal/#page=47).
+
+**Cenários de referência ilustrativos**
+
+| Meta | Já guardado | Entrada | Resultado |
+| ---: | ---: | --- | --- |
+| R$ 9.600,00 | R$ 0,00 | Prazo de 24 meses | R$ 400,00 por mês |
+| R$ 1.200,00 | R$ 200,00 | Prazo de 12 meses | R$ 83,34 por mês |
+| R$ 1.200,00 | R$ 200,00 | Aporte de R$ 300,00 | 4 meses |
+| R$ 1.200,00 | R$ 200,00 | Aporte de R$ 0,00 | Sem previsão de prazo |
+| R$ 1.200,00 | R$ 1.300,00 | Qualquer modo | Meta atingida |
 
 ## Cotações
 

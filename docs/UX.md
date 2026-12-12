@@ -12,6 +12,8 @@ A navegação principal oferece Busca. O formulário aceita consultas com ou sem
 
 A calculadora de juros compostos é acessível pela home e pela busca. O formulário apresenta a periodicidade da taxa, a unidade do prazo e o momento do aporte. A simulação informa saldo, total investido, juros e a taxa mensal equivalente. Erros indicam como corrigir o primeiro campo inválido, e alterações nos dados pedem novo cálculo. [Metodologia](DATA-MODEL.md#juros-compostos).
 
+A calculadora de meta financeira troca o campo entre prazo em meses e aporte mensal conforme o modo escolhido. O resultado mostra o que falta para a meta, o aporte mínimo ou o prazo estimado. A ferramenta informa quando a meta já foi atingida ou quando o aporte zero deixa o prazo em aberto. [Metodologia](DATA-MODEL.md#meta-financeira).
+
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
 - Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.

@@ -15,8 +15,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 5.1 adicionou a categoria Planejamento financeiro, a subcategoria Orçamento pessoal e quatro verbetes em revisão. As listagens só aparecem quando existem entradas visíveis. [Taxonomia](docs/DATA-MODEL.md#taxonomia) · [Verbetes](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário).
 - A etapa 5.2 adicionou busca e filtros. O índice público incorpora objetivos, conversor e publicações editoriais. A prévia de desenvolvimento inclui também entradas aprovadas e em revisão. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 - A etapa 6.1 adicionou a calculadora de juros compostos com os dois momentos de aporte aprovados pelo proprietário. O motor é usado apenas no navegador e tem referências recalculadas por aritmética decimal. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
+- A etapa 6.2 entregou a calculadora de meta financeira no recorte aprovado. Os dados ficam na página e as opções calculam aporte mensal ou prazo. A calculadora de reserva de emergência segue no backlog. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Definir com o proprietário qual ferramenta entra primeiro na etapa 6.2 e aguardar sua autorização. O glossário aguarda revisão humana e a publicação no GitHub Pages segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Publicação](docs/DEPLOYMENT.md).
+A etapa 7.1 depende da aprovação da política de armazenamento local e da autorização para iniciar favoritos. A inclusão de outra calculadora na etapa 6.2 exige autorização individual. O glossário aguarda revisão humana e a publicação segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Privacidade](docs/PRIVACY.md).

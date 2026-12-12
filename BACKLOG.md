@@ -7,7 +7,7 @@ Este backlog registra ideias e questões identificadas. A ordem dentro de cada t
 | Conteúdo | Artigos e guias sobre renda fixa, renda variável, FIIs, reserva, planejamento financeiro, impostos e economia. Trilhas para organização inicial, saída das dívidas, reserva e primeiros investimentos. Checklists por objetivo e conteúdo de mercado revisado. | Fases 4 e 8. Curadoria, taxonomia e responsáveis |
 | Descoberta | Avaliar busca por texto integral ao crescer o catálogo. Avaliar filtros de risco e prazo quando houver classificações justificadas. | Volume de conteúdo, relevância e metadados |
 | Cotações | Avaliar BTC/BRL após a integração de USD e EUR pela PTAX. | Fonte com permissão de exibição, CORS, frequência e método verificáveis |
-| Simulação inicial | Reserva de emergência e meta por prazo e aporte. | Fase 6. Fórmulas, parâmetros, revisão independente |
+| Simulação inicial | Reserva de emergência. | Aprovação individual, fórmula, parâmetros e revisão independente |
 | Simulação avançada | Independência financeira/renda passiva, inflação versus rendimento real, orçamento 50-30-20, pagar à vista versus parcelar e financiar versus investir. | Fase 6. Premissas e limites de cada cenário |
 | Comparadores | CDB, LCI/LCA, Tesouro Direto e Poupança com prazo, liquidez, impostos, custos e riscos comparáveis. | Fase 6. Validação fiscal e matemática |
 | Persistência | Favoritos e histórico de simulações no navegador com exclusão pelo usuário. | Fase 7. Política de retenção e compatibilidade |

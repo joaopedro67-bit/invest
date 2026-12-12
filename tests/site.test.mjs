@@ -14,6 +14,7 @@ test("a busca estática preserva os links e começa com navegação funcional se
   assert.ok(search.includes(`href="${base}#cotacoes"`));
   assert.ok(search.includes(`href="${base}objetivos/#sair-das-dividas"`));
   assert.ok(search.includes(`href="${base}ferramentas/juros-compostos/"`));
+  assert.ok(search.includes(`href="${base}ferramentas/meta-financeira/"`));
   assert.match(search, /<form hidden\b[^>]*role="search"/);
   assert.match(search, /<ul[^>]*data-search-results/);
   assert.doesNotMatch(search, /primeiro-orcamento|saldo-do-orcamento/);
@@ -31,6 +32,49 @@ test("a busca estática preserva os links e começa com navegação funcional se
     ? await readFile(new URL(client.slice(base.length), output), "utf8")
     : script[2];
   assert.match(code, /data-search-query/);
+});
+
+test("a calculadora de meta oferece dois modos e processa os campos localmente", async () => {
+  const path = "ferramentas/meta-financeira/";
+  const home = await readFile(new URL("index.html", output), "utf8");
+  const html = await readFile(new URL(`${path}index.html`, output), "utf8");
+  assert.ok(home.includes(`href="${base}${path}"`));
+  assert.match(html, /<h1[^>]*>Calculadora de meta financeira/);
+  const form = html.match(/<form[^>]*\bdata-goal-form[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form);
+  assert.match(form, /<fieldset disabled\b/);
+  assert.match(
+    form,
+    /<option value="contribution"[^>]*>Quanto guardar por mês<\/option>/,
+  );
+  assert.match(
+    form,
+    /<option value="duration"[^>]*>Em quanto tempo atinjo a meta<\/option>/,
+  );
+  for (const field of ["valor", "guardado", "prazo", "aporte"]) {
+    assert.match(
+      form,
+      new RegExp(`aria-describedby="[^"]*meta-${field}-error"`),
+    );
+    assert.ok(form.includes(`id="meta-${field}-error"`));
+  }
+  assert.match(form, /\bdata-goal-monthly\b[^>]*\bhidden\b/);
+  assert.doesNotMatch(form, /\b(?:action|name)=/);
+  assert.match(html, /\bdata-goal-result\b[^>]*\bhidden\b/);
+  const script = html.match(
+    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/,
+  );
+  assert.ok(script);
+  const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
+  if (client) assert.ok(client.startsWith(`${base}_astro/`));
+  const code = client
+    ? await readFile(new URL(client.slice(base.length), output), "utf8")
+    : script[2];
+  assert.match(code, /data-goal-form/);
+  assert.doesNotMatch(
+    code,
+    /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\b/,
+  );
 });
 
 test("a calculadora está no caminho base e os campos ficam restritos à página", async () => {

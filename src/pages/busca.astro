@@ -58,6 +58,14 @@ const entries: Result[] = [
     kind: "ferramenta" as const,
     href: `${base}ferramentas/juros-compostos/`,
   },
+  {
+    title: "Calculadora de meta financeira",
+    description:
+      "Veja quanto guardar por mês ou em quanto tempo seu aporte alcança uma meta.",
+    terms: "planejamento financeiro objetivo prazo poupança economia",
+    kind: "ferramenta" as const,
+    href: `${base}ferramentas/meta-financeira/`,
+  },
   ...Object.values(catalog)
     .flat()
     .map((entry): Result => {

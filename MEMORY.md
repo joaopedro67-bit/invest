@@ -43,3 +43,5 @@ A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoa
 A etapa 5.2 adicionou a busca em `/busca/` com índice de metadados incorporado ao HTML, normalização de acentos e filtros locais. O Pagefind permanece como alternativa para texto integral quando o catálogo justificar. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 
 A etapa 6.1 adicionou a calculadora de juros compostos. O proprietário escolheu oferecer aportes no início ou no fim do mês. O cálculo usa a taxa efetiva mensal equivalente, e os dados digitados ficam no navegador. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
+
+Na etapa 6.2, o proprietário escolheu a calculadora de meta financeira por prazo e aporte. A ferramenta considera o valor já guardado e calcula o aporte mínimo ou o prazo em meses com aportes constantes. [Metodologia](docs/DATA-MODEL.md#meta-financeira).

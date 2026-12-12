@@ -28,6 +28,8 @@ A página `/busca/` reúne objetivos, ferramentas e conteúdos visíveis. Os fil
 
 A calculadora em `/ferramentas/juros-compostos/` simula aportes no início ou no fim do mês, com taxa efetiva mensal ou anual. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
 
+A calculadora em `/ferramentas/meta-financeira/` estima o aporte mensal mínimo ou o número de meses até a meta. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).
