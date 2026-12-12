@@ -22,7 +22,7 @@ O recorte, as evidências de aceite e o ambiente candidato estão em [ARCHITECTU
 
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregáveis |
 | --- | --- | --- | --- | --- |
-| 2.1 | Inventariar a marca e propor direção visual | Logo oficial do proprietário e 0.2 | Originais preservados. Proposta responsiva com contraste demonstrado e aprovação registrada | Inventário de marca, paleta, tipografia, ícones e favicon propostos |
+| 2.1 | Inventariar a marca e propor direção visual | 0.2 e logo fornecido ou criação autorizada pelo proprietário | Original preservado. Proposta responsiva com contraste demonstrado e aprovação registrada | Inventário de marca, paleta, tipografia, ícones e favicon propostos |
 | 2.2 | Definir padrões reutilizáveis para leitura e dados | 2.1 aprovada e 1.1 | Estados, navegação por teclado, densidade móvel e legibilidade numérica verificados | Tokens, componentes iniciais, documentação e especificação visual |
 
 ## Fase 3 — Página inicial, widget de cotações e navegação

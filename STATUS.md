@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A página técnica foi publicada e verificada no GitHub Pages.
+Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A página técnica foi publicada e verificada no GitHub Pages. A **2.1 — Identidade visual** foi concluída com aprovação da marca v1 e da direção visual.
 
 ## Entregas da 0.1
 
@@ -35,9 +35,14 @@ Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas 
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização para iniciar 2.1 e fornecimento da logo oficial para a identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
+| Autorização para iniciar a etapa 2.2 e especificar os componentes e aplicações da marca | [Design system](docs/DESIGN-SYSTEM.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Aprovação e verificações da 2.1
+
+- O diretório de marca continha apenas o README. O proprietário informou que ainda não tinha logotipo e autorizou a proposta v1. O nome InvestProfit foi conferido na imagem gerada. O PNG RGBA tem 2.172 × 724 px e canal alfa com transparência. O arquivo salvo corresponde ao original gerado pelo hash. [Inventário](Logo/README.md).
+- O proprietário aprovou a marca v1 e a direção visual em azul-marinho e verde-petróleo. Foram calculados contrastes de texto em dois fundos, e as proporções visíveis da marca foram verificadas nas larguras candidatas. O [design system](docs/DESIGN-SYSTEM.md) reúne os resultados e as verificações previstas para favicon, cabeçalho e componentes.
 
 ## Verificações da 1.2
 

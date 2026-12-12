@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Identidade visual da etapa 2.1
+
+- Criada e preservada a proposta de logotipo v1 autorizada pelo proprietário, em PNG transparente.
+- Aprovados o logotipo v1 e a direção visual em azul-marinho e verde-petróleo.
+- Documentados a paleta candidata, contraste de texto, tipografia, aplicações móveis e proposta de favicon.
+
 ## 2026-12-12 — Publicação técnica inicial
 
 - Publicada a página técnica do commit `fde551c` no GitHub Pages. [Página pública](https://joaopedro67-bit.github.io/invest/) · [Execução](https://github.com/joaopedro67-bit/invest/actions/runs/48996099807).
