@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas. A parte local da etapa **1.2 — CI e preparação do GitHub Pages** está pronta. O aceite remoto aguarda a confirmação do repositório.
+Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas. Na etapa **1.2 — CI e preparação do GitHub Pages**, o destino público foi confirmado e a validação do CI remoto está em andamento.
 
 ## Entregas da 0.1
 
@@ -15,7 +15,7 @@ Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas
 
 - Aprovação de Astro estático, TypeScript e Markdown em coleções com esquema, do roadmap das fases 0 a 11, da meta WCAG 2.2 AA e do recorte de 1.1 e 1.2.
 - Revisão de critérios da fase 1 para distinguir build local, CI remoto e verificação pública. O provedor de cotações passa por validação dentro da etapa 3.2 antes de ser integrado.
-- O Git local segue sem remoto. Nova busca na integração GitHub por InvestProfit não retornou destino. A verificação do GitHub Pages depende da conta e do repositório reais.
+- Durante a fase 0, a busca na integração GitHub por InvestProfit ainda não retornava um destino.
 
 ## Entregas da 1.1
 
@@ -33,7 +33,7 @@ Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas
 
 | Pendência | Onde tratar |
 | --- | --- |
-| Repositório, conta e visibilidade no GitHub, destino do primeiro push, licenças e metadados públicos de autoria | [CONTRIBUTING.md](CONTRIBUTING.md) e [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Confirmar execução do CI remoto. Para publicação e verificação de HTTPS e endereço real, obter autorização própria | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Logo oficial e aprovação da identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
@@ -45,7 +45,7 @@ Atualizado em 12/12/2026. As etapas **0.1**, **0.2** e **1.1** foram concluídas
 - Os dois workflows passaram no actionlint 1.7.12. Conferidos gatilhos, SHAs das ações, permissões, branch padrão e empacotamento exclusivo de `dist/`.
 - Em cópia limpa extraída do índice Git, `npm ci --engine-strict` com cache e `npm run verify` passaram na raiz e em `/projeto-teste/`. Um terceiro build verificou origem configurada na raiz. Nos três cenários, a pré-visualização local retornou 200 para home e CSS e 404 personalizada para rota inexistente, com links e canônica esperados.
 - A auditoria repetida com limite alto retornou quatro pacotes moderados na mesma cadeia de SVG da etapa 1.1 e nenhum alerta alto ou crítico. Os arquivos de aplicação e o lockfile foram validados junto aos links e ao diff.
-- O Git segue sem remoto e a busca na integração não encontrou um destino correspondente. A execução dos workflows no GitHub, a publicação e os testes de HTTPS na URL real estão pendentes.
+- Confirmado o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), inicialmente vazio, com branch padrão `main`. O primeiro push prepara a verificação do CI. A publicação e os testes de HTTPS na URL real seguem pendentes.
 
 ## Verificações da 1.1
 

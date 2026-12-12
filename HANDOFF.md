@@ -4,7 +4,7 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Situação
 
-- Branch local `main`. Consulte `git log -5 --oneline` e `git remote -v`. A busca na integração GitHub em 1.2 não identificou um destino correspondente.
+- Branch padrão `main`. O proprietário confirmou [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest) como repositório público. Consulte `git log -5 --oneline` e `git remote -v`.
 - A base local usa Astro estático e TypeScript. Instale com `npm ci` e rode `npm run verify`. Os workflows e a configuração de prefixo estão no [README](README.md). A página técnica permanece com `noindex`.
 - A auditoria em 1.2 confirmou alertas transitivos moderados na cadeia do otimizador SVG. Acompanhe a atualização em [STATUS.md](STATUS.md).
 - As evidências das sete referências estão no [índice](Referências/README.md). `Logo/` aguarda a marca oficial. `Nova pasta/` é um diretório vazio preexistente.
@@ -12,4 +12,4 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Próxima etapa
 
-Confirmar conta, repositório e visibilidade para verificar CI e concluir o aceite remoto da etapa 1.2. Após autorização de publicação, testar a origem real conforme [DEPLOYMENT.md](docs/DEPLOYMENT.md). A etapa 2.1 depende de autorização e do logotipo oficial.
+Verificar o CI remoto no repositório confirmado para concluir o aceite da etapa 1.2. Após autorização de publicação, testar a origem real conforme [DEPLOYMENT.md](docs/DEPLOYMENT.md). A etapa 2.1 depende de autorização e do logotipo oficial.

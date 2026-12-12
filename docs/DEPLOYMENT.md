@@ -1,10 +1,10 @@
 # Publicação estática
 
-**Estado: workflows preparados na etapa 1.2.** O repositório GitHub e a visibilidade ainda precisam ser confirmados para a verificação remota. A publicação depende da autorização correspondente.
+**Estado: workflows preparados na etapa 1.2.** O destino confirmado é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. Com a configuração padrão do GitHub Pages, o endereço esperado é `https://joaopedro67-bit.github.io/invest/`. A publicação e a verificação desse endereço dependem da autorização correspondente.
 
 ## Verificação e configuração do destino
 
-1. Confirmar a conta, o repositório, a visibilidade e a branch padrão. O GitHub Free oferece Pages para repositórios públicos. Antes de um push público, revisar o conteúdo versionado, as permissões de marca, as licenças aplicáveis e os metadados de autoria Git.
+1. No destino público confirmado, revisar a sequência do Git antes de enviar alterações. Manter metadados de autoria públicos, como o endereço `noreply`, e revisar as permissões e licenças de eventuais ativos de marca antes de adicioná-los. O GitHub Free oferece Pages para repositórios públicos.
 2. Conferir os dois jobs do workflow [Verificação estática](../.github/workflows/ci.yml) na primeira execução real. Ele roda em pushes e PRs de `main`. Cada job usa `.nvmrc`, instala pelo lockfile e verifica formatação, lint, tipos, build e artefato. Um job testa a raiz e o outro usa `https://example.invalid/projeto-teste/`. A auditoria registra alertas e marca falha a partir da severidade alta.
 3. Após confirmar o destino e os acessos, selecionar **Settings → Pages → Source → GitHub Actions**. Conferir no ambiente `github-pages` as regras de branch e as proteções disponíveis. A configuração do Pages no workflow está em modo de leitura.
 
