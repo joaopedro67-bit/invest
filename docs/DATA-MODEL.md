@@ -111,3 +111,16 @@ A AwesomeAPI respondeu para os três pares com CORS aberto e informa cache de um
 A chave `investprofit:favoritos:{base}` guarda um objeto com `version: 1` e `ids`, uma lista de até 100 identificadores únicos. Os IDs têm prefixo `conteudo:` ou `ferramenta:`. Títulos e rotas vêm do catálogo incluído no build, preservando o vínculo quando o slug muda. Um item cujo destino deixa de fazer parte do catálogo fica marcado como indisponível e pode ser removido.
 
 O leitor valida o formato e preserva versões incompatíveis até uma ação explícita de limpeza. A remoção do último favorito elimina a chave da lista. [Política de armazenamento](PRIVACY.md#política-de-favoritos-locais).
+
+## Histórico local de simulações
+
+Cada calculadora tem uma chave `investprofit:simulacoes:<caminho-base>:<ferramenta>`. O formato inicial guarda `version: 1` e uma lista `entries` do mais recente para o mais antigo por ordem de gravação. Cada registro tem `id` aleatório, `savedAt` em milissegundos e `input` com os parâmetros abaixo.
+
+| Ferramenta | Parâmetros persistidos |
+| --- | --- |
+| Juros compostos | Valor inicial, aporte, taxa em percentual, periodicidade, prazo em meses, unidade em que o prazo foi informado e momento do aporte. |
+| Meta financeira | Modo de cálculo, meta, valor já guardado e apenas o prazo ou o aporte mensal correspondente ao modo ativo. Quando a meta já foi atingida, o campo dispensável pode ficar nulo. |
+
+O histórico guarda até 20 registros por calculadora. A ferramenta filtra os registros com 30 dias completos e tenta removê-los ao acessar o histórico. A gravação revalida o esquema e o domínio das respectivas fórmulas. A reabertura passa pelo formulário e recalcula o resultado com os parâmetros salvos.
+
+Esta é a primeira versão persistida. Os testes confirmam a reabertura do formato 1 e a preservação de uma versão incompatível até limpeza explícita. Uma futura alteração de esquema deve incluir uma migração a partir de registros reais da versão 1 e testes com exemplos desse formato.

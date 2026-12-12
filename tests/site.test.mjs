@@ -59,6 +59,28 @@ test("favoritos usam o caminho base e o catálogo associado ao artefato", async 
   );
 });
 
+test("histórico opt-in acompanha só as duas calculadoras e usa armazenamento local", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  assert.doesNotMatch(home, /data-simulation-history/);
+  for (const tool of ["juros-compostos", "meta-financeira"]) {
+    const html = await readFile(
+      new URL(`ferramentas/${tool}/index.html`, output),
+      "utf8",
+    );
+    assert.match(html, /href="#historico-de-simulacoes"/);
+    assert.match(html, /data-history-save\b[^>]*hidden/);
+    assert.match(html, /data-history-clear\b[^>]*hidden/);
+    assert.match(html, /data-history-status role="status"/);
+    assert.match(html, /expira após 30 dias/);
+    const code = await getModule(html, "data-simulation-history");
+    assert.match(code, /\blocalStorage\b/);
+    assert.doesNotMatch(
+      code,
+      /\b(?:fetch|XMLHttpRequest|sendBeacon|sessionStorage)\b/,
+    );
+  }
+});
+
 test("a busca estática preserva os links e começa com navegação funcional sem JavaScript", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");
   const search = await readFile(new URL("busca/index.html", output), "utf8");
@@ -111,7 +133,7 @@ test("a calculadora de meta oferece dois modos e processa os campos localmente",
   );
 });
 
-test("a calculadora está no caminho base e os campos ficam restritos à página", async () => {
+test("a calculadora está no caminho base e processa os campos localmente", async () => {
   const path = "ferramentas/juros-compostos/";
   const html = await readFile(new URL(`${path}index.html`, output), "utf8");
   const home = await readFile(new URL("index.html", output), "utf8");

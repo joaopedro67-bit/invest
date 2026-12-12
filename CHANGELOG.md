@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Histórico local de simulações da etapa 7.2
+
+- Adicionado salvamento manual, reabertura, exclusão individual e limpeza do histórico nas calculadoras de juros compostos e meta financeira.
+- Os parâmetros são armazenados em formato versionado com limite de 20 entradas por calculadora, expiração em 30 dias e recálculo ao reabrir.
+
 ## 2026-12-12 — Favoritos locais da etapa 7.1
 
 - Adicionadas a ação de salvar conteúdos e ferramentas e a página de favoritos com remoção individual e geral.

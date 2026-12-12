@@ -1,0 +1,114 @@
+---
+import {
+  simulationHistoryLimit,
+  simulationRetentionDays,
+} from "../lib/simulation-history";
+---
+
+<section
+  id="historico-de-simulacoes"
+  class="panel history"
+  data-simulation-history
+  aria-labelledby="titulo-historico-de-simulacoes"
+>
+  <h2 id="titulo-historico-de-simulacoes" tabindex="-1">
+    Simulações salvas
+  </h2>
+  <p class="meta">
+    Salve uma simulação depois de calcular.
+    {`Ela expira após ${simulationRetentionDays} dias e é apagada quando você voltar a esta calculadora.`}
+    Outras pessoas que usam o mesmo perfil do navegador podem ver o histórico.
+  </p>
+  <noscript>
+    <p>Ative o JavaScript para usar o histórico neste navegador.</p>
+  </noscript>
+  <div data-history-content hidden>
+    <button type="button" data-history-save hidden>
+      Salvar simulação
+    </button>
+    <p data-history-status role="status" class="meta"></p>
+    <p data-history-empty hidden>
+      Nenhuma simulação salva nesta calculadora.
+    </p>
+    <ol data-history-list hidden></ol>
+    <button type="button" data-history-clear hidden>
+      Apagar histórico desta calculadora
+    </button>
+    <p class="meta">
+      Limite de {simulationHistoryLimit} simulações por calculadora.
+    </p>
+  </div>
+  <template data-history-row>
+    <li>
+      <p data-history-summary></p>
+      <time class="meta"></time>
+      <div class="actions">
+        <button type="button" data-history-open>
+          Reabrir
+        </button>
+        <button type="button" data-history-remove>
+          Excluir
+        </button>
+      </div>
+    </li>
+  </template>
+</section>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  .history {
+    max-inline-size: 46rem;
+    margin-block: var(--space-6);
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  ol {
+    padding-inline-start: var(--space-5);
+  }
+
+  li {
+    margin-block-end: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  li p {
+    margin-block-end: var(--space-1);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--ink);
+  }
+
+  [data-history-save] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  [data-history-save][aria-disabled="true"] {
+    border-color: var(--control-border);
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+    cursor: default;
+  }
+</style>

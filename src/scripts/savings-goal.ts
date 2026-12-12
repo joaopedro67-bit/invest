@@ -1,11 +1,19 @@
 import { parseAmount } from "../lib/currency-conversion";
 import { formatBRL } from "../lib/format-number";
 import {
+  goalHistoryMonthly,
+  goalHistoryMonths,
+} from "../lib/simulation-history";
+import {
   calculateSavingsGoal,
   maxGoalAmount,
   maxGoalMonths,
   type SavingsGoalResult,
 } from "../lib/savings-goal";
+import {
+  formatSimulationInput,
+  mountSimulationHistory,
+} from "./simulation-history";
 
 const form = document.querySelector<HTMLFormElement>("[data-goal-form]");
 const numberFormat = new Intl.NumberFormat("pt-BR");
@@ -25,6 +33,34 @@ function mount(form: HTMLFormElement) {
   const result = document.querySelector<HTMLElement>("[data-goal-result]")!;
   const status = document.querySelector<HTMLElement>("[data-goal-status]")!;
   const inputs = [target, saved, months, monthly];
+  const history = mountSimulationHistory(
+    "meta-financeira",
+    (input) => {
+      const detail =
+        input.mode === "contribution"
+          ? input.months === null
+            ? "sem prazo informado"
+            : `prazo de ${monthLabel(input.months)}`
+          : input.monthly === null
+            ? "sem aporte informado"
+            : `aporte mensal de ${formatBRL(input.monthly)}`;
+      return `Meta ${formatBRL(input.target)} · guardado ${formatBRL(input.saved)} · ${detail}`;
+    },
+    (input) => {
+      mode.value = input.mode;
+      target.value = formatSimulationInput(input.target);
+      saved.value = formatSimulationInput(input.saved);
+      months.value = formatSimulationInput(
+        input.mode === "contribution" ? input.months : null,
+      );
+      monthly.value = formatSimulationInput(
+        input.mode === "duration" ? input.monthly : null,
+      );
+      updateMode();
+      form.requestSubmit();
+      if (!result.hidden) result.querySelector("h2")!.focus();
+    },
+  );
 
   function setError(input: HTMLInputElement, message: string) {
     const error = form.querySelector<HTMLElement>(`#${input.id}-error`)!;
@@ -36,6 +72,7 @@ function mount(form: HTMLFormElement) {
 
   function clearResult() {
     result.hidden = true;
+    history.setInput();
     status.textContent = "";
   }
 
@@ -173,6 +210,19 @@ function mount(form: HTMLFormElement) {
       return;
     }
     render(plan, duration, monthlyValue ?? 0);
+    history.setInput(
+      byMonths
+        ? {
+            ...values,
+            mode: "contribution",
+            months: goalHistoryMonths(duration),
+          }
+        : {
+            ...values,
+            mode: "duration",
+            monthly: goalHistoryMonthly(monthlyValue ?? Number.NaN),
+          },
+    );
   });
 
   updateMode();

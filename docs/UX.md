@@ -16,6 +16,8 @@ A calculadora de meta financeira troca o campo entre prazo em meses e aporte men
 
 Guias, artigos, trilhas, verbetes e ferramentas podem ser salvos pela ação **Salvar nos favoritos**. A página Favoritos fica na navegação principal e oferece remoção individual e da lista inteira. Ao remover um item por teclado, o foco passa para o próximo botão de remoção ou para o título quando a lista fica vazia. [Política de favoritos locais](PRIVACY.md#política-de-favoritos-locais).
 
+O link **Simulações salvas** leva ao histórico da calculadora atual. A ação **Salvar simulação** fica disponível após um cálculo válido. A lista permite distinguir cenários por data e parâmetros, reabrir o resultado com foco no título e excluir uma simulação ou todas da ferramenta. [Política do histórico](PRIVACY.md#histórico-local-de-simulações).
+
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
 - Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.

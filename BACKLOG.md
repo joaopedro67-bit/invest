@@ -10,7 +10,6 @@ Este backlog registra ideias e questões identificadas. A ordem dentro de cada t
 | Simulação inicial | Reserva de emergência. | Aprovação individual, fórmula, parâmetros e revisão independente |
 | Simulação avançada | Independência financeira/renda passiva, inflação versus rendimento real, orçamento 50-30-20, pagar à vista versus parcelar e financiar versus investir. | Fase 6. Premissas e limites de cada cenário |
 | Comparadores | CDB, LCI/LCA, Tesouro Direto e Poupança com prazo, liquidez, impostos, custos e riscos comparáveis. | Fase 6. Validação fiscal e matemática |
-| Persistência | Salvamento opcional e histórico de simulações no navegador, com exclusão pelo usuário. | Etapa 7.2. Campos, retenção, limites e compatibilidade |
 | Expansão | Domínio próprio, modo escuro, monetização responsável, contas ou dados remotos apenas diante de necessidade validada. | Fases 2, 7 ou 11 conforme o caso. Aprovação, custos, termos e impacto |
 
 Pendências correntes de marca, remoto, decisões e validação ficam em [STATUS.md](STATUS.md).

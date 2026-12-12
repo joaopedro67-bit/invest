@@ -30,6 +30,8 @@ A calculadora em `/ferramentas/juros-compostos/` simula aportes no início ou no
 
 A calculadora em `/ferramentas/meta-financeira/` estima o aporte mensal mínimo ou o número de meses até a meta. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
 
+Nas duas calculadoras, escolha **Salvar simulação** após calcular. Na seção **Simulações salvas**, é possível reabrir cenários, excluir um registro e apagar o histórico da ferramenta. [Política do histórico](docs/PRIVACY.md#histórico-local-de-simulações).
+
 A página `/favoritos/` reúne conteúdos e ferramentas salvos no próprio navegador. [Política de favoritos locais](docs/PRIVACY.md#política-de-favoritos-locais).
 
 ## Organização

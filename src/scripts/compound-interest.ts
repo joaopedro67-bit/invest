@@ -5,6 +5,10 @@ import {
 } from "../lib/compound-interest";
 import { parseAmount } from "../lib/currency-conversion";
 import { formatBRL } from "../lib/format-number";
+import {
+  formatSimulationInput,
+  mountSimulationHistory,
+} from "./simulation-history";
 
 const form = document.querySelector<HTMLFormElement>("[data-compound-form]");
 const rateFormat = new Intl.NumberFormat("pt-BR", {
@@ -24,6 +28,31 @@ if (form) {
   const status = document.querySelector<HTMLElement>("[data-compound-status]")!;
   const limitError = form.querySelector<HTMLElement>("[data-compound-limit]")!;
   const inputs = [initial, contribution, rate, duration];
+  const history = mountSimulationHistory(
+    "juros-compostos",
+    (input) => {
+      const unit = input.durationUnit === "year" ? "ano" : "mês";
+      const span =
+        input.durationUnit === "year" ? input.months / 12 : input.months;
+      const ratePeriod = input.ratePeriod === "year" ? "ao ano" : "ao mês";
+      const timing =
+        input.timing === "end" ? "no fim do mês" : "no início do mês";
+      return `Inicial ${formatBRL(input.initial)} · aporte ${formatBRL(input.contribution)} ${timing} · ${formatSimulationInput(input.ratePercent)}% ${ratePeriod} · prazo de ${span} ${span === 1 ? unit : unit === "ano" ? "anos" : "meses"}`;
+    },
+    (input) => {
+      initial.value = formatSimulationInput(input.initial);
+      contribution.value = formatSimulationInput(input.contribution);
+      rate.value = formatSimulationInput(input.ratePercent);
+      period.value = input.ratePeriod;
+      durationUnit.value = input.durationUnit;
+      duration.value = String(
+        input.durationUnit === "year" ? input.months / 12 : input.months,
+      );
+      timing.value = input.timing;
+      form.requestSubmit();
+      if (!result.hidden) result.querySelector("h2")!.focus();
+    },
+  );
 
   function setFieldError(input: HTMLInputElement, message: string) {
     const error = form!.querySelector<HTMLElement>(`#${input.id}-error`)!;
@@ -35,6 +64,7 @@ if (form) {
 
   function clearResult() {
     result.hidden = true;
+    history.setInput();
     status.textContent = "";
     limitError.hidden = true;
     for (const input of inputs) setFieldError(input, "");
@@ -50,6 +80,7 @@ if (form) {
     if (event.target === durationUnit) setFieldError(duration, "");
     if (!result.hidden) {
       result.hidden = true;
+      history.setInput();
       status.textContent =
         "Dados alterados. Simule novamente para atualizar o resultado.";
     }
@@ -95,14 +126,16 @@ if (form) {
       return;
     }
 
-    const amount = simulateCompoundInterest({
+    const scenario = {
       initial: first,
       contribution: monthly,
       ratePercent,
       ratePeriod: period.value === "year" ? "year" : "month",
       months,
       timing: timing.value === "end" ? "end" : "start",
-    });
+      durationUnit: durationUnit.value === "year" ? "year" : "month",
+    } as const;
+    const amount = simulateCompoundInterest(scenario);
     if (!amount) {
       limitError.hidden = false;
       return;
@@ -123,6 +156,7 @@ if (form) {
     result.querySelector("[data-scenario]")!.textContent =
       `${durationLabel} ${contributionLabel}, à taxa equivalente de ${rateFormat.format(amount.monthlyRate)} ao mês.`;
     result.hidden = false;
+    history.setInput(scenario);
     status.textContent = `Saldo estimado de ${balance}. Total investido de ${contributed}. Juros de ${interest}.`;
   });
 

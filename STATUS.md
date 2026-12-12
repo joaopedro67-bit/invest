@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **7.1 — Favoritos locais** está concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **7.2 — Histórico local de simulações** está concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -37,10 +37,17 @@ Atualizado em 12/12/2026. A etapa **7.1 — Favoritos locais** está concluída 
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
-| Autorização e definição dos campos, limites e retenção para o histórico opcional da etapa 7.2 | [ROADMAP.md](ROADMAP.md) |
+| Autorização da etapa 8.1 e definição dos responsáveis pela produção e revisão editorial | [ROADMAP.md](ROADMAP.md) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 7.2
+
+- Salvamento manual em juros compostos e meta financeira, reabertura com os parâmetros originais, exclusão individual e limpeza por ferramenta. Limite de 20 registros por calculadora e expiração em 30 dias com limpeza no próximo acesso. [Política do histórico](docs/PRIVACY.md#histórico-local-de-simulações).
+- No Chromium, conferidos o salvamento explícito, a atualização entre abas, a persistência após recarga e o recálculo com taxa anual, prazo em anos e aporte no fim do mês. Os dois modos de meta financeira reabriram com os resultados esperados. Conferidos foco por teclado após reabrir e excluir, limpeza e ausência de rolagem horizontal em viewport de 320 px.
+- Testes cobrem a ida e volta da versão inicial, dados inválidos, preservação de versão incompatível, expiração, limite, falha de gravação e isolamento entre ferramentas e caminhos base. A migração passa a ser aplicável quando houver uma segunda versão do esquema.
+- Formatação, lint, tipos, build e 46 testes passaram na raiz. Os 46 testes também passaram sob `/invest/`. As duas calculadoras responderam HTTP 200 na prévia de produção sob esse prefixo.
 
 ## Entregas e verificações da 7.1
 

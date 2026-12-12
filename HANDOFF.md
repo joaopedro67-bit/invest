@@ -17,8 +17,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 6.1 adicionou a calculadora de juros compostos com os dois momentos de aporte aprovados pelo proprietário. O motor é usado apenas no navegador e tem referências recalculadas por aritmética decimal. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
 - A etapa 6.2 entregou a calculadora de meta financeira no recorte aprovado. Os dados ficam na página e as opções calculam aporte mensal ou prazo. A calculadora de reserva de emergência segue no backlog. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
 - A etapa 7.1 adicionou favoritos de conteúdos e ferramentas. Os identificadores são versionados, isolados por caminho base e gerenciados em `/favoritos/`. [Política aprovada](docs/PRIVACY.md#política-de-favoritos-locais) · [Modelo](docs/DATA-MODEL.md#favoritos-locais).
+- A etapa 7.2 adicionou o histórico opcional nas duas calculadoras. Os parâmetros validados expiram em 30 dias, com exclusão no próximo acesso, e permitem reproduzir o cálculo sem persistir o resultado. O primeiro formato é a versão 1. [Política](docs/PRIVACY.md#histórico-local-de-simulações) · [Modelo](docs/DATA-MODEL.md#histórico-local-de-simulações).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Aguardar autorização da etapa 7.2 e definir quais campos, limites e retenção serão usados no histórico opcional de simulações. A inclusão de outra calculadora exige autorização individual. O glossário aguarda revisão humana e a publicação segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Privacidade](docs/PRIVACY.md).
+Aguardar autorização da etapa 8.1 e definir os responsáveis pelo ciclo de produção e revisão editorial. A inclusão de outra calculadora exige autorização individual. O glossário aguarda revisão humana e a publicação segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md).

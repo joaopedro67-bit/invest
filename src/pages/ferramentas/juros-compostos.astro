@@ -3,6 +3,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import MoneyField from "../../components/MoneyField.astro";
 import Notice from "../../components/Notice.astro";
+import SimulationHistory from "../../components/SimulationHistory.astro";
 import { tools } from "../../data/tools";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -25,6 +26,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       aportes e dos juros.
     </p>
     <FavoriteToggle id={tools.compoundInterest.id} />
+    <a href="#historico-de-simulacoes">Simulações salvas</a>
   </header>
 
   <form
@@ -114,7 +116,9 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     aria-labelledby="resultado-simulacao"
     hidden
   >
-    <h2 id="resultado-simulacao">Resultado da simulação</h2>
+    <h2 id="resultado-simulacao" tabindex="-1">
+      Resultado da simulação
+    </h2>
     <p class="meta" data-scenario></p>
     <dl>
       <div class="balance">
@@ -131,6 +135,8 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       </div>
     </dl>
   </section>
+
+  <SimulationHistory />
 
   <section class="method" aria-labelledby="como-calculamos">
     <h2 id="como-calculamos">Como calculamos</h2>

@@ -3,6 +3,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import MoneyField from "../../components/MoneyField.astro";
 import Notice from "../../components/Notice.astro";
+import SimulationHistory from "../../components/SimulationHistory.astro";
 import { tools } from "../../data/tools";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -25,6 +26,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       alcança a meta.
     </p>
     <FavoriteToggle id={tools.savingsGoal.id} />
+    <a href="#historico-de-simulacoes">Simulações salvas</a>
   </header>
 
   <form class="panel planner" data-goal-form aria-labelledby="dados-da-meta">
@@ -85,7 +87,9 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     aria-labelledby="resultado-da-meta"
     hidden
   >
-    <h2 id="resultado-da-meta">Resultado</h2>
+    <h2 id="resultado-da-meta" tabindex="-1">
+      Resultado
+    </h2>
     <dl>
       <div>
         <dt data-goal-primary-label></dt>
@@ -98,6 +102,8 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     </dl>
     <p class="meta" data-goal-note></p>
   </section>
+
+  <SimulationHistory />
 
   <section class="method" aria-labelledby="calculo-da-meta">
     <h2 id="calculo-da-meta">Como calculamos</h2>
