@@ -1,0 +1,313 @@
+---
+import ArticleCard from "../components/ArticleCard.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { goals } from "../data/goals";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { titleOrder, type SearchItem } from "../lib/catalog-search";
+import {
+  editorialHref,
+  getEditorialPageEntries,
+  getEditorialRegistry,
+} from "../lib/editorial-content";
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const catalog = await getEditorialPageEntries();
+const { categories, subcategories, tags } = getEditorialRegistry();
+const kindLabels = {
+  objetivo: "Objetivo",
+  artigo: "Artigo",
+  guia: "Guia",
+  trilha: "Trilha",
+  termo: "Glossário",
+  ferramenta: "Ferramenta",
+} as const;
+const levelLabels = {
+  iniciante: "Iniciante",
+  intermediario: "Intermediário",
+  avancado: "Avançado",
+};
+
+type Result = SearchItem & {
+  kind: keyof typeof kindLabels;
+  href: string;
+  caption?: string;
+};
+
+const entries: Result[] = [
+  ...goals.map((goal): Result => ({
+    title: goal.title,
+    description: goal.summary,
+    terms: goal.steps.join(" "),
+    kind: "objetivo",
+    href: `${base}objetivos/#${goal.id}`,
+  })),
+  {
+    title: "Cotações e conversor de moedas",
+    description:
+      "Consulte o fechamento da PTAX para dólar e euro e converta valores em reais.",
+    terms: "câmbio PTAX USD EUR BRL",
+    kind: "ferramenta" as const,
+    href: `${base}#cotacoes`,
+  },
+  ...Object.values(catalog)
+    .flat()
+    .map((entry): Result => {
+      const { data } = entry;
+      const category = categories.find(({ id }) => id === data.categoryId);
+      const subcategory = subcategories.find(
+        ({ id }) => id === data.subcategoryId,
+      );
+      const tagTitles = tags
+        .filter(({ id }) => data.tagIds.includes(id))
+        .map(({ title }) => title);
+      return {
+        title: data.title,
+        description: data.kind === "termo" ? data.definition : data.summary,
+        terms: [category?.title, subcategory?.title, ...tagTitles]
+          .filter(Boolean)
+          .join(" "),
+        kind: data.kind,
+        category: data.categoryId,
+        level: data.kind === "termo" ? undefined : data.level,
+        caption:
+          data.status === "em-revisao"
+            ? "Em revisão"
+            : data.status === "aprovado"
+              ? "Aprovado"
+              : undefined,
+        href: editorialHref(entry),
+      };
+    }),
+].sort((left, right) => titleOrder.compare(left.title, right.title));
+
+const kinds = Object.entries(kindLabels).filter(([kind]) =>
+  entries.some((entry) => entry.kind === kind),
+);
+const includedCategories = categories.filter(({ id }) =>
+  entries.some((entry) => entry.category === id),
+);
+const levels = Object.entries(levelLabels).filter(([level]) =>
+  entries.some((entry) => entry.level === level),
+);
+const filters = [
+  {
+    key: "kind",
+    label: "Tipo de conteúdo",
+    empty: "Todos os tipos",
+    options: kinds,
+  },
+  {
+    key: "category",
+    label: "Categoria",
+    empty: "Todas as categorias",
+    options: includedCategories.map(({ id, title }) => [id, title]),
+  },
+  { key: "level", label: "Nível", empty: "Todos os níveis", options: levels },
+].filter(({ options }) => options.length > 0);
+---
+
+<BaseLayout
+  title="Busca | InvestProfit"
+  description="Encontre conteúdos, objetivos e ferramentas de educação financeira."
+  {canonical}
+>
+  <Breadcrumb items={[{ label: "Início", href: base }, { label: "Busca" }]} />
+  <section data-catalog-search aria-labelledby="titulo-busca">
+    <header>
+      <h1 id="titulo-busca">Busca</h1>
+      <p>Encontre conteúdos, objetivos e ferramentas de educação financeira.</p>
+    </header>
+
+    <form hidden class="panel" role="search">
+      <label for="busca-termo">Pesquisar conteúdos</label>
+      <div class="query">
+        <input
+          id="busca-termo"
+          data-search-query
+          type="search"
+          maxlength="120"
+          aria-controls="resultados-busca"
+        />
+        <button type="submit">Buscar</button>
+      </div>
+      {filters.length > 0 && (
+        <fieldset>
+          <legend>Filtros</legend>
+          <div class="filters">
+            {filters.map(({ key, label, empty, options }) => (
+              <div>
+                <label for={`busca-${key}`}>{label}</label>
+                <select
+                  id={`busca-${key}`}
+                  {...{ [`data-search-${key}`]: "" }}
+                  aria-controls="resultados-busca"
+                >
+                  <option value="">{empty}</option>
+                  {options.map(([value, title]) => (
+                    <option {value}>{title}</option>
+                  ))}
+                </select>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <button type="button" class="clear" data-search-clear>
+        Limpar busca
+      </button>
+    </form>
+
+    <section
+      id="resultados-busca"
+      class="results"
+      aria-labelledby="titulo-resultados"
+    >
+      <h2 id="titulo-resultados">Resultados</h2>
+      <p class="meta" data-search-status role="status">
+        {entries.length} resultados
+      </p>
+      <p class="panel" data-search-empty hidden>
+        Tente outro termo ou limpe os filtros para ver mais conteúdos.
+      </p>
+      <ul class="cards" data-search-results>
+        {entries.map((entry) => (
+          <li
+            data-search-item
+            data-kind={entry.kind}
+            data-category={entry.category}
+            data-level={entry.level}
+            data-terms={entry.terms || undefined}
+          >
+            <ArticleCard
+              href={entry.href}
+              title={entry.title}
+              description={entry.description}
+              category={[kindLabels[entry.kind], entry.caption]
+                .filter(Boolean)
+                .join(" · ")}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/catalog-search";
+</script>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  header p {
+    margin-block-end: var(--space-5);
+    color: var(--ink-muted);
+  }
+
+  form {
+    max-inline-size: 48rem;
+  }
+
+  label {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-weight: 650;
+  }
+
+  .query,
+  .filters {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  input,
+  select,
+  button {
+    min-block-size: var(--target);
+    border-radius: var(--radius-interactive);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+  }
+
+  input,
+  select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  fieldset {
+    border: 0;
+    margin: var(--space-4) 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-block-end: var(--space-2);
+    font-weight: 700;
+  }
+
+  .clear {
+    border-color: var(--control-border);
+    background: var(--surface);
+    color: var(--accent-hover);
+  }
+
+  .clear:hover {
+    background: var(--accent-soft);
+  }
+
+  .clear:disabled {
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+    cursor: default;
+  }
+
+  .results {
+    margin-block-start: var(--space-6);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 36rem) {
+    .query {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .filters {
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+  }
+</style>

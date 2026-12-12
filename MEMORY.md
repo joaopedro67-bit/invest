@@ -39,3 +39,5 @@ A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID
 A etapa 4.2 adicionou páginas de leitura e listagens por tipo. O proprietário confirmou a revisão do piloto de orçamento, que está aprovado para uso editorial no InvestProfit. A prévia de desenvolvimento exibe os textos com autoria e revisão. A publicação segue o fluxo manual e autorizado. [Piloto de orçamento](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
 
 A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoal e adicionou quatro verbetes relacionados ao guia. Categorias com conteúdo visível aparecem na home. Os termos novos aguardam revisão humana e a publicação segue o fluxo autorizado. [Taxonomia e glossário](docs/DATA-MODEL.md#taxonomia).
+
+A etapa 5.2 adicionou a busca em `/busca/` com índice de metadados incorporado ao HTML, normalização de acentos e filtros locais. O Pagefind permanece como alternativa para texto integral quando o catálogo justificar. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).

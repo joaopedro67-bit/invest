@@ -13,8 +13,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 4.1 adicionou três coleções Markdown e validação no build. Use a consulta de publicações do [módulo editorial](src/lib/editorial-content.ts) em novas consultas públicas.
 - A etapa 4.2 foi concluída após o proprietário confirmar a revisão do guia e da trilha de orçamento. Os textos estão em estado `aprovado` e podem ser consultados no servidor de desenvolvimento. As rotas e os links públicos são gerados no estado `publicado`. [Aceite do piloto](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
 - A etapa 5.1 adicionou a categoria Planejamento financeiro, a subcategoria Orçamento pessoal e quatro verbetes em revisão. As listagens só aparecem quando existem entradas visíveis. [Taxonomia](docs/DATA-MODEL.md#taxonomia) · [Verbetes](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário).
+- A etapa 5.2 adicionou busca e filtros. O índice público incorpora objetivos, conversor e publicações editoriais. A prévia de desenvolvimento inclui também entradas aprovadas e em revisão. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-A etapa 5.2 depende de autorização, catálogo suficiente e avaliação de busca estática em pt-BR. O glossário aguarda revisão humana, e a publicação do piloto no GitHub Pages segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Publicação](docs/DEPLOYMENT.md).
+Submeter a fórmula e as premissas da calculadora de juros compostos à aprovação e obter autorização expressa para a etapa 6.1. O glossário aguarda revisão humana e a publicação do piloto no GitHub Pages segue o fluxo manual autorizado. [Roadmap](ROADMAP.md) · [Publicação](docs/DEPLOYMENT.md).

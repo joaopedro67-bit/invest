@@ -24,6 +24,8 @@ Com `npm run dev`, abra `/design-system/componentes/` para revisar a galeria de 
 
 As páginas `/categorias/` e `/glossario/` reúnem o piloto e seus termos relacionados no servidor de desenvolvimento. [Modelo do catálogo](docs/DATA-MODEL.md#taxonomia).
 
+A página `/busca/` reúne objetivos, ferramentas e conteúdos visíveis. Os filtros disponíveis variam conforme o catálogo de cada ambiente. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
+
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).

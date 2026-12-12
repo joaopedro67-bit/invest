@@ -250,6 +250,7 @@ export async function GET() {
     "utf8",
   );
   const home = await readFile(join(dist, "index.html"), "utf8");
+  const search = await readFile(join(dist, "busca/index.html"), "utf8");
   assert.match(term, /Definição sintética\./);
   assert.match(term, /Exemplo sintético com R\$ 10/);
   assert.ok(guide.includes(`href="${base}glossario/termo-publico/"`));
@@ -267,6 +268,11 @@ export async function GET() {
   );
   assert.ok(home.includes(`href="${base}categorias/"`));
   assert.ok(home.includes(`href="${base}glossario/"`));
+  assert.ok(search.includes(`href="${base}glossario/termo-publico/"`));
+  assert.ok(search.includes(`href="${base}guias/guia-publico/"`));
+  assert.match(search, /data-category="categoria-teste"/);
+  assert.match(search, /data-level="iniciante"/);
+  assert.doesNotMatch(search, /termo-oculto|guia-oculto|categoria-vazia/);
   await assert.rejects(
     readFile(join(dist, "categorias/categoria-vazia/index.html")),
     { code: "ENOENT" },

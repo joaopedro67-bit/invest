@@ -7,6 +7,31 @@ import { URL } from "node:url";
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
 
+test("a busca estática preserva os links e começa com navegação funcional sem JavaScript", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  const search = await readFile(new URL("busca/index.html", output), "utf8");
+  assert.ok(home.includes(`href="${base}busca/"`));
+  assert.ok(search.includes(`href="${base}#cotacoes"`));
+  assert.ok(search.includes(`href="${base}objetivos/#sair-das-dividas"`));
+  assert.match(search, /<form hidden\b[^>]*role="search"/);
+  assert.match(search, /<ul[^>]*data-search-results/);
+  assert.doesNotMatch(search, /primeiro-orcamento|saldo-do-orcamento/);
+  assert.doesNotMatch(
+    search.match(/<form[\s\S]+?<\/form>/)?.[0] ?? "",
+    /\bname=/,
+  );
+  const script = search.match(
+    /<script\b([^>]*\btype="module"[^>]*)>([\s\S]*?)<\/script>/,
+  );
+  assert.ok(script);
+  const client = script[1].match(/\bsrc="([^"]+)"/)?.[1];
+  if (client) assert.ok(client.startsWith(`${base}_astro/`));
+  const code = client
+    ? await readFile(new URL(client.slice(base.length), output), "utf8")
+    : script[2];
+  assert.match(code, /data-search-query/);
+});
+
 test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 

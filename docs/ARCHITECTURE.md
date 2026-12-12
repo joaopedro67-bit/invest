@@ -17,10 +17,18 @@
 - Começar com Markdown e frontmatter. Adotar MDX apenas se a edição exigir componentes incorporados e houver um processo de revisão para código misturado a conteúdo.
 - Manter fórmulas independentes da interface, armazenamento local e rede. Manter um adaptador de cotações que normalize par, unidade, fonte e tempos. Essas fronteiras facilitam troca de provedor e hospedagem.
 - Usar GitHub Actions para checks e build. Publicar somente `dist/` via GitHub Pages quando autorizado. O mesmo artefato estático com configuração de URL adequada deve funcionar em outro provedor.
-- Avaliar busca simples por títulos/tags em catálogo pequeno e Pagefind quando a busca precisar do texto completo e filtros. Verificar acentos, ranking em pt-BR, tamanho de índice e caminho base. [Pagefind](https://pagefind.app/).
+- Gerar o índice inicial da busca junto com o HTML de `/busca/` e aplicar a relevância e os filtros no navegador. [Avaliação de busca](#busca-estática).
 - Considerar `localStorage` para favoritos, preferências e salvamento opcional de simulações não sensíveis. Usar esquema versionado, limites e tratamento de armazenamento indisponível. Ver [privacidade](PRIVACY.md).
 - Consultar a PTAX no navegador com adaptador e cache de sessão. A página inicial carrega a interação, e o restante mantém a saída estática. Tratar nova fonte ou acesso autenticado como decisão posterior. [Modelo de cotações](DATA-MODEL.md#cotações).
 - Adiar backend, autenticação e banco remoto. Se surgir demanda validada, integrar por módulos com contratos explícitos. Reservar avaliação de custo, segurança e privacidade para essa decisão.
+
+## Busca estática
+
+A etapa 5.2 adotou a lista pré-renderizada como índice. A página usa títulos, resumos ou definições e termos de apoio, como categorias, tags e passos dos objetivos. O motor normaliza acentos, caixa e pontuação, pede correspondência de todas as palavras relevantes e prioriza coincidências no título. Os filtros combinam tipo, categoria e nível conforme os metadados disponíveis. [Motor de busca](../src/lib/catalog-search.ts).
+
+O build de produção inclui os quatro objetivos, o conversor e eventuais entradas editoriais publicadas. A prévia de desenvolvimento inclui também o conteúdo aprovado ou em revisão. Os links usam o caminho base do Astro. O índice, a interface e os resultados são servidos na própria página.
+
+Na avaliação documental, o Pagefind lê HTML após o build e gera assets estáticos de busca, com suporte a filtros e redução de palavras à raiz em português. A busca atual usa os metadados já disponíveis e dispensa instalação adicional. Reavaliar Pagefind quando a procura pelo texto integral ou o volume do catálogo justificar uma comparação de relevância, tamanho e tempo de resposta em pt-BR. [Execução do Pagefind](https://pagefind.app/docs/running-pagefind/) · [Suporte a idiomas](https://pagefind.app/docs/multilingual/) · [Filtros](https://pagefind.app/docs/filtering/).
 
 ## Recorte da fase 1
 

@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Busca e filtros da etapa 5.2
+
+- Adicionada a rota de busca, com índice estático de objetivos, conversor e conteúdos editoriais visíveis, filtros por tipo, categoria e nível e processamento local em pt-BR.
+- Preservada a lista de links para navegação sem JavaScript. Adicionados testes de relevância, filtros, caminho base e visibilidade editorial.
+
 ## 2026-12-12 — Categorias e glossário da etapa 5.1
 
 - Adicionadas as listagens de categorias e glossário e o agrupamento Planejamento financeiro → Orçamento pessoal.

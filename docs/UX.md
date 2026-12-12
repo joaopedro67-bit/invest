@@ -8,6 +8,8 @@ No piloto de orçamento, a entrada em Organizar as finanças leva à trilha Mont
 
 Com entradas visíveis, a home oferece acesso a Categorias e Glossário. Em Planejamento financeiro, o agrupamento Orçamento pessoal reúne o guia, a trilha e os termos. É possível abrir um termo, consultar o exemplo e seguir para um guia relacionado. O guia oferece os links de volta para os verbetes. [Taxonomia e glossário](DATA-MODEL.md#taxonomia).
 
+A navegação principal oferece Busca. O formulário aceita consultas com ou sem acento e permite combinar os filtros disponíveis. O total de resultados é anunciado ao mudar. Limpar busca redefine o termo e os filtros e devolve o foco ao campo. Sem JavaScript, a lista de links continua acessível.
+
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
 - Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.

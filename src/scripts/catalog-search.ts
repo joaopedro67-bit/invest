@@ -1,0 +1,69 @@
+import { createSearchIndex, searchCatalog } from "../lib/catalog-search";
+
+const page = document.querySelector("[data-catalog-search]");
+
+if (page) {
+  const form = page.querySelector("form")!;
+  const input = form.querySelector<HTMLInputElement>("[data-search-query]")!;
+  const status = page.querySelector("[data-search-status]")!;
+  const empty = page.querySelector<HTMLElement>("[data-search-empty]")!;
+  const results = page.querySelector("[data-search-results]")!;
+  const clear = form.querySelector<HTMLButtonElement>("[data-search-clear]")!;
+  const kind = form.querySelector<HTMLSelectElement>("[data-search-kind]");
+  const category = form.querySelector<HTMLSelectElement>(
+    "[data-search-category]",
+  );
+  const level = form.querySelector<HTMLSelectElement>("[data-search-level]");
+  const cards = Array.from(
+    results.querySelectorAll<HTMLLIElement>("[data-search-item]"),
+  );
+  const index = createSearchIndex(
+    cards.map((card) => ({
+      card,
+      title: card.querySelector("h3")!.textContent.trim(),
+      description:
+        card.querySelector("[data-card-description]")?.textContent.trim() ?? "",
+      terms: card.dataset.terms ?? "",
+      kind: card.dataset.kind ?? "",
+      category: card.dataset.category,
+      level: card.dataset.level,
+    })),
+  );
+
+  function updateResults() {
+    const matches = searchCatalog(index, input.value, {
+      kind: kind?.value,
+      category: category?.value,
+      level: level?.value,
+    });
+    const shown = new Set(matches.map(({ card }) => card));
+    for (const card of cards) card.hidden = !shown.has(card);
+    for (const { card } of matches) results.append(card);
+
+    const count = matches.length;
+    const message = count === 1 ? "1 resultado" : `${count} resultados`;
+    if (status.textContent !== message) status.textContent = message;
+    empty.hidden = count > 0;
+    clear.disabled = !(
+      input.value ||
+      kind?.value ||
+      category?.value ||
+      level?.value
+    );
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    updateResults();
+  });
+  form.addEventListener("change", updateResults);
+  input.addEventListener("input", updateResults);
+  clear.addEventListener("click", () => {
+    form.reset();
+    input.focus();
+    updateResults();
+  });
+  window.addEventListener("pageshow", updateResults);
+  updateResults();
+  form.hidden = false;
+}

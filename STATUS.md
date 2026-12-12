@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **5.1 — Categorias e glossário** está concluída no ambiente local. Os quatro verbetes estão em revisão editorial. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **5.2 — Busca e filtros** está concluída no ambiente local. Os quatro verbetes estão em revisão editorial. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -37,9 +37,15 @@ Atualizado em 12/12/2026. A etapa **5.1 — Categorias e glossário** está conc
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Revisão humana dos quatro verbetes | [Estratégia de conteúdo](docs/CONTENT-STRATEGY.md#primeiro-conjunto-do-glossário) |
-| Autorização para iniciar a 5.2, catálogo suficiente e avaliação de busca em pt-BR | [ROADMAP.md](ROADMAP.md) |
-| Fonte compatível para BTC/BRL e validação de busca em pt-BR | [Backlog](BACKLOG.md) e [arquitetura](docs/ARCHITECTURE.md) |
+| Aprovação da fórmula e autorização para iniciar a etapa 6.1 | [ROADMAP.md](ROADMAP.md) |
+| Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 5.2
+
+- A rota `/busca/` usa índice estático de metadados e aplica localmente consultas e filtros por tipo, categoria e nível. O build de produção inclui os quatro objetivos e o conversor. A prévia de desenvolvimento inclui também o piloto e os verbetes em revisão. [Arquitetura](docs/ARCHITECTURE.md#busca-estática).
+- No Chromium, `dividas` e `dívidas` retornaram o mesmo objetivo. A combinação de tipo, categoria e nível isolou o guia de orçamento. Em viewport de 320 px, o estado vazio coube sem rolagem horizontal. Limpar por teclado devolveu o foco ao campo, e a busca `dolar` levou ao conversor sob `/invest/`.
+- Formatação, lint, tipos, build e 23 testes passaram na raiz. Os 23 testes também passaram sob `/invest/`. O build sintético confirmou a inclusão de publicações e a exclusão de textos em revisão no índice. O HTML de busca de produção tem cerca de 13 KiB, com aproximadamente 2,3 kB de JavaScript embutido.
 
 ## Entregas e verificações da 5.1
 

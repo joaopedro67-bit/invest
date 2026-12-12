@@ -9,6 +9,7 @@
 | 2 a 5 | Checar teclado, leitor de tela, contraste, navegação móvel, semântica, conteúdo, glossário e busca. Para cotações, simular payload inválido, indisponibilidade, timeout, cache e atualização parcial. |
 | 4.1 | Executar builds isolados com Markdown sintético. Conferir filtragem de rascunhos, entradas em revisão, aprovadas e arquivadas e rejeição de estados, datas, identificadores e vínculos incoerentes. Inspecionar a saída dos builds para confirmar que o material retido fica fora do artefato. |
 | 5.1 | Verificar no build a ordem alfabética, os exemplos do glossário e os vínculos entre termos, guias e categorias. Confirmar que termos em revisão, categorias sem publicações e subcategorias sem entradas ficam fora da saída de produção. |
+| 5.2 | Verificar acentos, correspondência por prefixo, peso do título, combinações de filtros e estados sem resultados. No build, conferir links e visibilidade editorial sob o caminho base. No navegador, percorrer o formulário por teclado e testar a limpeza dos filtros e o retorno do foco. |
 | 6 e 7 | Testar fórmulas puras com exemplos calculados independentemente, taxa zero, limites, unidades, arredondamento, aportes e mensagens de erro. Inspecionar rede para verificar que entradas não saem do navegador. Testar persistência, versão, dado inválido, cota excedida e exclusão. |
 | 8 a 11 | Verificar fontes, direitos, validade editorial, SEO, desempenho, acessibilidade e regressões sob o recorte aprovado. |
 
