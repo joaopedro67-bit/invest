@@ -1,0 +1,11 @@
+# Experiência de uso
+
+**Estado: proposta a prototipar após autorização.**
+
+- Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
+- Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.
+- Ferramentas informam unidade, periodicidade e premissas antes do cálculo. Resultados mostram o que muda entre cenários, limites e acesso à metodologia. Permitir corrigir uma entrada inválida sem perder os outros campos.
+- Para cotações, exibir par, fonte, data/hora, tipo de referência e estado. Em caso de atraso, mostrar quando o dado foi obtido. Oferecer alternativa de consulta quando o valor estiver indisponível.
+- Manter conteúdo central acessível sem JavaScript. Oferecer feedback textual para vazio, erro, indisponibilidade e dados locais. Validar pelo menos localizar um guia, avançar numa trilha e interpretar um resultado com teclado e tela estreita.
+
+Critérios técnicos em [ACCESSIBILITY.md](ACCESSIBILITY.md) e [TESTING.md](TESTING.md).

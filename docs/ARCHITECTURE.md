@@ -1,0 +1,50 @@
+# Arquitetura inicial
+
+**Estado: proposta para aprovação em 0.2.** A fundação define requisitos e compara opções. A implementação e a seleção de versões ficam na fase 1.
+
+| Alternativa | Adequação | Implicação para o InvestProfit |
+| --- | --- | --- |
+| Astro estático | Rotas e layouts por arquivo, coleções com validação e scripts sob demanda. TypeScript no fluxo de trabalho. | Recomendado pela combinação de catálogo estruturado, componentes e ferramentas interativas pontuais. Requer Node e controle do caminho base. |
+| Eleventy | Geração estática com templates e cascata de dados, flexível para Markdown. | Bom quando a edição de conteúdo predomina. A modelagem tipada do catálogo e a integração de componentes pediriam convenções adicionais. |
+| Hugo | Gerador estático em Go com build rápido e templates próprios. | Bom para catálogos grandes. A equipe manteria convenções e tipos de ferramentas TypeScript em um fluxo separado dos templates. |
+| HTML e CSS sem gerador | Dependências mínimas para poucas páginas. | O volume futuro de guias, taxonomia, sitemaps e layouts exigiria automação própria, aumentando a manutenção. |
+
+[Astro e coleções](https://docs.astro.build/en/guides/content-collections/) · [Eleventy](https://www.11ty.dev/docs/) · [Hugo](https://gohugo.io/about/introduction/).
+
+## Proposta recomendada
+
+- Gerar HTML semântico no build e usar CSS moderno. Usar TypeScript para modelos, cálculos puros e integrações. Hidratar apenas recursos que precisem de JavaScript. Validar conteúdo no build.
+- Começar com Markdown e frontmatter. Adotar MDX apenas se a edição exigir componentes incorporados e houver um processo de revisão para código misturado a conteúdo.
+- Manter fórmulas independentes da interface, armazenamento local e rede. Manter um adaptador de cotações que normalize par, unidade, fonte e tempos. Essas fronteiras facilitam troca de provedor e hospedagem.
+- Usar GitHub Actions para checks e build. Publicar somente `dist/` via GitHub Pages quando autorizado. O mesmo artefato estático com configuração de URL adequada deve funcionar em outro provedor.
+- Avaliar busca simples por títulos/tags em catálogo pequeno e Pagefind quando a busca precisar do texto completo e filtros. Verificar acentos, ranking em pt-BR, tamanho de índice e caminho base. [Pagefind](https://pagefind.app/).
+- Considerar `localStorage` para favoritos, preferências e salvamento opcional de simulações não sensíveis. Usar esquema versionado, limites e tratamento de armazenamento indisponível. Ver [privacidade](PRIVACY.md).
+- Avaliar chamadas client-side sem chave a fontes públicas de cotações, conforme [modelo de dados](DATA-MODEL.md). Se o acesso direto falhar, avaliar snapshot público com licença, horário e atraso visíveis. Uma API autenticada exigiria decisão de arquitetura posterior.
+- Adiar backend, autenticação e banco remoto. Se surgir demanda validada, integrar por módulos com contratos explícitos. Reservar avaliação de custo, segurança e privacidade para essa decisão.
+
+## Diretórios propostos
+
+```text
+Logo/                  # Originais e instruções de preservação
+Referências/           # Pesquisa de produto
+docs/                  # Documentação
+src/
+  components/          # Blocos reutilizáveis
+  layouts/             # Estruturas de página
+  pages/               # Rotas Astro
+  styles/              # CSS e tokens aprovados
+  content/             # Markdown de artigos, trilhas e glossário
+  content.config.ts    # Esquemas e carregadores de coleção, se aplicável
+  data/                # Taxonomia e dados permitidos no build
+  lib/                 # Fórmulas, validação e adaptadores
+  assets/              # Mídia processada pelo build
+public/
+  images/              # Ativos públicos sem etapa de transformação
+  icons/
+  fonts/
+scripts/               # Automação que surgir da necessidade real
+tests/                 # Verificações automatizadas
+.github/workflows/     # CI e deploy autorizados
+```
+
+Mantenha funções próximas ao domínio em `lib/` ou ao consumidor. Crie `utils/` apenas se houver funções compartilhadas com responsabilidade clara. A etapa 0.1 criou a estrutura documental e os padrões de texto/Git. Veja o plano de ferramentas em [CONTRIBUTING.md](../CONTRIBUTING.md).

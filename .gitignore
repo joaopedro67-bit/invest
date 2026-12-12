@@ -1,0 +1,22 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+.astro/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Configuração e material local
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+/privado/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
