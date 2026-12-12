@@ -4,13 +4,28 @@ O InvestProfit é um projeto brasileiro de educação financeira, finanças pess
 
 ## Execução local
 
-A fase 0 entrega documentação. Abra este arquivo no visualizador Markdown do editor e siga os links abaixo. Para verificar o histórico local, execute `git status --short --branch` e `git log -5 --oneline`. Os comandos de instalação, desenvolvimento, teste de aplicação e build serão adicionados com a infraestrutura técnica autorizada.
+Use Node.js 26.15.0 e npm 11.21.3, versões registradas em `.nvmrc` e `package.json`. No diretório do projeto, instale as dependências do lockfile e abra o servidor local.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra o endereço informado no terminal. A página técnica é provisória e permanece com `noindex`. No Windows, se o PowerShell bloquear o script do npm, use `npm.cmd` nos mesmos comandos.
+
+| Comando | Resultado |
+| --- | --- |
+| `npm run verify` | Confere formatação, lint e tipos, gera `dist/` e executa os testes do artefato. |
+| `npm run format` | Aplica a formatação aos arquivos da aplicação e à configuração das ferramentas. |
+| `npm run build` | Gera a saída estática em `dist/`. |
+| `npm run preview` | Abre o build local para testar a página inicial, recursos e rotas inexistentes. Execute após o build. |
 
 ## Organização
 
 - Continuidade e governança — [AGENTS](AGENTS.md), [memória](MEMORY.md), [status](STATUS.md), [handoff](HANDOFF.md), [decisões](DECISIONS.md) e [changelog](CHANGELOG.md).
 - Planejamento — [roadmap](ROADMAP.md), [backlog](BACKLOG.md), [produto](docs/PRODUCT.md) e [arquitetura](docs/ARCHITECTURE.md).
 - Operação — [deploy](docs/DEPLOYMENT.md), [testes](docs/TESTING.md), [desempenho](docs/PERFORMANCE.md), [acessibilidade](docs/ACCESSIBILITY.md) e [custos](docs/COSTS.md).
+- Aplicação — `src/pages/` contém as rotas, `src/layouts/` a estrutura compartilhada, `public/` os recursos estáticos e `tests/` os testes do artefato.
 - Design — [logo](Logo/README.md), [referências](Referências/README.md), [design system](docs/DESIGN-SYSTEM.md) e [UX](docs/UX.md).
 - Conteúdo — [estratégia editorial](docs/CONTENT-STRATEGY.md), [licenciamento](docs/CONTENT-LICENSING.md), [modelo de dados](docs/DATA-MODEL.md), [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) e [SEO](docs/SEO.md).
 - Colaboração — [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [privacidade](docs/PRIVACY.md).

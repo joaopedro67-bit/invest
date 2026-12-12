@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Etapa 1.1
+
+- Criada a base Astro estática com página técnica em pt-BR, página 404 e folha CSS compartilhada.
+- Fixadas as versões do ambiente e das dependências. Configurados formatação, lint, verificação de tipos e testes do artefato.
+- Documentados comandos locais e a limitação da auditoria na cadeia de otimização de SVG.
+
 ## 2026-12-12 — Etapa 0.2
 
 - Revisadas a recomendação de arquitetura estática e a compatibilidade do ambiente Node.

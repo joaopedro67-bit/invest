@@ -21,3 +21,5 @@
 | Pendência | Informação, entrega ou decisão ainda em aberto. |
 
 Na etapa 0.2, o proprietário aprovou Astro estático, TypeScript, Markdown em coleções com esquema, CSS sem framework e JavaScript pontual. Também aprovou o roadmap das fases 0 a 11, a meta WCAG 2.2 AA e a fase 1 limitada à estrutura local, ao CI e à preparação do GitHub Pages. Consulte o [registro de decisões](DECISIONS.md).
+
+A infraestrutura local fixa o ambiente em `.nvmrc` e `package.json`. As dependências estão travadas em `package-lock.json`. O comando `npm run verify` reúne as verificações de formatação, lint, tipos, build e artefato. Veja os comandos no [README](README.md).

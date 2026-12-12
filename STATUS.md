@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **0.1 — Fundação do projeto** foi concluída no commit `5a92b98`. A etapa **0.2 — Revisão da fundação** foi concluída com aprovação do proprietário.
+Atualizado em 12/12/2026. A fundação foi concluída nas etapas **0.1** e **0.2**. A etapa **1.1 — Infraestrutura local** foi concluída e verificada. A próxima etapa é **1.2 — CI e preparação do GitHub Pages**, sujeita à autorização.
 
 ## Entregas da 0.1
 
@@ -17,15 +17,29 @@ Atualizado em 12/12/2026. A etapa **0.1 — Fundação do projeto** foi concluí
 - Revisão de critérios da fase 1 para distinguir build local, CI remoto e verificação pública. O provedor de cotações passa por validação dentro da etapa 3.2 antes de ser integrado.
 - O Git local segue sem remoto. Nova busca na integração GitHub por InvestProfit não retornou destino. A verificação do GitHub Pages depende da conta e do repositório reais.
 
+## Entregas da 1.1
+
+- Base estática com Astro 7.5.1 e TypeScript 6.0.3, Node.js 26.15.0 e npm 11.21.3 fixados no manifesto. Lockfile versionado e comandos de execução e verificação documentados.
+- Página técnica em pt-BR, 404 com retorno à página inicial e uma folha CSS local. As páginas técnicas estão com `noindex`.
+- Prettier, ESLint, checagem de tipos e três testes automatizados da saída estática.
+
 ## Pendências
 
 | Pendência | Onde tratar |
 | --- | --- |
-| Autorização expressa para iniciar 1.1 | [Recorte da fase 1](docs/ARCHITECTURE.md#recorte-da-fase-1) |
+| Autorização expressa para iniciar 1.2 | [Recorte da fase 1](docs/ARCHITECTURE.md#recorte-da-fase-1) |
 | Repositório, conta e visibilidade no GitHub, destino do primeiro push, licenças e metadados públicos de autoria | [CONTRIBUTING.md](CONTRIBUTING.md) e [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Reavaliar os alertas de auditoria da cadeia de otimização SVG em 1.2 e antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Logo oficial e aprovação da identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Verificações da 1.1
+
+- Em uma cópia limpa extraída do índice Git, a instalação `npm ci` com cache passou e preservou o hash do lockfile. `npm run verify` passou em formatação, lint, tipos, build e três testes.
+- No servidor local de pré-visualização do Astro, a home e a folha CSS responderam HTTP 200. Uma rota inexistente respondeu HTTP 404 com a página personalizada e link para a home. O artefato contém apenas `index.html`, `404.html` e `styles/base.css`.
+- Conferidos 50 arquivos, 107 links internos, codificação, diff e padrões de dados sensíveis. O manifesto e o lockfile concordam nas versões. Os pacotes do lockfile apontam para o registro público do npm e têm verificadores de integridade.
+- A auditoria do npm sinalizou quatro pacotes moderados na cadeia Astro → SVGO → css-select/css-what. Os três avisos têm correção em css-what 8.1.0, além das faixas declaradas pelos consumidores da árvore instalada. O build atual não processa SVG nem executa Astro como servidor em produção. [Aviso 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [Aviso 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [Aviso 3](https://github.com/advisories/GHSA-9j36-46c5-8qff).
 
 ## Verificações da 0.2
 

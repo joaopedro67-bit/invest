@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const home = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Página não encontrada | InvestProfit">
+  <h1>Página não encontrada</h1>
+  <p>Confira o endereço ou volte à página inicial.</p>
+  <p>
+    <a href={home}>Voltar à página inicial</a>
+  </p>
+</BaseLayout>
