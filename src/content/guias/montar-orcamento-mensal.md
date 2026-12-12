@@ -35,7 +35,7 @@ Comece pelo último mês completo. Separe extratos, faturas e recibos e escolha 
 ## Separe entradas, despesas e vencimentos
 
 - Anote o que entrou de fato e o que foi pago. Use o salário líquido ou o valor que caiu na conta. Registre transferências entre suas próprias contas à parte, pois elas só mudam o dinheiro de lugar.
-- Agrupe as despesas em poucas categorias, como moradia, alimentação, transporte e parcelas. Escolha um jeito de registrar as compras no cartão que evite somar as compras e também o pagamento integral da fatura.
+- Agrupe as despesas em poucas categorias, como moradia, alimentação e transporte. Ao conferir o que saiu da conta, some o pagamento da fatura do cartão uma vez. Use os itens da fatura para entender as categorias de gasto e deixe o detalhamento fora da soma dos pagamentos.
 - Para planejar o próximo mês, liste o que já está previsto e a data de cada vencimento. Inclua contas que aparecem poucas vezes no ano, como a renovação de um seguro.
 
 ## Calcule o saldo e decida o que fazer

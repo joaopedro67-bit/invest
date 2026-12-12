@@ -5,6 +5,7 @@
 - Adicionadas listagens e páginas de leitura por tipo, breadcrumb, autoria e revisão declaradas, aviso educacional e fontes.
 - Adicionado à prévia de desenvolvimento o guia de orçamento mensal com vínculo de ida e volta para a trilha, ambos em revisão.
 - Ampliados os testes de build para verificar rotas editoriais, prefixos e exclusão do piloto da saída de produção.
+- Esclarecidos o registro da fatura e das estimativas depois da conferência técnica. Corrigida a página de destino da referência sobre endividamento.
 
 ## 2026-12-12 — Coleções e validação editorial da etapa 4.1
 

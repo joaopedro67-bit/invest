@@ -28,4 +28,4 @@ sources:
 
 Use o guia abaixo com os seus próprios registros. Ao terminar, anote o saldo e escolha uma conta ou categoria para acompanhar até a próxima conferência.
 
-Se faltarem dados de algum gasto, registre o que já sabe e marque o restante como estimativa. Assim você pode voltar ao orçamento para trocar a estimativa pelo valor confirmado.
+Marque as despesas do mês que ainda precisam de conferência. Ao planejar o mês seguinte, identifique as contas de valor variável como estimativas e atualize os valores quando forem confirmados.

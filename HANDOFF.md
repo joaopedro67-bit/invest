@@ -16,4 +16,4 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Próxima etapa
 
-Concluir o aceite da 4.2 após receber a revisão humana, os nomes públicos de autoria e revisão e a condição de uso. Registrar os dados e o estado `aprovado` se o piloto for aceito. A publicação depende de autorização. A etapa 5.1 exige o aceite da 4.2, taxonomia aprovada e autorização expressa. [Roadmap](ROADMAP.md).
+Concluir o aceite da 4.2 após receber o resultado da revisão humana, o nome público de quem revisou e a confirmação do crédito e da condição de uso propostos. Registrar os dados e o estado `aprovado` se o piloto for aceito. A publicação depende de autorização. A etapa 5.1 exige o aceite da 4.2, taxonomia aprovada e autorização expressa. [Proposta de crédito](docs/CONTENT-STRATEGY.md#piloto-de-orçamento) · [Roadmap](ROADMAP.md).

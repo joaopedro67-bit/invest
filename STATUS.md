@@ -46,6 +46,7 @@ Atualizado em 12/12/2026. A implementação da etapa **4.2 — Páginas e piloto
 - No Chromium, conferido por teclado o percurso da home até o objetivo, a trilha, o guia e a listagem. A pergunta frequente abre por Enter. Em viewport de 320 px, a tabela e o artigo couberam sem rolagem horizontal.
 - Formatação, lint, tipos, build e 18 testes passaram na raiz e os 18 testes passaram sob `/invest/`. O build padrão gera as três rotas anteriores. Builds isolados com publicações sintéticas testaram as rotas de artigo, guia e trilha, os links de ida e volta, avisos, fontes e ausência do piloto em revisão.
 - A rota do guia retornou HTTP 200 no servidor de desenvolvimento e HTTP 404 na prévia do build de produção.
+- Na conferência final, a prévia do guia e da trilha respondeu HTTP 200. O exemplo manteve R$ 2.600 em despesas, R$ 200 de saldo e R$ 50 livres após a reserva de R$ 150. Foram esclarecidos o registro da fatura e o uso de estimativas.
 - O caderno do Banco Central mudou de endereço. O link da seção de dívidas e a referência do guia apontam para o caderno vigente. A coleção de artigos segue vazia e o Astro registra esse estado durante o build.
 
 ## Entregas e verificações da 4.1
