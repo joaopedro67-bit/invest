@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Página inicial e navegação da etapa 3.1
+
+- Implementada a home com imagem editorial responsiva e quatro entradas por objetivos.
+- Adicionada a página de objetivos com primeiros passos e fontes oficiais, navegação principal compartilhada e indicação da página atual.
+
 ## 2026-12-12 — Design system da etapa 2.2
 
 - Implementados tokens de cor, tipografia e espaçamento, cabeçalho com a marca, favicon, links de ação, cards, avisos, campos monetários e tabela de resultados.

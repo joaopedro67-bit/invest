@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { goals } from "../../data/goals";
+
+const home = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title="Objetivos financeiros | InvestProfit"
+  description="Descubra por onde começar com orçamento, dívidas, reserva de emergência e primeiros investimentos."
+  {canonical}
+>
+  <nav aria-label="Caminho da página" class="breadcrumb">
+    <ol>
+      <li>
+        <a href={home}>Início</a>
+      </li>
+      <li aria-current="page">Objetivos</li>
+    </ol>
+  </nav>
+  <header class="goals-intro">
+    <h1>Objetivos financeiros</h1>
+    <p>
+      Encontre os primeiros passos e as fontes oficiais para o seu objetivo.
+    </p>
+  </header>
+  <div class="steps-grid">
+    {goals.map((goal) => (
+      <section
+        class="panel steps"
+        id={goal.id}
+        tabindex="-1"
+        aria-labelledby={`${goal.id}-titulo`}
+      >
+        <h2 id={`${goal.id}-titulo`}>{goal.title}</h2>
+        <ol>
+          {goal.steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <p>
+          <a href={goal.source.href}>{goal.source.label}</a>
+        </p>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+
+  .breadcrumb li + li {
+    border-inline-start: 1px solid var(--control-border);
+    padding-inline-start: var(--space-2);
+  }
+
+  .goals-intro {
+    margin-block-end: var(--space-6);
+  }
+
+  .goals-intro p {
+    color: var(--ink-muted);
+  }
+
+  .steps-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .steps {
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  .steps h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  .steps ol {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: 62ch;
+    padding-inline-start: 1.35em;
+    margin: 0 0 var(--space-4);
+  }
+
+  .steps li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .steps a {
+    font-weight: 650;
+  }
+
+  @media (min-width: 48rem) {
+    .steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -37,7 +37,7 @@ Os tokens estão em [`base.css`](../public/styles/base.css). A escala de espaça
 | [QuoteCard](../src/components/QuoteCard.astro) | Cotação disponível, desatualizada, carregando ou indisponível. Os dados entram pelo componente; a integração com uma fonte segue na etapa 3.2. |
 | [MoneyField](../src/components/MoneyField.astro) e [ResultsTable](../src/components/ResultsTable.astro) | Campo monetário rotulado, mensagens associadas, estado indisponível e tabela semântica em BRL. |
 
-Rode `npm run dev` e abra `/design-system/componentes/`. A galeria usa exemplos identificados como ilustrativos e sua rota existe no modo de desenvolvimento. O build estático publica apenas a página técnica e a 404, com CSS, logo otimizado em WebP e favicon em PNG. O [logo original](../Logo/README.md) está preservado.
+Rode `npm run dev` e abra `/design-system/componentes/`. A galeria usa exemplos identificados como ilustrativos e sua rota existe no modo de desenvolvimento. A home, os objetivos e a 404 usam o CSS, o logo otimizado em WebP e o favicon em PNG. O [logo original](../Logo/README.md) está preservado.
 
 As verificações em navegador cobriram layout desktop, larguras de 768 e 320 px, navegação por teclado, foco visível e estados de formulário. O plano geral está em [ACCESSIBILITY.md](ACCESSIBILITY.md) e [TESTING.md](TESTING.md).
 

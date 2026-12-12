@@ -8,6 +8,7 @@ interface Props {
 
 const { links = [] } = Astro.props;
 const home = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
@@ -22,11 +23,16 @@ const home = import.meta.env.BASE_URL;
       />
     </a>
     {links.length > 0 && (
-      <nav aria-label="Navegação da galeria">
+      <nav aria-label="Navegação principal">
         <ul>
           {links.map(({ href, label }) => (
             <li>
-              <a href={href}>{label}</a>
+              <a
+                href={href}
+                aria-current={href === currentPath ? "page" : undefined}
+              >
+                {label}
+              </a>
             </li>
           ))}
         </ul>
@@ -77,7 +83,15 @@ const home = import.meta.env.BASE_URL;
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target);
-    padding-inline: var(--space-1);
+    padding-inline: var(--space-2);
+    color: var(--ink-muted);
     font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline;
   }
 </style>

@@ -6,11 +6,16 @@ import symbol from "../../Logo/investprofit-simbolo-v1.png";
 interface Props {
   title: string;
   canonical?: URL;
+  description?: string;
   links?: { href: string; label: string }[];
 }
 
-const { title, canonical, links } = Astro.props;
+const { title, canonical, description, links } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const navigation = links ?? [
+  { href: base, label: "Início" },
+  { href: `${base}objetivos/`, label: "Objetivos" },
+];
 const icon = await getImage({
   src: symbol,
   width: 64,
@@ -26,6 +31,7 @@ const icon = await getImage({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" sizes="64x64" href={icon.src} />
     <link rel="stylesheet" href={`${base}styles/base.css`} />
@@ -34,9 +40,44 @@ const icon = await getImage({
     <a href="#conteudo" class="skip-link">
       Pular para o conteúdo
     </a>
-    <SiteHeader {links} />
+    <SiteHeader links={navigation} />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
     </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>InvestProfit</strong>
+        </p>
+        <p>
+          Conteúdo educativo e informativo, sem recomendação de investimento.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-5);
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .footer-inner strong {
+    color: var(--ink);
+  }
+</style>

@@ -1,15 +1,193 @@
 ---
+import { Image } from "astro:assets";
+import ActionLink from "../components/ActionLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { goals } from "../data/goals";
+import heroImage from "../assets/organizando-as-financas.png";
 
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const goalsHref = `${import.meta.env.BASE_URL}objetivos/`;
 ---
 
-<BaseLayout title="InvestProfit" canonical={canonical}>
-  <div class="panel intro">
-    <h1>InvestProfit</h1>
-    <p>
-      Plataforma brasileira de educação financeira, investimentos e simulações.
-    </p>
-    <p class="meta">O site está em preparação.</p>
-  </div>
+<BaseLayout
+  title="InvestProfit | Educação financeira"
+  description="Aprenda a organizar suas finanças, lidar com dívidas, montar uma reserva e dar os primeiros passos para investir."
+  {canonical}
+>
+  <section class="hero" aria-labelledby="titulo-inicial">
+    <div class="hero-content">
+      <h1 id="titulo-inicial">Aprenda a cuidar do seu dinheiro.</h1>
+      <p>
+        Educação financeira para organizar suas contas e tomar decisões com mais
+        clareza.
+      </p>
+      <ActionLink href="#objetivos">Escolher um objetivo</ActionLink>
+    </div>
+    <div class="hero-media">
+      <Image
+        src={heroImage}
+        alt="Mulher anota despesas em um caderno, com uma calculadora sobre a mesa."
+        width={1080}
+        widths={[360, 540, 720, 1080]}
+        sizes="(min-width: 72rem) 36rem, (min-width: 46rem) 51vw, calc(100vw - 2rem)"
+        format="webp"
+        quality={75}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section
+    class="goal-section"
+    id="objetivos"
+    tabindex="-1"
+    aria-labelledby="titulo-objetivos"
+  >
+    <h2 id="titulo-objetivos">O que você quer fazer agora?</h2>
+    <ul class="goal-grid">
+      {goals.map((goal) => (
+        <li>
+          <a class="goal-card" href={`${goalsHref}#${goal.id}`}>
+            <h3>{goal.title}</h3>
+            <span class="goal-arrow" aria-hidden="true">
+              →
+            </span>
+            <p>{goal.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--accent-soft);
+  }
+
+  .hero-content {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: clamp(var(--space-3), 2vw, var(--space-5));
+    min-inline-size: 0;
+    padding: clamp(var(--space-5), 4.6vw, 3.75rem);
+  }
+
+  .hero h1 {
+    max-inline-size: 13ch;
+    margin: 0;
+    font-size: clamp(2.3rem, 5.1vw, 4rem);
+    font-weight: 780;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    max-inline-size: 37ch;
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: clamp(1rem, 1.55vw, 1.125rem);
+  }
+
+  .hero-media {
+    min-inline-size: 0;
+  }
+
+  .hero-media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 56% center;
+  }
+
+  .goal-section {
+    margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-7));
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  .goal-section h2 {
+    margin-block-end: var(--space-4);
+  }
+
+  .goal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .goal-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .goal-card h3 {
+    margin: 0;
+  }
+
+  .goal-card p {
+    grid-column: 1 / -1;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+
+  .goal-card:hover {
+    border-color: var(--accent);
+  }
+
+  .goal-card:hover h3 {
+    text-decoration: underline;
+  }
+
+  .goal-arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+
+  @media (min-width: 35rem) {
+    .goal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 46rem) {
+    .hero {
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+    }
+
+    .hero-media img {
+      block-size: 100%;
+    }
+  }
+
+  @media (min-width: 65rem) {
+    .goal-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

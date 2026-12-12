@@ -7,12 +7,12 @@ import { URL } from "node:url";
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
 
-test("a página técnica é gerada como HTML em português", async () => {
+test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 
-  assert.match(html, /<html lang="pt-BR">/);
-  assert.match(html, /<title>InvestProfit<\/title>/);
-  assert.match(html, /<h1>InvestProfit<\/h1>/);
+  assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
+  assert.match(html, /<title>InvestProfit \| Educação financeira<\/title>/);
+  assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
   assert.match(html, /<meta name="robots" content="noindex"/);
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -20,6 +20,63 @@ test("a página técnica é gerada como HTML em português", async () => {
     ? new URL(base, env.PAGES_ORIGIN).href
     : undefined;
   assert.equal(canonical, expected);
+});
+
+test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
+  const html = await readFile(new URL("index.html", output), "utf8");
+  const goalsPage = await readFile(
+    new URL("objetivos/index.html", output),
+    "utf8",
+  );
+  const ids = [
+    "organizar-financas",
+    "sair-das-dividas",
+    "montar-reserva",
+    "comecar-a-investir",
+  ];
+
+  assert.ok(html.includes('href="#objetivos"'));
+  assert.ok(html.includes('id="objetivos"'));
+  assert.ok(html.includes(`href="${base}objetivos/"`));
+  for (const id of ids) {
+    assert.ok(html.includes(`href="${base}objetivos/#${id}"`));
+    assert.ok(goalsPage.includes(`id="${id}" tabindex="-1"`));
+  }
+  assert.match(goalsPage, /<nav aria-label="Caminho da página"/);
+  assert.ok(goalsPage.includes(`href="${base}objetivos/" aria-current="page"`));
+  const canonical = goalsPage.match(
+    /<link rel="canonical" href="([^"]+)"/,
+  )?.[1];
+  assert.equal(
+    canonical,
+    env.PAGES_ORIGIN
+      ? new URL(`${base}objetivos/`, env.PAGES_ORIGIN).href
+      : undefined,
+  );
+});
+
+test("a imagem principal tem versões WebP locais para diferentes larguras", async () => {
+  const html = await readFile(new URL("index.html", output), "utf8");
+  const image = html.match(
+    /<img\b[^>]*alt="Mulher anota despesas[^"]*"[^>]*>/,
+  )?.[0];
+  assert.ok(image);
+  assert.match(image, /fetchpriority="high"/);
+
+  const variants = image
+    .match(/srcset="([^"]+)"/)?.[1]
+    .split(",")
+    .map((option) => option.trim().split(" "));
+  assert.deepEqual(
+    variants?.map(([, size]) => size),
+    ["360w", "540w", "720w", "1080w"],
+  );
+  for (const [path] of variants) {
+    assert.ok(path.startsWith(`${base}_astro/`));
+    const content = await readFile(new URL(path.slice(base.length), output));
+    assert.equal(content.toString("ascii", 8, 12), "WEBP");
+    assert.ok(content.length < 150_000);
+  }
 });
 
 test("a página 404 é gerada como arquivo estático e aponta para a inicial", async () => {
@@ -46,7 +103,7 @@ test("a galeria fica fora do artefato público", async () => {
 });
 
 test("as páginas apontam para versões locais e otimizadas da marca", async () => {
-  for (const page of ["index.html", "404.html"]) {
+  for (const page of ["index.html", "objetivos/index.html", "404.html"]) {
     const html = await readFile(new URL(page, output), "utf8");
     const favicon = html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
     const logo = html.match(
@@ -70,7 +127,7 @@ test("a folha de estilos referenciada pelas páginas está no artefato", async (
   const asset = await readFile(new URL(stylesheet, output));
 
   assert.deepEqual(asset, await readFile(source));
-  for (const page of ["index.html", "404.html"]) {
+  for (const page of ["index.html", "objetivos/index.html", "404.html"]) {
     const html = await readFile(new URL(page, output), "utf8");
 
     assert.ok(

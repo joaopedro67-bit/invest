@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A fundação, a infraestrutura, a aprovação da marca e a etapa **2.2 — Design system e componentes reutilizáveis** foram concluídas. A atualização do site público segue o procedimento de publicação manual.
+Atualizado em 12/12/2026. A etapa **3.1 — Página inicial e navegação** foi concluída no ambiente local. A atualização do site público segue o procedimento de publicação manual.
 
 ## Entregas da 0.1
 
@@ -35,9 +35,15 @@ Atualizado em 12/12/2026. A fundação, a infraestrutura, a aprovação da marca
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização para iniciar a etapa 3.1 — Página inicial e navegação | [ROADMAP.md](ROADMAP.md) |
+| Autorização para iniciar a etapa 3.2 — Cotações e conversão | [ROADMAP.md](ROADMAP.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 3.1
+
+- Home com imagem editorial original, quatro cartões de objetivos e navegação principal compartilhada. A rota `/objetivos/` apresenta primeiros passos com fontes do Banco Central e do Portal do Investidor. [Experiência de uso](docs/UX.md) · [Origem da imagem](docs/CONTENT-LICENSING.md#imagem-editorial-da-página-inicial).
+- Conferidos no Chromium o layout de desktop, tablet e celular a 320 CSS px, a imagem responsiva, o foco visível e o percurso por teclado da home ao objetivo e de volta. Os links internos incluem o prefixo `/invest/`.
+- Formatação, lint, tipos, build e nove testes passaram na raiz. Os nove testes passaram também com a origem prevista e o prefixo `/invest/`. A capa foi gerada em quatro larguras de WebP, de 360 a 1.080 px, com arquivos de aproximadamente 17 a 78 KiB.
 
 ## Entregas e verificações da 2.2
 

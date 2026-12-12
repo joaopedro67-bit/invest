@@ -14,8 +14,8 @@ O InvestProfit reúne educação financeira, finanças pessoais, investimentos e
 
 A hipótese inicial é que leitores iniciantes valorizem mais um caminho por objetivo do que um catálogo extenso. Validar com tarefas reais de descoberta e interpretação durante as fases de UX e conteúdo.
 
-## Recorte a aprovar
+## Recorte inicial
 
-Considerar entrada por objetivo, uma coleção editorial piloto e uma calculadora simples em suas respectivas fases. O [roadmap](../ROADMAP.md) apresenta a sequência proposta. O [backlog](../BACKLOG.md) preserva as possibilidades de expansão.
+A etapa 3.1 entregou a entrada pelos objetivos de organizar as finanças, sair das dívidas, montar uma reserva e começar a investir. Cada escolha abre passos iniciais com uma fonte institucional. A coleção editorial piloto e as ferramentas seguem as etapas próprias do [roadmap](../ROADMAP.md). O [backlog](../BACKLOG.md) preserva as possibilidades de expansão.
 
 Critérios de produto propostos incluem encontrar o material correto, entender o próximo passo e explicar em suas próprias palavras o que uma simulação estima. Métricas, metas e qualquer instrumentação dependem de validação e revisão de [privacidade](PRIVACY.md).

@@ -29,3 +29,5 @@ O CI verifica a raiz e um subdiretório simulado. O repositório aprovado é [jo
 O proprietário autorizou a criação de um logotipo e aprovou a marca v1 em azul-marinho e verde-petróleo como base oficial na etapa 2.1. O original gerado está preservado em [Logo/](Logo/README.md).
 
 A etapa 2.2 consolidou os [tokens e componentes](docs/DESIGN-SYSTEM.md). A galeria roda em `/design-system/componentes/` no servidor de desenvolvimento. Os valores da galeria são ilustrativos.
+
+A etapa 3.1 organizou a página inicial em torno dos objetivos de organizar as finanças, sair das dívidas, montar uma reserva e começar a investir. `/objetivos/` é a rota compartilhada para os primeiros passos. [Produto](docs/PRODUCT.md) · [UX](docs/UX.md).

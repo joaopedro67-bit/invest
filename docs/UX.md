@@ -1,6 +1,8 @@
 # Experiência de uso
 
-**Estado: proposta a prototipar após autorização.**
+**Estado: página inicial e navegação por objetivos implementadas na etapa 3.1.**
+
+A home permite saltar para quatro cartões de objetivos. Cada cartão aponta para uma seção em `/objetivos/`, com passos iniciais e uma fonte institucional. A navegação oferece retorno à home e indica a página atual. Os caminhos usam links nativos, fragmentos e leitura por teclado.
 
 - Oferecer entradas por problema e por assunto. Testar rótulos como Organizar finanças, Aprender a investir, Ferramentas e Glossário conforme o catálogo real. A navegação móvel deve manter o caminho até o objetivo e oferecer breadcrumbs nas páginas internas.
 - Uma trilha indica objetivo, pré-requisito, ordem sugerida e próximo passo. Um guia abre com resumo e contexto. Termos difíceis remetem a definições próximas da tarefa. Filtros por nível, risco e prazo precisam de rótulos compreensíveis e regras de classificação visíveis.

@@ -1,0 +1,56 @@
+export const goals = [
+  {
+    id: "organizar-financas",
+    title: "Organizar as finanças",
+    summary:
+      "Veja para onde vai seu dinheiro e monte um orçamento que caiba no mês.",
+    steps: [
+      "Liste quanto entra, quais contas se repetem e o que varia a cada mês.",
+      "Compare o total que entra com o que sai. Use os vencimentos para organizar o próximo mês.",
+    ],
+    source: {
+      label: "Orçamento pessoal no Banco Central",
+      href: "https://www.bcb.gov.br/meubc/faqs/s/educacao-financeira-sub",
+    },
+  },
+  {
+    id: "sair-das-dividas",
+    title: "Sair das dívidas",
+    summary: "Reúna as pendências e entenda o que considerar ao negociar.",
+    steps: [
+      "Liste cada dívida com o valor em aberto, os juros e o vencimento.",
+      "Registre as despesas essenciais e compare o custo total e o prazo das propostas de negociação.",
+    ],
+    source: {
+      label: "Administração de dívidas no Banco Central",
+      href: "https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf#page=21",
+    },
+  },
+  {
+    id: "montar-reserva",
+    title: "Montar uma reserva",
+    summary:
+      "Identifique seus gastos essenciais e planeje como lidar com imprevistos.",
+    steps: [
+      "Anote suas despesas essenciais e separe os gastos previsíveis dos imprevistos.",
+      "Avalie quanto cabe guardar no orçamento e quando você precisaria acessar esse dinheiro.",
+    ],
+    source: {
+      label: "Como lidar com imprevistos no Banco Central",
+      href: "https://www.bcb.gov.br/cidadaniafinanceira/lidando-imprevistos",
+    },
+  },
+  {
+    id: "comecar-a-investir",
+    title: "Começar a investir",
+    summary: "Entenda risco, prazo e liquidez antes de comparar alternativas.",
+    steps: [
+      "Defina o objetivo e o prazo em que pode precisar do dinheiro.",
+      "Aprenda como risco e liquidez afetam as alternativas e confira as condições de cada produto.",
+    ],
+    source: {
+      label: "Antes de investir no Portal do Investidor",
+      href: "https://www.gov.br/investidor/pt-br/investir/antes-de-investir",
+    },
+  },
+] as const;
