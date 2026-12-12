@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Publicação técnica inicial
+
+- Publicada a página técnica do commit `fde551c` no GitHub Pages. [Página pública](https://joaopedro67-bit.github.io/invest/) · [Execução](https://github.com/joaopedro67-bit/invest/actions/runs/48996099807).
+- Verificados HTTPS, redirecionamento HTTP, CSS, 404 personalizada, canônica e `noindex` na página pública.
+
 ## 2026-12-12 — Etapa 1.2
 
 - Preparados os workflows de verificação estática e publicação manual no GitHub Pages, com ações fixadas por SHA.

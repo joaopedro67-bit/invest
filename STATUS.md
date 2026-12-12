@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A etapa 1.2 teve aceite no GitHub com a primeira execução do CI.
+Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas etapas **0.1**, **0.2**, **1.1** e **1.2**. A página técnica foi publicada e verificada no GitHub Pages.
 
 ## Entregas da 0.1
 
@@ -34,9 +34,8 @@ Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas 
 | Pendência | Onde tratar |
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
-| Obter autorização para publicar e verificar HTTPS e endereço real | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Logo oficial e aprovação da identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
+| Autorização para iniciar 2.1 e fornecimento da logo oficial para a identidade visual | [Logo](Logo/README.md) e [design system](docs/DESIGN-SYSTEM.md) |
 | CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
 
@@ -45,8 +44,13 @@ Atualizado em 12/12/2026. A fundação e a infraestrutura foram concluídas nas 
 - Os dois workflows passaram no actionlint 1.7.12. Conferidos gatilhos, SHAs das ações, permissões, branch padrão e empacotamento exclusivo de `dist/`.
 - Em cópia limpa extraída do índice Git, `npm ci --engine-strict` com cache e `npm run verify` passaram na raiz e em `/projeto-teste/`. Um terceiro build verificou origem configurada na raiz. Nos três cenários, a pré-visualização local retornou 200 para home e CSS e 404 personalizada para rota inexistente, com links e canônica esperados.
 - A auditoria repetida com limite alto retornou quatro pacotes moderados na mesma cadeia de SVG da etapa 1.1 e nenhum alerta alto ou crítico. Os arquivos de aplicação e o lockfile foram validados junto aos links e ao diff.
-- Primeiro push para o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest) com a `main` local acompanhando `origin/main`. A verificação remota passou nos dois jobs, na raiz e no subdiretório. A publicação e os testes de HTTPS na URL real seguem pendentes. [Execução do CI](https://github.com/joaopedro67-bit/invest/actions/runs/48995399604).
+- Primeiro push para o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest) com a `main` local acompanhando `origin/main`. A verificação remota passou nos dois jobs, na raiz e no subdiretório. [Execução do CI](https://github.com/joaopedro67-bit/invest/actions/runs/48995399604).
 - Com a origem esperada `https://joaopedro67-bit.github.io` e o prefixo `/invest`, o build local passou nos testes. A pré-visualização em loopback confirmou a home e o CSS com HTTP 200, a rota inexistente com HTTP 404 e a canônica com o endereço esperado.
+
+## Publicação técnica de 12/12/2026
+
+- Publicado o commit `fde551c` em [joaopedro67-bit.github.io/invest/](https://joaopedro67-bit.github.io/invest/) por workflow manual. Build, envio do artefato estático e deploy concluídos. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/48996099807).
+- A página e o CSS retornaram HTTP 200 em HTTPS. Uma rota inexistente retornou a 404 personalizada com link de volta ao prefixo. HTTP redirecionou para HTTPS com 301. A URL canônica coincide com o endereço publicado e a página técnica está com `noindex`.
 
 ## Verificações da 1.1
 

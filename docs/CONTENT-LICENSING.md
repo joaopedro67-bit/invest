@@ -8,4 +8,4 @@ Registre por conteúdo ou ativo a origem, titular, URL, licença ou permissão d
 
 Exclua material sem permissão clara do repositório e do artefato público. Preserve originais do proprietário em [Logo](../Logo/README.md) conforme a visibilidade autorizada. Se houver dúvida sobre uma exceção legal ou sobre termos de dados, encaminhe ao proprietário antes de publicar. [Lei brasileira de Direitos Autorais](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm).
 
-A escolha de licença de software e política de reutilização do conteúdo permanece pendente. Confirme ambas antes da primeira publicação aberta.
+A escolha de licença de software e a política de reutilização do conteúdo permanecem pendentes.

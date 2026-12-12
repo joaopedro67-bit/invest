@@ -1,6 +1,6 @@
 # Publicação estática
 
-**Estado: CI remoto validado na etapa 1.2.** O destino confirmado é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. Com a configuração padrão do GitHub Pages, o endereço esperado é `https://joaopedro67-bit.github.io/invest/`. A publicação e a verificação desse endereço dependem da autorização correspondente.
+**Estado: página técnica publicada e verificada.** O destino é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. A fonte do Pages é GitHub Actions. O [endereço público](https://joaopedro67-bit.github.io/invest/) usa HTTPS obrigatório e caminho base `/invest`. O deploy inicial publicou o commit `fde551c`. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/48996099807).
 
 ## Verificação e configuração do destino
 

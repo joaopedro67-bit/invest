@@ -24,4 +24,4 @@ Na etapa 0.2, o proprietário aprovou Astro estático, TypeScript, Markdown em c
 
 A infraestrutura local fixa o ambiente em `.nvmrc` e `package.json`. As dependências estão travadas em `package-lock.json`. O comando `npm run verify` reúne as verificações de formatação, lint, tipos, build e artefato. Veja os comandos no [README](README.md).
 
-O CI foi preparado para a raiz e um subdiretório simulado. O repositório aprovado é [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), público, com branch padrão `main`. A publicação usa workflow manual, com origem e caminho base lidos do GitHub Pages. Veja [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+O CI verifica a raiz e um subdiretório simulado. O repositório aprovado é [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), público, com branch padrão `main`. A [página técnica](https://joaopedro67-bit.github.io/invest/) usa HTTPS e `noindex`. A publicação usa workflow manual, com origem e caminho base lidos do GitHub Pages. Veja [DEPLOYMENT.md](docs/DEPLOYMENT.md).
