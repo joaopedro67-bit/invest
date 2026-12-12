@@ -6,6 +6,7 @@
 - Adicionado à prévia de desenvolvimento o guia de orçamento mensal com vínculo de ida e volta para a trilha, ambos em revisão.
 - Ampliados os testes de build para verificar rotas editoriais, prefixos e exclusão do piloto da saída de produção.
 - Esclarecidos o registro da fatura e das estimativas depois da conferência técnica. Corrigida a página de destino da referência sobre endividamento.
+- Registrados a revisão do proprietário, o crédito InvestProfit com redação do Codex e o uso editorial no site. O guia e a trilha passaram ao estado `aprovado`.
 
 ## 2026-12-12 — Coleções e validação editorial da etapa 4.1
 

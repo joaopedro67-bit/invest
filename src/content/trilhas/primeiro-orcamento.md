@@ -3,7 +3,7 @@ kind: trilha
 slug: primeiro-orcamento
 title: Monte seu primeiro orçamento
 summary: Organize as contas de um mês e use o resultado para decidir o que ajustar no próximo.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 level: iniciante
 readingMinutes: 1
@@ -13,9 +13,14 @@ prerequisites:
 steps:
   - montar-orcamento-mensal
 educationalNotice: Esta trilha tem finalidade educativa e informativa. Ela não constitui consultoria financeira personalizada nem recomendação de investimento.
+authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-12"
 origin:
   kind: original
-  description: Redação preliminar pelo Codex para o InvestProfit.
+  description: Texto original preparado pelo Codex para o InvestProfit.
+license: Uso editorial no site InvestProfit.
 seo:
   title: Trilha do primeiro orçamento mensal
   description: Organize as entradas e despesas de um mês e planeje seu próximo passo.

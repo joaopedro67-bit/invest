@@ -3,14 +3,19 @@ kind: guia
 slug: montar-orcamento-mensal
 title: Como montar seu primeiro orçamento mensal
 summary: Reúna o que entra e o que sai, compare os valores e escolha um ajuste para o próximo mês.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 level: iniciante
 readingMinutes: 3
 educationalNotice: Este material é educativo e informativo. As orientações são gerais e não constituem consultoria financeira personalizada nem recomendação de investimento.
+authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-12"
 origin:
   kind: original
-  description: Redação preliminar pelo Codex para o InvestProfit.
+  description: Texto original preparado pelo Codex para o InvestProfit.
+license: Uso editorial no site InvestProfit.
 seo:
   title: Como montar seu primeiro orçamento mensal
   description: Aprenda a registrar entradas e despesas, calcular o saldo e usar o resultado para planejar o próximo mês.

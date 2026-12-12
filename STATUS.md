@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A implementação da etapa **4.2 — Páginas e piloto revisado** está pronta no ambiente local. O aceite editorial do piloto está pendente. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **4.2 — Páginas e piloto revisado** está concluída com o aceite editorial registrado. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -35,18 +35,19 @@ Atualizado em 12/12/2026. A implementação da etapa **4.2 — Páginas e piloto
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Revisão humana, nomes públicos de autoria e revisão e condição de uso do piloto | [Piloto de orçamento](docs/CONTENT-STRATEGY.md#piloto-de-orçamento) |
-| Aprovação da taxonomia e autorização para iniciar a etapa 5.1 após o aceite da 4.2 | [ROADMAP.md](ROADMAP.md) |
+| Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Aprovação da taxonomia e autorização para iniciar a etapa 5.1 | [ROADMAP.md](ROADMAP.md) |
 | Fonte compatível para BTC/BRL e validação de busca em pt-BR | [Backlog](BACKLOG.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
 
 ## Entregas e verificações da 4.2
 
-- Páginas de leitura e listagens de artigos, guias e trilhas, com breadcrumb, autoria e revisão cadastradas, datas, aviso educacional, fontes e links de trilha. O guia e a trilha de orçamento permanecem em revisão. [Piloto e fontes](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
+- Páginas de leitura e listagens de artigos, guias e trilhas, com breadcrumb, autoria e revisão cadastradas, datas, aviso educacional, fontes e links de trilha. O guia e a trilha de orçamento foram aprovados após confirmação da revisão pelo proprietário em 12/12/2026. [Piloto e fontes](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
 - No Chromium, conferido por teclado o percurso da home até o objetivo, a trilha, o guia e a listagem. A pergunta frequente abre por Enter. Em viewport de 320 px, a tabela e o artigo couberam sem rolagem horizontal.
 - Formatação, lint, tipos, build e 18 testes passaram na raiz e os 18 testes passaram sob `/invest/`. O build padrão gera as três rotas anteriores. Builds isolados com publicações sintéticas testaram as rotas de artigo, guia e trilha, os links de ida e volta, avisos, fontes e ausência do piloto em revisão.
 - A rota do guia retornou HTTP 200 no servidor de desenvolvimento e HTTP 404 na prévia do build de produção.
-- Na conferência final, a prévia do guia e da trilha respondeu HTTP 200. O exemplo manteve R$ 2.600 em despesas, R$ 200 de saldo e R$ 50 livres após a reserva de R$ 150. Foram esclarecidos o registro da fatura e o uso de estimativas.
+- Na conferência final, a prévia do guia e da trilha respondeu HTTP 200 com crédito, revisão, data e aviso de aprovação. Ambas as rotas responderam HTTP 404 na prévia de produção. Os 18 testes sob `/invest/` passaram novamente após o aceite.
+- O exemplo manteve R$ 2.600 em despesas, R$ 200 de saldo e R$ 50 livres após a reserva de R$ 150. Foram esclarecidos o registro da fatura e o uso de estimativas.
 - O caderno do Banco Central mudou de endereço. O link da seção de dívidas e a referência do guia apontam para o caderno vigente. A coleção de artigos segue vazia e o Astro registra esse estado durante o build.
 
 ## Entregas e verificações da 4.1

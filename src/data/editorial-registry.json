@@ -7,5 +7,16 @@
   ],
   "subcategories": [],
   "tags": [],
-  "contributors": []
+  "contributors": [
+    {
+      "id": "investprofit",
+      "displayName": "InvestProfit, com redação do Codex",
+      "roles": ["author"]
+    },
+    {
+      "id": "joaopedro67-bit",
+      "displayName": "joaopedro67-bit",
+      "roles": ["reviewer"]
+    }
+  ]
 }
