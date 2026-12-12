@@ -12,3 +12,9 @@ Os valores inseridos em calculadoras, simuladores e conversores devem permanecer
 - Preparar inventário de tratamentos, revisão de fornecedores, procedimentos para direitos, segurança e incidentes, aviso de privacidade e contato responsável aplicáveis ao que o produto efetivamente operar. Verificar conformidade antes da coleta e da publicação. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
 
 A identidade do responsável, o canal de atendimento e o aviso final ficam pendentes. [Segurança do repositório](../SECURITY.md).
+
+## Requisições do widget
+
+Ao entrar na área visível ou receber um pedido de atualização, o widget consulta `olinda.bcb.gov.br` com a moeda e o período dos boletins. O navegador faz a chamada sem credenciais e sem cabeçalho de referência. A conexão fornece ao Banco Central metadados de rede necessários à consulta, como o endereço IP e a origem usada para CORS.
+
+O cache da aba armazena somente o fechamento público, a variação e o horário da consulta. Valores digitados e resultados ficam na página, sem envio ou persistência. [Modelo de cotações](DATA-MODEL.md#cotações).

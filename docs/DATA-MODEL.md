@@ -1,6 +1,6 @@
 # Modelo de dados inicial
 
-**Estado: proposta conceitual.** A fase 4 define esquemas de conteúdo. A fase 3 valida cotações e a fase 6 especifica matemática e parâmetros por ferramenta.
+**Estado:** as cotações e o conversor estão implementados na etapa 3.2. Os modelos de conteúdo e de simulação são propostas para as fases 4 e 6.
 
 ## Artigos, guias e trilhas
 
@@ -31,12 +31,18 @@ Guardas de domínio e casos de teste devem cobrir prazo, periodicidade de aporte
 
 ## Cotações
 
-| Elemento | Proposta |
+| Elemento | Implementação da etapa 3.2 |
 | --- | --- |
-| Pares | USD/BRL, EUR/BRL e BTC/BRL como candidatos. Registrar moeda base, contraparte e convenção BRL por unidade de origem. |
-| Observação | Valor de referência e tipo (por exemplo compra, venda ou fechamento). Exibir variação percentual apenas com janela e metodologia identificadas ou calculadas sobre observações comparáveis. |
-| Tempo | `observedAt` da fonte e `fetchedAt` da consulta bem-sucedida, separados e exibidos em horário de Brasília com rótulo. |
-| Atualização | Hipótese de teste para cotação de mercado: consultar ao abrir widget visível e reaproveitar em memória pelo TTL a definir. Para PTAX, usar a cadência de boletins do BCB e dias úteis. Evitar polling frequente. |
-| Falha e atraso | Reutilizar última leitura válida dentro de janela aprovada, marcada como desatualizada. Exibir indisponível quando faltar dado válido. Nunca preencher com zero. Avisar que referências podem ter atraso e divergir do câmbio bancário ou comercial. |
+| Pares | USD/BRL e EUR/BRL, em reais por unidade de moeda estrangeira, com quatro casas decimais. |
+| Observação | `cotacaoVenda` para o boletim de fechamento mais recente e variação `(taxa atual / taxa anterior) − 1`. A taxa anterior vem do último fechamento de data distinta disponível, inclusive após fins de semana e feriados. `change` recebe `null` sem base comparável. |
+| Tempo | `observedAt` do boletim e `fetchedAt` da consulta bem-sucedida são gravados em milissegundos Unix e exibidos em horário de Brasília. |
+| Atualização | Uma solicitação por par quando o widget entra na área visível, com janela de busca de 14 dias e timeout de oito segundos por solicitação. O cache por aba usa `sessionStorage` por 15 minutos para reaproveitamento automático. O botão permite consultar novamente. A página funciona mesmo com armazenamento bloqueado. |
+| Falha e atraso | Uma falha mantém a última observação válida, com aviso de atraso. Fechamentos com mais de três dias recebem o mesmo aviso. Acima de sete dias, o valor fica indisponível. Os pares falham de forma independente. |
 
-A documentação da AwesomeAPI lista os três pares e informa cache de um minuto para requisições sem chave. Condições de redistribuição, cotas, CORS, semântica da variação e confiabilidade precisam de validação antes da escolha. A PTAX do Banco Central é candidata a referência oficial por boletins para pares fiduciários disponíveis. Tratar PTAX, preço de mercado e cobertura de BTC como séries distintas. Se a fonte mudar, exibir novo tipo e origem e recalcular a janela apenas se comparável. [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas) · [Boletins diários do BCB](https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/gnastportal-dados-abertostaxas-de-cambio---todos-os-boletins-diarios.pdf).
+O conversor multiplica o valor em moeda estrangeira pela PTAX para estimar reais e divide o valor em reais pela PTAX para estimar a moeda estrangeira. A saída usa duas casas decimais. O cálculo usa a taxa original, exclui impostos e tarifas e indica quando a cotação está desatualizada. Os valores digitados e os resultados ficam na memória da página. [Mapa de dados](PRIVACY.md#requisições-do-widget).
+
+### Avaliação da fonte
+
+Em 12/12/2026, o endpoint público Olinda do BCB devolveu USD e EUR com HTTP 200, CORS para a origem esperada do GitHub Pages e o esquema necessário. A fonte publica boletins e fecha por dia útil. A atribuição no widget aponta para a base oficial e para sua licença ODbL 1.0. As respostas verificadas não informaram cota numérica de requisições. A implementação reduz chamadas com cache, consulta sob demanda e fallback local. [Base oficial](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) · [Documentação dos boletins](https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/gnastportal-dados-abertostaxas-de-cambio---todos-os-boletins-diarios.pdf) · [Licença ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+A AwesomeAPI respondeu para os três pares com CORS aberto e informa cache de um minuto sem chave. A permissão de reutilização no widget ficou sem confirmação. BTC/BRL permanece no backlog, sujeito a uma fonte com condições verificadas de exibição, cobertura, frequência, CORS e limites. [Documentação da AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas).

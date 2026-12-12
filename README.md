@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço informado no terminal. A página técnica é provisória e permanece com `noindex`. No Windows, se o PowerShell bloquear o script do npm, use `npm.cmd` nos mesmos comandos.
+Abra o endereço informado no terminal. A home local inclui navegação por objetivos, cotações PTAX e conversor. O build permanece com `noindex`. No Windows, se o PowerShell bloquear o script do npm, use `npm.cmd` nos mesmos comandos. [Metodologia de cotações](docs/DATA-MODEL.md#cotações).
 
 | Comando | Resultado |
 | --- | --- |

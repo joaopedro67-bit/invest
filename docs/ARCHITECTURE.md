@@ -19,7 +19,7 @@
 - Usar GitHub Actions para checks e build. Publicar somente `dist/` via GitHub Pages quando autorizado. O mesmo artefato estático com configuração de URL adequada deve funcionar em outro provedor.
 - Avaliar busca simples por títulos/tags em catálogo pequeno e Pagefind quando a busca precisar do texto completo e filtros. Verificar acentos, ranking em pt-BR, tamanho de índice e caminho base. [Pagefind](https://pagefind.app/).
 - Considerar `localStorage` para favoritos, preferências e salvamento opcional de simulações não sensíveis. Usar esquema versionado, limites e tratamento de armazenamento indisponível. Ver [privacidade](PRIVACY.md).
-- Avaliar chamadas client-side sem chave a fontes públicas de cotações, conforme [modelo de dados](DATA-MODEL.md). Se o acesso direto falhar, avaliar snapshot público com licença, horário e atraso visíveis. Uma API autenticada exigiria decisão de arquitetura posterior.
+- Consultar a PTAX no navegador com adaptador e cache de sessão. A página inicial carrega a interação, e o restante mantém a saída estática. Tratar nova fonte ou acesso autenticado como decisão posterior. [Modelo de cotações](DATA-MODEL.md#cotações).
 - Adiar backend, autenticação e banco remoto. Se surgir demanda validada, integrar por módulos com contratos explícitos. Reservar avaliação de custo, segurança e privacidade para essa decisão.
 
 ## Recorte da fase 1

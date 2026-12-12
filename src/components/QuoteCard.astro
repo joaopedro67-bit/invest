@@ -1,12 +1,12 @@
 ---
-import { formatBRL, formatChange } from "../lib/format-number";
+import { formatExchangeRate, quoteChange } from "../lib/format-number";
 
 type Quote =
-  | { state: "loading" | "unavailable" }
+  | { state: "loading" | "unavailable" | "waiting" }
   | {
       state: "ready" | "stale";
       amount: number;
-      change: number;
+      change: number | null;
       source: string;
       timestamp: { value: string; label: string };
     };
@@ -14,52 +14,64 @@ type Quote =
 interface Props {
   pair: string;
   quote: Quote;
+  currency?: "USD" | "EUR";
 }
 
-const { pair, quote } = Astro.props;
+const { pair, quote, currency } = Astro.props;
 const reading = "amount" in quote ? quote : undefined;
-const direction = reading && Math.sign(reading.change);
-const changeLabel =
-  direction === 1 ? "Alta" : direction === -1 ? "Queda" : "Sem variação";
+const change = quoteChange(reading?.change ?? null);
 ---
 
-<article class="panel">
+<article class="panel" data-quote={currency}>
   <h3>{pair}</h3>
-  {reading ? (
-    <>
-      {reading.state === "stale" && <p class="stale">Cotação desatualizada</p>}
-      <p class="amount numeric">{formatBRL(reading.amount)}</p>
-      <p
-        class:list={[
-          "change",
-          "numeric",
-          { up: direction === 1, down: direction === -1 },
-        ]}
-      >
-        {changeLabel}
-        <span aria-hidden="true"> · </span> {formatChange(reading.change)}
-      </p>
-      <p class="meta">
-        {reading.source} ·{" "}
-        <time datetime={reading.timestamp.value}>
-          {reading.timestamp.label}
-        </time>
-      </p>
-    </>
-  ) : (
-    <p class="meta">
-      {quote.state === "loading"
-        ? "Consultando cotação…"
+  <p class="meta" data-quote-status hidden={Boolean(reading)}>
+    {quote.state === "loading"
+      ? "Consultando cotação…"
+      : quote.state === "waiting"
+        ? "Aguardando consulta"
         : "Cotação indisponível"}
+  </p>
+  <div class="reading" data-quote-reading hidden={!reading}>
+    <p class="stale" data-quote-stale hidden={quote.state !== "stale"}>
+      Cotação desatualizada
     </p>
-  )}
+    <p class="amount numeric" data-quote-amount>
+      {reading && formatExchangeRate(reading.amount)}
+    </p>
+    <p
+      class:list={[
+        "change",
+        "numeric",
+        { up: change.startsWith("Alta"), down: change.startsWith("Queda") },
+      ]}
+      data-quote-change
+    >
+      {reading && change}
+    </p>
+    <p class="meta">
+      {reading?.source ?? "Fechamento PTAX de"}
+      <time data-quote-observed datetime={reading?.timestamp.value}>
+        {reading?.timestamp.label}
+      </time>
+    </p>
+    {currency && (
+      <p class="meta">
+        Consultado em <time data-quote-fetched />
+      </p>
+    )}
+  </div>
 </article>
 
 <style>
-  article {
+  article,
+  .reading {
     display: grid;
     align-content: start;
     gap: var(--space-1);
+  }
+
+  [hidden] {
+    display: none;
   }
 
   h3,

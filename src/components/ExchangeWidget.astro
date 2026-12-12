@@ -1,0 +1,206 @@
+---
+import MoneyField from "./MoneyField.astro";
+import QuoteCard from "./QuoteCard.astro";
+import { currencies } from "../lib/ptax";
+---
+
+<section id="cotacoes" aria-labelledby="titulo-cotacoes" data-exchange>
+  <h2 id="titulo-cotacoes">Cotações e conversor de moedas</h2>
+  <p class="description">
+    Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação
+    compara os dois fechamentos mais recentes disponíveis.
+  </p>
+  <div class="quote-grid">
+    {currencies.map((currency) => (
+      <QuoteCard
+        pair={`${currency}/BRL`}
+        quote={{ state: "waiting" }}
+        {currency}
+      />
+    ))}
+  </div>
+  <p class="meta">
+    Fonte{" "}
+    <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios">
+      Banco Central do Brasil
+    </a>
+    ·{" "}
+    <a href="https://opendatacommons.org/licenses/odbl/1-0/">
+      Licença ODbL 1.0
+    </a>
+    · Horário de Brasília
+  </p>
+  <button class="refresh" type="button" data-exchange-refresh disabled>
+    Atualizar cotações
+  </button>
+  <p class="meta" data-exchange-status role="status"></p>
+  <noscript>
+    <p>Ative o JavaScript para consultar as cotações e usar o conversor.</p>
+  </noscript>
+
+  <form
+    class="panel converter"
+    data-converter
+    aria-labelledby="titulo-conversor"
+  >
+    <h3 id="titulo-conversor">Conversor de moedas</h3>
+    <p class="meta" id="conversor-premissas">
+      Estimativa educacional com base no fechamento da PTAX. As taxas de bancos
+      e corretoras podem ser diferentes. A estimativa exclui impostos e tarifas.
+    </p>
+    <fieldset disabled>
+      <div class="conversion-fields">
+        <div class="direction-field">
+          <label for="conversor-direcao">Converter</label>
+          <select id="conversor-direcao" autocomplete="off">
+            <option value="USD:BRL">Dólar para real</option>
+            <option value="BRL:USD">Real para dólar</option>
+            <option value="EUR:BRL">Euro para real</option>
+            <option value="BRL:EUR">Real para euro</option>
+          </select>
+        </div>
+        <MoneyField id="conversor-valor" label="Valor em dólares" unit="US$" />
+      </div>
+      <p class="conversion-error" id="conversor-erro" hidden></p>
+      <button type="submit">Converter valor</button>
+    </fieldset>
+    <output
+      for="conversor-direcao conversor-valor"
+      aria-describedby="conversor-premissas"
+      data-conversion-result
+      aria-live="polite"
+    ></output>
+  </form>
+</section>
+
+<script>
+  import "../scripts/exchange-widget";
+</script>
+
+<style>
+  section {
+    margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-7));
+  }
+
+  h2,
+  h3,
+  form p {
+    margin: 0;
+  }
+
+  .description {
+    max-inline-size: 65ch;
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .quote-grid,
+  .conversion-fields {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .quote-grid + p {
+    margin-block: var(--space-2);
+  }
+
+  .refresh {
+    margin-block: var(--space-2);
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-interactive);
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  button:disabled,
+  button[aria-disabled="true"] {
+    border-color: var(--control-border);
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+    cursor: default;
+  }
+
+  button:not(:disabled, [aria-disabled="true"]):hover {
+    background: var(--accent-hover);
+    color: var(--surface);
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .converter {
+    margin-block-start: var(--space-3);
+  }
+
+  .converter fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    border: 0;
+  }
+
+  .direction-field {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  label {
+    font-weight: 650;
+  }
+
+  select {
+    min-block-size: var(--target);
+    max-inline-size: 100%;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  select:disabled {
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+  }
+
+  .conversion-error {
+    margin-block-start: var(--space-2);
+    color: var(--error);
+    font-size: var(--size-small);
+    font-weight: 650;
+  }
+
+  fieldset button {
+    margin-block-start: var(--space-3);
+  }
+
+  output:not(:empty) {
+    display: block;
+    margin-block-start: var(--space-3);
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 39rem) {
+    .quote-grid,
+    .conversion-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

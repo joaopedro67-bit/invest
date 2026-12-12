@@ -31,3 +31,5 @@ O proprietário autorizou a criação de um logotipo e aprovou a marca v1 em azu
 A etapa 2.2 consolidou os [tokens e componentes](docs/DESIGN-SYSTEM.md). A galeria roda em `/design-system/componentes/` no servidor de desenvolvimento. Os valores da galeria são ilustrativos.
 
 A etapa 3.1 organizou a página inicial em torno dos objetivos de organizar as finanças, sair das dívidas, montar uma reserva e começar a investir. `/objetivos/` é a rota compartilhada para os primeiros passos. [Produto](docs/PRODUCT.md) · [UX](docs/UX.md).
+
+A etapa 3.2 adotou a PTAX de venda de fechamento para dólar e euro, com atribuição ao Banco Central e ODbL 1.0. Os valores digitados no conversor ficam na página. BTC/BRL permanece no backlog até a validação de uma fonte. [Modelo](docs/DATA-MODEL.md#cotações) · [Privacidade](docs/PRIVACY.md#requisições-do-widget).

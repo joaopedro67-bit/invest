@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2026-12-12 — Cotações e conversão da etapa 3.2
+
+- Adicionado à home o widget de dólar e euro pela PTAX de venda de fechamento, com atualização manual, cache por aba e estados de desatualização e indisponibilidade.
+- Adicionado o conversor local nos dois sentidos entre real e dólar ou euro, com validação em pt-BR e metodologia documentada.
+- Verificadas as condições do provedor e mantida a avaliação de BTC/BRL no backlog.
+
 ## 2026-12-12 — Página inicial e navegação da etapa 3.1
 
 - Implementada a home com imagem editorial responsiva e quatro entradas por objetivos.

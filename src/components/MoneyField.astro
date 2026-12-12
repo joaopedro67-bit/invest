@@ -6,9 +6,18 @@ interface Props {
   help?: string;
   error?: string;
   disabled?: boolean;
+  unit?: string;
 }
 
-const { id, label, value, help, error, disabled = false } = Astro.props;
+const {
+  id,
+  label,
+  value,
+  help,
+  error,
+  disabled = false,
+  unit = "R$",
+} = Astro.props;
 const description = [help && `${id}-help`, error && `${id}-error`]
   .filter(Boolean)
   .join(" ");
@@ -17,11 +26,14 @@ const description = [help && `${id}-help`, error && `${id}-error`]
 <div class="field">
   <label for={id}>{label}</label>
   <div class="input-group">
-    <span aria-hidden="true">R$</span>
+    <span aria-hidden="true" data-money-unit>
+      {unit}
+    </span>
     <input
       {id}
       type="text"
       inputmode="decimal"
+      autocomplete="off"
       {value}
       {disabled}
       aria-invalid={error ? "true" : undefined}

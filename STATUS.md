@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **3.1 — Página inicial e navegação** foi concluída no ambiente local. A atualização do site público segue o procedimento de publicação manual.
+Atualizado em 12/12/2026. A etapa **3.2 — Cotações e conversão** foi concluída no ambiente local. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -35,9 +35,17 @@ Atualizado em 12/12/2026. A etapa **3.1 — Página inicial e navegação** foi 
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização para iniciar a etapa 3.2 — Cotações e conversão | [ROADMAP.md](ROADMAP.md) |
-| CORS, condições de reutilização e capacidade da fonte de cotações. Validação de busca em pt-BR | [Modelo de dados](docs/DATA-MODEL.md) e [arquitetura](docs/ARCHITECTURE.md) |
+| Autorização para iniciar a etapa 4.1 — Coleções e validação editorial | [ROADMAP.md](ROADMAP.md) |
+| Fonte compatível para BTC/BRL e validação de busca em pt-BR | [Backlog](BACKLOG.md) e [arquitetura](docs/ARCHITECTURE.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 3.2
+
+- Widget para USD/BRL e EUR/BRL com PTAX de venda, variação entre fechamentos, horário da fonte e da consulta, atualização manual e fallback por par. Conversão nos dois sentidos com entrada local, validação em pt-BR e premissas visíveis. [Método, limites e fontes](docs/DATA-MODEL.md#cotações).
+- Conferidos acesso público, licença ODbL 1.0 e CORS da API para a origem prevista no GitHub Pages. A PTAX devolveu dados reais para os dois pares na página local. O BTC/BRL aguarda fonte com condições de reutilização verificadas.
+- No Chromium, foram verificados os boletins, atualização manual, validação de entrada por Enter, resultado nas duas direções e layout no viewport de 320 px sem rolagem horizontal.
+- Formatação, lint, tipos, build e 15 testes passaram na raiz. Os 15 testes passaram com a origem do GitHub Pages e o prefixo `/invest/`. Os testes cobrem fechamento, variação, entradas, timeout simulado e fallback de leituras.
+- A prévia de `/invest/` retornou HTTP 200 para a home e o módulo do widget. A verificação documental conferiu 72 arquivos, 159 links relativos e padrões comuns de dados sensíveis.
 
 ## Entregas e verificações da 3.1
 

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import ActionLink from "../components/ActionLink.astro";
+import ExchangeWidget from "../components/ExchangeWidget.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { goals } from "../data/goals";
 import heroImage from "../assets/organizando-as-financas.png";
@@ -59,6 +60,7 @@ const goalsHref = `${import.meta.env.BASE_URL}objetivos/`;
       ))}
     </ul>
   </section>
+  <ExchangeWidget />
 </BaseLayout>
 
 <style>

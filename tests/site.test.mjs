@@ -95,6 +95,20 @@ test("a página 404 é gerada como arquivo estático e aponta para a inicial", a
   assert.doesNotMatch(html, /<link rel="canonical"/);
 });
 
+test("a home entrega o widget sem cotação pré-preenchida e sem campos de envio", async () => {
+  const html = await readFile(new URL("index.html", output), "utf8");
+  assert.match(html, /id="cotacoes"/);
+  assert.match(html, /data-quote="USD"/);
+  assert.match(html, /data-quote="EUR"/);
+  assert.match(html, /Banco Central do Brasil/);
+  assert.match(html, /<noscript>.*Ative o JavaScript/);
+  const form = html.match(/<form[^>]*data-converter[^>]*>.*?<\/form>/s)?.[0];
+  assert.ok(form);
+  assert.match(form, /<fieldset disabled/);
+  assert.doesNotMatch(form, /\b(?:action|name)=/);
+  assert.doesNotMatch(html, /R\$\s*\d/);
+});
+
 test("a galeria fica fora do artefato público", async () => {
   await assert.rejects(
     readFile(new URL("design-system/componentes/index.html", output)),
