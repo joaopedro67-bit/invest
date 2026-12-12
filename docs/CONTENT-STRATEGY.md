@@ -34,3 +34,17 @@ Abra `/objetivos/#organizar-financas` no servidor de desenvolvimento para ler o 
 ## Primeiro conjunto do glossário
 
 Os verbetes [Orçamento pessoal](../src/content/glossario/orcamento-pessoal.md), [Receita](../src/content/glossario/receita.md), [Despesa](../src/content/glossario/despesa.md) e [Saldo do orçamento](../src/content/glossario/saldo-do-orcamento.md) usam conceitos presentes no guia. As definições são originais e os exemplos reutilizam os valores ilustrativos do piloto. Os verbetes estão em revisão humana e podem ser lidos em `/glossario/` no servidor de desenvolvimento. [Modelo de entradas e vínculos](DATA-MODEL.md#glossário).
+
+## Fila de revisão da etapa 8.1
+
+O proprietário confirmou `joaopedro67-bit` como responsável pela revisão humana dos novos conteúdos. O crédito de redação permanece com InvestProfit, com redação do Codex. O campo de revisão em cada conteúdo recebe identificação e data após o aceite daquela versão.
+
+| Prioridade | Conteúdo | Conferência técnica | Estado |
+| --- | --- | --- | --- |
+| 1 | [Guia de orçamento](../src/content/guias/montar-orcamento-mensal.md) e [trilha](../src/content/trilhas/primeiro-orcamento.md) | Fontes institucionais, exemplos, autoria e condição de uso constam no [piloto de orçamento](#piloto-de-orçamento). | Revisão humana registrada na etapa 4.2. Publicação pendente. |
+| 2 | [Quatro verbetes do glossário](#primeiro-conjunto-do-glossário) | Definições em contexto de orçamento pessoal, referências institucionais e exemplos conciliados com o piloto. Redação original. | Aguardam aceite ou correções do revisor. |
+| 3 | [Como planejar despesas anuais no orçamento](../src/content/guias/planejar-despesas-anuais.md) | O Banco Central fundamenta a inclusão das despesas sazonais e a CVM fundamenta a projeção do orçamento. O cálculo ilustrativo foi conferido em centavos. Redação original para uso editorial no InvestProfit. | Aguarda aceite ou correções do revisor. |
+
+Na revisão, confira se as fontes sustentam as afirmações, se a linguagem e os exemplos são claros e se os créditos, o uso editorial e o aviso educacional estão corretos. Registre o parecer por item. Quando houver ajustes, registre a correção e encaminhe a versão atualizada para aceite. A publicação é uma ação posterior e depende de autorização própria.
+
+Na checagem técnica, a extração automática da FAQ do Banco Central usada na trilha devolveu apenas o título do portal. O Caderno do mesmo órgão confirmou a definição de orçamento. O verbete em revisão passou a apontar diretamente para o Caderno. O link da trilha aprovada ficou registrado para conferência na revisão anterior à publicação. [Caderno do Banco Central](https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf#page=23).

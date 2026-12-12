@@ -10,4 +10,4 @@ O InvestProfit tem finalidade educacional e informativa. Textos, cotações e fe
 - Tratar produção assistida por IA como rascunho. Exigir revisão humana de fatos, direitos e números. Não publicar em massa sem revisão.
 - Manter trilha de aprovação e correções públicas substantivas. Em eventual monetização aprovada, identificar patrocínio ou afiliado perto do conteúdo e rever compatibilidade com a hospedagem.
 
-Responsáveis, canal de correções e texto final dos avisos estão pendentes. Consulte também [estratégia de conteúdo](CONTENT-STRATEGY.md) e [licenciamento](CONTENT-LICENSING.md).
+O proprietário confirmou `joaopedro67-bit` como responsável pela revisão humana dos novos conteúdos. O canal de correções e o texto final dos avisos estão pendentes. [Fila de revisão](CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81) · [Licenciamento](CONTENT-LICENSING.md).

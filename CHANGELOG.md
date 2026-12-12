@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Fila editorial da etapa 8.1
+
+- Adicionado o guia de despesas anuais em revisão, com fontes institucionais e exemplo de aportes conferido.
+- Registrados o responsável pela revisão humana e a fila editorial. Atualizada a fonte do verbete Orçamento pessoal.
+
 ## 2026-12-12 — Histórico local de simulações da etapa 7.2
 
 - Adicionado salvamento manual, reabertura, exclusão individual e limpeza do histórico nas calculadoras de juros compostos e meta financeira.

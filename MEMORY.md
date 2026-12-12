@@ -49,3 +49,5 @@ Na etapa 6.2, o proprietário escolheu a calculadora de meta financeira por praz
 Na etapa 7.1, o proprietário aprovou a política de favoritos locais. A lista registra apenas identificadores de conteúdo e ferramenta após ação explícita. O perfil do navegador mantém a lista, com remoção individual ou geral em `/favoritos/`. [Política de favoritos locais](docs/PRIVACY.md#política-de-favoritos-locais).
 
 Na etapa 7.2, o proprietário autorizou o histórico opcional. A implementação cobre juros compostos e meta financeira, com 20 registros por ferramenta e expiração em 30 dias. O histórico guarda parâmetros e metadados locais, recalcula o resultado e tem exclusão individual e geral por ferramenta. [Política do histórico](docs/PRIVACY.md#histórico-local-de-simulações).
+
+Na etapa 8.1, o proprietário confirmou `joaopedro67-bit` como revisor humano dos novos conteúdos. A autoria do InvestProfit com redação do Codex e os pareceres por versão são registrados separadamente. [Fila editorial](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
