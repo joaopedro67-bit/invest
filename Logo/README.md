@@ -6,7 +6,7 @@ O proprietário aprovou o [logotipo oficial v1](investprofit-logo-v1.png) em 12/
 
 Preserve o original da marca. Use arquivos derivados para as aplicações que forem autorizadas. A [direção visual](../docs/DESIGN-SYSTEM.md) registra as aplicações e verificações propostas.
 
-A etapa 2.2 guardou o [símbolo para favicon](investprofit-simbolo-v1.png), derivado do logotipo v1 com ImageGen. O Astro gera o PNG de 64 × 64 px para o cabeçalho do documento e otimiza o logotipo horizontal em WebP para a navegação.
+A etapa 2.2 guardou o [símbolo para favicon](investprofit-simbolo-v1.png), derivado do logotipo v1 com ImageGen. O símbolo original foi exportado em public/ como favicon.png (96 px), favicon.ico (32 px), apple-touch-icon.png (180 px) e simula-e-poupa.png (512 px). Preserve os endereços entre builds.
 
 ## Prompt do logotipo v1
 

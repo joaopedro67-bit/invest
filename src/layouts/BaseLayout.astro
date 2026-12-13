@@ -1,10 +1,8 @@
 ---
-import { getImage } from "astro:assets";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
-import symbol from "../../Logo/investprofit-simbolo-v1.png";
 
 interface Props {
   title: string;
@@ -26,21 +24,21 @@ const navigation = links ?? [
   { href: `${base}busca/`, label: "Busca" },
   { href: `${base}favoritos/`, label: "Favoritos" },
 ];
-const icon = await getImage({
-  src: symbol,
-  width: 64,
-  height: 64,
-  format: "png",
-});
 const socialImage =
-  canonical &&
-  description &&
-  (await getImage({
-    src: symbol,
-    width: 512,
-    height: 512,
-    format: "png",
-  }));
+  canonical && new URL(base + "simula-e-poupa.png", canonical).href;
+const identity = Astro.url.pathname === base &&
+  canonical && {
+    "@type": "WebSite",
+    name: "Simula e Poupa",
+    url: canonical.href,
+    inLanguage: "pt-BR",
+    publisher: {
+      "@type": "Organization",
+      name: "Simula e Poupa",
+      url: canonical.href,
+      logo: socialImage,
+    },
+  };
 ---
 
 <!doctype html>
@@ -49,6 +47,8 @@ const socialImage =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="application-name" content="Simula e Poupa" />
+    <meta name="apple-mobile-web-app-title" content="Simula e Poupa" />
     {publisher && <meta name="google-adsense-account" content={publisher} />}
     {!indexable && <meta name="robots" content="noindex" />}
     <title>{title}</title>
@@ -65,17 +65,37 @@ const socialImage =
         />
         <meta property="og:locale" content="pt_BR" />
         <meta property="og:site_name" content="Simula e Poupa" />
-        <meta
-          property="og:image"
-          content={new URL(socialImage.src, canonical).href}
-        />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
+        <meta name="twitter:image:alt" content="Símbolo do Simula e Poupa" />
         <meta property="og:image:alt" content="Símbolo do Simula e Poupa" />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
       </>
     )}
     {indexable && schema && <StructuredData data={schema} />}
-    <link rel="icon" type="image/png" sizes="64x64" href={icon.src} />
+    {indexable && identity && <StructuredData data={identity} />}
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href={base + "favicon.png"}
+    />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      sizes="32x32"
+      href={base + "favicon.ico"}
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href={base + "apple-touch-icon.png"}
+    />
     <link rel="stylesheet" href={`${base}styles/base.css`} />
   </head>
   <body>

@@ -362,12 +362,20 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
     assert.match(brand, /\balt(?:="")?(?=[\s>])/);
     assert.match(brand, /Simula e Poupa/);
 
-    assert.ok(favicon?.startsWith(`${base}_astro/`));
+    assert.equal(favicon, base + "favicon.png");
+    assert.ok(html.includes('href="' + base + 'apple-touch-icon.png"'));
+    assert.ok(html.includes('href="' + base + 'favicon.ico"'));
+    if (page === "index.html" && indexable) {
+      assert.match(html, /"@type":"WebSite","name":"Simula e Poupa"/);
+      const image = new URL(base + "simula-e-poupa.png", siteOrigin).href;
+      assert.ok(html.includes('property="og:image" content="' + image + '"'));
+      assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+    }
     assert.ok(logo?.startsWith(`${base}_astro/`));
     const icon = await readFile(new URL(favicon.slice(base.length), output));
     const wordmark = await readFile(new URL(logo.slice(base.length), output));
-    assert.equal(icon.readUInt32BE(16), 64);
-    assert.equal(icon.readUInt32BE(20), 64);
+    assert.equal(icon.readUInt32BE(16), 96);
+    assert.equal(icon.readUInt32BE(20), 96);
     assert.ok(icon.length < 16_000);
     assert.ok(wordmark.length < 32_000);
   }
