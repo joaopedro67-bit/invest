@@ -119,7 +119,7 @@ export const planningTools = {
     description:
       "Estime peso ou produção, consumo de ração, custos e saldo de um lote.",
     method:
-      "Tratamos ganho, postura e consumo diário como médias constantes. O consumo em kg por dia ou mês é por animal. Sacos informados para o período são do lote inteiro. Use a mesma base de peso no consumo e na embalagem. O custo considera a fração consumida ou os sacos inteiros comprados, conforme sua escolha. A projeção presume venda de toda a produção, sem perdas. Os extras são valores de todo o lote.",
+      "Tratamos ganho, postura e consumo diário como médias constantes. O consumo em kg por dia ou mês é por animal. Sacos informados para o período são do lote inteiro. Use a mesma base de peso no consumo e na embalagem. O custo considera a fração consumida ou os sacos inteiros comprados, conforme sua escolha. A projeção presume venda de toda a produção, sem perdas. O saldo desconta apenas os custos informados para o lote. Inclua tributos, comissões e outras despesas aplicáveis nas estimativas antes de comparar cenários.",
     fields: [
       select(
         "profile",

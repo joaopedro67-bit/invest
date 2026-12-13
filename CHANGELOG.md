@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Revisão preventiva de risco
+
+- Corrigida a leitura de números em pt-BR, limitada a faixa dos resultados monetários nos simuladores de planejamento e esclarecidos os custos incluídos nas projeções.
+- Atualizados termos, privacidade e atendimento de direitos. Adicionada política de referência para links externos.
+
 ## 2026-12-13 — Preparação para análise do AdSense
 
 - Adicionadas a verificação por meta tag e a geração de `ads.txt` a partir do identificador real de editor. Atualizadas as páginas Sobre e Privacidade e documentadas as etapas de ativação.

@@ -1,5 +1,12 @@
 # Estado do projeto
 
+## Revisão preventiva de risco
+
+- Corrigida a interpretação de milhares nos simuladores de planejamento. Projeções monetárias fora da faixa exibível com precisão adequada recebem erro em vez de mostrar um valor. As estimativas de criação esclarecem quais despesas entram no saldo.
+- Privacidade e termos esclarecem consultas externas, retenção, direitos, histórico local, CET e limites das cotações. Links externos deixam de enviar o endereço de origem com a política `no-referrer`.
+- Formato, lint, tipos, build e os 57 testes passaram. Os links para exclusão de histórico foram conferidos no HTML gerado.
+- Antes de publicar, o responsável deve confirmar sua identificação pública, o tratamento real de e-mails e a hospedagem definitiva. A publicidade continua inativa e depende da revisão descrita em [AdSense](docs/ADSENSE.md).
+
 ## AdSense e assinatura editorial
 
 - A preparação local gera a meta tag na home e o `ads.txt` na raiz em produção HTTPS indexável, quando configurada com o identificador do editor. As páginas Sobre e Privacidade foram atualizadas. O [procedimento de ativação](docs/ADSENSE.md) depende do domínio próprio, do identificador e da análise do Google.

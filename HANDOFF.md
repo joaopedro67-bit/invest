@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+A revisão preventiva de risco está documentada em [STATUS.md](STATUS.md#revisão-preventiva-de-risco). Confirme os dados operacionais do responsável e da hospedagem antes de publicar a política revisada mediante pedido expresso.
+
 A preparação do AdSense está no código local. Ao receber domínio e identificador público de editor, siga [Google AdSense](docs/ADSENSE.md) e confirme o pedido de publicação. Anúncios exigem análise do Google e validação da configuração de privacidade.
 
 A assinatura de revisão usa a marca no build local. Para o AdSense, primeiro alinhar o endereço público com a marca e publicar as páginas institucionais após pedido expresso. Depois, configurar a verificação no painel e atualizar a política e os controles de privacidade antes de ativar publicidade. Consulte a auditoria em [STATUS.md](STATUS.md#adsense-e-assinatura-editorial).

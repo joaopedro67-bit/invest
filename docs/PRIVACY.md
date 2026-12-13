@@ -30,6 +30,12 @@ Cada calculadora tem uma chave por caminho base e capacidade para 20 registros. 
 
 O canal de atendimento é o e-mail divulgado na política pública. A identificação formal do responsável segue pendente. [Segurança do repositório](../SECURITY.md).
 
+## Atendimento de pedidos
+
+Ao receber um pedido sobre dados pessoais, registre a data, o canal, o direito solicitado e o encaminhamento necessário, com acesso restrito. Verifique a identidade apenas na medida necessária para evitar entregar dados a terceiros. Localize as informações nos serviços envolvidos, aplique o prazo legal correspondente e responda pelo canal validado. Para confirmação ou acesso, considere a resposta simplificada imediata ou a declaração completa em até 15 dias, conforme o art. 19. Explique os limites quando os registros pertencerem ao provedor de hospedagem ou existirem apenas no navegador do visitante. [LGPD, arts. 18 e 19](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
+
+Antes de publicar a política revisada, confirme a identidade que deve constar como responsável pelo tratamento, os critérios reais de retenção do e-mail, os prestadores envolvidos e as bases legais aplicáveis. Refaça essa revisão se a hospedagem mudar ou se houver ativação de anúncios.
+
 ## Requisições do widget
 
 Ao entrar na área visível ou receber um pedido de atualização, o widget consulta `olinda.bcb.gov.br` com a moeda e o período dos boletins. O navegador faz a chamada sem credenciais e sem cabeçalho de referência. A conexão fornece ao Banco Central metadados de rede necessários à consulta, como o endereço IP e a origem usada para CORS.

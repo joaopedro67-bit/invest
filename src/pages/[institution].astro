@@ -107,27 +107,53 @@ const contact = "simulaepoupa@gmail.com";
         </p>
         <h2>Dados e finalidades</h2>
         <p>
-          Os valores digitados nas ferramentas são processados no navegador. As
-          consultas de cotação enviam ao Banco Central a moeda e o período
-          solicitados. Serviços de rede e hospedagem podem receber dados
-          técnicos de acesso, como o endereço IP, para entregar e proteger o
-          serviço.
+          Os valores digitados nas ferramentas são processados no navegador.
+          Quando a área de cotações é carregada ou atualizada, o navegador
+          consulta o Banco Central com a moeda e o período. A conexão envia
+          dados técnicos necessários, como o endereço IP. Os valores digitados
+          no conversor ficam fora da consulta.
         </p>
         <p>
-          Ao escrever por e-mail, você compartilha seu endereço e as informações
-          da mensagem. Usamos esses dados para atender ao contato, tratar
-          correções ou exercer direitos. Conservamos as informações pelo período
-          necessário a essas finalidades e a obrigações aplicáveis.
+          A hospedagem recebe dados técnicos da conexão para entregar e proteger
+          o site. Quando a hospedagem é feita pelo GitHub Pages, o GitHub
+          registra endereços IP para segurança. Consulte a{" "}
+          <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">
+            documentação de coleta do GitHub Pages
+          </a>
+          .
+        </p>
+        <p>
+          Ao escrever por e-mail, você compartilha seu endereço e o conteúdo da
+          mensagem com o site por meio do serviço de e-mail. Essas informações
+          servem para responder ao pedido, tratar correções e atender direitos
+          ou obrigações legais. A retenção depende da finalidade do contato e de
+          obrigações aplicáveis. Evite enviar documentos, informações bancárias
+          ou dados de outras pessoas na primeira mensagem.
         </p>
         <h2>Cookies e armazenamento local</h2>
         <p>
           A versão atual não instala cookies de publicidade nem carrega o Google
           AdSense. O navegador guarda as opções de leitura e os favoritos
           escolhidos. As duas calculadoras com opção de histórico guardam
-          parâmetros somente ao salvar, com expiração em 30 dias e limpeza ao
-          retornar à ferramenta. As cotações públicas ficam em cache na sessão
-          da aba. Use os controles do site ou limpe os dados do site no
-          navegador para remover o armazenamento local.
+          parâmetros somente ao salvar. As simulações salvas expiram em 30 dias
+          e são removidas quando a ferramenta é reaberta e o navegador permite a
+          exclusão. As cotações públicas ficam em cache na sessão da aba.
+          Pessoas que compartilham o mesmo perfil de navegador podem ter acesso
+          aos dados salvos. Você pode apagar os{" "}
+          <a href={`${base}favoritos/`}>favoritos</a> e o histórico nas
+          calculadoras de{" "}
+          <a
+            href={`${base}ferramentas/juros-compostos/#historico-de-simulacoes`}
+          >
+            juros compostos
+          </a>{" "}
+          e de{" "}
+          <a
+            href={`${base}ferramentas/meta-financeira/#historico-de-simulacoes`}
+          >
+            meta financeira
+          </a>
+          , ou limpar os dados do site pelo navegador.
         </p>
         <h2>Publicidade do Google AdSense</h2>
         <p>
@@ -153,13 +179,19 @@ const contact = "simulaepoupa@gmail.com";
         </p>
         <h2>Seus direitos pela LGPD</h2>
         <p>
-          Você pode solicitar confirmação de tratamento, acesso, correção e os
-          demais direitos previstos na{" "}
+          Você pode solicitar confirmação de tratamento, acesso, correção e,
+          conforme o caso, eliminação, bloqueio, anonimização, portabilidade,
+          informação sobre compartilhamento ou revogação do consentimento, entre
+          os demais direitos previstos na{" "}
           <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">
             LGPD
           </a>
-          , conforme aplicáveis. Use o e-mail acima e indique o direito que
-          deseja exercer.
+          . Use o e-mail acima e indique o direito que deseja exercer. Se o
+          pedido ao responsável não for atendido, consulte os{" "}
+          <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados">
+            canais de atendimento da ANPD
+          </a>
+          .
         </p>
       </>
     )}
@@ -174,11 +206,14 @@ const contact = "simulaepoupa@gmail.com";
         </p>
         <h2>Uso das ferramentas</h2>
         <p>
-          Taxas, tributos, tarifas e inflação só fazem parte da conta quando
-          indicados na metodologia. Cotações e resultados podem ter limites ou
-          estar temporariamente indisponíveis. Você pode comunicar erros pelo{" "}
+          Taxas, tributos, tarifas e inflação entram na conta conforme indicado
+          na metodologia de cada ferramenta. Para comparar crédito, consulte o
+          Custo Efetivo Total (CET) informado pela instituição financeira.
+          Cotações são valores de referência e podem diferir do preço efetivo de
+          compra ou venda. Você pode comunicar erros pelo{" "}
           <a href={`${base}contato/`}>contato do site</a>.
         </p>
+        <p>Os direitos previstos na legislação aplicável são preservados.</p>
         <p>
           Consulte também a{" "}
           <a href={`${base}privacidade/`}>Política de Privacidade</a> e os{" "}

@@ -2,10 +2,20 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   convertUnits,
+  parsePlanningNumber,
   projectAnimals,
   projectInflation,
   projectLoss,
 } from "../src/lib/planning-tools.ts";
+
+test("a entrada brasileira distingue milhar de casas decimais", () => {
+  assert.equal(parsePlanningNumber("1.000"), 1000);
+  assert.equal(parsePlanningNumber("1,000"), 1);
+  assert.equal(parsePlanningNumber("1.250,50"), 1250.5);
+  assert.equal(parsePlanningNumber("-0,42"), -0.42);
+  assert.ok(Number.isNaN(parsePlanningNumber("1.25")));
+  assert.ok(Number.isNaN(parsePlanningNumber("1,250.50")));
+});
 
 const batch = {
   count: 1,

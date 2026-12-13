@@ -5,6 +5,15 @@ export const units = {
   duzia: 12,
 } as const;
 
+// A casa dos centavos continua distinguível dentro desta faixa.
+export const planningMoneyLimit = 1_000_000_000_000;
+
+export function parsePlanningNumber(raw: string): number {
+  const value = raw.trim();
+  if (!/^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(value)) return NaN;
+  return Number(value.replaceAll(".", "").replace(",", "."));
+}
+
 export type FeedUnit = "day" | "month" | "bags";
 
 export function projectAnimals(input: {

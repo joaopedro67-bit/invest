@@ -6,6 +6,8 @@ import {
 import { formatBRL } from "../lib/format-number";
 import {
   convertUnits,
+  parsePlanningNumber,
+  planningMoneyLimit,
   projectAnimals,
   projectInflation,
   projectLoss,
@@ -16,8 +18,12 @@ import {
 const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 6 });
 const measure = (value: number, unit: string) =>
   `${decimal.format(value)} ${unit}`;
-const asMoney = (value: number | null) =>
-  value === null ? "Não se aplica" : formatBRL(value);
+function asMoney(value: number | null) {
+  if (value === null) return "Não se aplica";
+  if (!Number.isFinite(value) || Math.abs(value) > planningMoneyLimit)
+    throw new RangeError("Resultado monetário fora da faixa suportada.");
+  return formatBRL(value);
+}
 const eggUnits = ["ovo", "duzia", "caixa"];
 type Result = { values: [string, string][]; tip: string };
 type Inputs = { n: (id: string) => number; s: (id: string) => string };
@@ -152,17 +158,10 @@ function lossResult({ n, s }: Inputs): Result {
   };
 }
 
-function inflationResult({ n, s }: Inputs): Result | null {
+function inflationResult({ n, s }: Inputs): Result {
   const months = n("duration") * (s("durationUnit") === "year" ? 12 : 1);
   const periods = s("rateUnit") === "year" ? months / 12 : months;
   const result = projectInflation(n("value"), n("rate"), periods);
-  if (
-    Object.values(result).some(
-      (value) =>
-        !Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER,
-    )
-  )
-    return null;
   return {
     values: [
       ["Variação acumulada de preços", measure(result.inflation, "%")],
@@ -202,6 +201,9 @@ if (form) {
   const s = (id: string) => control(id).value;
   const result = document.querySelector<HTMLElement>("[data-planning-result]")!;
   const status = document.querySelector<HTMLElement>("[data-planning-status]")!;
+  const calculationError = form.querySelector<HTMLElement>(
+    "[data-planning-error]",
+  )!;
   const copyStatus = result.querySelector<HTMLElement>("[data-copy-status]")!;
   const fallback = result.querySelector<HTMLElement>("[data-copy-fallback]")!;
   const textarea = fallback.querySelector("textarea")!;
@@ -269,6 +271,7 @@ if (form) {
     result.hidden = true;
     summary = "";
     status.textContent = "";
+    calculationError.hidden = true;
   });
   form.addEventListener("change", (event) => {
     if (!(event.target instanceof HTMLSelectElement)) return;
@@ -290,14 +293,7 @@ if (form) {
         "management",
         "transport",
       ].includes(field.id);
-      const normalized = raw.includes(",")
-        ? raw.replace(/\./g, "").replace(",", ".")
-        : raw;
-      const localized =
-        !raw.includes(",") || /^-?(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$/.test(raw);
-      const validFormat = localized && /^-?\d+(?:\.\d+)?$/.test(normalized);
-      const value =
-        optional && raw === "" ? 0 : validFormat ? Number(normalized) : NaN;
+      const value = optional && raw === "" ? 0 : parsePlanningNumber(raw);
       const valid =
         field.kind === "text"
           ? raw.length > 0
@@ -330,14 +326,14 @@ if (form) {
       "perdas-na-criacao": () => lossResult(inputs),
       "inflacao-e-poder-de-compra": () => inflationResult(inputs),
     };
-    const calculation = calculators[slug]();
-    if (!calculation) {
+    let calculation: Result;
+    try {
+      calculation = calculators[slug]();
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
       result.hidden = true;
-      fieldError(
-        control("rate"),
-        "A combinação de taxa e prazo ficou fora da faixa de cálculo. Reduza a taxa ou o prazo.",
-      );
-      control("rate").focus();
+      calculationError.hidden = false;
+      calculationError.focus();
       return;
     }
     const { values, tip } = calculation;
@@ -355,7 +351,8 @@ if (form) {
       planningTools[slug].title,
       ...values.map(([label, value]) => `${label}: ${value}`),
       tip,
-      "Estimativa educacional · © 2026 Simula e Poupa · simulaepoupa@gmail.com",
+      "Estimativa educacional baseada nos valores informados. Sem promessa de resultado ou orientação profissional.",
+      "© 2026 Simula e Poupa · simulaepoupa@gmail.com",
     ].join("\n");
     fallback.hidden = true;
     copyStatus.textContent = "";

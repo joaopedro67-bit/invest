@@ -56,6 +56,10 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
     </noscript>
     <fieldset disabled>
       <legend class="sr-text">Parâmetros da ferramenta</legend>
+      <p id="formato-numeros">
+        Use vírgula para decimais. Por exemplo, 1.250,50 significa mil duzentos
+        e cinquenta vírgula cinquenta.
+      </p>
       <div class="fields">
         {tool.fields.map((field) => (
           <div
@@ -92,7 +96,7 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
                 }
                 enterkeyhint="done"
                 autocomplete="off"
-                aria-describedby={`${field.id}-error${field.help ? ` ${field.id}-help` : ""}`}
+                aria-describedby={`${field.id}-error${field.help ? ` ${field.id}-help` : ""}${field.kind === "text" ? "" : " formato-numeros"}`}
               />
             )}
             {field.help && <small id={`${field.id}-help`}>{field.help}</small>}
@@ -103,6 +107,10 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
         ))}
       </div>
       <button type="submit">Calcular</button>
+      <p class="field-error" data-planning-error tabindex="-1" hidden>
+        O resultado monetário excede o limite de R$ 1 trilhão. Reduza os
+        valores, a taxa ou o prazo e tente de novo.
+      </p>
     </fieldset>
   </form>
   <p class="sr-text" role="status" data-planning-status></p>
