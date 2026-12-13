@@ -64,3 +64,5 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-051 | Aprovado | Iniciar a auditoria de desempenho da etapa 9.2. | O proprietário autorizou o início. [Roadmap](ROADMAP.md). |
 | D-052 | Aprovado | Usar orçamentos móveis de transferência de 100.000 bytes na home, 35.000 no guia e 45.000 na calculadora. | O proprietário aprovou os limites definidos a partir das medianas da versão publicada. [Desempenho](docs/PERFORMANCE.md#orçamentos-aprovados). |
 | D-053 | Aprovado | Publicar a correção de estabilidade visual e repetir a medição no site indexável. | O proprietário autorizou expressamente o deploy e a nova medição. [Desempenho](docs/PERFORMANCE.md). |
+| D-054 | Aprovado | Executar a auditoria de qualidade da etapa 10.1. | O proprietário autorizou expressamente o início. [Roadmap](ROADMAP.md). |
+| D-055 | Registrado | Corrigir a precisão de juros compostos nos extremos auditados. | Os casos foram reproduzidos com aritmética decimal e cobertos por testes. [Auditoria de qualidade](docs/QUALITY-AUDIT.md). |

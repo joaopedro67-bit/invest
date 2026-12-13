@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** foi concluída com a correção publicada, os orçamentos aprovados e a medição pública repetida.
+Atualizado em 13/12/2026. A etapa **10.1 — Auditoria geral de qualidade** foi executada, com duas correções numéricas verificadas localmente e publicação pendente.
 
 ## Entregas da 0.1
 
@@ -39,6 +39,13 @@ Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** foi concluída com a co
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 10.1
+
+- Auditoria dos cálculos, PTAX, catálogo, privacidade e dependências. Conferência independente de 1.608 projeções de juros compostos e 3.200 resultados de meta financeira. [Relatório de qualidade](docs/QUALITY-AUDIT.md).
+- Corrigidos o arredondamento próximo de meio centavo em saldos altos e a conversão de taxas muito próximas de −100%.
+- As 18 URLs canônicas e as três fontes institucionais responderam HTTP 200. A PTAX respondeu para USD e EUR. O npm identificou quatro dependências moderadas na cadeia de SVG e nenhum alerta alto ou crítico.
+- Formatação, lint, tipos, build e 47 testes passaram na raiz. O build indexável e os 47 testes passaram sob `/invest/`. A triagem de padrões de credenciais e a conferência de exclusão de arquivos privados do artefato passaram.
 
 ## Entregas e verificações da 9.2
 

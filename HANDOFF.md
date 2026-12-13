@@ -25,6 +25,8 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 - A etapa 9.2 publicou a correção de Favoritos no commit `5a8a650`. As nove medições públicas registraram CLS zero e transferência dentro dos orçamentos aprovados. [Relatório de desempenho](docs/PERFORMANCE.md).
 
+- A etapa 10.1 auditou cálculos, cotação, catálogo, privacidade e dependências. Duas correções de juros compostos foram verificadas localmente. [Auditoria de qualidade](docs/QUALITY-AUDIT.md).
+
 ## Próxima etapa
 
-Aguardar autorização da etapa 10.1 para a auditoria de qualidade. Consultar os dados de campo quando disponíveis e acompanhar a indexação no Search Console. [Roadmap](ROADMAP.md) · [Desempenho](docs/PERFORMANCE.md).
+Aguardar autorização independente para publicar as correções e para a etapa 10.2 de acessibilidade. Acompanhar a cadeia SVG quando houver versão compatível. [Roadmap](ROADMAP.md) · [Auditoria de qualidade](docs/QUALITY-AUDIT.md).

@@ -87,6 +87,16 @@ test("as projeções com taxa negativa mantêm a diferença de capitalização",
   assert.equal(end.balance, 2022.54);
   assert.equal(start.interest, -188.83);
   assert.equal(end.interest, -177.46);
+  assert.equal(
+    simulate({
+      initial: 735_943_447.73,
+      contribution: 4573.36,
+      ratePercent: -99.999999,
+      ratePeriod: "year",
+      months: 1,
+    }).balance,
+    158_555_194.67,
+  );
 });
 
 test("arredonda só na saída, com totais que reconciliam em centavos", () => {
@@ -115,6 +125,31 @@ test("arredonda só na saída, com totais que reconciliam em centavos", () => {
   });
   assert.equal(deposits.contributed, 0.4);
   assert.equal(deposits.balance, 0.4);
+});
+
+test("distingue meio centavo exato de um valor logo abaixo em saldos altos", () => {
+  const near = {
+    initial: 900_499_999.99,
+    contribution: 0,
+    ratePercent: 0.000001,
+  };
+  assert.equal(simulate({ ...near, months: 1 }).balance, 900_500_008.99);
+  assert.equal(
+    simulate({ ...near, months: 12, ratePeriod: "year" }).balance,
+    900_500_008.99,
+  );
+  assert.equal(
+    simulate({ ...near, initial: 900_500_000, months: 1 }).balance,
+    900_500_009.01,
+  );
+  const deposit = {
+    initial: 0.01,
+    contribution: 0.99,
+    months: 1,
+    ratePercent: 0.5,
+  };
+  assert.equal(simulate(deposit).balance, 1.01);
+  assert.equal(simulate({ ...deposit, timing: "end" }).balance, 1);
 });
 
 test("rejeita entradas e saldos fora dos limites numéricos", () => {

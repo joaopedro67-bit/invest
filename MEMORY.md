@@ -61,3 +61,5 @@ Em 13/12/2026, o proprietário autorizou a publicação indexável do catálogo 
 Na etapa 9.2, a linha de base adotou três execuções de Lighthouse móvel por rota. As medições públicas e locais são registradas separadamente. [Desempenho](docs/PERFORMANCE.md).
 
 Os orçamentos móveis aprovados são 100.000 bytes para a home, 35.000 para o guia e 45.000 para a calculadora de meta. A versão indexável publicada no commit `5a8a650` passou nos três limites. [Medição após a publicação](docs/PERFORMANCE.md#medição-após-a-publicação).
+
+Na etapa 10.1, a auditoria encontrou e corrigiu dois erros de precisão em juros compostos. O relatório registra a conferência independente e o recorte de aritmética racional. [Auditoria de qualidade](docs/QUALITY-AUDIT.md).

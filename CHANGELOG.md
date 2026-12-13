@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Auditoria geral de qualidade da etapa 10.1
+
+- Conferidos cálculos, cotação, catálogo, privacidade e dependências. Corrigidos dois casos de precisão em juros compostos, com regressões automatizadas.
+
 ## 2026-12-13 — Auditoria de desempenho da etapa 9.2
 
 - Registrada a linha de base móvel de três rotas públicas e propostos orçamentos de transferência.
