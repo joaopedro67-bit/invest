@@ -21,6 +21,12 @@ const { id } = Astro.props;
     margin-block: var(--space-3) var(--space-4);
   }
 
+  /* Reserve the button's space before the browser reads saved favorites. */
+  .favorite-control[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
   .favorite-button {
     min-block-size: var(--target);
     max-inline-size: 100%;

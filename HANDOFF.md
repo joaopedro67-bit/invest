@@ -23,6 +23,8 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 9.1 adicionou Open Graph, sitemap e JSON-LD. A versão indexável foi publicada no commit `7312a95`. O Search Console confirmou a propriedade, recebeu o sitemap e registrou a solicitação de indexação da home. [Resultados](docs/SEO.md#publicação-e-search-console-em-13122026).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
+- A etapa 9.2 mediu home, guia e calculadora no site público e corrigiu localmente um deslocamento causado pelo botão de favoritos. [Relatório de desempenho](docs/PERFORMANCE.md).
+
 ## Próxima etapa
 
-Conferir o próximo resultado do relatório de sitemaps e o processamento de indexação. A inspeção ao vivo confirmou o acesso à home e ao sitemap. Se o relatório continuar sinalizando falha, conferir os detalhes da leitura antes de reenviar. A etapa 9.2 requer autorização própria. [Roadmap](ROADMAP.md) · [Search Console](docs/SEO.md#publicação-e-search-console-em-13122026).
+Registrar o aceite dos orçamentos de transferência e obter autorização para publicar a correção e medir novamente a versão pública. Conferir o relatório de sitemaps e o processamento da indexação. A etapa 10.1 requer autorização própria. [Roadmap](ROADMAP.md) · [Desempenho](docs/PERFORMANCE.md) · [Search Console](docs/SEO.md#publicação-e-search-console-em-13122026).

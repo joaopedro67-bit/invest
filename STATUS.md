@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A versão indexável do InvestProfit está publicada e a propriedade de prefixo está verificada no Search Console. A leitura do sitemap pelo relatório e a indexação efetiva ainda aguardam confirmação do Google.
+Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base pública e uma correção local. Os orçamentos de transferência aguardam aceite. A propriedade está verificada no Search Console. O processamento da indexação segue pendente.
 
 ## Entregas da 0.1
 
@@ -39,6 +39,12 @@ Atualizado em 13/12/2026. A versão indexável do InvestProfit está publicada e
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 9.2
+
+- Linha de base de nove navegações móveis no site publicado, em três rotas. O LCP mediano foi de 1,668 s na home, 0,937 s no guia e 0,945 s na calculadora. [Relatório de desempenho](docs/PERFORMANCE.md).
+- O botão de favoritos passou a reservar espaço antes do JavaScript. As três medições do guia corrigido na prévia local registraram CLS zero. Formatação, lint, tipos, build e 46 testes passaram sob `/invest/`.
+- O PageSpeed Insights retornou HTTP 429 na consulta de dados de campo. A aprovação dos orçamentos e a medição pública da correção ficam pendentes.
 
 ## Entregas e verificações da 9.1
 

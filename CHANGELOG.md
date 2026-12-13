@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Auditoria de desempenho da etapa 9.2
+
+- Registrada a linha de base móvel de três rotas públicas e propostos orçamentos de transferência.
+- Reservado espaço para Favoritos antes da inicialização do JavaScript, com verificação local do guia.
+
 ## 2026-12-13 — Preparação da versão indexável
 
 - Preparados para publicação os três guias, a trilha e os cinco verbetes já revisados.

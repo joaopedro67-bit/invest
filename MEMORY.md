@@ -57,3 +57,5 @@ Na etapa 8.2, a curadoria priorizou reserva de emergência. O guia e o verbete i
 Na etapa 9.1, `PAGES_INDEXABLE=true` foi definido como opção de build de produção com origem HTTPS para ensaio de indexação. O workflow atual do Pages preserva `noindex`. O sitemap usa o catálogo publicado e o `robots.txt` é gerado somente para destino indexável na raiz. No GitHub Pages sob `/invest/`, usar uma propriedade de prefixo no Search Console. [Auditoria e procedimento](docs/SEO.md).
 
 Em 13/12/2026, o proprietário autorizou a publicação indexável do catálogo inicial, publicada no commit `7312a95`. A propriedade de prefixo foi verificada na conta Google escolhida pelo proprietário. O arquivo oficial de verificação permanece no artefato. O workflow manual oferece uma opção explícita para manter as rotas públicas indexáveis em futuras publicações autorizadas. [Procedimento de publicação](docs/DEPLOYMENT.md) · [Resultados no Search Console](docs/SEO.md#publicação-e-search-console-em-13122026).
+
+Na etapa 9.2, a linha de base adotou três execuções de Lighthouse móvel por rota. As medições públicas e locais são registradas separadamente. [Desempenho](docs/PERFORMANCE.md).
