@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Preparação da versão indexável
+
+- Preparados para publicação os três guias, a trilha e os cinco verbetes já revisados.
+- Adicionada uma opção explícita de indexação ao deploy manual do GitHub Pages. A trilha de orçamento passou a citar o Caderno de Educação Financeira do Banco Central.
+
 ## 2026-12-13 — Auditoria técnica de SEO da etapa 9.1
 
 - Auditada a página pública de referência. Adicionados Open Graph, sitemap, robots da raiz e dados estruturados com controle explícito de indexação.

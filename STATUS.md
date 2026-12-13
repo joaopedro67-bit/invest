@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **9.1 — Auditoria de SEO** tem implementação local e verificação pública de referência. O aceite de indexação e Search Console fica pendente.
+Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada na etapa **9.1 — Auditoria de SEO**. O resultado do deploy e a validação no Search Console ficam pendentes.
 
 ## Entregas da 0.1
 
@@ -47,6 +47,7 @@ Atualizado em 13/12/2026. A etapa **9.1 — Auditoria de SEO** tem implementaç�
 - A base local oferece Open Graph com imagem oficial, sitemap restrito a páginas canônicas indexáveis e JSON-LD Article, BreadcrumbList, DefinedTerm e WebApplication. O sitemap e a indexação exigem origem HTTPS e `PAGES_INDEXABLE=true`. O workflow do Pages permanece com o padrão `noindex`.
 - Formatação, lint, tipos, build e 46 testes passaram na raiz. Build e 46 testes passaram sob `/invest/`. A amostra sintética verificou 15 URLs canônicas, dados estruturados, links e fragmentos e a política para `robots.txt`. Na prévia indexável sob `/invest/`, o sitemap retornou HTTP 200, foi lido como XML e suas quatro URLs responderam com canônicas correspondentes.
 - A propriedade do Search Console, a seleção de canônicas pelo Google e a elegibilidade pública de resultados enriquecidos aguardam acesso e versão pública autorizada.
+- Após autorização de publicação, nove entradas revisadas foram incluídas no artefato indexável. Os 46 testes passaram na raiz e sob `/invest/`. A checagem do artefato real confirmou 18 canônicas e 204 vínculos internos e fragmentos.
 
 ## Entregas e verificações da 8.2
 

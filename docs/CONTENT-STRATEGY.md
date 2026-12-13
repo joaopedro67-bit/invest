@@ -47,7 +47,8 @@ O proprietário confirmou `joaopedro67-bit` como responsável pela revisão huma
 
 Na revisão, confira se as fontes sustentam as afirmações, se a linguagem e os exemplos são claros e se os créditos, o uso editorial e o aviso educacional estão corretos. Registre o parecer por item. Quando houver ajustes, registre a correção e encaminhe a versão atualizada para aceite. A publicação é uma ação posterior e depende de autorização própria.
 
-Na checagem técnica, a extração automática da FAQ do Banco Central usada na trilha devolveu apenas o título do portal. O Caderno do mesmo órgão confirmou a definição de orçamento. O verbete em revisão passou a apontar diretamente para o Caderno. O link da trilha aprovada ficou registrado para conferência na revisão anterior à publicação. [Caderno do Banco Central](https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf#page=23).
+Na preparação da publicação, a FAQ da trilha, que depende de JavaScript para leitura, foi substituída pelo capítulo equivalente do Caderno do Banco Central. O verbete de orçamento também cita esse capítulo. [Caderno do Banco Central](https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf#page=23).
+
 ## Expansão e calendário da etapa 8.2
 
 O catálogo já responde como montar um orçamento e planejar contas anuais. O objetivo **Montar uma reserva** ganhou uma leitura prática e uma definição no glossário, reunidas em uma subcategoria de Planejamento financeiro. `joaopedro67-bit` confirmou a revisão e aprovou as duas entradas em 13/12/2026. A publicação segue pendente.

@@ -4,7 +4,7 @@ slug: despesa
 title: Despesa
 definition: Valor gasto com uma compra, conta ou outro compromisso. No controle mensal de pagamentos, a despesa entra no mês em que o dinheiro sai.
 example: Se você pagou R$ 1.500 em moradia e contas da casa, R$ 650 em alimentação e R$ 450 em transporte e outros gastos, essas despesas somam R$ 2.600 no mês.
-status: aprovado
+status: publicado
 categoryId: planejamento-financeiro
 subcategoryId: orcamento-pessoal
 relatedTermIds:
@@ -16,6 +16,7 @@ authorId: investprofit
 reviewerIds:
   - joaopedro67-bit
 reviewedAt: "2026-12-12"
+publishedAt: "2026-12-13"
 origin:
   kind: original
   description: Texto original preparado pelo Codex para o InvestProfit.

@@ -3,7 +3,7 @@ kind: guia
 slug: planejar-despesas-anuais
 title: Como planejar despesas anuais no orçamento
 summary: Faça um calendário das contas, calcule quanto separar por mês e ajuste o plano quando o valor ou o prazo mudar.
-status: aprovado
+status: publicado
 categoryId: planejamento-financeiro
 subcategoryId: orcamento-pessoal
 level: iniciante
@@ -13,6 +13,7 @@ authorId: investprofit
 reviewerIds:
   - joaopedro67-bit
 reviewedAt: "2026-12-12"
+publishedAt: "2026-12-13"
 origin:
   kind: original
   description: Texto original preparado pelo Codex para o InvestProfit.

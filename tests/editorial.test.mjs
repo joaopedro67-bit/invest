@@ -25,7 +25,10 @@ async function project(t) {
   t.after(() => rm(dir, { recursive: true, force: true }));
   await Promise.all(
     ["src", "public", "Logo", "package.json", "tsconfig.json"].map((name) =>
-      cp(join(root, name), join(dir, name), { recursive: true }),
+      cp(join(root, name), join(dir, name), {
+        recursive: true,
+        filter: (path) => path !== join(root, "src", "content"),
+      }),
     ),
   );
   const config = await readFile(join(root, "astro.config.mjs"), "utf8");

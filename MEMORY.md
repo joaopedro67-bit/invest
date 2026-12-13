@@ -55,3 +55,5 @@ Na etapa 8.1, o proprietário confirmou `joaopedro67-bit` como revisor humano do
 Na etapa 8.2, a curadoria priorizou reserva de emergência. O guia e o verbete integram Planejamento financeiro e foram aprovados por `joaopedro67-bit` em 13/12/2026. A manutenção editorial prevê conferência na primeira semana após publicação autorizada, revisão em seis meses e revisão antecipada diante de mudanças ou erros. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
 
 Na etapa 9.1, `PAGES_INDEXABLE=true` foi definido como opção de build de produção com origem HTTPS para ensaio de indexação. O workflow atual do Pages preserva `noindex`. O sitemap usa o catálogo publicado e o `robots.txt` é gerado somente para destino indexável na raiz. No GitHub Pages sob `/invest/`, usar uma propriedade de prefixo no Search Console. [Auditoria e procedimento](docs/SEO.md).
+
+Em 13/12/2026, o proprietário autorizou a publicação indexável do catálogo inicial. O workflow manual oferece uma opção explícita para indexação. [Procedimento de publicação](docs/DEPLOYMENT.md).

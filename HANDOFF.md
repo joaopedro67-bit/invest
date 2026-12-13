@@ -25,4 +25,4 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Próxima etapa
 
-Confirmar acesso à propriedade de prefixo do Search Console e autorização para publicar a versão indexável antes de enviar o sitemap. Antes de publicar a trilha de orçamento, conferir a FAQ citada. A etapa 9.2 requer autorização própria. [Roadmap](ROADMAP.md) · [Procedimento no Search Console](docs/SEO.md#ativação-e-search-console).
+Confirmar o CI do commit de lançamento e rodar o deploy autorizado com a opção de indexação. Conferir o status HTTP do sitemap e das rotas públicas. Confirmar acesso à propriedade de prefixo do Search Console antes de enviar o sitemap. A etapa 9.2 requer autorização própria. [Roadmap](ROADMAP.md) · [Procedimento no Search Console](docs/SEO.md#ativação-e-search-console).

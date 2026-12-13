@@ -50,7 +50,8 @@ test("favoritos usam o caminho base e o catálogo associado ao artefato", async 
   assert.match(tool, /data-favorite-control="ferramenta:meta-financeira"/);
   assert.ok(favorites.includes(`href="${base}ferramentas/juros-compostos/"`));
   assert.match(favorites, /<template\b[^>]*data-favorite-catalog/);
-  assert.doesNotMatch(favorites, /primeiro-orcamento|saldo-do-orcamento/);
+  assert.ok(favorites.includes(`href="${base}trilhas/primeiro-orcamento/"`));
+  assert.ok(favorites.includes(`href="${base}glossario/saldo-do-orcamento/"`));
   const code = await getModule(favorites, "data-favorite-manager");
   assert.match(code, /\blocalStorage\b/);
   assert.doesNotMatch(
@@ -91,7 +92,8 @@ test("a busca estática preserva os links e começa com navegação funcional se
   assert.ok(search.includes(`href="${base}ferramentas/meta-financeira/"`));
   assert.match(search, /<form hidden\b[^>]*role="search"/);
   assert.match(search, /<ul[^>]*data-search-results/);
-  assert.doesNotMatch(search, /primeiro-orcamento|saldo-do-orcamento/);
+  assert.ok(search.includes(`href="${base}trilhas/primeiro-orcamento/"`));
+  assert.ok(search.includes(`href="${base}glossario/saldo-do-orcamento/"`));
   assert.doesNotMatch(
     search.match(/<form[\s\S]+?<\/form>/)?.[0] ?? "",
     /\bname=/,
