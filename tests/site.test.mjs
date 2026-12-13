@@ -7,6 +7,38 @@ import { URL } from "node:url";
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
 
+test("a verificação do AdSense usa somente a raiz indexável e não carrega anúncios", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  const privacy = await readFile(
+    new URL("privacidade/index.html", output),
+    "utf8",
+  );
+  const publisher = env.ADSENSE_PUBLISHER_ID?.trim();
+  const enabled =
+    publisher &&
+    base === "/" &&
+    env.PAGES_INDEXABLE === "true" &&
+    env.PAGES_ORIGIN?.startsWith("https://");
+  const file = new URL("ads.txt", output);
+  assert.doesNotMatch(
+    home + privacy,
+    /<script\b[^>]*(?:adsbygoogle|googlesyndication|doubleclick)/i,
+  );
+  assert.doesNotMatch(privacy, /name="google-adsense-account"/);
+  if (enabled) {
+    assert.ok(
+      home.includes(`name="google-adsense-account" content="${publisher}"`),
+    );
+    assert.equal(
+      await readFile(file, "utf8"),
+      `google.com, ${publisher.slice(3)}, DIRECT, f08c47fec0942fa0\n`,
+    );
+  } else {
+    assert.doesNotMatch(home, /name="google-adsense-account"/);
+    await assert.rejects(readFile(file, "utf8"), { code: "ENOENT" });
+  }
+});
+
 async function getModule(html, marker) {
   const modules = [];
   for (const script of html.matchAll(

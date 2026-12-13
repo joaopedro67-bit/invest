@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+A preparação do AdSense está no código local. Ao receber domínio e identificador público de editor, siga [Google AdSense](docs/ADSENSE.md) e confirme o pedido de publicação. Anúncios exigem análise do Google e validação da configuração de privacidade.
+
 A assinatura de revisão usa a marca no build local. Para o AdSense, primeiro alinhar o endereço público com a marca e publicar as páginas institucionais após pedido expresso. Depois, configurar a verificação no painel e atualizar a política e os controles de privacidade antes de ativar publicidade. Consulte a auditoria em [STATUS.md](STATUS.md#adsense-e-assinatura-editorial).
 
 As quatro ferramentas de planejamento estão integradas ao catálogo, à busca, aos favoritos e ao sitemap. As fórmulas estão em [planning-tools.ts](src/lib/planning-tools.ts) e as fontes e premissas em [planejamento](src/data/planning-tools.ts). Preços e taxa inicial de inflação são exemplos editáveis, sem atualização automática. Revise as premissas antes de publicar mediante pedido expresso do proprietário.

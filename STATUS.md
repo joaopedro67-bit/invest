@@ -2,6 +2,9 @@
 
 ## AdSense e assinatura editorial
 
+- A preparação local gera a meta tag na home e o `ads.txt` na raiz em produção HTTPS indexável, quando configurada com o identificador do editor. As páginas Sobre e Privacidade foram atualizadas. O [procedimento de ativação](docs/ADSENSE.md) depende do domínio próprio, do identificador e da análise do Google.
+- A verificação completa passou com 56 testes. Os testes do artefato passaram com identificador fictício na raiz e no caminho `/invest/`. Um identificador malformado foi rejeitado pelo build.
+
 - A verificação local passou em formato, lint, tipos e 55 testes. O HTML gerado do guia exibe a nova assinatura.
 
 - Em 13/12/2026, o GitHub Pages ainda servia a marca anterior e o guia público exibia a assinatura antiga. A home do projeto retornou HTTP 200, enquanto a raiz do host, Sobre, Contato, Privacidade, Termos e o `ads.txt` na raiz retornaram 404. A assinatura editorial atualizada e as páginas institucionais estão no código local.

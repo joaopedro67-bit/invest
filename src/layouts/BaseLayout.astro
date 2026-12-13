@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
+import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
 import symbol from "../../Logo/investprofit-simbolo-v1.png";
 
@@ -16,6 +17,8 @@ interface Props {
 const { title, canonical, description, links, schema } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const indexable = indexablePage(canonical);
+const publisher =
+  Astro.url.pathname === base ? adsensePublisher(Astro.site) : undefined;
 const navigation = links ?? [
   { href: base, label: "Início" },
   { href: `${base}objetivos/`, label: "Objetivos" },
@@ -44,6 +47,7 @@ const socialImage =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {publisher && <meta name="google-adsense-account" content={publisher} />}
     {!indexable && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     {description && <meta name="description" content={description} />}

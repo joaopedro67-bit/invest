@@ -48,6 +48,7 @@ jobs:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PAGES_INDEXABLE: ${{ inputs.indexable && 'true' || 'false' }}
+          ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
         run: |
           test -n "$PAGES_ORIGIN"
           npm run verify

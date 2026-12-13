@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Preparação para análise do AdSense
+
+- Adicionadas a verificação por meta tag e a geração de `ads.txt` a partir do identificador real de editor. Atualizadas as páginas Sobre e Privacidade e documentadas as etapas de ativação.
+
 ## 2026-12-13 — Assinatura editorial e AdSense
 
 - Alterada a assinatura pública da revisão para Equipe editorial do Simula e Poupa. Conferidos os requisitos do AdSense e as rotas públicas atuais.

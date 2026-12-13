@@ -1,4 +1,5 @@
 import type { APIRoute, GetStaticPaths } from "astro";
+import { adsensePublisher } from "../lib/adsense";
 import {
   categoryHref,
   editorialHref,
@@ -13,6 +14,7 @@ export const getStaticPaths: GetStaticPaths = () => {
   if (!indexingEnabled(site)) return [];
   return [
     { params: { seoFile: "sitemap.xml" } },
+    ...(adsensePublisher(site) ? [{ params: { seoFile: "ads.txt" } }] : []),
     ...(import.meta.env.BASE_URL === "/"
       ? [{ params: { seoFile: "robots.txt" } }]
       : []),
@@ -21,6 +23,16 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 export const GET: APIRoute = async ({ site, params }) => {
   const base = import.meta.env.BASE_URL;
+  if (params.seoFile === "ads.txt") {
+    const publisher = adsensePublisher(site);
+    if (!publisher) return new Response(null, { status: 404 });
+    return new Response(
+      `google.com, ${publisher.slice(3)}, DIRECT, f08c47fec0942fa0\n`,
+      {
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      },
+    );
+  }
   if (params.seoFile === "robots.txt") {
     return new Response(
       `User-agent: *\nDisallow:\nSitemap: ${new URL(`${base}sitemap.xml`, site)}\n`,
