@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Assinatura editorial e AdSense
+
+- Alterada a assinatura pública da revisão para Equipe editorial do Simula e Poupa. Conferidos os requisitos do AdSense e as rotas públicas atuais.
+
 ## 2026-12-13 — Calculadoras de planejamento
 
 - Adicionados simuladores de criação e engorda, perdas e mortalidade, inflação e um conversor de unidades e custos. As ferramentas calculam no navegador, oferecem cópia e apresentam fontes e premissas.

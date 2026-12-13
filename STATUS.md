@@ -1,5 +1,13 @@
 # Estado do projeto
 
+## AdSense e assinatura editorial
+
+- A verificação local passou em formato, lint, tipos e 55 testes. O HTML gerado do guia exibe a nova assinatura.
+
+- Em 13/12/2026, o GitHub Pages ainda servia a marca anterior e o guia público exibia a assinatura antiga. A home do projeto retornou HTTP 200, enquanto a raiz do host, Sobre, Contato, Privacidade, Termos e o `ads.txt` na raiz retornaram 404. A assinatura editorial atualizada e as páginas institucionais estão no código local.
+- A [verificação do AdSense](https://support.google.com/adsense/answer/12131223) e a análise pelo Google seguem pendentes. A entrada em Sites usa o host ou domínio aceito, sem o caminho `/invest/`. O [arquivo ads.txt](https://support.google.com/adsense/answer/9785052) é recomendado e deve usar o identificador real do editor.
+- Antes de ativar anúncios, revisar as [divulgações exigidas pelo Google](https://support.google.com/publisherpolicies/answer/10437794), o consentimento aplicável e a compatibilidade da hospedagem com os [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
 Atualizado em 13/12/2026. As correções de juros compostos estão publicadas. A etapa **10.2 — Acessibilidade** tem verificação automatizada e manual no Chromium. Os testes com leitor de tela e aparelho físico estão pendentes.
 
 ## Ferramentas de planejamento
