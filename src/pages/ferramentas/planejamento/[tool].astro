@@ -1,0 +1,212 @@
+---
+import type { GetStaticPaths } from "astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import FavoriteToggle from "../../../components/FavoriteToggle.astro";
+import Notice from "../../../components/Notice.astro";
+import {
+  animalProfiles,
+  planningTools,
+  type PlanningSlug,
+} from "../../../data/planning-tools";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (() =>
+  Object.keys(planningTools).map((slug) => ({
+    params: { tool: slug },
+  }))) satisfies GetStaticPaths;
+
+const slug = Astro.params.tool as PlanningSlug;
+const tool = planningTools[slug];
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
+---
+
+<BaseLayout
+  title={`${tool.title} | Simula e Poupa`}
+  description={tool.description}
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: tool.title }]}
+  />
+  <header>
+    <h1>{tool.title}</h1>
+    <p>{tool.description}</p>
+    <FavoriteToggle id={`ferramenta:${slug}`} />
+  </header>
+  <form
+    class="panel calculator"
+    data-planning-tool={slug}
+    aria-labelledby="dados"
+  >
+    <h2 id="dados">Dados da simulação</h2>
+    <p>
+      Os valores iniciais são referências ou exemplos editáveis. Use os dados do
+      seu cenário.
+    </p>
+    {slug === "criacao-e-engorda" && (
+      <p data-profile-note role="status">
+        <span>{animalProfiles.cattle.note}</span>{" "}
+        <a href={animalProfiles.cattle.url}>{animalProfiles.cattle.source}</a>
+      </p>
+    )}
+    <noscript>
+      <p>Ative o JavaScript para calcular neste navegador.</p>
+    </noscript>
+    <fieldset disabled>
+      <legend class="sr-text">Parâmetros da ferramenta</legend>
+      <div class="fields">
+        {tool.fields.map((field) => (
+          <div
+            class="field"
+            data-when={field.when}
+            hidden={Boolean(field.when && !initialGroups.includes(field.when))}
+          >
+            <label for={field.id}>{field.label}</label>
+            {field.options ? (
+              <select
+                id={field.id}
+                aria-describedby={field.help ? `${field.id}-help` : undefined}
+              >
+                {field.options.map(([value, label]) => (
+                  <option {value} selected={value === field.value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id={field.id}
+                type="text"
+                value={field.value}
+                maxlength={field.kind === "text" ? 60 : 24}
+                inputmode={
+                  field.kind === "integer"
+                    ? "numeric"
+                    : field.kind === "text"
+                      ? "text"
+                      : field.min && field.min < 0
+                        ? "text"
+                        : "decimal"
+                }
+                enterkeyhint="done"
+                autocomplete="off"
+                aria-describedby={`${field.id}-error${field.help ? ` ${field.id}-help` : ""}`}
+              />
+            )}
+            {field.help && <small id={`${field.id}-help`}>{field.help}</small>}
+            {!field.options && (
+              <p class="field-error" id={`${field.id}-error`} hidden></p>
+            )}
+          </div>
+        ))}
+      </div>
+      <button type="submit">Calcular</button>
+    </fieldset>
+  </form>
+  <p class="sr-text" role="status" data-planning-status></p>
+  <section
+    class="panel calculator"
+    data-planning-result
+    aria-labelledby="resultado"
+    hidden
+  >
+    <h2 id="resultado" tabindex="-1">
+      Resultado
+    </h2>
+    <dl></dl>
+    <p data-tip></p>
+    <button type="button" data-copy>
+      Copiar resultado
+    </button>
+    <div class="field" data-copy-fallback hidden>
+      <label for="resultado-para-copiar">
+        Resultado para copiar manualmente
+      </label>
+      <textarea id="resultado-para-copiar" readonly rows="8"></textarea>
+    </div>
+    <p role="status" data-copy-status></p>
+  </section>
+  <section class="calculator" aria-labelledby="metodo">
+    <h2 id="metodo">Como calculamos</h2>
+    <p>{tool.method}</p>
+    {"links" in tool && (
+      <ul>
+        {tool.links.map(([url, label]) => (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <Notice title="Simulação educacional">
+      As estimativas usam referências gerais ou exemplos. Resultados variam
+      conforme região, condições sanitárias, manejo e mercado. O conteúdo tem
+      finalidade educativa e não constitui recomendação financeira ou técnica,
+      nem promete lucro ou retorno. Dúvidas podem ser enviadas para{" "}
+      <a href="mailto:simulaepoupa@gmail.com">simulaepoupa@gmail.com</a>.
+    </Notice>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../../scripts/planning-tools";
+</script>
+
+<style>
+  .calculator {
+    max-inline-size: 54rem;
+    margin-block: var(--space-5);
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+  }
+  .field:not([hidden]) {
+    display: grid;
+    align-content: start;
+    min-inline-size: 0;
+    gap: var(--space-1);
+  }
+  label {
+    font-weight: 650;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--ink);
+    font: inherit;
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+  }
+  button[type="submit"] {
+    background: var(--accent);
+    color: var(--on-accent, var(--surface));
+    font-weight: 700;
+  }
+  .field-error {
+    color: var(--error);
+    font-weight: 650;
+    margin: 0;
+  }
+  dl :global(dd) {
+    margin: 0 0 var(--space-3);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+</style>

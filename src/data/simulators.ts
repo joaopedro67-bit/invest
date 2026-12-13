@@ -1,3 +1,5 @@
+import { planningTools } from "./planning-tools";
+
 export const simulators = {
   "parcela-ou-a-vista": {
     title: "Calculadora de parcela ou à vista",
@@ -64,9 +66,17 @@ export const simulators = {
 
 export type Simulator = keyof typeof simulators;
 
-export const newTools = Object.entries(simulators).map(([slug, tool]) => ({
-  id: `ferramenta:${slug}`,
-  title: tool.title,
-  path: `ferramentas/${slug}/`,
-  description: tool.description,
-}));
+export const newTools = [
+  ...Object.entries(simulators).map(([slug, tool]) => ({
+    id: `ferramenta:${slug}`,
+    title: tool.title,
+    path: `ferramentas/${slug}/`,
+    description: tool.description,
+  })),
+  ...Object.entries(planningTools).map(([slug, tool]) => ({
+    id: `ferramenta:${slug}`,
+    title: tool.title,
+    path: `ferramentas/planejamento/${slug}/`,
+    description: tool.description,
+  })),
+];

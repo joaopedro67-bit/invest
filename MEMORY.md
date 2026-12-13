@@ -10,6 +10,7 @@
 - Publicar o site somente mediante pedido expresso do proprietário. As alterações podem ser preparadas e testadas entre publicações.
 - Trabalhar com marca e conteúdo próprios. Preservar a logo oficial em `Logo/` e obter autorização antes de alterá-la. Identidade completa é uma etapa independente.
 - Usar dados reais com fonte e data, rotular exemplos ilustrativos e exigir revisão humana. Cálculos e conversões devem manter entradas no navegador.
+- Os cenários educativos de criação animal usam referências técnicas editáveis. Identifique a unidade, o período e a base de peso de cada estimativa ao revisar os perfis.
 - Manter o contexto duradouro no repositório. Excluir credenciais e dados pessoais sensíveis de toda a memória.
 
 ## Estados a usar

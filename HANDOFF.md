@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+As quatro ferramentas de planejamento estão integradas ao catálogo, à busca, aos favoritos e ao sitemap. As fórmulas estão em [planning-tools.ts](src/lib/planning-tools.ts) e as fontes e premissas em [planejamento](src/data/planning-tools.ts). Preços e taxa inicial de inflação são exemplos editáveis, sem atualização automática. Revise as premissas antes de publicar mediante pedido expresso do proprietário.
+
 As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestrutura local e a etapa 1.2 concluiu a preparação e a verificação pública do GitHub Pages. Leia [AGENTS.md](AGENTS.md) e verifique o Git antes de agir.
 
 ## Situação

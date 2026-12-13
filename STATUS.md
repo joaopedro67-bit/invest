@@ -2,6 +2,13 @@
 
 Atualizado em 13/12/2026. As correções de juros compostos estão publicadas. A etapa **10.2 — Acessibilidade** tem verificação automatizada e manual no Chromium. Os testes com leitor de tela e aparelho físico estão pendentes.
 
+## Ferramentas de planejamento
+
+- Implementadas quatro ferramentas locais sob `ferramentas/planejamento/`. A simulação de criação cobre bovinos, frangos de corte, poedeiras, suínos e animais personalizados. As demais cobrem conversão e custo unitário, perdas e inflação.
+- No navegador local, foram checados o consumo mensal de 15 kg em sacos de 50 kg, cálculo por teclado, foco no resultado, cópia, troca para postura, formulário personalizado e as três ferramentas complementares.
+- A verificação de formato, lint e tipos passou. Os 55 testes passaram no caminho raiz e no build indexável sob `/invest/`. As ferramentas permanecem locais.
+- Próxima etapa recomendada: revisar premissas e cenários de uso com o proprietário antes de um eventual pedido de publicação.
+
 ## Entregas da 0.1
 
 - Documentação raiz, memória persistente e protocolo para novas sessões.

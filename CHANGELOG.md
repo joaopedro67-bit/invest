@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Calculadoras de planejamento
+
+- Adicionados simuladores de criação e engorda, perdas e mortalidade, inflação e um conversor de unidades e custos. As ferramentas calculam no navegador, oferecem cópia e apresentam fontes e premissas.
+
 ## 2026-12-13 — Simula e Poupa
 
 - Atualizados nome, metadados e cabeçalho. Adicionados controles de leitura, três simuladores locais e páginas institucionais.
