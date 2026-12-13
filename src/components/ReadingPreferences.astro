@@ -1,0 +1,87 @@
+<details data-reading-preferences hidden>
+  <summary>Opções de leitura</summary>
+  <div class="controls">
+    <button type="button" data-reading="largeText" aria-pressed="false">
+      Texto maior
+    </button>
+    <button type="button" data-reading="contrast" aria-pressed="false">
+      Alto contraste
+    </button>
+  </div>
+</details>
+
+<script>
+  const root = document.documentElement;
+  const panel = document.querySelector<HTMLElement>(
+    "[data-reading-preferences]",
+  );
+  if (panel) {
+    const key = `simulaepoupa:leitura:${import.meta.env.BASE_URL}`;
+    const settings = { largeText: false, contrast: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+      settings.largeText = saved?.largeText === true;
+      settings.contrast = saved?.contrast === true;
+    } catch {
+      /* Os controles funcionam na página mesmo sem armazenamento. */
+    }
+
+    const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-reading]");
+    function render() {
+      root.toggleAttribute("data-large-text", settings.largeText);
+      root.toggleAttribute("data-high-contrast", settings.contrast);
+      for (const button of buttons) {
+        const setting = button.dataset.reading as keyof typeof settings;
+        button.setAttribute("aria-pressed", String(settings[setting]));
+      }
+    }
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const setting = button.dataset.reading as keyof typeof settings;
+        settings[setting] = !settings[setting];
+        render();
+        try {
+          if (settings.largeText || settings.contrast)
+            localStorage.setItem(key, JSON.stringify(settings));
+          else localStorage.removeItem(key);
+        } catch {
+          /* A preferência ainda foi aplicada localmente. */
+        }
+      });
+    }
+    render();
+    panel.hidden = false;
+  }
+</script>
+
+<style>
+  details {
+    color: var(--ink);
+    font-size: var(--size-small);
+    max-inline-size: 100%;
+  }
+  summary {
+    cursor: pointer;
+    min-block-size: var(--target);
+    align-content: center;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  button {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    min-block-size: var(--target);
+    font: inherit;
+    padding-inline: var(--space-2);
+  }
+  button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--ink);
+    text-decoration: underline;
+  }
+</style>

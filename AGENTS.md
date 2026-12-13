@@ -1,6 +1,6 @@
 # Instruções permanentes para agentes
 
-O InvestProfit é uma plataforma brasileira de educação financeira. A memória oficial fica no repositório e deve permitir que uma nova sessão trabalhe sem acesso ao histórico do ChatGPT.
+O Simula e Poupa é uma plataforma brasileira de educação financeira. A memória oficial fica no repositório e deve permitir que uma nova sessão trabalhe sem acesso ao histórico do ChatGPT.
 
 ## Início de cada sessão
 

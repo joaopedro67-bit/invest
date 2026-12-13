@@ -1,5 +1,7 @@
 # Logotipo do InvestProfit
 
+O nome atual do site é **Simula e Poupa**. O cabeçalho usa o símbolo sem texto ao lado do nome em HTML. As imagens desta pasta preservam a identidade anterior para registro.
+
 O proprietário aprovou o [logotipo oficial v1](investprofit-logo-v1.png) em 12/12/2026. O original tem 2.172 × 724 px, transparência e formato PNG RGBA. Foi gerado com ImageGen a partir do prompt abaixo.
 
 Preserve o original da marca. Use arquivos derivados para as aplicações que forem autorizadas. A [direção visual](../docs/DESIGN-SYSTEM.md) registra as aplicações e verificações propostas.

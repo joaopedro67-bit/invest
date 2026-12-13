@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import logo from "../../Logo/investprofit-logo-v1.png";
+import symbol from "../../Logo/investprofit-simbolo-v1.png";
+import ReadingPreferences from "./ReadingPreferences.astro";
 
 interface Props {
   links?: { href: string; label: string }[];
@@ -15,12 +16,14 @@ const currentPath = Astro.url.pathname;
   <div class="container header-inner">
     <a class="brand" href={home}>
       <Image
-        src={logo}
-        alt="InvestProfit"
-        width={384}
+        src={symbol}
+        alt=""
+        width={64}
+        height={64}
         format="webp"
         loading="eager"
       />
+      <span>Simula e Poupa</span>
     </a>
     {links.length > 0 && (
       <nav aria-label="Navegação principal">
@@ -38,6 +41,7 @@ const currentPath = Astro.url.pathname;
         </ul>
       </nav>
     )}
+    <ReadingPreferences />
   </div>
 </header>
 
@@ -63,13 +67,17 @@ const currentPath = Astro.url.pathname;
   .brand {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-block-size: var(--target);
+    color: var(--ink);
+    font-weight: 750;
+    text-decoration: none;
   }
 
   .brand img {
     display: block;
-    inline-size: clamp(10rem, 24vw, 12rem);
-    block-size: auto;
+    inline-size: 2rem;
+    block-size: 2rem;
   }
 
   ul {

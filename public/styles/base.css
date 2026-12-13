@@ -93,9 +93,36 @@ a:hover {
 }
 
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+:root[data-large-text] {
+  font-size: 112.5%;
+}
+
+:root[data-high-contrast] {
+  color-scheme: dark;
+  --ink: #fff;
+  --ink-muted: #f5f5f5;
+  --accent: #ffe46b;
+  --accent-hover: #fff3b2;
+  --accent-soft: #302e16;
+  --surface: #111;
+  --surface-muted: #000;
+  --border: #a8a8a8;
+  --control-border: #ddd;
+  --focus: #ffe46b;
+  --success: #8bf0b2;
+  --warning: #ffe46b;
+  --warning-soft: #30210b;
+  --error: #ffb4ab;
+  --error-soft: #371714;
 }
 
 .skip-link {

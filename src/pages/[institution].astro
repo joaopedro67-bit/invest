@@ -1,0 +1,198 @@
+---
+import type { GetStaticPaths } from "astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (() => [
+  {
+    params: { institution: "sobre" },
+    props: {
+      title: "Sobre",
+      description:
+        "Conheça o projeto Simula e Poupa e a proposta educativa das ferramentas.",
+    },
+  },
+  {
+    params: { institution: "contato" },
+    props: {
+      title: "Contato",
+      description: "Fale com a equipe do Simula e Poupa.",
+    },
+  },
+  {
+    params: { institution: "privacidade" },
+    props: {
+      title: "Política de Privacidade",
+      description:
+        "Entenda como o Simula e Poupa trata dados, armazenamento local e publicidade.",
+    },
+  },
+  {
+    params: { institution: "termos-de-uso" },
+    props: {
+      title: "Termos de Uso",
+      description:
+        "Conheça as condições de uso das ferramentas e dos conteúdos do Simula e Poupa.",
+    },
+  },
+  {
+    params: { institution: "direitos-autorais" },
+    props: {
+      title: "Direitos Autorais",
+      description:
+        "Entenda os créditos e as condições de reutilização dos materiais do site.",
+    },
+  },
+]) satisfies GetStaticPaths;
+
+const { title, description } = Astro.props;
+const page = Astro.params.institution;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const contact = "simulaepoupa@gmail.com";
+---
+
+<BaseLayout title={`${title} | Simula e Poupa`} {description} {canonical}>
+  <Breadcrumb items={[{ label: "Início", href: base }, { label: title }]} />
+  <article class="institution">
+    <h1>{title}</h1>
+    {page === "sobre" && (
+      <>
+        <p>
+          O Simula e Poupa reúne conteúdos de educação financeira e ferramentas
+          para planejar despesas, comparar formas de pagamento e estimar metas
+          de economia.
+        </p>
+        <h2>Como usar as ferramentas</h2>
+        <p>
+          Confira os dados que informou e leia as premissas junto de cada
+          resultado. Os cálculos são ilustrativos e o site oferece informação
+          educacional.
+        </p>
+        <p>
+          <a href={`${base}busca/`}>Explore os conteúdos e as ferramentas</a> ou{" "}
+          <a href={`${base}contato/`}>envie uma sugestão</a>.
+        </p>
+      </>
+    )}
+    {page === "contato" && (
+      <>
+        <p>
+          Envie dúvidas sobre o site, pedidos de correção ou assuntos de
+          privacidade para <a href={`mailto:${contact}`}>{contact}</a>.
+        </p>
+        <p>
+          Ao relatar um erro, informe a página e descreva o que aconteceu. Omita
+          senhas, documentos e dados bancários.
+        </p>
+      </>
+    )}
+    {page === "privacidade" && (
+      <>
+        <p>
+          Esta política descreve o tratamento de dados no Simula e Poupa. Para
+          falar com o responsável pelo site, escreva para{" "}
+          <a href={`mailto:${contact}`}>{contact}</a>.
+        </p>
+        <h2>Dados e finalidades</h2>
+        <p>
+          Os valores digitados nas ferramentas são processados no navegador. As
+          consultas de cotação enviam ao Banco Central a moeda e o período
+          solicitados. Serviços de rede e hospedagem podem receber dados
+          técnicos de acesso, como o endereço IP, para entregar e proteger o
+          serviço.
+        </p>
+        <p>
+          Ao escrever por e-mail, você compartilha seu endereço e as informações
+          da mensagem. Usamos esses dados para atender ao contato, tratar
+          correções ou exercer direitos. Conservamos as informações pelo período
+          necessário a essas finalidades e a obrigações aplicáveis.
+        </p>
+        <h2>Cookies e armazenamento local</h2>
+        <p>
+          A versão atual não instala cookies de publicidade nem carrega o Google
+          AdSense. O navegador guarda as opções de leitura e os favoritos
+          escolhidos. As duas calculadoras com opção de histórico guardam
+          parâmetros somente ao salvar, com expiração em 30 dias e limpeza ao
+          retornar à ferramenta. As cotações públicas ficam em cache na sessão
+          da aba. Use os controles do site ou limpe os dados do site no
+          navegador para remover o armazenamento local.
+        </p>
+        <h2>Publicidade do Google AdSense</h2>
+        <p>
+          Se o AdSense for ativado, o Google e outros fornecedores poderão usar
+          cookies ou identificadores para veicular e medir anúncios. A
+          publicidade personalizada pode se basear em visitas anteriores a este
+          ou a outros sites. Antes de ativar anúncios, esta política será
+          atualizada e serão apresentados os controles de consentimento
+          necessários. Você também pode ajustar a personalização nas{" "}
+          <a href="https://myadcenter.google.com/">
+            Configurações de anúncios do Google
+          </a>{" "}
+          e consultar{" "}
+          <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">
+            como o Google usa dados em sites parceiros
+          </a>
+          .
+        </p>
+        <h2>Seus direitos pela LGPD</h2>
+        <p>
+          Você pode solicitar confirmação de tratamento, acesso, correção e os
+          demais direitos previstos na{" "}
+          <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">
+            LGPD
+          </a>
+          , conforme aplicáveis. Use o e-mail acima e indique o direito que
+          deseja exercer.
+        </p>
+      </>
+    )}
+    {page === "termos-de-uso" && (
+      <>
+        <h2>Finalidade educacional</h2>
+        <p>
+          As ferramentas geram estimativas conforme os valores e as premissas
+          informados. Os resultados não constituem aconselhamento financeiro
+          personalizado, recomendação de compra ou venda ou garantia de retorno.
+          Compare com o contrato ou a oferta oficial antes de decidir.
+        </p>
+        <h2>Uso das ferramentas</h2>
+        <p>
+          Taxas, tributos, tarifas e inflação só fazem parte da conta quando
+          indicados na metodologia. Cotações e resultados podem ter limites ou
+          estar temporariamente indisponíveis. Você pode comunicar erros pelo{" "}
+          <a href={`${base}contato/`}>contato do site</a>.
+        </p>
+        <p>
+          Consulte também a{" "}
+          <a href={`${base}privacidade/`}>Política de Privacidade</a> e os{" "}
+          <a href={`${base}direitos-autorais/`}>Direitos Autorais</a>.
+        </p>
+      </>
+    )}
+    {page === "direitos-autorais" && (
+      <>
+        <p>© 2026 Simula e Poupa.</p>
+        <p>
+          Textos e elementos originais da marca são protegidos pela legislação
+          aplicável. Materiais e dados de terceiros seguem os créditos e as
+          licenças indicados nas respectivas páginas.
+        </p>
+        <p>
+          Para solicitar autorização de reutilização ou comunicar uma questão de
+          autoria, escreva para <a href={`mailto:${contact}`}>{contact}</a>.
+        </p>
+      </>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .institution {
+    max-inline-size: 70ch;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    margin-block-start: var(--space-6);
+  }
+</style>

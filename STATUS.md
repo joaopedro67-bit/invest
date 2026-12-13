@@ -33,6 +33,12 @@ Atualizado em 13/12/2026. As correções de juros compostos estão publicadas. A
 
 O GitHub Pages recebe novas versões somente a pedido expresso do proprietário. [Decisões](DECISIONS.md).
 
+## Atualização do Simula e Poupa
+
+- Nome atualizado na interface e nos metadados, com símbolo preservado e nome em texto. Os identificadores de armazenamento das ferramentas existentes foram mantidos.
+- Integrados texto maior e alto contraste, ferramentas de parcelas, reserva e corte de gastos e páginas institucionais. O AdSense segue inativo. A atualização está na prévia local.
+- Os 50 testes passaram na raiz e sob `/invest/`. Na prévia, foram conferidos os três simuladores, o foco de erro, o contato e a persistência do contraste, com reflow a 320 px na política de privacidade.
+
 | Pendência | Onde tratar |
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |

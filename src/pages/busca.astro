@@ -3,6 +3,7 @@ import ArticleCard from "../components/ArticleCard.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { goals } from "../data/goals";
 import { tools } from "../data/tools";
+import { newTools } from "../data/simulators";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { titleOrder, type SearchItem } from "../lib/catalog-search";
 import {
@@ -67,6 +68,13 @@ const entries: Result[] = [
     kind: "ferramenta" as const,
     href: `${base}${tools.savingsGoal.path}`,
   },
+  ...newTools.map((tool) => ({
+    title: tool.title,
+    description: tool.description,
+    terms: "planejamento dinheiro orçamento juros poupar",
+    kind: "ferramenta" as const,
+    href: `${base}${tool.path}`,
+  })),
   ...Object.values(catalog)
     .flat()
     .map((entry): Result => {
@@ -125,7 +133,7 @@ const filters = [
 ---
 
 <BaseLayout
-  title="Busca | InvestProfit"
+  title="Busca | Simula e Poupa"
   description="Encontre conteúdos, objetivos e ferramentas de educação financeira."
   {canonical}
 >

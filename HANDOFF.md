@@ -32,4 +32,6 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 As próximas alterações devem seguir em desenvolvimento e prévia até um pedido expresso de publicação.
 
+O nome atual é Simula e Poupa. O bloco solicitado pelo proprietário adicionou opções de leitura, comparação de parcelas, reserva, corte de gastos e páginas institucionais. O domínio próprio segue indefinido e o AdSense está inativo. [Estado e verificações](STATUS.md#atualização-do-simula-e-poupa).
+
 Concluir os testes com leitor de tela e aparelho físico para decidir o encerramento da etapa 10.2. Publicar a correção de texto apenas mediante autorização. Acompanhar a cadeia SVG quando houver versão compatível. [Roadmap](ROADMAP.md) · [Acessibilidade](docs/ACCESSIBILITY.md).

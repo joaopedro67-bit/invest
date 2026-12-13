@@ -85,9 +85,9 @@ const schema =
         inLanguage: "pt-BR",
         datePublished: data.publishedAt,
         dateModified: data.updatedAt,
-        publisher: { "@type": "Organization", name: "InvestProfit" },
+        publisher: { "@type": "Organization", name: "Simula e Poupa" },
         ...(data.authorId === "investprofit" && {
-          author: { "@type": "Organization", name: "InvestProfit" },
+          author: { "@type": "Organization", name: "Simula e Poupa" },
         }),
       }
     : data.kind === "termo"
@@ -106,7 +106,7 @@ function shortDate(date: string) {
 ---
 
 <BaseLayout
-  title={`${data.seo?.title ?? data.title} | InvestProfit`}
+  title={`${data.seo?.title ?? data.title} | Simula e Poupa`}
   description={data.seo?.description ?? summary}
   {canonical}
   {schema}

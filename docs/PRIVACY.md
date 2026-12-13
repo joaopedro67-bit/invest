@@ -1,5 +1,9 @@
 # Privacidade
 
+A política pública do Simula e Poupa está na rota `/privacidade/`. O contato informado é `simulaepoupa@gmail.com`. O AdSense permanece inativo na versão atual. [Política editorial de cookies e anúncios do Google](https://support.google.com/adsense/answer/1348695?hl=pt-BR).
+
+As opções de leitura ficam no armazenamento local após escolha. Parcelas, reserva de emergência e corte de gastos calculam em memória, sem transmissão nem histórico.
+
 ## Diretrizes aprovadas
 
 Os valores inseridos em calculadoras, simuladores e conversores devem permanecer no navegador. Não enviar campos, resultados personalizados ou identificadores de simulações por formulários, logs, URL, analytics ou parâmetros de APIs. Nenhum arquivo público de memória pode conter dados pessoais sensíveis.
@@ -24,7 +28,7 @@ Cada calculadora tem uma chave por caminho base e capacidade para 20 registros. 
 - Antes de adicionar analytics, formulários, cookies de terceiros ou novas integrações, identificar finalidade, necessidade, dados, fornecedor, acesso, retenção e base legal aplicável. Preferir minimização. Medir desempenho com ferramentas de auditoria sem introduzir coleta automática no site.
 - Preparar inventário de tratamentos, revisão de fornecedores, procedimentos para direitos, segurança e incidentes, aviso de privacidade e contato responsável aplicáveis ao que o produto efetivamente operar. Verificar conformidade antes da coleta e da publicação. [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
 
-A identidade do responsável, o canal de atendimento e o aviso final ficam pendentes. [Segurança do repositório](../SECURITY.md).
+O canal de atendimento é o e-mail divulgado na política pública. A identificação formal do responsável segue pendente. [Segurança do repositório](../SECURITY.md).
 
 ## Requisições do widget
 

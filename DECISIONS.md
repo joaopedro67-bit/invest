@@ -68,3 +68,5 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-055 | Registrado | Corrigir a precisão de juros compostos nos extremos auditados. | Os casos foram reproduzidos com aritmética decimal e cobertos por testes. [Auditoria de qualidade](docs/QUALITY-AUDIT.md). |
 | D-056 | Aprovado | Publicar as duas correções numéricas e iniciar a auditoria de acessibilidade da etapa 10.2. | O proprietário autorizou expressamente ambos os trabalhos. [Relatório de acessibilidade](docs/ACCESSIBILITY.md). |
 | D-057 | Aprovado | Publicar o site somente quando o proprietário pedir expressamente. | Desenvolver, revisar ou testar alterações tem autorização própria. [Instruções de trabalho](AGENTS.md#regras-de-trabalho). |
+| D-058 | Aprovado | Adotar a marca Simula e Poupa e o contato `simulaepoupa@gmail.com`. | O proprietário definiu o nome, o contato e o ano de referência. Domínio próprio ainda indefinido. |
+| D-059 | Aprovado | Integrar opções de leitura, três simuladores e páginas institucionais na estrutura existente. | O proprietário solicitou as mudanças. As ferramentas processam entradas no navegador e a política descreve o AdSense como inativo. |

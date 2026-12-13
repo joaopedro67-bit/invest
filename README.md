@@ -1,6 +1,6 @@
-# InvestProfit
+# Simula e Poupa
 
-O InvestProfit é um projeto brasileiro de educação financeira, finanças pessoais, investimentos e simulação econômica. A visão é conectar guias originais, trilhas de aprendizagem e ferramentas que expliquem seus resultados e premissas em português do Brasil.
+O Simula e Poupa é um projeto brasileiro de educação financeira, finanças pessoais, investimentos e simulação econômica. A visão é conectar guias originais, trilhas de aprendizagem e ferramentas que expliquem seus resultados e premissas em português do Brasil.
 
 ## Execução local
 
@@ -29,6 +29,8 @@ A página `/busca/` reúne objetivos, ferramentas e conteúdos visíveis. Os fil
 A calculadora em `/ferramentas/juros-compostos/` simula aportes no início ou no fim do mês, com taxa efetiva mensal ou anual. [Metodologia](docs/DATA-MODEL.md#juros-compostos).
 
 A calculadora em `/ferramentas/meta-financeira/` estima o aporte mensal mínimo ou o número de meses até a meta. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
+
+A busca e a home também oferecem o comparador de parcelas, a calculadora de reserva de emergência e o simulador de corte de gastos. As páginas institucionais são acessíveis pelo rodapé.
 
 Nas duas calculadoras, escolha **Salvar simulação** após calcular. Na seção **Simulações salvas**, é possível reabrir cenários, excluir um registro e apagar o histórico da ferramenta. [Política do histórico](docs/PRIVACY.md#histórico-local-de-simulações).
 

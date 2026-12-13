@@ -167,7 +167,7 @@ test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
-  assert.match(html, /<title>InvestProfit \| Educação financeira<\/title>/);
+  assert.match(html, /<title>Simula e Poupa \| Educação financeira<\/title>/);
   assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
   const indexable =
     env.PAGES_INDEXABLE === "true" && env.PAGES_ORIGIN?.startsWith("https://");
@@ -289,9 +289,10 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
   for (const page of ["index.html", "objetivos/index.html", "404.html"]) {
     const html = await readFile(new URL(page, output), "utf8");
     const favicon = html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
-    const logo = html.match(
-      /<img[^>]*src="([^"]+)"[^>]*alt="InvestProfit"/,
-    )?.[1];
+    const brand = html.match(/<a\b[^>]*class="brand"[\s\S]*?<\/a>/)?.[0] ?? "";
+    const logo = brand.match(/<img[^>]*src="([^"]+)"/)?.[1];
+    assert.match(brand, /\balt(?:="")?(?=[\s>])/);
+    assert.match(brand, /Simula e Poupa/);
 
     assert.ok(favicon?.startsWith(`${base}_astro/`));
     assert.ok(logo?.startsWith(`${base}_astro/`));

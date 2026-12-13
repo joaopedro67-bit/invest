@@ -4,6 +4,7 @@ import ActionLink from "../components/ActionLink.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { goals } from "../data/goals";
+import { newTools } from "../data/simulators";
 import heroImage from "../assets/organizando-as-financas.png";
 import {
   getCategoryListings,
@@ -19,7 +20,7 @@ const goalsHref = `${base}objetivos/`;
 ---
 
 <BaseLayout
-  title="InvestProfit | Educação financeira"
+  title="Simula e Poupa | Educação financeira"
   description="Aprenda a organizar suas finanças, lidar com dívidas, montar uma reserva e dar os primeiros passos para investir."
   {canonical}
 >
@@ -90,6 +91,11 @@ const goalsHref = `${base}objetivos/`;
       >
         Calcular meta financeira
       </ActionLink>
+      {newTools.map((tool) => (
+        <ActionLink href={`${base}${tool.path}`} variant="secondary">
+          {tool.title}
+        </ActionLink>
+      ))}
     </nav>
   </section>
   <ExchangeWidget />

@@ -1,8 +1,16 @@
+import { newTools } from "../data/simulators";
+
 export const coreIndexablePaths = [
   "",
   "objetivos/",
   "ferramentas/juros-compostos/",
   "ferramentas/meta-financeira/",
+  ...newTools.map(({ path }) => path),
+  "sobre/",
+  "contato/",
+  "privacidade/",
+  "termos-de-uso/",
+  "direitos-autorais/",
 ];
 
 export function indexingEnabled(site?: URL) {

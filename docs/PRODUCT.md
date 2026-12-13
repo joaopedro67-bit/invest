@@ -2,7 +2,7 @@
 
 ## Direção aprovada
 
-O InvestProfit reúne educação financeira, finanças pessoais, investimentos e simulações com foco no Brasil. A experiência deve ensinar conceitos e tornar escolhas mais compreensíveis com conteúdo original, fontes explícitas e acesso simples em dispositivos móveis.
+O Simula e Poupa reúne educação financeira, finanças pessoais, investimentos e simulações com foco no Brasil. A experiência deve ensinar conceitos e tornar escolhas mais compreensíveis com conteúdo original, fontes explícitas e acesso simples em dispositivos móveis.
 
 ## Hipóteses de público e jornada
 

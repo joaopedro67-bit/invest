@@ -1,0 +1,162 @@
+---
+import type { GetStaticPaths } from "astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import FavoriteToggle from "../../components/FavoriteToggle.astro";
+import MoneyField from "../../components/MoneyField.astro";
+import Notice from "../../components/Notice.astro";
+import { simulators } from "../../data/simulators";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (() =>
+  Object.entries(simulators).map(([slug, tool]) => ({
+    params: { simulator: slug },
+    props: { tool },
+  }))) satisfies GetStaticPaths;
+
+const { tool } = Astro.props;
+const slug = Astro.params.simulator;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title={`${tool.title} | Simula e Poupa`}
+  description={tool.description}
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: tool.title }]}
+  />
+  <header>
+    <h1>{tool.title}</h1>
+    <p>{tool.description}</p>
+    <FavoriteToggle id={`ferramenta:${slug}`} />
+  </header>
+  <form
+    class="panel calculator"
+    data-simulator={slug}
+    aria-labelledby="dados-da-simulacao"
+    novalidate
+  >
+    <h2 id="dados-da-simulacao">Dados da simulação</h2>
+    <noscript>
+      <p>Ative o JavaScript para calcular neste navegador.</p>
+    </noscript>
+    <fieldset disabled>
+      {tool.fields.map((field) => {
+        const id = field.id;
+        return "whole" in field ? (
+          <div class="count">
+            <label for={id}>{field.label}</label>
+            <input
+              {id}
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              aria-describedby={`${id}-error`}
+            />
+            <p class="field-error" id={`${id}-error`} hidden></p>
+          </div>
+        ) : (
+          <MoneyField
+            {id}
+            label={field.label}
+            value={"value" in field ? field.value : undefined}
+            feedback
+            help={
+              field.min === 0
+                ? "Informe zero quando não houver valor."
+                : "Informe um valor maior que zero."
+            }
+          />
+        );
+      })}
+      <div class="actions">
+        <button type="submit">Calcular</button>
+        <button type="reset">Limpar</button>
+      </div>
+    </fieldset>
+  </form>
+  <p class="sr-text" role="status" data-calculation-status></p>
+  <section
+    class="panel calculator"
+    data-calculation-result
+    aria-labelledby="resultado"
+    hidden
+  >
+    <h2 id="resultado">Resultado</h2>
+    <dl></dl>
+    <p data-calculation-tip></p>
+  </section>
+  <section class="calculator" aria-labelledby="metodo">
+    <h2 id="metodo">Como calculamos</h2>
+    <p>{tool.method}</p>
+    {slug === "parcela-ou-a-vista" && (
+      <p>
+        <a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaFinanciamentoPrestacoesFixas.do?method=exibirMetodologiaFinanciamentoPrestacoesFixas">
+          Metodologia de prestações fixas do Banco Central
+        </a>
+      </p>
+    )}
+    <Notice title="Simulação educacional">
+      Os valores são estimativas. O conteúdo não constitui consultoria
+      financeira, recomendação de investimento ou promessa de ganho.
+    </Notice>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../../scripts/simulators";
+</script>
+
+<style>
+  .calculator {
+    max-inline-size: 46rem;
+    margin-block: var(--space-5);
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .count {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .count label {
+    font-weight: 650;
+  }
+  .count input,
+  button {
+    color: var(--ink);
+    font: inherit;
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+  }
+  button[type="submit"] {
+    background: var(--accent);
+    color: var(--on-accent, var(--surface));
+    font-weight: 700;
+  }
+  .field-error {
+    color: var(--error);
+    font-weight: 650;
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  dl :global(dd) {
+    margin: 0 0 var(--space-3);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+</style>
