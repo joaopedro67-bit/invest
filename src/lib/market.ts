@@ -43,6 +43,9 @@ export const marketGroups = {
 } as const;
 
 export type MarketGroup = keyof typeof marketGroups;
+export const publicCrypto = { bitcoin: "BTC", ethereum: "ETH" } as const;
+export const publicCryptoUrl =
+  "https://economia.awesomeapi.com.br/last/BTC-BRL,ETH-BRL";
 export const marketKeys = Object.keys(marketGroups) as MarketGroup[];
 export const highlights = [
   "USDBRL",
@@ -169,6 +172,23 @@ export function parseMarket(group: MarketGroup, payload: unknown): QuoteSet {
     if (parsed) result[id] = parsed;
   }
   return result;
+}
+
+export function parsePublicCrypto(payload: unknown): QuoteSet {
+  const quotes: QuoteSet = {};
+  for (const [id, symbol] of Object.entries(publicCrypto)) {
+    const item = row(row(payload)[`${symbol}BRL`]);
+    if (item.code !== symbol || item.codein !== "BRL") continue;
+    const parsed = quote(
+      item.bid,
+      item.pctChange,
+      item.high,
+      item.low,
+      epoch(item.timestamp),
+    );
+    if (parsed) quotes[id] = parsed;
+  }
+  return quotes;
 }
 
 export function marketHistory(

@@ -1,18 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { marketGroups, marketKeys, highlights } from "../lib/market";
+import { Image } from "astro:assets";
+import bitcoinLogo from "../assets/mercado/bitcoin-logo.webp";
+import ethereumLogo from "../assets/mercado/ethereum-logo.webp";
+import petrobrasLogo from "../assets/mercado/petr4-logo.webp";
+import valeLogo from "../assets/mercado/vale3-logo.webp";
+import itauLogo from "../assets/mercado/itub4-logo.webp";
+import magaluLogo from "../assets/mercado/mglu3-logo.webp";
+import {
+  marketGroups,
+  marketKeys,
+  highlights,
+  publicCrypto,
+} from "../lib/market";
 
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const allowRestricted = import.meta.env.DEV;
+const logos: Record<string, ImageMetadata> = {
+  bitcoin: bitcoinLogo,
+  ethereum: ethereumLogo,
+  PETR4: petrobrasLogo,
+  VALE3: valeLogo,
+  ITUB4: itauLogo,
+  MGLU3: magaluLogo,
+};
 const assets = marketKeys.flatMap((group) =>
-  Object.entries(marketGroups[group].assets).map(([id, [symbol, name]]) => ({
-    id,
-    symbol,
-    name,
-    group,
-  })),
+  Object.entries(marketGroups[group].assets)
+    .filter(
+      ([id]) =>
+        group !== "cripto" ||
+        allowRestricted ||
+        Object.hasOwn(publicCrypto, id),
+    )
+    .map(([id, [symbol, name]]) => ({
+      id,
+      symbol,
+      name,
+      group,
+    })),
 );
 ---
 
@@ -58,7 +85,7 @@ const assets = marketKeys.flatMap((group) =>
             ["destaques", "Destaques"],
             ...marketKeys.map((group) => [
               group,
-              `${marketGroups[group].title} (${Object.keys(marketGroups[group].assets).length})`,
+              `${marketGroups[group].title} (${assets.filter((asset) => asset.group === group).length})`,
             ]),
           ].map(([id, label]) => (
             <label>
@@ -104,6 +131,17 @@ const assets = marketKeys.flatMap((group) =>
           data-group={group}
           hidden={!highlights.includes(id)}
         >
+          {logos[id] && (
+            <span class="asset-logo">
+              <Image
+                src={logos[id]}
+                alt=""
+                format="webp"
+                width={logos[id].width}
+                height={logos[id].height}
+              />
+            </span>
+          )}
           <strong>{symbol}</strong>
           <span>{name}</span>
           <span data-quote-price>—</span>
@@ -125,6 +163,11 @@ const assets = marketKeys.flatMap((group) =>
         Detalhes do ativo
       </h2>
       <p data-market-source></p>
+      <p data-market-b3-link hidden>
+        <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">
+          Consultar fechamentos na B3
+        </a>
+      </p>
       <dl data-market-values></dl>
       <div data-market-graph hidden>
         <p data-market-period></p>
@@ -168,8 +211,21 @@ const assets = marketKeys.flatMap((group) =>
   </p>
   <h2>Fontes e horários</h2>
   <p>
-    <a href="https://www.coingecko.com/">Dados de cripto por CoinGecko</a>.
-    Máxima, mínima e variação das últimas 24 horas.
+    {allowRestricted ? (
+      <>
+        <a href="https://www.coingecko.com/">Dados de cripto por CoinGecko</a>.
+        Máxima, mínima e variação das últimas 24 horas.
+      </>
+    ) : (
+      <>
+        Bitcoin e Ethereum em reais pela{" "}
+        <a href="https://docs.awesomeapi.com.br/api-de-moedas">AwesomeAPI</a>,
+        com horário da fonte.
+      </>
+    )}
+  </p>
+  <p class="note">
+    Os logotipos identificam os ativos. As marcas pertencem a seus titulares.
   </p>
   <p>
     <a href="https://docs.awesomeapi.com.br/api-de-moedas">
@@ -264,6 +320,21 @@ const assets = marketKeys.flatMap((group) =>
   }
   .asset[aria-current="true"] {
     border-color: var(--accent);
+  }
+  .asset-logo {
+    display: grid;
+    place-items: center;
+    inline-size: 7rem;
+    block-size: 3.25rem;
+    padding: var(--space-2);
+    margin-block-end: var(--space-1);
+    border-radius: var(--radius-interactive);
+    background: #fff;
+  }
+  .asset-logo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
   }
   .note,
   [data-quote-state] {

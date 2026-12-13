@@ -5,6 +5,9 @@ import {
   marketMaxCacheAge,
   marketTtl,
   parseMarket,
+  parsePublicCrypto,
+  publicCrypto,
+  publicCryptoUrl,
   readMarketCache,
   type MarketGroup,
 } from "../lib/market";
@@ -19,9 +22,10 @@ function setupMarket(panel: HTMLElement) {
   const one = <T extends HTMLElement>(selector: string) =>
     panel.querySelector<T>(selector)!;
   const cards = all<HTMLButtonElement>("[data-asset]");
-  const allowed = marketKeys.filter(
-    (group) => group === "moedas" || panel.dataset.restricted === "true",
-  );
+  const preview = panel.dataset.restricted === "true";
+  const allowed = marketKeys.filter((group) => group !== "b3" || preview);
+  const usePublicCrypto = (group: MarketGroup) =>
+    group === "cripto" && !preview;
   const filter = one<HTMLInputElement>("#busca-mercado");
   const refresh = one<HTMLButtonElement>("[data-market-refresh]");
   const auto = one<HTMLInputElement>("[data-market-auto]");
@@ -64,7 +68,8 @@ function setupMarket(panel: HTMLElement) {
   let detailVersion = 0;
 
   function scopedKey(group: MarketGroup) {
-    return `simula-e-poupa:mercado:v1:${group}`;
+    const feed = usePublicCrypto(group) ? "cripto-awesome" : group;
+    return `simula-e-poupa:mercado:v1:${feed}`;
   }
 
   for (const group of allowed) {
@@ -137,7 +142,7 @@ function setupMarket(panel: HTMLElement) {
             ? "Fechamento"
             : "Cotação de referência"
         : !allowed.includes(group)
-          ? "Disponível na prévia local"
+          ? "Consulte em detalhes"
           : started
             ? "Cotação indisponível"
             : "Aguardando consulta";
@@ -161,10 +166,12 @@ function setupMarket(panel: HTMLElement) {
     if (now < (nextRequest.get(group) ?? 0)) return;
     nextRequest.set(group, now + marketTtl);
     try {
-      const received = parseMarket(
-        group,
-        await getJson(marketGroups[group].url),
+      const payload = await getJson(
+        usePublicCrypto(group) ? publicCryptoUrl : marketGroups[group].url,
       );
+      const received = usePublicCrypto(group)
+        ? parsePublicCrypto(payload)
+        : parseMarket(group, payload);
       if (!Object.keys(received).length)
         throw new Error("Sem cotações válidas");
       const data = { saved: Date.now(), quotes: received };
@@ -206,14 +213,18 @@ function setupMarket(panel: HTMLElement) {
       return existing.values;
     const pending = pendingHistory.get(id);
     if (pending) return pending;
+    const historyGroup = usePublicCrypto(group) ? "moedas" : group;
+    const symbol = usePublicCrypto(group)
+      ? publicCrypto[id as keyof typeof publicCrypto]
+      : id.slice(0, 3);
     const url =
-      group === "moedas"
-        ? `https://economia.awesomeapi.com.br/json/daily/${id.slice(0, 3)}-BRL/30`
+      historyGroup === "moedas"
+        ? `https://economia.awesomeapi.com.br/json/daily/${symbol}-BRL/30`
         : group === "cripto"
           ? `https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=brl&days=7`
           : `https://brapi.dev/api/quote/${id}?range=1mo&interval=1d`;
     const task = getJson(url)
-      .then((data) => marketHistory(group, data, id))
+      .then((data) => marketHistory(historyGroup, data, id))
       .catch(() => [])
       .then((values) => {
         historyCache.set(id, { saved: Date.now(), values });
@@ -282,33 +293,35 @@ function setupMarket(panel: HTMLElement) {
     const id = card.dataset.asset!;
     const record = cache.get(group);
     const quote = record?.quotes[id];
+    const ttlCrypto = group === "cripto" && preview;
+    const source = usePublicCrypto(group)
+      ? "AwesomeAPI"
+      : marketGroups[group].source;
     heading.textContent = card.querySelector("strong")!.textContent;
     detail.hidden = false;
     if (focus) heading.focus();
     one("[data-market-source]").textContent = quote
-      ? `${marketGroups[group].source} · ${quote.at ? dates.format(quote.at) + " (Brasília)" : "Horário da cotação não informado"} · ${card.querySelector("[data-quote-state]")!.textContent}`
+      ? `${source} · ${quote.at ? dates.format(quote.at) + " (Brasília)" : "Horário da cotação não informado"} · ${card.querySelector("[data-quote-state]")!.textContent}`
       : allowed.includes(group)
         ? "Carregue as cotações para consultar este ativo."
-        : "Esta fonte está disponível apenas na prévia local.";
+        : "Para consultar o fechamento, abra a fonte oficial da B3 no link abaixo.";
+    one("[data-market-b3-link]").hidden =
+      group !== "b3" || allowed.includes(group);
     const lines = quote
       ? [
           ["Preço em reais", money.format(quote.price)],
           [
-            group === "cripto"
-              ? "Máxima em 24 horas"
-              : "Máxima na sessão informada",
+            ttlCrypto ? "Máxima em 24 horas" : "Máxima na sessão informada",
             quote.high === undefined
               ? "Indisponível"
               : money.format(quote.high),
           ],
           [
-            group === "cripto"
-              ? "Mínima em 24 horas"
-              : "Mínima na sessão informada",
+            ttlCrypto ? "Mínima em 24 horas" : "Mínima na sessão informada",
             quote.low === undefined ? "Indisponível" : money.format(quote.low),
           ],
           [
-            group === "cripto" ? "Variação em 24 horas" : "Variação informada",
+            ttlCrypto ? "Variação em 24 horas" : "Variação informada",
             quote.change === undefined
               ? "Indisponível"
               : pct.format(quote.change / 100),
@@ -339,7 +352,7 @@ function setupMarket(panel: HTMLElement) {
         true,
       );
     } else {
-      draw(values, group);
+      draw(values, usePublicCrypto(group) ? "moedas" : group);
     }
   }
 

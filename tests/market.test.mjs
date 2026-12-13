@@ -4,8 +4,25 @@ import {
   marketHistory,
   marketTtl,
   parseMarket,
+  parsePublicCrypto,
   readMarketCache,
 } from "../src/lib/market.ts";
+
+test("o câmbio público identifica Bitcoin e Ethereum sem aceitar outro par", () => {
+  const quotes = parsePublicCrypto({
+    BTCBRL: {
+      code: "BTC",
+      codein: "BRL",
+      bid: "250000",
+      pctChange: "0",
+      timestamp: "1797171867",
+    },
+    ETHBRL: { code: "ETH", codein: "USD", bid: "1800" },
+  });
+  assert.equal(quotes.bitcoin.price, 250000);
+  assert.equal(quotes.bitcoin.change, 0);
+  assert.equal(quotes.ethereum, undefined);
+});
 
 test("normaliza preços, horários e janelas dos três provedores", () => {
   const crypto = parseMarket("cripto", [

@@ -2,6 +2,8 @@
 
 ## Bolsa e cotações
 
+- A atualização local adiciona acesso à Bolsa no menu e no destaque da página inicial, seis logotipos de identificação e Bitcoin e Ethereum em reais pela AwesomeAPI. Ações seguem sem feed público e apontam para os fechamentos oficiais da B3. Os 62 testes passaram. No navegador, foram confirmados os preços de BTC e ETH, o histórico do BTC e o carregamento das quatro marcas da B3 no build de produção local. Falta autorização para publicar.
+
 - Em 13/12/2026, o commit `9dd38b8` foi publicado a pedido do proprietário. O [painel](https://simulaepoupa.com/mercado/) abriu no navegador público e exibiu os seis pares. O histórico do dólar trouxe 30 pontos. Cripto e ações continuam na prévia.
 
 - Implementado localmente o painel `/mercado/`, com faixa de seis destaques, filtros para dez criptos, seis moedas e quatro ações, busca, gráfico e link para juros compostos.

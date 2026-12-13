@@ -31,7 +31,12 @@ const goalsHref = `${base}objetivos/`;
         Educação financeira para organizar suas contas e tomar decisões com mais
         clareza.
       </p>
-      <ActionLink href="#objetivos">Escolher um objetivo</ActionLink>
+      <div class="hero-actions">
+        <ActionLink href={`${base}mercado/`}>Ver Bolsa e cotações</ActionLink>
+        <ActionLink href="#objetivos" variant="secondary">
+          Escolher um objetivo
+        </ActionLink>
+      </div>
     </div>
     <div class="hero-media">
       <Image
@@ -102,6 +107,11 @@ const goalsHref = `${base}objetivos/`;
 </BaseLayout>
 
 <style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
   .catalog-links {
     display: flex;
     flex-wrap: wrap;

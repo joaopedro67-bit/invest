@@ -21,6 +21,7 @@ const publisher =
   Astro.url.pathname === base ? adsensePublisher(Astro.site) : undefined;
 const navigation = links ?? [
   { href: base, label: "Início" },
+  { href: `${base}mercado/`, label: "Bolsa e cotações" },
   { href: `${base}objetivos/`, label: "Objetivos" },
   { href: `${base}busca/`, label: "Busca" },
   { href: `${base}favoritos/`, label: "Favoritos" },

@@ -10,6 +10,10 @@ Exclua material sem permissão clara do repositório e do artefato público. Pre
 
 A escolha de licença de software e a política de reutilização do conteúdo permanecem pendentes.
 
+## Marcas no painel de mercado
+
+Os logotipos identificam os ativos junto aos respectivos nomes, em contexto editorial, sem sugerir patrocínio ou parceria. Os arquivos foram convertidos para WebP local. Direitos sobre as marcas permanecem com seus titulares. [Bitcoin](https://commons.wikimedia.org/wiki/File:Bitcoin.svg) · [Ethereum](https://commons.wikimedia.org/wiki/File:Ethereum_logo.svg) · [Petrobras](https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg) · [Vale](https://vale.com/) · [Itaú Unibanco](https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Unibanco_logo_2023.svg) · [Magalu](https://commons.wikimedia.org/wiki/File:Magalu_(2019).svg).
+
 ## Imagem editorial da página inicial
 
 O [original da capa](../src/assets/organizando-as-financas.png) foi gerado com ImageGen para o InvestProfit em 12/12/2026, sem imagem de referência de terceiros. A cena é ilustrativa. O Astro gera versões WebP dimensionadas para a tela.

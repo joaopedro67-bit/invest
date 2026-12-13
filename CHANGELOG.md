@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Destaques e logotipos na Bolsa
+
+- Adicionados o acesso pelo menu e pela home, os logotipos de seis ativos e as cotações públicas de Bitcoin e Ethereum em reais pela AwesomeAPI.
+
 ## 2026-12-13 — Bolsa e cotações
 
 - Adicionado painel de mercado com dados de referência, cache local, busca, gráficos acessíveis e integração com o catálogo de ferramentas.

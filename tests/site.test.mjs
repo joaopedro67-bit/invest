@@ -6,6 +6,29 @@ import { URL } from "node:url";
 
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
+
+test("o painel é acessível pelo menu e traz os seis logotipos como ativos locais", async () => {
+  const home = await readFile(new URL("index.html", output), "utf8");
+  const market = await readFile(new URL("mercado/index.html", output), "utf8");
+  assert.ok(home.includes(`href="${base}mercado/"`));
+  assert.match(home, /Ver Bolsa e cotações/);
+  for (const id of [
+    "petr4",
+    "vale3",
+    "itub4",
+    "mglu3",
+    "bitcoin",
+    "ethereum",
+  ]) {
+    const asset = market.match(
+      new RegExp(`src="(${base}_astro/${id}-logo[^"]+)"`),
+    )?.[1];
+    assert.ok(asset, `Logotipo ausente: ${id}`);
+    assert.ok(
+      (await readFile(new URL(asset.slice(base.length), output))).length > 0,
+    );
+  }
+});
 const productionWorker =
   env.WORKERS_CI === "1" && env.WORKERS_CI_BRANCH === "main";
 const siteOrigin =
