@@ -1,6 +1,25 @@
 # SEO técnico e editorial
 
-**Estado: plano para as fases indicadas no [roadmap](../ROADMAP.md).** A execução exige site, rotas canônicas e conteúdo revisado.
+**Estado em 13/12/2026.** Auditoria pública de referência e correções verificadas localmente na etapa 9.1. O Search Console e a indexação pública dependem de acesso à propriedade e de publicação autorizada. [Roadmap](../ROADMAP.md).
+
+## Auditoria da etapa 9.1
+
+| Superfície | Evidência na origem pública | Tratamento na base local |
+| --- | --- | --- |
+| Página inicial | HTTP 200 em HTTPS, canônica própria e `noindex`. Open Graph e JSON-LD ausentes no HTML servido. | Open Graph com metadados por rota e símbolo oficial, canônica com origem configurada e proteção `noindex` por padrão. |
+| Sitemap | `/invest/sitemap.xml` retornou HTTP 404. | Geração no build indexável a partir das páginas principais, publicações e listagens não vazias. |
+| Robots | `/robots.txt` na raiz do host retornou HTTP 404. | Geração apenas em implantação indexável na raiz de um host controlado. No prefixo `/invest/`, o sitemap deve ser enviado pela propriedade de prefixo. |
+| Calculadora de meta | A rota pública retornou HTTP 404. | Rota, canônica, dados estruturados e links conferidos no artefato. |
+| Search Console | Estado da propriedade e relatórios de cobertura sem confirmação. | Procedimento de verificação e indicadores definidos abaixo. |
+
+Os testes de build usam dados sintéticos para conferir as URLs canônicas, a imagem social, o JSON-LD e os links e fragmentos internos. Cada URL do sitemap resolve para um HTML com a mesma canônica e apto à indexação. As datas do sitemap usam `updatedAt` ou `publishedAt` de cada publicação. Busca, favoritos, 404, galeria técnica e prévias ficam fora do sitemap.
+
+### Ativação e Search Console
+
+1. Manter o deploy atual com `noindex`. Para ensaiar localmente o artefato, usar `PAGES_INDEXABLE=true` em build de produção, com `PAGES_ORIGIN` HTTPS e o caminho base real. O workflow atual do GitHub Pages deixa a variável desativada. Ativação pública exige autorização própria, conteúdo publicado e conferência do artefato antes do deploy.
+2. Com acesso à conta responsável, conferir ou cadastrar a propriedade de prefixo `https://joaopedro67-bit.github.io/invest/`. Se for preciso verificar a propriedade, usar o arquivo HTML fornecido pelo Google no caminho indicado para esse prefixo e confirmar que o deploy autorizado o serve em HTTPS. [Propriedade de prefixo](https://support.google.com/webmasters/answer/34592) · [Verificação de propriedade](https://support.google.com/webmasters/answer/9008080).
+3. Após a publicação autorizada com indexação habilitada, enviar `https://joaopedro67-bit.github.io/invest/sitemap.xml`. Inspecionar a home, uma categoria, um guia e uma ferramenta. Comparar canônica declarada com a selecionada pelo Google. Conferir leitura do sitemap, cobertura e exclusões esperadas e registrar data, URLs e ocorrências. [Guia de sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+4. Acompanhar impressões, cliques e páginas indexadas quando houver dados. O artefato permite medir elegibilidade técnica. O relatório público e a validação externa de resultados enriquecidos ficam pendentes até existir acesso e uma amostra publicada. [Teste de dados estruturados](https://developers.google.com/search/docs/appearance/structured-data).
 
 ## Fundação técnica
 
@@ -12,13 +31,13 @@
 
 ## Dados estruturados
 
-| Tipo | Uso proposto |
+| Tipo | Tratamento na etapa 9.1 |
 | --- | --- |
-| [Article](https://schema.org/Article) | Guias e artigos originais com autoria, imagem e datas reais. |
-| [BreadcrumbList](https://schema.org/BreadcrumbList) | Navegação hierárquica conforme a rota visível. |
-| [DefinedTerm](https://schema.org/DefinedTerm) | Definições do glossário vinculadas ao conjunto de termos quando apropriado. |
-| [WebApplication](https://schema.org/WebApplication) | Calculadoras com função e dados visíveis coerentes. Nunca inventar notas ou preços. |
-| [FAQPage](https://schema.org/FAQPage) | Avaliar onde houver perguntas e respostas editoriais visíveis. O Google descontinuou o resultado rico de FAQ em 2026. |
+| [Article](https://schema.org/Article) | Guias e artigos publicados. Inclui título, datas reais e autoria organizacional quando cadastrada como InvestProfit. Imagens específicas de artigos seguem pendentes de acervo editorial. |
+| [BreadcrumbList](https://schema.org/BreadcrumbList) | Derivado do mesmo caminho exibido na navegação. |
+| [DefinedTerm](https://schema.org/DefinedTerm) | Definições publicadas vinculadas à listagem do glossário. |
+| [WebApplication](https://schema.org/WebApplication) | Calculadoras de juros compostos e meta financeira, com nome e função reais. |
+| [FAQPage](https://schema.org/FAQPage) | Perguntas permanecem no HTML quando pertinentes. Marcação adiada após o fim do resultado rico de FAQ no Google. |
 
 Validar Schema.org e usar os testes do Google para tipos elegíveis. Dados estruturados não garantem destaque. [Atualizações do Google Search Central](https://developers.google.com/search/updates).
 

@@ -1,6 +1,8 @@
 ---
 import { getImage } from "astro:assets";
 import SiteHeader from "../components/SiteHeader.astro";
+import StructuredData from "../components/StructuredData.astro";
+import { indexablePage } from "../lib/seo";
 import symbol from "../../Logo/investprofit-simbolo-v1.png";
 
 interface Props {
@@ -8,10 +10,12 @@ interface Props {
   canonical?: URL;
   description?: string;
   links?: { href: string; label: string }[];
+  schema?: Record<string, unknown>;
 }
 
-const { title, canonical, description, links } = Astro.props;
+const { title, canonical, description, links, schema } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const indexable = indexablePage(canonical);
 const navigation = links ?? [
   { href: base, label: "Início" },
   { href: `${base}objetivos/`, label: "Objetivos" },
@@ -24,6 +28,15 @@ const icon = await getImage({
   height: 64,
   format: "png",
 });
+const socialImage =
+  canonical &&
+  description &&
+  (await getImage({
+    src: symbol,
+    width: 512,
+    height: 512,
+    format: "png",
+  }));
 ---
 
 <!doctype html>
@@ -31,10 +44,31 @@ const icon = await getImage({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    {!indexable && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
+    {canonical && description && socialImage && (
+      <>
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta
+          property="og:type"
+          content={schema?.["@type"] === "Article" ? "article" : "website"}
+        />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content="InvestProfit" />
+        <meta
+          property="og:image"
+          content={new URL(socialImage.src, canonical).href}
+        />
+        <meta property="og:image:alt" content="Símbolo do InvestProfit" />
+        <meta property="og:image:width" content="512" />
+        <meta property="og:image:height" content="512" />
+      </>
+    )}
+    {indexable && schema && <StructuredData data={schema} />}
     <link rel="icon" type="image/png" sizes="64x64" href={icon.src} />
     <link rel="stylesheet" href={`${base}styles/base.css`} />
   </head>

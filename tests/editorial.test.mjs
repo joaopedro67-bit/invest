@@ -78,14 +78,19 @@ async function project(t) {
   return dir;
 }
 
-function build(dir) {
+function build(dir, options = {}) {
   return run(
     process.execPath,
     [join(modules, "astro/bin/astro.mjs"), "build"],
     {
       cwd: dir,
       timeout: 60_000,
-      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1", FORCE_COLOR: "0" },
+      env: {
+        ...process.env,
+        ASTRO_TELEMETRY_DISABLED: "1",
+        FORCE_COLOR: "0",
+        ...options,
+      },
     },
   );
 }
@@ -202,7 +207,8 @@ export async function GET() {
 }
 `,
   );
-  await build(dir);
+  const origin = "https://fixture.investprofit.invalid";
+  await build(dir, { PAGES_ORIGIN: origin, PAGES_INDEXABLE: "true" });
   const dist = join(dir, "dist");
   const manifest = await readFile(join(dist, "editorial-test.json"), "utf8");
   assert.deepEqual(JSON.parse(manifest), [
@@ -252,6 +258,110 @@ export async function GET() {
   const home = await readFile(join(dist, "index.html"), "utf8");
   const search = await readFile(join(dist, "busca/index.html"), "utf8");
   const favorites = await readFile(join(dist, "favoritos/index.html"), "utf8");
+  const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
+  const canonicalUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, url]) => url,
+  );
+  assert.deepEqual(
+    new Set(canonicalUrls),
+    new Set(
+      [
+        "",
+        "objetivos/",
+        "ferramentas/juros-compostos/",
+        "ferramentas/meta-financeira/",
+        "artigos/",
+        "artigos/artigo-publico/",
+        "guias/",
+        "guias/guia-publico/",
+        "trilhas/",
+        "trilhas/trilha-publica/",
+        "glossario/",
+        "glossario/termo-publico/",
+        "glossario/outro-termo-publico/",
+        "categorias/",
+        "categorias/categoria-teste/",
+      ].map((path) => new URL(`${base}${path}`, origin).href),
+    ),
+  );
+  assert.equal(new Set(canonicalUrls).size, canonicalUrls.length);
+  assert.match(sitemap, /<lastmod>2020-01-02<\/lastmod>/);
+  for (const location of canonicalUrls) {
+    const url = new URL(location);
+    const html = await readFile(
+      join(dist, url.pathname.slice(base.length), "index.html"),
+      "utf8",
+    );
+    assert.ok(html.includes(`<link rel="canonical" href="${location}"`));
+    assert.ok(html.includes(`<meta property="og:url" content="${location}"`));
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const link = new URL(href.replaceAll("&amp;", "&"), url);
+      if (link.origin !== url.origin) continue;
+      assert.ok(link.pathname.startsWith(base), href);
+      const target = await readFile(
+        join(dist, link.pathname.slice(base.length), "index.html"),
+        "utf8",
+      );
+      if (link.hash)
+        assert.ok(
+          target.includes(`id="${decodeURIComponent(link.hash.slice(1))}"`),
+          href,
+        );
+    }
+  }
+  if (base === "/") {
+    const robots = await readFile(join(dist, "robots.txt"), "utf8");
+    assert.ok(
+      robots.includes(`Sitemap: ${new URL("/sitemap.xml", origin).href}`),
+    );
+  } else
+    await assert.rejects(readFile(join(dist, "robots.txt")), {
+      code: "ENOENT",
+    });
+  assert.match(search, /<meta name="robots" content="noindex"/);
+  assert.match(favorites, /<meta name="robots" content="noindex"/);
+  const schema = (html) =>
+    [
+      ...html.matchAll(
+        /<script type="application\/ld\+json">(.*?)<\/script>/gs,
+      ),
+    ].map(([, json]) => JSON.parse(json));
+  const guideSchema = schema(guide);
+  assert.equal(
+    guideSchema.find((item) => item["@type"] === "Article")?.datePublished,
+    "2020-01-02",
+  );
+  const breadcrumb = guideSchema.find(
+    (item) => item["@type"] === "BreadcrumbList",
+  );
+  assert.equal(
+    breadcrumb?.itemListElement.at(-1).item,
+    new URL(`${base}guias/guia-publico/`, origin).href,
+  );
+  assert.equal(
+    schema(term).find((item) => item["@type"] === "DefinedTerm")
+      ?.inDefinedTermSet,
+    new URL(`${base}glossario/`, origin).href,
+  );
+  const tool = await readFile(
+    join(dist, "ferramentas/meta-financeira/index.html"),
+    "utf8",
+  );
+  assert.equal(
+    schema(tool).find((item) => item["@type"] === "WebApplication")?.name,
+    "Calculadora de meta financeira",
+  );
+  const ogImage = home.match(
+    /<meta property="og:image" content="([^"]+)"/,
+  )?.[1];
+  assert.ok(ogImage);
+  const ogImageUrl = new URL(ogImage);
+  assert.ok(ogImageUrl.pathname.startsWith(base));
+  assert.ok(
+    (await readFile(join(dist, ogImageUrl.pathname.slice(base.length))))
+      .length > 0,
+  );
   assert.match(guide, /data-favorite-control="conteudo:guia-publico"/);
   assert.match(favorites, /data-favorite-id="conteudo:guia-publico"/);
   assert.doesNotMatch(favorites, /termo-oculto|guia-oculto|primeiro-orcamento/);

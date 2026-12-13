@@ -30,7 +30,10 @@ const canonical =
 
 <BaseLayout
   title={`${category.title} | InvestProfit`}
-  description={category.description}
+  description={
+    category.description ??
+    `Encontre guias, trilhas e termos sobre ${category.title} no InvestProfit.`
+  }
   {canonical}
 >
   <Breadcrumb

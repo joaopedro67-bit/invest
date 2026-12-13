@@ -16,6 +16,7 @@
 | 7.2 | Conferir o salvamento explícito, a restauração do formulário e o recálculo nas duas calculadoras. Testar expiração, exclusão, sincronização entre abas, limite, isolamento, falha de gravação e validação do formato. Verificar que os formulários e o histórico mantêm parâmetros e resultados no navegador. |
 | 6 e 7 | Testar fórmulas puras com exemplos calculados independentemente, taxa zero, limites, unidades, arredondamento, aportes e mensagens de erro. Inspecionar rede para verificar que entradas não saem do navegador. Testar persistência, versão, dado inválido, cota excedida e exclusão. |
 | 8 a 11 | Verificar fontes, direitos, validade editorial, SEO, desempenho, acessibilidade e regressões sob o recorte aprovado. |
+| 9.1 | Comparar HTTP, canônica, `noindex`, sitemap e robots da origem pública. Usar publicação sintética no build indexável para verificar metadados, JSON-LD, destinos e fragmentos. Conferir exclusão de prévias e a diferença entre raiz e prefixo. |
 
 Cada verificação deve relatar comando ou procedimento, evidência e ambiente, além de falhas e pontos pendentes. Separe casos sintéticos de medições reais e revise o resultado antes de publicar.
 

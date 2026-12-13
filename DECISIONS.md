@@ -56,3 +56,5 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | ID | Estado | Decisão ou questão | Justificativa ou condição |
 | --- | --- | --- | --- |
 | D-045 | Registrado | Aprovar para uso editorial o guia e o verbete de reserva de emergência. | O proprietário confirmou a revisão e o aceite das duas entradas. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82). |
+| D-046 | Aprovado | Iniciar a auditoria de SEO da etapa 9.1. | O proprietário autorizou expressamente a etapa. [Roadmap](ROADMAP.md). |
+| D-047 | Registrado | Habilitar indexação em build de produção com opt-in explícito e origem HTTPS. | Permite ensaiar a saída com sitemap e dados estruturados. O fluxo já aprovado do Pages mantém `noindex`. [Auditoria e ativação](docs/SEO.md#ativação-e-search-console). |

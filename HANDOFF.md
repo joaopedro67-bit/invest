@@ -20,8 +20,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 7.2 adicionou o histórico opcional nas duas calculadoras. Os parâmetros validados expiram em 30 dias, com exclusão no próximo acesso, e permitem reproduzir o cálculo sem persistir o resultado. O primeiro formato é a versão 1. [Política](docs/PRIVACY.md#histórico-local-de-simulações) · [Modelo](docs/DATA-MODEL.md#histórico-local-de-simulações).
 - A etapa 8.1 foi concluída. `joaopedro67-bit` revisou o guia de despesas anuais e os quatro verbetes em 12/12/2026. Os cinco estão aprovados e disponíveis na prévia. [Fila e evidências](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
 - A etapa 8.2 adicionou um guia e um verbete de reserva de emergência, com acesso a partir de Objetivos e calendário pós-publicação. As duas entradas foram aprovadas por `joaopedro67-bit` em 13/12/2026. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
+- A etapa 9.1 adicionou Open Graph, sitemap e JSON-LD com ensaio explícito de indexação. A versão pública auditada é a página técnica com `noindex`. [Auditoria de SEO](docs/SEO.md#auditoria-da-etapa-91).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Aguardar autorização para a auditoria de SEO da etapa 9.1. A publicação segue o fluxo manual com autorização própria. Antes de publicar a trilha de orçamento, conferir a FAQ citada. [Roadmap](ROADMAP.md) · [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
+Confirmar acesso à propriedade de prefixo do Search Console e autorização para publicar a versão indexável antes de enviar o sitemap. Antes de publicar a trilha de orçamento, conferir a FAQ citada. A etapa 9.2 requer autorização própria. [Roadmap](ROADMAP.md) · [Procedimento no Search Console](docs/SEO.md#ativação-e-search-console).

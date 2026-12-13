@@ -74,6 +74,31 @@ const reviewers = data.reviewerIds.map(
   (reviewerId) =>
     registry.contributors.find(({ id }) => id === reviewerId)?.displayName,
 );
+const schema =
+  canonical &&
+  (data.kind === "artigo" || data.kind === "guia"
+    ? {
+        "@type": "Article",
+        headline: data.title,
+        description: summary,
+        url: canonical.href,
+        inLanguage: "pt-BR",
+        datePublished: data.publishedAt,
+        dateModified: data.updatedAt,
+        publisher: { "@type": "Organization", name: "InvestProfit" },
+        ...(data.authorId === "investprofit" && {
+          author: { "@type": "Organization", name: "InvestProfit" },
+        }),
+      }
+    : data.kind === "termo"
+      ? {
+          "@type": "DefinedTerm",
+          name: data.title,
+          description: data.definition,
+          url: canonical.href,
+          inDefinedTermSet: new URL(`${home}glossario/`, canonical).href,
+        }
+      : undefined);
 
 function shortDate(date: string) {
   return date.split("-").reverse().join("/");
@@ -84,6 +109,7 @@ function shortDate(date: string) {
   title={`${data.seo?.title ?? data.title} | InvestProfit`}
   description={data.seo?.description ?? summary}
   {canonical}
+  {schema}
 >
   <Breadcrumb
     items={[

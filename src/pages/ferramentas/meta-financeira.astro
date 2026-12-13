@@ -9,12 +9,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const description =
+  "Descubra quanto guardar por mês ou estime o prazo para atingir uma meta financeira.";
 ---
 
 <BaseLayout
   title="Calculadora de meta financeira | InvestProfit"
-  description="Descubra quanto guardar por mês ou estime o prazo para atingir uma meta financeira."
+  {description}
   {canonical}
+  schema={
+    canonical && {
+      "@type": "WebApplication",
+      name: tools.savingsGoal.title,
+      description,
+      url: canonical.href,
+      applicationCategory: "FinanceApplication",
+      inLanguage: "pt-BR",
+    }
+  }
 >
   <Breadcrumb
     items={[{ label: "Início", href: base }, { label: "Meta financeira" }]}

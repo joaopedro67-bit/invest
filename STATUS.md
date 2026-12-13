@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **8.2 — Ampliação do catálogo** foi concluída com o aceite humano dos dois conteúdos de reserva de emergência. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 13/12/2026. A etapa **9.1 — Auditoria de SEO** tem implementação local e verificação pública de referência. O aceite de indexação e Search Console fica pendente.
 
 ## Entregas da 0.1
 
@@ -36,10 +36,17 @@ Atualizado em 13/12/2026. A etapa **8.2 — Ampliação do catálogo** foi concl
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Autorização da etapa 9.1 para iniciar a auditoria de SEO | [ROADMAP.md](ROADMAP.md) |
+| Acesso à propriedade do Search Console e verificação após publicação autorizada | [Auditoria de SEO](docs/SEO.md#ativação-e-search-console) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 9.1
+
+- A home pública respondeu HTTP 200 com canônica própria e `noindex`. O sitemap, o `robots.txt` da raiz e a rota da calculadora de meta retornaram HTTP 404. [Evidências e procedimento](docs/SEO.md#auditoria-da-etapa-91).
+- A base local oferece Open Graph com imagem oficial, sitemap restrito a páginas canônicas indexáveis e JSON-LD Article, BreadcrumbList, DefinedTerm e WebApplication. O sitemap e a indexação exigem origem HTTPS e `PAGES_INDEXABLE=true`. O workflow do Pages permanece com o padrão `noindex`.
+- Formatação, lint, tipos, build e 46 testes passaram na raiz. Build e 46 testes passaram sob `/invest/`. A amostra sintética verificou 15 URLs canônicas, dados estruturados, links e fragmentos e a política para `robots.txt`. Na prévia indexável sob `/invest/`, o sitemap retornou HTTP 200, foi lido como XML e suas quatro URLs responderam com canônicas correspondentes.
+- A propriedade do Search Console, a seleção de canônicas pelo Google e a elegibilidade pública de resultados enriquecidos aguardam acesso e versão pública autorizada.
 
 ## Entregas e verificações da 8.2
 

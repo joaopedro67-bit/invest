@@ -166,7 +166,20 @@ test("a página inicial é gerada como HTML em português", async () => {
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
   assert.match(html, /<title>InvestProfit \| Educação financeira<\/title>/);
   assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
-  assert.match(html, /<meta name="robots" content="noindex"/);
+  const indexable =
+    env.PAGES_INDEXABLE === "true" && env.PAGES_ORIGIN?.startsWith("https://");
+  if (indexable) {
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
+    assert.match(
+      await readFile(new URL("sitemap.xml", output), "utf8"),
+      /<urlset/,
+    );
+  } else {
+    assert.match(html, /<meta name="robots" content="noindex"/);
+    await assert.rejects(readFile(new URL("sitemap.xml", output)), {
+      code: "ENOENT",
+    });
+  }
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const expected = env.PAGES_ORIGIN

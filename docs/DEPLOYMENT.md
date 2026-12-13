@@ -14,7 +14,7 @@
 2. O workflow obtém origem e caminho base do Pages e os passa ao Astro em `PAGES_ORIGIN` e `PAGES_BASE_PATH`. Sites de projeto usam a origem `https://<owner>.github.io` e o prefixo `/<repository>`. Sites de conta ou organização usam a raiz. Sem configuração a execução local usa a raiz, sem URL canônica inventada.
 3. O build verifica as duas páginas e a folha CSS com os valores do destino. Somente `dist/` é empacotado para publicação. A home técnica tem `noindex` e recebe canônica com origem configurada. A página 404 tem link de retorno com prefixo e fica sem canônica.
 4. Na URL publicada, verificar HTTPS e redirecionamento, resposta 200 da home e do CSS e resposta 404 de uma rota inexistente sob o prefixo. Conferir canônica absoluta da home, retorno à home na 404 e ausência de conteúdo misto. Quando houver outros ativos e rotas, incluir imagens, fontes e links profundos.
-5. Quando as páginas indexáveis e seu sitemap existirem, conferir URLs absolutas e enviar pelo Search Console. Publicar `robots.txt` na raiz somente se houver controle do host. Consulte o [plano de SEO](SEO.md).
+5. Após autorização para indexação, configurar o build de produção com `PAGES_INDEXABLE=true` e origem HTTPS. O workflow atual mantém `noindex`. No prefixo `/invest/`, enviar o sitemap diretamente ao Search Console após verificar a propriedade. O build gera `robots.txt` apenas para um destino indexável na raiz. [Auditoria e procedimento de SEO](SEO.md#ativação-e-search-console).
 
 ## Reversão
 

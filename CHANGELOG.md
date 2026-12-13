@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Auditoria técnica de SEO da etapa 9.1
+
+- Auditada a página pública de referência. Adicionados Open Graph, sitemap, robots da raiz e dados estruturados com controle explícito de indexação.
+- Ampliadas as verificações do artefato para canônicas, sitemap, dados estruturados e links internos. Documentados os passos pendentes no Search Console.
+
 ## 2026-12-13 — Aceite editorial da etapa 8.2
 
 - Registrada a revisão humana do guia e do verbete de reserva de emergência. As duas entradas passaram ao estado `aprovado`.
