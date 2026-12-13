@@ -6,6 +6,14 @@ import { URL } from "node:url";
 
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
+const productionWorker =
+  env.WORKERS_CI === "1" && env.WORKERS_CI_BRANCH === "main";
+const siteOrigin =
+  env.PAGES_ORIGIN ||
+  (productionWorker ? "https://simulaepoupa.com" : undefined);
+const indexable =
+  (env.PAGES_INDEXABLE ?? (productionWorker ? "true" : "false")) === "true" &&
+  siteOrigin?.startsWith("https://");
 
 test("a verificação do AdSense usa somente a raiz indexável e não carrega anúncios", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");
@@ -14,11 +22,7 @@ test("a verificação do AdSense usa somente a raiz indexável e não carrega an
     "utf8",
   );
   const publisher = env.ADSENSE_PUBLISHER_ID?.trim();
-  const enabled =
-    publisher &&
-    base === "/" &&
-    env.PAGES_INDEXABLE === "true" &&
-    env.PAGES_ORIGIN?.startsWith("https://");
+  const enabled = publisher && base === "/" && indexable;
   const file = new URL("ads.txt", output);
   assert.doesNotMatch(
     home + privacy,
@@ -201,8 +205,6 @@ test("a página inicial é gerada como HTML em português", async () => {
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
   assert.match(html, /<title>Simula e Poupa \| Educação financeira<\/title>/);
   assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
-  const indexable =
-    env.PAGES_INDEXABLE === "true" && env.PAGES_ORIGIN?.startsWith("https://");
   if (indexable) {
     assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
     assert.match(
@@ -217,9 +219,7 @@ test("a página inicial é gerada como HTML em português", async () => {
   }
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  const expected = env.PAGES_ORIGIN
-    ? new URL(base, env.PAGES_ORIGIN).href
-    : undefined;
+  const expected = siteOrigin ? new URL(base, siteOrigin).href : undefined;
   assert.equal(canonical, expected);
 });
 
@@ -250,9 +250,7 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   )?.[1];
   assert.equal(
     canonical,
-    env.PAGES_ORIGIN
-      ? new URL(`${base}objetivos/`, env.PAGES_ORIGIN).href
-      : undefined,
+    siteOrigin ? new URL(`${base}objetivos/`, siteOrigin).href : undefined,
   );
 });
 

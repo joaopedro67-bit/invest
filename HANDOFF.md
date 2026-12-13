@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+O build de produção do Cloudflare Workers na `main` usa `https://simulaepoupa.com` como origem e habilita a indexação. Acompanhe o sitemap em Search Console pela propriedade correspondente ao domínio próprio.
+
 O conteúdo do commit `d339e57` está público em [simulaepoupa.com](https://simulaepoupa.com/). Preserve os commits remotos de configuração. A indexação requer revisão da origem usada no build e da hospedagem que serve o domínio. [Verificações da publicação](STATUS.md#publicação-do-simula-e-poupa).
 
 A revisão preventiva de risco está documentada em [STATUS.md](STATUS.md#revisão-preventiva-de-risco). Confirme os dados operacionais do responsável e da hospedagem antes de publicar a política revisada mediante pedido expresso.

@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Indexação no domínio próprio
+
+- Configurado o build de produção do Cloudflare Workers para gerar canônicas HTTPS, sitemap e robots.txt. Buscas, favoritos e páginas de erro continuam fora do índice.
+
 ## 2026-12-13 — Publicação
 
 - Enviada e publicada a versão atual a pedido do proprietário. Confirmadas as novas páginas e ferramentas em HTTPS no domínio próprio. Registrado o estado de indexação observado no site público.
