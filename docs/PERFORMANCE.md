@@ -1,6 +1,6 @@
 # Desempenho
 
-**Estado em 13/12/2026.** Linha de base móvel medida no site público e correção de estabilidade visual preparada localmente na etapa 9.2.
+**Estado em 13/12/2026.** Etapa 9.2 concluída com a correção publicada, nova medição móvel e orçamentos aprovados.
 
 ## Metas propostas
 
@@ -26,7 +26,19 @@ npx --yes lighthouse@13.8.0 <URL> --only-categories=performance --output=json --
 
 ## Deslocamento no guia
 
-Uma execução pública registrou CLS de 0,042 no aviso educacional abaixo de Favoritos. O controle era inserido no fluxo após o script ler o armazenamento. A correção reserva o espaço do botão desde o HTML inicial e o mantém invisível até a inicialização. As três execuções móveis no guia corrigido, servido pela prévia local, registraram CLS zero. A comparação usa origens diferentes e a nova medição pública depende da publicação autorizada.
+Uma execução pública registrou CLS de 0,042 no aviso educacional abaixo de Favoritos. O controle era inserido no fluxo após o script ler o armazenamento. A correção reserva o espaço do botão desde o HTML inicial e o mantém invisível até a inicialização. As três execuções móveis no guia corrigido, servido pela prévia local, registraram CLS zero.
+
+## Medição após a publicação
+
+A correção foi publicada pelo workflow do GitHub Pages com indexação habilitada no commit `5a8a650`. A nova rodada repetiu as três navegações públicas por rota com o mesmo perfil móvel, Lighthouse 13.8.0 e Chrome headless 158. [Execução da publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49076553073).
+
+| Rota | Nota mediana | LCP mediano | FCP mediano | Maior CLS | Mediana / máximo transferido | Limite aprovado |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 100 | 1,623 s | 1,291 s | 0 | 76.300 / 76.317 bytes | 100.000 bytes |
+| Guia de reserva | 100 | 0,962 s | 0,962 s | 0 | 23.962 / 23.968 bytes | 35.000 bytes |
+| Calculadora de meta | 100 | 0,968 s | 0,968 s | 0 | 31.838 / 31.839 bytes | 45.000 bytes |
+
+Todas as nove navegações ficaram dentro do orçamento de transferência, com TBT zero e CLS zero. O maior LCP foi 2,006 s, na home. As diferenças entre medianas de LCP foram pequenas diante da dispersão das execuções. A consulta a dados de campo voltou a receber HTTP 429 do PageSpeed Insights. Os resultados são de laboratório.
 
 ## Orçamentos aprovados
 

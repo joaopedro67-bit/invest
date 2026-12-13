@@ -4,6 +4,7 @@
 
 - Registrada a linha de base móvel de três rotas públicas e propostos orçamentos de transferência.
 - Reservado espaço para Favoritos antes da inicialização do JavaScript, com verificação local do guia.
+- Publicada a correção com indexação habilitada. As novas medições públicas atenderam aos orçamentos aprovados e registraram CLS zero.
 
 ## 2026-12-13 — Preparação da versão indexável
 

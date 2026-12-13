@@ -59,3 +59,5 @@ Na etapa 9.1, `PAGES_INDEXABLE=true` foi definido como opção de build de produ
 Em 13/12/2026, o proprietário autorizou a publicação indexável do catálogo inicial, publicada no commit `7312a95`. A propriedade de prefixo foi verificada na conta Google escolhida pelo proprietário. O arquivo oficial de verificação permanece no artefato. O workflow manual oferece uma opção explícita para manter as rotas públicas indexáveis em futuras publicações autorizadas. [Procedimento de publicação](docs/DEPLOYMENT.md) · [Resultados no Search Console](docs/SEO.md#publicação-e-search-console-em-13122026).
 
 Na etapa 9.2, a linha de base adotou três execuções de Lighthouse móvel por rota. As medições públicas e locais são registradas separadamente. [Desempenho](docs/PERFORMANCE.md).
+
+Os orçamentos móveis aprovados são 100.000 bytes para a home, 35.000 para o guia e 45.000 para a calculadora de meta. A versão indexável publicada no commit `5a8a650` passou nos três limites. [Medição após a publicação](docs/PERFORMANCE.md#medição-após-a-publicação).

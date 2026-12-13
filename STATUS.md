@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base pública e orçamentos aprovados. A publicação da correção e a nova medição foram autorizadas.
+Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** foi concluída com a correção publicada, os orçamentos aprovados e a medição pública repetida.
 
 ## Entregas da 0.1
 
@@ -45,6 +45,7 @@ Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base públ
 - Linha de base de nove navegações móveis no site publicado, em três rotas. O LCP mediano foi de 1,668 s na home, 0,937 s no guia e 0,945 s na calculadora. [Relatório de desempenho](docs/PERFORMANCE.md).
 - O botão de favoritos passou a reservar espaço antes do JavaScript. As três medições do guia corrigido na prévia local registraram CLS zero. Formatação, lint, tipos, build e 46 testes passaram sob `/invest/`.
 - O PageSpeed Insights retornou HTTP 429 na consulta de dados de campo. O proprietário aprovou os orçamentos e autorizou a medição pública após o deploy.
+- O CI passou na raiz e no subdiretório. O deploy indexável publicou o commit `5a8a650`. A correção foi conferida no guia público e o sitemap manteve 18 URLs. As nove novas medições registraram CLS zero e transferência dentro dos limites aprovados. A consulta de dados de campo voltou a receber HTTP 429. [CI](https://github.com/joaopedro67-bit/invest/actions/runs/49076415781) · [Deploy](https://github.com/joaopedro67-bit/invest/actions/runs/49076553073) · [Medições](docs/PERFORMANCE.md#medição-após-a-publicação).
 
 ## Entregas e verificações da 9.1
 
