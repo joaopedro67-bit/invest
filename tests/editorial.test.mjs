@@ -271,6 +271,7 @@ export async function GET() {
       [
         "",
         "objetivos/",
+        "mercado/",
         "ferramentas/juros-compostos/",
         "ferramentas/meta-financeira/",
         "ferramentas/parcela-ou-a-vista/",

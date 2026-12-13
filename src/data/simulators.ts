@@ -67,6 +67,13 @@ export const simulators = {
 export type Simulator = keyof typeof simulators;
 
 export const newTools = [
+  {
+    id: "ferramenta:mercado",
+    title: "Bolsa e cotações",
+    path: "mercado/",
+    description:
+      "Consulte cotações em reais e explore dados de referência de câmbio, criptoativos e ações.",
+  },
   ...Object.entries(simulators).map(([slug, tool]) => ({
     id: `ferramenta:${slug}`,
     title: tool.title,

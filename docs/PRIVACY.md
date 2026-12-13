@@ -42,6 +42,10 @@ Ao entrar na área visível ou receber um pedido de atualização, o widget cons
 
 O cache da aba armazena somente o fechamento público, a variação e o horário da consulta. Valores digitados e resultados ficam na página, sem envio ou persistência. [Modelo de cotações](DATA-MODEL.md#cotações).
 
+## Bolsa e cotações
+
+O painel Bolsa e cotações consulta os provedores habilitados ao abrir. As consultas incluem somente códigos públicos e parâmetros de histórico. O valor pesquisado e os campos das calculadoras permanecem no navegador. O cache local guarda as últimas cotações públicas e o horário de consulta, e o painel deixa de reutilizá-lo após sete dias. O navegador pode remover esse armazenamento ao limpar os dados do site.
+
 ## Busca do catálogo
 
 Os termos digitados e os filtros ficam na memória da página durante a consulta. A navegação para um resultado usa o endereço estático do catálogo, sem anexar a consulta. [Arquitetura da busca](ARCHITECTURE.md#busca-estática).

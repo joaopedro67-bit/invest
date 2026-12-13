@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+O painel [Bolsa e cotações](src/pages/mercado.astro) está pronto na prévia. Teste com `npm run dev`. Antes de liberar cripto ou ações no build público, confirme os direitos de exibição e as condições de uso comercial dos provedores. Qualquer publicação requer pedido expresso.
+
 O domínio está verificado no AdSense e a revisão foi solicitada. Acompanhe o status **Preparando** e a leitura do `ads.txt` no painel. A verificação não adiciona scripts de anúncios.
 
 A propriedade HTTPS do Simula e Poupa está verificada no Search Console. O sitemap foi processado e a indexação da home foi solicitada. Consulte o painel para acompanhar a inclusão no índice.

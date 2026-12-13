@@ -1,0 +1,291 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { marketGroups, marketKeys, highlights } from "../lib/market";
+
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const allowRestricted = import.meta.env.DEV;
+const assets = marketKeys.flatMap((group) =>
+  Object.entries(marketGroups[group].assets).map(([id, [symbol, name]]) => ({
+    id,
+    symbol,
+    name,
+    group,
+  })),
+);
+---
+
+<BaseLayout
+  title="Bolsa e cotações | Simula e Poupa"
+  description="Acompanhe câmbio, criptoativos e ações selecionadas com preços em reais e gráficos de referência."
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Bolsa e cotações" }]}
+  />
+  <h1>Bolsa e cotações</h1>
+  <p>
+    Câmbio, criptoativos e ações selecionadas. Consulte o horário e a fonte
+    antes de comparar os dados.
+  </p>
+  <section
+    data-market
+    data-restricted={String(allowRestricted)}
+    aria-label="Painel de cotações"
+  >
+    <div
+      class="ticker"
+      tabindex="0"
+      role="region"
+      aria-label="Faixa de cotações em destaque"
+    >
+      {highlights.map((id) => {
+        const asset = assets.find((item) => item.id === id)!;
+        return (
+          <a href="#detalhes-do-ativo" data-ticker={id}>
+            <strong>{asset.symbol}</strong>
+            <span>—</span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="panel controls">
+      <fieldset>
+        <legend>Filtrar cotações</legend>
+        <div class="filters">
+          {[
+            ["destaques", "Destaques"],
+            ...marketKeys.map((group) => [
+              group,
+              `${marketGroups[group].title} (${Object.keys(marketGroups[group].assets).length})`,
+            ]),
+          ].map(([id, label]) => (
+            <label>
+              <input
+                type="radio"
+                name="grupo-mercado"
+                value={id}
+                checked={id === "destaques"}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label for="busca-mercado">Buscar por nome ou código</label>
+      <input id="busca-mercado" type="search" autocomplete="off" />
+      <div class="actions">
+        <button type="button" data-market-refresh>
+          Carregar cotações
+        </button>
+        <label>
+          <input type="checkbox" data-market-auto /> Atualizar a cada 2 minutos
+        </label>
+      </div>
+      <p class="note">
+        Ao abrir esta página, o navegador consulta os provedores disponíveis. As
+        respostas podem vir do cache da fonte. A atualização periódica funciona
+        enquanto a aba estiver visível.
+      </p>
+      <noscript>
+        <p>
+          Ative o JavaScript para consultar os provedores e explorar o gráfico.
+        </p>
+      </noscript>
+      <p data-market-status role="status"></p>
+    </div>
+    <div class="market-grid" role="group" aria-label="Ativos">
+      {assets.map(({ id, symbol, name, group }) => (
+        <button
+          type="button"
+          class="panel asset"
+          data-asset={id}
+          data-group={group}
+          hidden={!highlights.includes(id)}
+        >
+          <strong>{symbol}</strong>
+          <span>{name}</span>
+          <span data-quote-price>—</span>
+          <span data-quote-change></span>
+          <span data-quote-state>Selecione para ver detalhes</span>
+        </button>
+      ))}
+    </div>
+    <p data-market-empty hidden>
+      Nenhum ativo corresponde à busca.
+    </p>
+    <section
+      class="panel detail"
+      id="detalhes-do-ativo"
+      aria-labelledby="mercado-ativo"
+      hidden
+    >
+      <h2 id="mercado-ativo" tabindex="-1">
+        Detalhes do ativo
+      </h2>
+      <p data-market-source></p>
+      <dl data-market-values></dl>
+      <div data-market-graph hidden>
+        <p data-market-period></p>
+        <svg
+          viewBox="0 0 320 110"
+          role="img"
+          aria-label="Linha de preços do período"
+          preserveAspectRatio="none"
+        >
+          <polyline
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          ></polyline>
+          <line
+            y1="8"
+            y2="102"
+            stroke="currentColor"
+            stroke-dasharray="4 3"
+          ></line>
+          <circle r="4" fill="currentColor"></circle>
+        </svg>
+        <label for="mercado-ponto">Explorar os preços do histórico</label>
+        <input type="range" id="mercado-ponto" min="0" step="1" />
+        <p data-market-point></p>
+      </div>
+      <p data-market-history-message></p>
+      <a href={`${base}ferramentas/juros-compostos/`}>
+        Simular investimento neste ativo
+      </a>
+      <p class="note">
+        A calculadora usa a taxa que você informar. O histórico do ativo não é
+        uma previsão.
+      </p>
+    </section>
+  </section>
+  <p class="note">
+    Cotações com caráter meramente informativo e educativo. Não constitui
+    recomendação de investimento.
+  </p>
+  <h2>Fontes e horários</h2>
+  <p>
+    <a href="https://www.coingecko.com/">Dados de cripto por CoinGecko</a>.
+    Máxima, mínima e variação das últimas 24 horas.
+  </p>
+  <p>
+    <a href="https://docs.awesomeapi.com.br/api-de-moedas">
+      Câmbio por AwesomeAPI
+    </a>
+    . Referência de compra e extremos informados pela fonte para o dia.
+  </p>
+  <p>
+    <a href="https://brapi.dev/faq/">Ações por brapi</a>. Quando disponíveis na
+    prévia, as informações correspondem ao pregão informado, em fechamento.
+    Consulte diretamente as{" "}
+    <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">
+      cotações históricas da B3
+    </a>
+    .
+  </p>
+</BaseLayout>
+
+<script>
+  import "../scripts/market";
+</script>
+
+<style>
+  .ticker,
+  .filters,
+  .actions {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .ticker {
+    overflow-x: auto;
+    padding: var(--space-2);
+    scroll-snap-type: x proximity;
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+  }
+  .ticker a {
+    min-block-size: var(--target);
+    white-space: nowrap;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: var(--space-2);
+  }
+  .ticker span {
+    margin-inline-start: var(--space-2);
+  }
+  .filters,
+  .actions {
+    flex-wrap: wrap;
+  }
+  fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .controls,
+  .detail {
+    margin-block: var(--space-4);
+  }
+  .controls {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .controls p {
+    margin: 0;
+  }
+  .controls input[type="search"],
+  .controls button {
+    font: inherit;
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    color: var(--ink);
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    border-radius: var(--radius-interactive);
+  }
+  .market-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .asset:not([hidden]) {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .asset {
+    text-align: start;
+    color: var(--ink);
+    font: inherit;
+  }
+  .asset[aria-current="true"] {
+    border-color: var(--accent);
+  }
+  .note,
+  [data-quote-state] {
+    font-size: var(--size-small);
+  }
+  [data-market-graph] svg {
+    inline-size: 100%;
+    block-size: clamp(9rem, 32vw, 18rem);
+    color: var(--accent);
+  }
+  [data-market-graph] input {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--target);
+  }
+  dl :global(dd) {
+    margin: 0 0 var(--space-2);
+  }
+  [data-market] :global(.gain) {
+    color: var(--accent);
+  }
+  [data-market] :global(.loss) {
+    color: var(--error);
+  }
+</style>

@@ -1,5 +1,12 @@
 # Estado do projeto
 
+## Bolsa e cotações
+
+- Implementado localmente o painel `/mercado/`, com faixa de seis destaques, filtros para dez criptos, seis moedas e quatro ações, busca, gráfico e link para juros compostos.
+- Os três endpoints de cotação responderam sem chave. A prévia local consulta os três provedores. O build público consulta somente a AwesomeAPI, que usa cache no acesso anônimo. CoinGecko e brapi aguardam condições de uso compatíveis com a operação pública e a monetização.
+- A aplicação preserva o último dado real por até sete dias como fallback rotulado. Sem cache válido, mostra indisponibilidade. Os dados da brapi representam fechamento e as criptos em BRL usam o histórico próprio por ativo.
+- A verificação completa passou com 60 testes. No navegador, foram conferidos os preços dos três provedores na prévia, a busca, o gráfico em BRL, o teclado e uma largura de tela móvel. Próximo passo para uso público de cripto e ações: confirmar autorização dos fornecedores. Eventuais chaves devem permanecer em um serviço no servidor.
+
 ## Indexação do domínio próprio
 
 - O commit `0ac82f8` foi publicado. A home está sem `noindex`, e o [sitemap](https://simulaepoupa.com/sitemap.xml) e o [robots.txt](https://simulaepoupa.com/robots.txt) respondem HTTP 200.

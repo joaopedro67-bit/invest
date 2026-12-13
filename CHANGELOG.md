@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Bolsa e cotações
+
+- Adicionado painel de mercado com dados de referência, cache local, busca, gráficos acessíveis e integração com o catálogo de ferramentas.
+
 ## 2026-12-13 — Envio para análise do AdSense
 
 - Publicados os arquivos de verificação, confirmada a propriedade e solicitada a revisão do domínio no AdSense.
