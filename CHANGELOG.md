@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Preços dos 20 ativos e organização da Bolsa
+
+- Destacados o menu e o acesso na página inicial. Organizadas as calculadoras em uma grade e as cotações em lista com gráfico, filtros e busca.
+- Uniformizadas as fontes da prévia e do build público. Incluídos preços no HTML, cache por fonte, horários e recuperação de respostas parciais. Atualizadas a privacidade e a cobertura de testes.
+
 ## 2026-12-13 — Destaques e logotipos na Bolsa
 
 - Adicionados o acesso pelo menu e pela home, os logotipos de seis ativos e as cotações públicas de Bitcoin e Ethereum em reais pela AwesomeAPI.

@@ -1,8 +1,8 @@
 # Contexto para a próxima sessão
 
-A atualização local de Bolsa inclui destaques na navegação, logotipos e cotações de Bitcoin e Ethereum sem chave pela AwesomeAPI. Publique somente mediante pedido expresso. Antes de liberar cotações públicas de ações, confirme os direitos de uso do fornecedor.
+O [painel público](https://simulaepoupa.com/mercado/) ainda tem a versão de câmbio. O build local usa os mesmos 20 ativos em desenvolvimento e produção, com menu destacado e fechamento de ações anterior ao dia atual. Consulte D-069 e D-070. Aguarde pedido expresso para publicar. O envio à main dispara o build público.
 
-O [painel Bolsa e cotações](https://simulaepoupa.com/mercado/) está publicado com as seis moedas. Antes de liberar cripto ou ações no build público, confirme os direitos de exibição e as condições de uso comercial dos provedores. Qualquer nova publicação requer pedido expresso.
+Na publicação autorizada, confira as datas de todas as fontes no domínio próprio e teste as quatro abas. O build indexável tenta renovar as referências no HTML. Se houver falha, usa [preços datados](src/data/market-snapshot.json) obtidos das fontes em 13/12/2026. O navegador busca cotações ao abrir a página, com cache por dois minutos e opção de atualização periódica. Preserve a data de cada preço e não distribua um feed dos dados.
 
 O domínio está verificado no AdSense e a revisão foi solicitada. Acompanhe o status **Preparando** e a leitura do `ads.txt` no painel. A verificação não adiciona scripts de anúncios.
 

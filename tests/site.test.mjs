@@ -12,6 +12,9 @@ test("o painel é acessível pelo menu e traz os seis logotipos como ativos loca
   const market = await readFile(new URL("mercado/index.html", output), "utf8");
   assert.ok(home.includes(`href="${base}mercado/"`));
   assert.match(home, /Ver Bolsa e cotações/);
+  assert.doesNotMatch(market, /prévia local|data-restricted|Carregando/i);
+  assert.equal((market.match(/data-asset="/g) ?? []).length, 20);
+  assert.equal((market.match(/data-quote-price[^>]*>R\$/g) ?? []).length, 26);
   for (const id of [
     "petr4",
     "vale3",

@@ -32,7 +32,9 @@ const goalsHref = `${base}objetivos/`;
         clareza.
       </p>
       <div class="hero-actions">
-        <ActionLink href={`${base}mercado/`}>Ver Bolsa e cotações</ActionLink>
+        <ActionLink href={`${base}mercado/`}>
+          Ver Bolsa e cotações <span aria-hidden="true">↗</span>
+        </ActionLink>
         <ActionLink href="#objetivos" variant="secondary">
           Escolher um objetivo
         </ActionLink>
@@ -73,7 +75,21 @@ const goalsHref = `${base}objetivos/`;
         </li>
       ))}
     </ul>
-    <nav class="catalog-links" aria-label="Explorar conteúdo">
+    <h2 class="tools-title">Calculadoras e simuladores</h2>
+    <nav class="catalog-links" aria-label="Calculadoras e simuladores">
+      <a href={`${base}ferramentas/juros-compostos/`}>
+        Simular juros compostos
+      </a>
+      <a href={`${base}ferramentas/meta-financeira/`}>
+        Calcular meta financeira
+      </a>
+      {newTools
+        .filter((tool) => tool.path !== "mercado/")
+        .map((tool) => (
+          <a href={`${base}${tool.path}`}>{tool.title}</a>
+        ))}
+    </nav>
+    <nav class="hero-actions" aria-label="Explorar conteúdo">
       {hasCategories && (
         <ActionLink href={`${base}categorias/`} variant="secondary">
           Categorias
@@ -84,23 +100,6 @@ const goalsHref = `${base}objetivos/`;
           Glossário
         </ActionLink>
       )}
-      <ActionLink
-        href={`${base}ferramentas/juros-compostos/`}
-        variant="secondary"
-      >
-        Simular juros compostos
-      </ActionLink>
-      <ActionLink
-        href={`${base}ferramentas/meta-financeira/`}
-        variant="secondary"
-      >
-        Calcular meta financeira
-      </ActionLink>
-      {newTools.map((tool) => (
-        <ActionLink href={`${base}${tool.path}`} variant="secondary">
-          {tool.title}
-        </ActionLink>
-      ))}
     </nav>
   </section>
   <ExchangeWidget />
@@ -112,11 +111,41 @@ const goalsHref = `${base}objetivos/`;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  .hero-actions span {
+    margin-inline-start: 0.6rem;
+  }
+  .tools-title {
+    margin-top: var(--space-6);
+  }
   .catalog-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .catalog-links a {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-block-start: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: var(--surface);
+    padding: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .catalog-links a::after {
+    content: "→";
+  }
+  .catalog-links a:hover {
+    background: var(--accent-soft);
+    text-decoration: underline;
+  }
+  .catalog-links a:focus-visible {
+    outline-offset: -3px;
   }
 
   .hero {

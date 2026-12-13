@@ -2,7 +2,11 @@
 
 ## Bolsa e cotações
 
-- A atualização local adiciona acesso à Bolsa no menu e no destaque da página inicial, seis logotipos de identificação e Bitcoin e Ethereum em reais pela AwesomeAPI. Ações seguem sem feed público e apontam para os fechamentos oficiais da B3. Os 62 testes passaram. No navegador, foram confirmados os preços de BTC e ETH, o histórico do BTC e o carregamento das quatro marcas da B3 no build de produção local. Falta autorização para publicar.
+- Em 13/12/2026, a atualização local passou a exibir preços reais em reais nos 20 ativos. São quatro ações com fechamento de pregão anterior, dez criptos e seis moedas. A home e o menu destacam a Bolsa. Os seis logotipos foram preservados. A publicação requer pedido expresso.
+- Passaram os 66 testes de `npm run verify` e os 15 testes do artefato com a configuração de produção local. No Chrome, os 20 preços apareceram tanto com as APIs acessíveis quanto com respostas HTTP 429 simuladas, quando os valores ficaram rotulados como arquivo. Testadas as quatro abas em sete larguras de 320 a 1366 px, a busca, o cache e os gráficos de PETR4, BTC e DOT. O histórico pode faltar em caso de bloqueio da fonte.
+- Arquivos desta revisão em `src/` — `components/SiteHeader.astro`, `data/market-snapshot.json`, `lib/market.ts`, `pages/[institution].astro`, `pages/index.astro`, `pages/mercado.astro` e `scripts/market.ts`. Testes em `tests/market.test.mjs` e `tests/site.test.mjs`. Registros em STATUS, HANDOFF, MEMORY, CHANGELOG e DECISIONS.
+
+### Histórico de versões anteriores
 
 - Em 13/12/2026, o commit `9dd38b8` foi publicado a pedido do proprietário. O [painel](https://simulaepoupa.com/mercado/) abriu no navegador público e exibiu os seis pares. O histórico do dólar trouxe 30 pontos. Cripto e ações continuam na prévia.
 

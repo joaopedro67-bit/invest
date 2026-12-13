@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import ActionLink from "../components/ActionLink.astro";
 import { Image } from "astro:assets";
 import bitcoinLogo from "../assets/mercado/bitcoin-logo.webp";
 import ethereumLogo from "../assets/mercado/ethereum-logo.webp";
@@ -12,12 +13,21 @@ import {
   marketGroups,
   marketKeys,
   highlights,
-  publicCrypto,
+  changeText,
+  money,
+  tone,
+  quoteTime,
+  feedKeys,
+  feeds,
+  parseMarket,
+  getJson,
+  mergeQuotes,
+  type QuoteSet,
 } from "../lib/market";
+import archive from "../data/market-snapshot.json";
 
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const allowRestricted = import.meta.env.DEV;
 const logos: Record<string, ImageMetadata> = {
   bitcoin: bitcoinLogo,
   ethereum: ethereumLogo,
@@ -26,43 +36,60 @@ const logos: Record<string, ImageMetadata> = {
   ITUB4: itauLogo,
   MGLU3: magaluLogo,
 };
+const snapshot: QuoteSet = { ...archive };
+if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
+  await Promise.allSettled(
+    feedKeys.map(async (key) => {
+      const received = parseMarket(key, await getJson(feeds[key].url));
+      for (const item of Object.values(received)) item.history = [];
+      mergeQuotes(snapshot, received);
+    }),
+  );
+}
 const assets = marketKeys.flatMap((group) =>
-  Object.entries(marketGroups[group].assets)
-    .filter(
-      ([id]) =>
-        group !== "cripto" ||
-        allowRestricted ||
-        Object.hasOwn(publicCrypto, id),
-    )
-    .map(([id, [symbol, name]]) => ({
-      id,
-      symbol,
-      name,
-      group,
-    })),
+  Object.entries(marketGroups[group].assets).map(([id, [symbol, name]]) => ({
+    id,
+    symbol,
+    name,
+    group,
+    price: money(snapshot[id].price, group),
+    date: quoteTime(group, snapshot[id].at),
+    change: changeText(snapshot[id].change),
+    color: tone(snapshot[id].change),
+  })),
 );
 ---
 
 <BaseLayout
   title="Bolsa e cotações | Simula e Poupa"
-  description="Acompanhe câmbio, criptoativos e ações selecionadas com preços em reais e gráficos de referência."
+  description="Consulte em reais os fechamentos de ações da B3, criptomoedas e câmbio, com gráficos e horários de referência."
   {canonical}
 >
   <Breadcrumb
     items={[{ label: "Início", href: base }, { label: "Bolsa e cotações" }]}
   />
-  <h1>Bolsa e cotações</h1>
-  <p>
-    Câmbio, criptoativos e ações selecionadas. Consulte o horário e a fonte
-    antes de comparar os dados.
-  </p>
   <section
-    data-market
-    data-restricted={String(allowRestricted)}
+    data-market={JSON.stringify(snapshot)}
     aria-label="Painel de cotações"
   >
+    <div class="toolbar">
+      <div>
+        <h1>Bolsa e cotações</h1>
+        <p data-market-status role="status" class="meta">
+          Referências de arquivo · Horários de Brasília
+        </p>
+      </div>
+      <div class="updates">
+        <label>
+          <input type="checkbox" data-market-auto checked /> A cada 2 min
+        </label>
+        <button type="button" data-market-refresh>
+          <span aria-hidden="true">↻</span> Atualizar
+        </button>
+      </div>
+    </div>
     <div
-      class="ticker"
+      class="ticker numeric"
       tabindex="0"
       role="region"
       aria-label="Faixa de cotações em destaque"
@@ -72,291 +99,605 @@ const assets = marketKeys.flatMap((group) =>
         return (
           <a href="#detalhes-do-ativo" data-ticker={id}>
             <strong>{asset.symbol}</strong>
-            <span>—</span>
+            <span data-quote-change class={asset.color}>
+              {asset.change}
+            </span>
+            <span data-quote-price>{asset.price}</span>
+            <span data-quote-state>{asset.date}</span>
           </a>
         );
       })}
     </div>
-    <div class="panel controls">
-      <fieldset>
-        <legend>Filtrar cotações</legend>
-        <div class="filters">
-          {[
-            ["destaques", "Destaques"],
-            ...marketKeys.map((group) => [
-              group,
-              `${marketGroups[group].title} (${assets.filter((asset) => asset.group === group).length})`,
-            ]),
-          ].map(([id, label]) => (
-            <label>
-              <input
-                type="radio"
-                name="grupo-mercado"
-                value={id}
-                checked={id === "destaques"}
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <label for="busca-mercado">Buscar por nome ou código</label>
-      <input id="busca-mercado" type="search" autocomplete="off" />
-      <div class="actions">
-        <button type="button" data-market-refresh>
-          Carregar cotações
-        </button>
-        <label>
-          <input type="checkbox" data-market-auto /> Atualizar a cada 2 minutos
+    <noscript>
+      Preços de arquivo. Ative o JavaScript para atualizar os valores, filtrar e
+      explorar gráficos.
+    </noscript>
+    <div class="board">
+      <div class="panel quotes" id="lista" tabindex="-1">
+        <fieldset>
+          <legend class="sr">Filtrar cotações</legend>
+          <div class="filters">
+            {[
+              ["destaques", "Destaques"],
+              ...marketKeys.map((group) => [group, marketGroups[group].title]),
+            ].map(([id, label]) => (
+              <label>
+                <input
+                  type="radio"
+                  class="sr"
+                  name="grupo-mercado"
+                  value={id}
+                  checked={id === "destaques"}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="sr" for="busca-mercado">
+          Buscar por nome ou código
         </label>
-      </div>
-      <p class="note">
-        Ao abrir esta página, o navegador consulta os provedores disponíveis. As
-        respostas podem vir do cache da fonte. A atualização periódica funciona
-        enquanto a aba estiver visível.
-      </p>
-      <noscript>
-        <p>
-          Ative o JavaScript para consultar os provedores e explorar o gráfico.
-        </p>
-      </noscript>
-      <p data-market-status role="status"></p>
-    </div>
-    <div class="market-grid" role="group" aria-label="Ativos">
-      {assets.map(({ id, symbol, name, group }) => (
-        <button
-          type="button"
-          class="panel asset"
-          data-asset={id}
-          data-group={group}
-          hidden={!highlights.includes(id)}
-        >
-          {logos[id] && (
-            <span class="asset-logo">
-              <Image
-                src={logos[id]}
-                alt=""
-                format="webp"
-                width={logos[id].width}
-                height={logos[id].height}
-              />
-            </span>
+        <input
+          id="busca-mercado"
+          type="search"
+          autocomplete="off"
+          placeholder="Buscar por nome ou código"
+        />
+        <div class="market-grid numeric" role="group" aria-label="Ativos">
+          {assets.map(
+            ({ id, symbol, name, group, date, price, change, color }) => (
+              <button
+                type="button"
+                class="asset"
+                data-asset={id}
+                data-group={group}
+                data-highlight={highlights.includes(id) ? "" : undefined}
+                data-label={symbol + " · " + name}
+              >
+                <span class="asset-logo" aria-hidden="true">
+                  {logos[id] ? (
+                    <Image
+                      src={logos[id]}
+                      alt=""
+                      format="webp"
+                      width={logos[id].width}
+                      height={logos[id].height}
+                    />
+                  ) : (
+                    symbol.split("/")[0]
+                  )}
+                </span>
+                <span class="identity">
+                  <strong>{symbol}</strong>
+                  <span>{name}</span>
+                </span>
+                <span class="value">
+                  <span data-quote-price>{price}</span>
+                  <span data-quote-state>{date}</span>
+                </span>
+                <span data-quote-change class={color}>
+                  {change}
+                </span>
+              </button>
+            ),
           )}
-          <strong>{symbol}</strong>
-          <span>{name}</span>
-          <span data-quote-price>—</span>
-          <span data-quote-change></span>
-          <span data-quote-state>Selecione para ver detalhes</span>
-        </button>
-      ))}
-    </div>
-    <p data-market-empty hidden>
-      Nenhum ativo corresponde à busca.
-    </p>
-    <section
-      class="panel detail"
-      id="detalhes-do-ativo"
-      aria-labelledby="mercado-ativo"
-      hidden
-    >
-      <h2 id="mercado-ativo" tabindex="-1">
-        Detalhes do ativo
-      </h2>
-      <p data-market-source></p>
-      <p data-market-b3-link hidden>
-        <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">
-          Consultar fechamentos na B3
-        </a>
-      </p>
-      <dl data-market-values></dl>
-      <div data-market-graph hidden>
-        <p data-market-period></p>
-        <svg
-          viewBox="0 0 320 110"
-          role="img"
-          aria-label="Linha de preços do período"
-          preserveAspectRatio="none"
-        >
-          <polyline
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            vector-effect="non-scaling-stroke"
-          ></polyline>
-          <line
-            y1="8"
-            y2="102"
-            stroke="currentColor"
-            stroke-dasharray="4 3"
-          ></line>
-          <circle r="4" fill="currentColor"></circle>
-        </svg>
-        <label for="mercado-ponto">Explorar os preços do histórico</label>
-        <input type="range" id="mercado-ponto" min="0" step="1" />
-        <p data-market-point></p>
+        </div>
+        <p data-market-empty hidden>
+          Nenhum ativo corresponde à busca.
+        </p>
       </div>
-      <p data-market-history-message></p>
-      <a href={`${base}ferramentas/juros-compostos/`}>
-        Simular investimento neste ativo
-      </a>
-      <p class="note">
-        A calculadora usa a taxa que você informar. O histórico do ativo não é
-        uma previsão.
-      </p>
-    </section>
+      <section
+        class="panel detail"
+        id="detalhes-do-ativo"
+        aria-labelledby="mercado-ativo"
+        hidden
+      >
+        <h2 id="mercado-ativo" tabindex="-1">
+          Detalhes do ativo
+        </h2>
+        <p class="meta" data-market-source></p>
+        <div class="summary numeric">
+          <strong data-market-price></strong>
+          <span data-market-change></span>
+          <span class="meta" data-market-window></span>
+        </div>
+        <div data-market-graph hidden>
+          <div class="caption meta">
+            <span data-market-period></span>
+            <span data-market-point></span>
+          </div>
+          <svg
+            viewBox="0 0 320 110"
+            role="img"
+            aria-label="Linha de preços do período"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="fill" x2="0" y2="1">
+                <stop stop-color="currentColor" stop-opacity=".2" />
+                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <polygon fill="url(#fill)"></polygon>
+            <polyline
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              vector-effect="non-scaling-stroke"
+              stroke-linejoin="round"
+            ></polyline>
+            <line
+              y1="8"
+              y2="102"
+              stroke="currentColor"
+              stroke-dasharray="4 3"
+            ></line>
+            <circle r="4" fill="currentColor"></circle>
+          </svg>
+          <label for="mercado-ponto" class="sr">
+            Explorar os preços do histórico
+          </label>
+          <input type="range" id="mercado-ponto" min="0" step="1" />
+        </div>
+        <p data-market-history-message class="meta"></p>
+        <dl class="numeric">
+          <div>
+            <dt>Mínima</dt>
+            <dd data-market-low></dd>
+          </div>
+          <div>
+            <dt>Máxima</dt>
+            <dd data-market-high></dd>
+          </div>
+        </dl>
+        <ActionLink href={base + "ferramentas/juros-compostos/"}>
+          Simular investimento neste ativo
+        </ActionLink>
+        <p class="meta note">
+          Você define a taxa da simulação. O histórico do ativo não prevê ganhos
+          futuros.
+        </p>
+        <a class="back" href="#lista">
+          Voltar aos ativos
+        </a>
+      </section>
+    </div>
   </section>
-  <p class="note">
+  <p class="meta note">
     Cotações com caráter meramente informativo e educativo. Não constitui
     recomendação de investimento.
   </p>
-  <h2>Fontes e horários</h2>
-  <p>
-    {allowRestricted ? (
-      <>
-        <a href="https://www.coingecko.com/">Dados de cripto por CoinGecko</a>.
-        Máxima, mínima e variação das últimas 24 horas.
-      </>
-    ) : (
-      <>
-        Bitcoin e Ethereum em reais pela{" "}
-        <a href="https://docs.awesomeapi.com.br/api-de-moedas">AwesomeAPI</a>,
-        com horário da fonte.
-      </>
-    )}
-  </p>
-  <p class="note">
-    Os logotipos identificam os ativos. As marcas pertencem a seus titulares.
-  </p>
-  <p>
-    <a href="https://docs.awesomeapi.com.br/api-de-moedas">
-      Câmbio por AwesomeAPI
-    </a>
-    . Referência de compra e extremos informados pela fonte para o dia.
-  </p>
-  <p>
-    <a href="https://brapi.dev/faq/">Ações por brapi</a>. Quando disponíveis na
-    prévia, as informações correspondem ao pregão informado, em fechamento.
-    Consulte diretamente as{" "}
-    <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/">
-      cotações históricas da B3
-    </a>
-    .
-  </p>
+  <details class="meta">
+    <summary>Fontes, horários e limites das cotações</summary>
+    <p>
+      Ações pela <a href="https://brapi.dev/">brapi</a>. Usamos fechamentos de
+      pregões anteriores ao dia atual, sem ajuste por proventos. A variação
+      compara os dois últimos fechamentos disponíveis.
+    </p>
+    <p>
+      Câmbio pela{" "}
+      <a href="https://docs.awesomeapi.com.br/api-de-moedas">AwesomeAPI</a>, com
+      preço de compra e variação da fonte. Criptomoedas pela{" "}
+      <a href="https://www.binance.com/pt-BR/markets">Binance</a> em 24 horas.
+      Para DOT, comparamos as amostras de um dia da{" "}
+      <a href="https://www.coinbase.com/pt-br/price/polkadot">Coinbase</a>,
+      incluindo os extremos observados.
+    </p>
+    <p>
+      Os horários seguem Brasília. Os dados podem ter atraso. A consulta
+      automática funciona com a aba visível. “Arquivo” indica uma referência
+      anterior, que pode estar desatualizada. As marcas pertencem a seus
+      titulares.
+    </p>
+  </details>
 </BaseLayout>
-
 <script>
   import "../scripts/market";
 </script>
-
 <style>
-  .ticker,
+  [data-market] {
+    --gap: var(--space-4);
+    accent-color: var(--accent);
+  }
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    margin: 0;
+  }
+  .toolbar,
+  .updates,
+  .updates label,
+  .caption,
+  .summary,
   .filters,
-  .actions {
+  dl {
     display: flex;
-    gap: var(--space-3);
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .toolbar,
+  .caption {
+    justify-content: space-between;
+  }
+  .toolbar {
+    margin-block-end: var(--gap);
+  }
+  button,
+  input[type="search"] {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-interactive);
+    min-block-size: var(--target);
+  }
+  button,
+  .filters label,
+  summary,
+  input[type="range"],
+  .updates label {
+    cursor: pointer;
+  }
+  .updates {
+    font-size: var(--size-small);
+    color: var(--ink-muted);
+    gap: var(--gap);
+  }
+  .updates label,
+  summary,
+  .back {
+    min-block-size: var(--target);
+    align-content: center;
+  }
+  .updates input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+  }
+  .updates button {
+    padding: 0 0.9rem;
+    font-weight: 650;
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  .updates button:disabled {
+    color: var(--ink-muted);
+    cursor: progress;
+  }
+  .updates button span {
+    font-size: 1.2rem;
+    vertical-align: middle;
   }
   .ticker {
+    display: flex;
     overflow-x: auto;
-    padding: var(--space-2);
     scroll-snap-type: x proximity;
-    background: var(--surface);
-    border-block: 1px solid var(--border);
+    background: var(--ink);
+    border-radius: var(--radius-panel);
+    padding-block: 0.85rem;
+    margin-bottom: var(--gap);
   }
   .ticker a {
-    min-block-size: var(--target);
-    white-space: nowrap;
-    flex: 0 0 auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.2rem 0.4rem;
+    flex: 1 0 auto;
     scroll-snap-align: start;
-    padding: var(--space-2);
+    padding: 0 0.9rem;
+    color: var(--surface);
+    font-size: var(--size-small);
+    text-decoration: none;
   }
-  .ticker span {
-    margin-inline-start: var(--space-2);
+  .ticker a + a {
+    border-inline-start: 1px solid
+      color-mix(in srgb, var(--surface) 24%, transparent);
   }
-  .filters,
-  .actions {
-    flex-wrap: wrap;
+  .ticker a:hover strong {
+    text-decoration: underline;
+  }
+  .ticker a:focus-visible,
+  .ticker:focus-visible {
+    outline-color: var(--surface);
+    outline-offset: -3px;
+  }
+  .ticker [data-quote-price] {
+    grid-column: 1/-1;
+    font-size: 1rem;
+  }
+  .ticker [data-quote-state] {
+    grid-column: 1/-1;
+    font-size: 0.72rem;
+    color: inherit;
+    opacity: 0.88;
+    max-width: 10rem;
+  }
+  .ticker .gain {
+    color: #81efc1;
+  }
+  .ticker .loss {
+    color: #ffada8;
+  }
+  :global([data-high-contrast]) .ticker {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  :global([data-high-contrast]) .ticker a {
+    color: var(--ink);
+    outline-color: var(--ink);
+  }
+  .board {
+    display: grid;
+    align-items: start;
+    gap: var(--gap);
+  }
+  .quotes {
+    padding: var(--space-3);
   }
   fieldset {
     padding: 0;
-    margin: 0;
     border: 0;
+    margin: 0;
     min-inline-size: 0;
   }
-  .controls,
-  .detail {
-    margin-block: var(--space-4);
+  .filters {
+    gap: 0.25rem;
+    background: var(--surface-muted);
+    border-radius: 0.7rem;
+    padding: 0.25rem;
   }
-  .controls {
+  .filters label {
+    flex: 1 0 auto;
     display: grid;
-    gap: var(--space-3);
-  }
-  .controls p {
-    margin: 0;
-  }
-  .controls input[type="search"],
-  .controls button {
-    font: inherit;
-    min-block-size: var(--target);
-    padding: var(--space-2) var(--space-3);
-    color: var(--ink);
-    border: 1px solid var(--control-border);
-    background: var(--surface);
+    place-items: center;
+    position: relative;
+    min-height: var(--target);
+    padding-inline: 0.45rem;
+    font-size: var(--size-small);
+    font-weight: 650;
     border-radius: var(--radius-interactive);
+    color: var(--ink-muted);
   }
-  .market-grid {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  .filters label:has(:checked) {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .filters label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  input[type="search"] {
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    margin-block: 0.8rem 0.5rem;
+    border-color: var(--control-border);
+  }
+  input::placeholder {
+    color: var(--ink-muted);
+  }
+  .asset {
+    border: 1px solid transparent;
+    width: 100%;
+    align-items: center;
+    text-align: start;
+    line-height: 1.35;
+    gap: 0.65rem;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto 4.9rem;
+    padding: 0.85rem 0.65rem;
   }
   .asset:not([hidden]) {
     display: grid;
-    gap: var(--space-1);
   }
-  .asset {
-    text-align: start;
-    color: var(--ink);
-    font: inherit;
+  .asset:hover,
+  .updates button:hover {
+    background: var(--surface-muted);
   }
-  .asset[aria-current="true"] {
+  .asset[aria-current] {
+    background: var(--accent-soft);
     border-color: var(--accent);
   }
   .asset-logo {
     display: grid;
     place-items: center;
-    inline-size: 7rem;
-    block-size: 3.25rem;
-    padding: var(--space-2);
-    margin-block-end: var(--space-1);
-    border-radius: var(--radius-interactive);
+    background: var(--surface-muted);
+    border-radius: 0.55rem;
+    height: 2.65rem;
+    font-size: 0.8rem;
+    font-weight: 750;
+    color: var(--ink-muted);
+  }
+  .asset-logo:has(img) {
     background: #fff;
+    padding: 0.3rem;
   }
   .asset-logo img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
-  }
-  .note,
-  [data-quote-state] {
-    font-size: var(--size-small);
-  }
-  [data-market-graph] svg {
-    inline-size: 100%;
-    block-size: clamp(9rem, 32vw, 18rem);
-    color: var(--accent);
-  }
-  [data-market-graph] input {
     display: block;
     inline-size: 100%;
-    min-block-size: var(--target);
+    block-size: 2rem;
+    object-fit: contain;
   }
-  dl :global(dd) {
-    margin: 0 0 var(--space-2);
+  .identity,
+  .value {
+    display: grid;
+    gap: 0.15rem;
+    overflow-wrap: anywhere;
   }
-  [data-market] :global(.gain) {
+  .identity span,
+  [data-quote-state] {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .value {
+    text-align: end;
+  }
+  [data-quote-price] {
+    font-weight: 650;
+  }
+  [data-quote-change],
+  [data-market-change] {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .asset [data-quote-change],
+  [data-market-change] {
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.45rem;
+  }
+  .gain {
+    background: var(--accent-soft);
+    color: var(--success);
+  }
+  .loss {
+    background: var(--error-soft);
+    color: var(--error);
+  }
+  .ticker [data-quote-change] {
+    background: transparent;
+  }
+  .summary {
+    margin-bottom: var(--gap);
+  }
+  .summary strong {
+    font-size: clamp(1.45rem, 4vw, 2.1rem);
+    letter-spacing: -0.035em;
+  }
+  .detail h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .detail {
+    scroll-margin-block: 1rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(8rem, 18vw, 12rem);
+    color: var(--accent);
+    margin-top: 0.5rem;
+  }
+  input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 0;
+    min-height: var(--target);
+  }
+  dl {
+    gap: 1rem;
+    border-block: 1px solid var(--border);
+    padding-block: 0.8rem;
+    margin-block: 0.5rem 1.25rem;
+  }
+  dl div {
+    flex: auto;
+  }
+  dt {
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .detail :global(.action) {
+    width: 100%;
+  }
+  .note {
+    margin-top: var(--space-3);
+  }
+  summary {
+    font-weight: 700;
     color: var(--accent);
   }
-  [data-market] :global(.loss) {
-    color: var(--error);
+  .back {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .board {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .detail {
+      position: sticky;
+      top: 0.8rem;
+    }
+    .back {
+      display: none;
+    }
+  }
+  @media (max-width: 34rem) {
+    .ticker a {
+      flex-basis: 50%;
+      padding-inline: 0.65rem;
+    }
+    .asset {
+      grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+      gap: 0.15rem 0.5rem;
+      padding: 0.75rem 0.4rem;
+    }
+    .asset-logo {
+      grid-row: 1/3;
+    }
+    .identity {
+      grid-row: 1/3;
+    }
+    .asset [data-quote-change] {
+      grid-column: 3;
+      justify-self: end;
+      padding: 0.1rem 0.3rem;
+      font-size: 0.8rem;
+    }
+    .value {
+      font-size: 0.9rem;
+      max-width: 8.5rem;
+    }
+    [data-quote-state] {
+      font-size: 0.7rem;
+    }
+    .filters label {
+      padding-inline: 0.25rem;
+      font-size: 0.8125rem;
+    }
+    .quotes {
+      padding: 0.5rem;
+    }
+    .updates {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .caption {
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .filters label {
+      flex: 1 0 43%;
+    }
+    .asset {
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      gap: 0.2rem 0.6rem;
+    }
+    .asset-logo,
+    .identity {
+      grid-row: 1;
+    }
+    .value {
+      grid-column: 1/-1;
+      text-align: start;
+      max-width: 100%;
+    }
+    .asset [data-quote-change] {
+      grid-column: 3;
+      grid-row: 1;
+    }
   }
 </style>
