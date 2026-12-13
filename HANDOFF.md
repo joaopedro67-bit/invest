@@ -1,6 +1,6 @@
 # Contexto para a próxima sessão
 
-O site já está cadastrado no AdSense. Quando o proprietário autorizar publicar a meta tag e o `ads.txt`, verifique os dois no domínio público e use **Metatag → Verificar → Pedir revisão** no painel. A preparação não adiciona scripts de anúncios.
+O domínio está verificado no AdSense e a revisão foi solicitada. Acompanhe o status **Preparando** e a leitura do `ads.txt` no painel. A verificação não adiciona scripts de anúncios.
 
 A propriedade HTTPS do Simula e Poupa está verificada no Search Console. O sitemap foi processado e a indexação da home foi solicitada. Consulte o painel para acompanhar a inclusão no índice.
 

@@ -21,6 +21,9 @@
 
 ## AdSense e assinatura editorial
 
+- Publicado o commit `8ad1afe` após autorização. A meta tag e o `ads.txt` foram confirmados no domínio público. O build Cloudflare e os dois jobs de CI passaram.
+- O AdSense confirmou a propriedade pela meta tag. O detalhe do site exibiu **Revisão solicitada** e status **Preparando**. O painel ainda informava que o `ads.txt` não havia sido encontrado, embora o arquivo público já retornasse HTTP 200. Acompanhar a análise e a leitura do arquivo pelo Google.
+
 - Em 13/12/2026, o painel mostrou `simulaepoupa.com` cadastrado com status **Precisa de revisão**. A meta tag indicada pelo Google e o `ads.txt` foram configurados no build local de produção. A verificação e o envio dependem de publicar esses arquivos no domínio mediante autorização expressa.
 
 - A preparação local gera a meta tag na home e o `ads.txt` na raiz em produção HTTPS indexável, quando configurada com o identificador do editor. As páginas Sobre e Privacidade foram atualizadas. O [procedimento de ativação](docs/ADSENSE.md) depende do domínio próprio, do identificador e da análise do Google.

@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Envio para análise do AdSense
+
+- Publicados os arquivos de verificação, confirmada a propriedade e solicitada a revisão do domínio no AdSense.
+
 ## 2026-12-13 — Identificador de verificação AdSense
 
 - Configurado o identificador público fornecido pelo AdSense para a meta tag e o `ads.txt` no build de produção do domínio próprio.
