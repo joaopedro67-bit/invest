@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Publicação
+
+- Enviada e publicada a versão atual a pedido do proprietário. Confirmadas as novas páginas e ferramentas em HTTPS no domínio próprio. Registrado o estado de indexação observado no site público.
+
 ## 2026-12-13 — Revisão preventiva de risco
 
 - Corrigida a leitura de números em pt-BR, limitada a faixa dos resultados monetários nos simuladores de planejamento e esclarecidos os custos incluídos nas projeções.

@@ -1,5 +1,11 @@
 # Estado do projeto
 
+## Publicação do Simula e Poupa
+
+- Em 13/12/2026, o proprietário autorizou a publicação. O commit `d339e57` foi enviado após integrar dois commits já presentes no GitHub. As verificações da raiz e do subdiretório passaram, assim como o [workflow do GitHub Pages](https://github.com/joaopedro67-bit/invest/actions/runs/49116680609).
+- O [domínio próprio](https://simulaepoupa.com/) respondeu por HTTPS. A home, o CSS, as páginas institucionais, o guia com a assinatura da equipe editorial e os quatro simuladores de planejamento retornaram HTTP 200. A rota de teste inexistente retornou HTTP 404. As correções de privacidade e dos simuladores estavam no HTML público.
+- O domínio público retornou `noindex` e `/sitemap.xml` retornou HTTP 404. A execução do Pages recebeu a origem HTTP configurada pelo GitHub, sem HTTPS forçado no Pages. O acesso direto ao domínio próprio por HTTPS passou. A próxima ação é alinhar a origem de build e a indexação da hospedagem pública ao domínio HTTPS.
+
 ## Revisão preventiva de risco
 
 - Corrigida a interpretação de milhares nos simuladores de planejamento. Projeções monetárias fora da faixa exibível com precisão adequada recebem erro em vez de mostrar um valor. As estimativas de criação esclarecem quais despesas entram no saldo.

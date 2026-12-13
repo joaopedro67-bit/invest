@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+O conteúdo do commit `d339e57` está público em [simulaepoupa.com](https://simulaepoupa.com/). Preserve os commits remotos de configuração. A indexação requer revisão da origem usada no build e da hospedagem que serve o domínio. [Verificações da publicação](STATUS.md#publicação-do-simula-e-poupa).
+
 A revisão preventiva de risco está documentada em [STATUS.md](STATUS.md#revisão-preventiva-de-risco). Confirme os dados operacionais do responsável e da hospedagem antes de publicar a política revisada mediante pedido expresso.
 
 A preparação do AdSense está no código local. Ao receber domínio e identificador público de editor, siga [Google AdSense](docs/ADSENSE.md) e confirme o pedido de publicação. Anúncios exigem análise do Google e validação da configuração de privacidade.
