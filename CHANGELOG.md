@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-12 — Aceite editorial da etapa 8.1
+
+- Registrada a revisão humana do guia de despesas anuais e dos quatro verbetes. As cinco entradas passaram ao estado `aprovado`.
+
 ## 2026-12-12 — Fila editorial da etapa 8.1
 
 - Adicionado o guia de despesas anuais em revisão, com fontes institucionais e exemplo de aportes conferido.

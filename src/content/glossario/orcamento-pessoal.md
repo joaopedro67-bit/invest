@@ -4,7 +4,7 @@ slug: orcamento-pessoal
 title: Orçamento pessoal
 definition: Plano para acompanhar quanto dinheiro entra, quanto sai e quais despesas estão previstas em um período.
 example: Para o próximo mês, você estima receber R$ 2.800 e anota R$ 2.600 em despesas previstas. O planejamento indica uma sobra de R$ 200, que você pode conferir no fim do mês com os valores reais.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 subcategoryId: orcamento-pessoal
 relatedTermIds:
@@ -13,9 +13,17 @@ relatedTermIds:
   - saldo-do-orcamento
 relatedGuideIds:
   - montar-orcamento-mensal
+authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-12"
 origin:
   kind: original
-  description: Redação preliminar pelo Codex para o InvestProfit.
+  description: Texto original preparado pelo Codex para o InvestProfit.
+license: Uso editorial no site InvestProfit.
+seo:
+  title: Orçamento pessoal
+  description: Entenda o que é um orçamento pessoal e como ele ajuda a planejar entradas e despesas.
 sources:
   - title: "Caderno de Educação Financeira: o que é orçamento?"
     publisher: Banco Central do Brasil

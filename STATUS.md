@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **8.1 — Produção e revisão de conteúdos-piloto** está em revisão humana. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **8.1 — Produção e revisão de conteúdos-piloto** foi concluída com a revisão humana do guia de despesas anuais e dos quatro verbetes. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -36,17 +36,18 @@ Atualizado em 12/12/2026. A etapa **8.1 — Produção e revisão de conteúdos-
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Parecer humano do guia de despesas anuais e dos quatro verbetes | [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81) |
+| Autorização da etapa 8.2 para ampliar o catálogo | [ROADMAP.md](ROADMAP.md) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
 
 ## Entregas e verificações da 8.1
 
-- Fila editorial priorizada com o piloto de orçamento já revisado, quatro verbetes e um novo guia de despesas anuais. O proprietário confirmou `joaopedro67-bit` como revisor humano dos novos conteúdos. [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+- Fila editorial priorizada com o piloto de orçamento já revisado, quatro verbetes e um novo guia de despesas anuais. O proprietário confirmou a revisão dos cinco conteúdos em 12/12/2026. Os registros editoriais identificam `joaopedro67-bit` como revisor. [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
 - O guia usa fontes do Banco Central e da CVM, texto original e exemplos ilustrativos conferidos em centavos. A prévia do guia e o destino da calculadora responderam HTTP 200. O artefato de produção excluiu o guia em revisão, inclusive da busca e dos favoritos.
 - Formatação, lint, tipos, build e 46 testes passaram na raiz. Sob `/invest/`, o build e os 46 testes também passaram.
-- A FAQ do Banco Central citada na trilha aprovada exige conferência visual posterior. O conteúdo pôde ser corroborado no Caderno do próprio Banco Central, que passou a ser a fonte direta do verbete em revisão.
+- Após o aceite, os 46 testes passaram novamente nos dois caminhos. As cinco páginas responderam HTTP 200 na prévia, com estado aprovado e crédito de revisão. O artefato público segue restrito a entradas no estado publicado.
+- A FAQ do Banco Central citada na trilha aprovada exige conferência visual posterior. O conteúdo pôde ser corroborado no Caderno do próprio Banco Central, que passou a ser a fonte direta do verbete Orçamento pessoal.
 
 ## Entregas e verificações da 7.2
 

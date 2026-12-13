@@ -18,9 +18,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 6.2 entregou a calculadora de meta financeira no recorte aprovado. Os dados ficam na página e as opções calculam aporte mensal ou prazo. A calculadora de reserva de emergência segue no backlog. [Metodologia](docs/DATA-MODEL.md#meta-financeira).
 - A etapa 7.1 adicionou favoritos de conteúdos e ferramentas. Os identificadores são versionados, isolados por caminho base e gerenciados em `/favoritos/`. [Política aprovada](docs/PRIVACY.md#política-de-favoritos-locais) · [Modelo](docs/DATA-MODEL.md#favoritos-locais).
 - A etapa 7.2 adicionou o histórico opcional nas duas calculadoras. Os parâmetros validados expiram em 30 dias, com exclusão no próximo acesso, e permitem reproduzir o cálculo sem persistir o resultado. O primeiro formato é a versão 1. [Política](docs/PRIVACY.md#histórico-local-de-simulações) · [Modelo](docs/DATA-MODEL.md#histórico-local-de-simulações).
-- A etapa 8.1 tem fila priorizada e um guia original de despesas anuais em revisão. O proprietário confirmou `joaopedro67-bit` como revisor humano dos novos conteúdos. [Fila e evidências](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+- A etapa 8.1 foi concluída. `joaopedro67-bit` revisou o guia de despesas anuais e os quatro verbetes em 12/12/2026. Os cinco estão aprovados e disponíveis na prévia. [Fila e evidências](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Registrar o parecer humano sobre o guia de despesas anuais e os quatro verbetes. Aplicar correções quando solicitadas e registrar a identificação e a data de revisão de cada conteúdo aceito. A publicação e a etapa 8.2 requerem autorizações próprias. [Roadmap](ROADMAP.md) · [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+Aguardar autorização para a etapa 8.2 e definir as lacunas prioritárias do catálogo. Para publicar os conteúdos aprovados, seguir o fluxo manual com autorização própria e conferir a FAQ citada na trilha de orçamento. [Roadmap](ROADMAP.md) · [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).

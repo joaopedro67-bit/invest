@@ -4,7 +4,7 @@ slug: receita
 title: Receita
 definition: No orçamento pessoal, é o dinheiro recebido no período, como um salário líquido ou o pagamento por um trabalho.
 example: Se você recebeu R$ 2.500 de salário líquido e R$ 300 por um serviço no mesmo mês, essas receitas somam R$ 2.800.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 subcategoryId: orcamento-pessoal
 relatedTermIds:
@@ -12,9 +12,17 @@ relatedTermIds:
   - saldo-do-orcamento
 relatedGuideIds:
   - montar-orcamento-mensal
+authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-12"
 origin:
   kind: original
-  description: Redação preliminar pelo Codex para o InvestProfit.
+  description: Texto original preparado pelo Codex para o InvestProfit.
+license: Uso editorial no site InvestProfit.
+seo:
+  title: Receita
+  description: Entenda o que é receita no orçamento pessoal, com um exemplo de entradas do mês.
 sources:
   - title: "Caderno de Educação Financeira: módulo de orçamento pessoal ou familiar"
     publisher: Banco Central do Brasil

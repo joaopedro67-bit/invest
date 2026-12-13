@@ -38,7 +38,7 @@ A etapa 4.1 implementou três coleções Markdown. Use o nome do arquivo como ID
 
 A etapa 4.2 adicionou páginas de leitura e listagens por tipo. O proprietário confirmou a revisão do piloto de orçamento, que está aprovado para uso editorial no InvestProfit. A prévia de desenvolvimento exibe os textos com autoria e revisão. A publicação segue o fluxo manual e autorizado. [Piloto de orçamento](docs/CONTENT-STRATEGY.md#piloto-de-orçamento).
 
-A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoal e adicionou quatro verbetes relacionados ao guia. Categorias com conteúdo visível aparecem na home. Os termos novos aguardam revisão humana e a publicação segue o fluxo autorizado. [Taxonomia e glossário](docs/DATA-MODEL.md#taxonomia).
+A etapa 5.1 iniciou a taxonomia em Planejamento financeiro → Orçamento pessoal e adicionou quatro verbetes relacionados ao guia. Categorias com conteúdo visível aparecem na home. Os termos foram aprovados na etapa 8.1 e a publicação segue o fluxo autorizado. [Taxonomia e glossário](docs/DATA-MODEL.md#taxonomia).
 
 A etapa 5.2 adicionou a busca em `/busca/` com índice de metadados incorporado ao HTML, normalização de acentos e filtros locais. O Pagefind permanece como alternativa para texto integral quando o catálogo justificar. [Arquitetura da busca](docs/ARCHITECTURE.md#busca-estática).
 
@@ -50,4 +50,4 @@ Na etapa 7.1, o proprietário aprovou a política de favoritos locais. A lista r
 
 Na etapa 7.2, o proprietário autorizou o histórico opcional. A implementação cobre juros compostos e meta financeira, com 20 registros por ferramenta e expiração em 30 dias. O histórico guarda parâmetros e metadados locais, recalcula o resultado e tem exclusão individual e geral por ferramenta. [Política do histórico](docs/PRIVACY.md#histórico-local-de-simulações).
 
-Na etapa 8.1, o proprietário confirmou `joaopedro67-bit` como revisor humano dos novos conteúdos. A autoria do InvestProfit com redação do Codex e os pareceres por versão são registrados separadamente. [Fila editorial](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+Na etapa 8.1, o proprietário confirmou `joaopedro67-bit` como revisor humano dos novos conteúdos e aprovou o guia de despesas anuais e os quatro verbetes em 12/12/2026. A autoria do InvestProfit com redação do Codex e os pareceres por versão são registrados separadamente. [Fila editorial](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
