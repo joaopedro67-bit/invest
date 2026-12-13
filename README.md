@@ -46,3 +46,5 @@ A página `/favoritos/` reúne conteúdos e ferramentas salvos no próprio naveg
 - Colaboração — [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [privacidade](docs/PRIVACY.md).
 
 O [workflow de CI](.github/workflows/ci.yml) verifica o build na raiz e sob um prefixo de teste. O [workflow de publicação](.github/workflows/pages.yml) é manual. A [página técnica](https://joaopedro67-bit.github.io/invest/) está no ar com `noindex`. O código é versionado no [repositório público do projeto](https://github.com/joaopedro67-bit/invest). A licença do código e a política de reutilização do conteúdo ainda serão definidas.
+
+teste
