@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base pública e uma correção local. Os orçamentos de transferência aguardam aceite. A propriedade está verificada no Search Console. O processamento da indexação segue pendente.
+Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base pública e orçamentos aprovados. A publicação da correção e a nova medição foram autorizadas.
 
 ## Entregas da 0.1
 
@@ -44,7 +44,7 @@ Atualizado em 13/12/2026. A etapa **9.2 — Desempenho** tem linha de base públ
 
 - Linha de base de nove navegações móveis no site publicado, em três rotas. O LCP mediano foi de 1,668 s na home, 0,937 s no guia e 0,945 s na calculadora. [Relatório de desempenho](docs/PERFORMANCE.md).
 - O botão de favoritos passou a reservar espaço antes do JavaScript. As três medições do guia corrigido na prévia local registraram CLS zero. Formatação, lint, tipos, build e 46 testes passaram sob `/invest/`.
-- O PageSpeed Insights retornou HTTP 429 na consulta de dados de campo. A aprovação dos orçamentos e a medição pública da correção ficam pendentes.
+- O PageSpeed Insights retornou HTTP 429 na consulta de dados de campo. O proprietário aprovou os orçamentos e autorizou a medição pública após o deploy.
 
 ## Entregas e verificações da 9.1
 

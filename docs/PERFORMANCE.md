@@ -28,6 +28,6 @@ npx --yes lighthouse@13.8.0 <URL> --only-categories=performance --output=json --
 
 Uma execução pública registrou CLS de 0,042 no aviso educacional abaixo de Favoritos. O controle era inserido no fluxo após o script ler o armazenamento. A correção reserva o espaço do botão desde o HTML inicial e o mantém invisível até a inicialização. As três execuções móveis no guia corrigido, servido pela prévia local, registraram CLS zero. A comparação usa origens diferentes e a nova medição pública depende da publicação autorizada.
 
-## Orçamentos iniciais propostos
+## Orçamentos aprovados
 
-Para a navegação móvel acima, adotar como referência de revisão 100.000 bytes na home, 35.000 bytes no guia e 45.000 bytes na calculadora. Comparar antes de ampliar os templates e tratar o volume de busca separadamente, pois o índice cresce com o catálogo. Os valores são propostas para aceite. [Plano de testes](TESTING.md).
+Para a navegação móvel acima, o proprietário aprovou os limites de 100.000 bytes na home, 35.000 bytes no guia e 45.000 bytes na calculadora. Comparar antes de ampliar os templates e tratar o volume de busca separadamente, pois o índice cresce com o catálogo. [Plano de testes](TESTING.md).

@@ -27,4 +27,4 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Próxima etapa
 
-Registrar o aceite dos orçamentos de transferência e obter autorização para publicar a correção e medir novamente a versão pública. Conferir o relatório de sitemaps e o processamento da indexação. A etapa 10.1 requer autorização própria. [Roadmap](ROADMAP.md) · [Desempenho](docs/PERFORMANCE.md) · [Search Console](docs/SEO.md#publicação-e-search-console-em-13122026).
+Publicar a correção autorizada com indexação habilitada após o CI e repetir as medições públicas com os limites aprovados. A etapa 10.1 requer autorização própria. [Roadmap](ROADMAP.md) · [Desempenho](docs/PERFORMANCE.md).
