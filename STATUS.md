@@ -2,6 +2,8 @@
 
 ## Bolsa e cotações
 
+- Em 13/12/2026, o commit `9dd38b8` foi publicado a pedido do proprietário. O [painel](https://simulaepoupa.com/mercado/) abriu no navegador público e exibiu os seis pares. O histórico do dólar trouxe 30 pontos. Cripto e ações continuam na prévia.
+
 - Implementado localmente o painel `/mercado/`, com faixa de seis destaques, filtros para dez criptos, seis moedas e quatro ações, busca, gráfico e link para juros compostos.
 - Os três endpoints de cotação responderam sem chave. A prévia local consulta os três provedores. O build público consulta somente a AwesomeAPI, que usa cache no acesso anônimo. CoinGecko e brapi aguardam condições de uso compatíveis com a operação pública e a monetização.
 - A aplicação preserva o último dado real por até sete dias como fallback rotulado. Sem cache válido, mostra indisponibilidade. Os dados da brapi representam fechamento e as criptos em BRL usam o histórico próprio por ativo.

@@ -3,6 +3,7 @@
 ## 2026-12-13 — Bolsa e cotações
 
 - Adicionado painel de mercado com dados de referência, cache local, busca, gráficos acessíveis e integração com o catálogo de ferramentas.
+- Publicado o painel com câmbio. Conferidos os seis pares e o histórico do dólar no site público.
 
 ## 2026-12-13 — Envio para análise do AdSense
 
