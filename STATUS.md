@@ -31,6 +31,8 @@ Atualizado em 13/12/2026. As correções de juros compostos estão publicadas. A
 
 ## Pendências
 
+O GitHub Pages recebe novas versões somente a pedido expresso do proprietário. [Decisões](DECISIONS.md).
+
 | Pendência | Onde tratar |
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |

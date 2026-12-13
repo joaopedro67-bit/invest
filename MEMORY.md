@@ -6,6 +6,7 @@
 - Priorizar custo inicial zero, experiência móvel, acessibilidade, desempenho, SEO, precisão e manutenção simples. Evitar infraestrutura paga, backend complexo, banco remoto e autenticação na fundação.
 - Adotar GitHub para versionamento e planejar GitHub Pages sob o endereço padrão real da conta e do repositório. Usar GitHub Actions na infraestrutura posterior, conforme a configuração aprovada.
 - Pedir autorização expressa para avançar de etapa. Qualquer mudança em decisão aprovada exige justificativa e autorização.
+- Publicar o site somente mediante pedido expresso do proprietário. As alterações podem ser preparadas e testadas entre publicações.
 - Trabalhar com marca e conteúdo próprios. Preservar a logo oficial em `Logo/` e obter autorização antes de alterá-la. Identidade completa é uma etapa independente.
 - Usar dados reais com fonte e data, rotular exemplos ilustrativos e exigir revisão humana. Cálculos e conversões devem manter entradas no navegador.
 - Manter o contexto duradouro no repositório. Excluir credenciais e dados pessoais sensíveis de toda a memória.

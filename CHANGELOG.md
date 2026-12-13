@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Regra de publicação
+
+- Registrada a preferência do proprietário de publicar o site somente mediante pedido expresso.
+
 ## 2026-12-13 — Publicação numérica e auditoria de acessibilidade
 
 - Publicadas e revalidadas na calculadora as duas correções de juros compostos.

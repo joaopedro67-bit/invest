@@ -30,4 +30,6 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 
 ## Próxima etapa
 
+As próximas alterações devem seguir em desenvolvimento e prévia até um pedido expresso de publicação.
+
 Concluir os testes com leitor de tela e aparelho físico para decidir o encerramento da etapa 10.2. Publicar a correção de texto apenas mediante autorização. Acompanhar a cadeia SVG quando houver versão compatível. [Roadmap](ROADMAP.md) · [Acessibilidade](docs/ACCESSIBILITY.md).
