@@ -1,6 +1,6 @@
 # SEO técnico e editorial
 
-**Estado em 13/12/2026.** Auditoria pública de referência e correções verificadas localmente na etapa 9.1. O Search Console e a indexação pública dependem de acesso à propriedade e de publicação autorizada. [Roadmap](../ROADMAP.md).
+**Estado em 13/12/2026.** Versão indexável publicada e propriedade do Search Console verificada na etapa 9.1. A leitura no relatório de sitemaps e a inclusão das páginas no índice ainda aguardam confirmação. [Roadmap](../ROADMAP.md).
 
 ## Auditoria da etapa 9.1
 
@@ -28,6 +28,12 @@ Os testes de build usam dados sintéticos para conferir as URLs canônicas, a im
 - Gerar sitemap XML apenas com URLs canônicas publicáveis. Usar `lastmod` quando a alteração substantiva for real. Em site de projeto no GitHub Pages, `/<repository>/robots.txt` não funciona como política do host. Publicar robots.txt na raiz apenas com controle do host. Sem esse controle, enviar o sitemap diretamente pelo Search Console com propriedade de prefixo, e manter rascunhos fora do build.
 - Verificar o site no Search Console após autorização de publicação. Conferir indexação, sitemap, erros, tendências e relatórios de Core Web Vitals. Usar testes de campo quando houver dados suficientes. [Robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt) · [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals).
 - Ligar guias, termos, trilhas, cotações e calculadoras quando a relação ajudar o leitor. Oferecer páginas de categoria com seleção útil e evitar indexação de combinações vazias, rascunhos e páginas sem valor próprio.
+
+## Publicação e Search Console em 13/12/2026
+
+O GitHub Pages publicou o commit `7312a95` com a opção de indexação habilitada. O sitemap retornou HTTP 200 em `application/xml`, com 18 URLs únicas. Todas responderam HTTP 200 com canônicas correspondentes. Busca e Favoritos continuaram com `noindex`. [Publicação no GitHub Pages](https://github.com/joaopedro67-bit/invest/actions/runs/49063598403) · [Sitemap publicado](https://joaopedro67-bit.github.io/invest/sitemap.xml).
+
+O Google verificou a propriedade de prefixo por arquivo HTML na conta escolhida. O sitemap foi enviado. A inspeção ao vivo confirmou que o Google consegue acessar tanto o sitemap quanto a página inicial, e o Search Console aceitou a solicitação de indexação da home. O relatório de sitemaps ainda indicava falha na primeira leitura e o relatório de indexação estava em processamento. Reavaliar após a próxima tentativa de leitura do Google. [Relatório de sitemaps do InvestProfit](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fjoaopedro67-bit.github.io%2Finvest%2F) · [Ajuda sobre o relatório](https://support.google.com/webmasters/answer/7451001).
 
 ## Dados estruturados
 

@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada na etapa **9.1 — Auditoria de SEO**. O resultado do deploy e a validação no Search Console ficam pendentes.
+Atualizado em 13/12/2026. A versão indexável do InvestProfit está publicada e a propriedade de prefixo está verificada no Search Console. A leitura do sitemap pelo relatório e a indexação efetiva ainda aguardam confirmação do Google.
 
 ## Entregas da 0.1
 
@@ -35,8 +35,7 @@ Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada n
 | --- | --- |
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
-| Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Acesso à propriedade do Search Console e verificação após publicação autorizada | [Auditoria de SEO](docs/SEO.md#ativação-e-search-console) |
+| Confirmar a leitura do sitemap e acompanhar o processamento de indexação | [Auditoria de SEO](docs/SEO.md#publicação-e-search-console-em-13122026) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
@@ -50,6 +49,8 @@ Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada n
 - Após autorização de publicação, nove entradas revisadas foram incluídas no artefato indexável. Os 46 testes passaram na raiz e sob `/invest/`. A checagem do artefato real confirmou 18 canônicas e 204 vínculos internos e fragmentos.
 - A conta Google já conectada foi escolhida pelo proprietário. O arquivo oficial de comprovação do prefixo foi incorporado ao artefato estático, pendente de confirmação no Search Console após o deploy.
 - O primeiro CI com o arquivo de comprovação falhou na formatação. A exclusão específica no Prettier preserva o arquivo baixado sem alterações.
+- O CI aprovou a raiz e o subdiretório, e o GitHub Pages publicou o commit `7312a95` com indexação habilitada. As 18 URLs do sitemap responderam HTTP 200 com canônicas correspondentes. O XML, CSS, imagem social e arquivo de comprovação responderam HTTP 200. A 404 personalizada e o `noindex` de Busca e Favoritos foram confirmados. [Execução do CI](https://github.com/joaopedro67-bit/invest/actions/runs/49063132505) · [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49063598403).
+- O Search Console verificou a propriedade na conta escolhida, recebeu o sitemap e confirmou a solicitação de indexação da home. A inspeção ao vivo apresentou a home e o sitemap como disponíveis para o Google. O relatório de sitemaps ainda registrava falha na primeira leitura. [Relatório](docs/SEO.md#publicação-e-search-console-em-13122026).
 
 ## Entregas e verificações da 8.2
 

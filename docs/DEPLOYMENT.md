@@ -1,6 +1,6 @@
 # Publicação estática
 
-**Estado: página técnica publicada e verificada.** O destino é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. A fonte do Pages é GitHub Actions. O [endereço público](https://joaopedro67-bit.github.io/invest/) usa HTTPS obrigatório e caminho base `/invest`. O deploy inicial publicou o commit `fde551c`. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/48996099807).
+**Estado em 13/12/2026.** A versão indexável do commit `7312a95` está publicada e verificada. O destino é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. A fonte do Pages é GitHub Actions. O [endereço público](https://joaopedro67-bit.github.io/invest/) usa HTTPS obrigatório e caminho base `/invest`. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49063598403).
 
 ## Verificação e configuração do destino
 
@@ -12,7 +12,7 @@
 
 1. Com o CI do commit aprovado em verde, executar manualmente o workflow [Publicar no GitHub Pages](../.github/workflows/pages.yml) pela branch padrão. Esse workflow só aceita disparo manual. O job de deploy usa a permissão de Pages e o token OIDC no ambiente `github-pages`.
 2. O workflow obtém origem e caminho base do Pages e os passa ao Astro em `PAGES_ORIGIN` e `PAGES_BASE_PATH`. Sites de projeto usam a origem `https://<owner>.github.io` e o prefixo `/<repository>`. Sites de conta ou organização usam a raiz. Sem configuração a execução local usa a raiz, sem URL canônica inventada.
-3. O build verifica as duas páginas e a folha CSS com os valores do destino. Somente `dist/` é empacotado para publicação. A home técnica tem `noindex` e recebe canônica com origem configurada. A página 404 tem link de retorno com prefixo e fica sem canônica.
+3. O build verifica as páginas, os ativos e a política de indexação com os valores do destino. Somente `dist/` é empacotado para publicação. A home recebe canônica com origem configurada. A página 404 tem link de retorno com prefixo e fica sem canônica.
 4. Na URL publicada, verificar HTTPS e redirecionamento, resposta 200 da home e do CSS e resposta 404 de uma rota inexistente sob o prefixo. Conferir canônica absoluta da home, retorno à home na 404 e ausência de conteúdo misto. Quando houver outros ativos e rotas, incluir imagens, fontes e links profundos.
 5. Para uma publicação indexável autorizada, marcar **Permitir indexação das rotas públicas** ao disparar manualmente o workflow. A opção define `PAGES_INDEXABLE=true` e exige origem HTTPS. O valor padrão mantém `noindex`. No prefixo `/invest/`, enviar o sitemap diretamente ao Search Console após verificar a propriedade. O build gera `robots.txt` apenas para um destino indexável na raiz. [Auditoria e procedimento de SEO](SEO.md#ativação-e-search-console).
 
