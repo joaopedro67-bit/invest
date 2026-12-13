@@ -48,6 +48,7 @@ Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada n
 - Formatação, lint, tipos, build e 46 testes passaram na raiz. Build e 46 testes passaram sob `/invest/`. A amostra sintética verificou 15 URLs canônicas, dados estruturados, links e fragmentos e a política para `robots.txt`. Na prévia indexável sob `/invest/`, o sitemap retornou HTTP 200, foi lido como XML e suas quatro URLs responderam com canônicas correspondentes.
 - A propriedade do Search Console, a seleção de canônicas pelo Google e a elegibilidade pública de resultados enriquecidos aguardam acesso e versão pública autorizada.
 - Após autorização de publicação, nove entradas revisadas foram incluídas no artefato indexável. Os 46 testes passaram na raiz e sob `/invest/`. A checagem do artefato real confirmou 18 canônicas e 204 vínculos internos e fragmentos.
+- A conta Google já conectada foi escolhida pelo proprietário. O arquivo oficial de comprovação do prefixo foi incorporado ao artefato estático, pendente de confirmação no Search Console após o deploy.
 
 ## Entregas e verificações da 8.2
 

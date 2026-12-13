@@ -4,6 +4,7 @@
 
 - Preparados para publicação os três guias, a trilha e os cinco verbetes já revisados.
 - Adicionada uma opção explícita de indexação ao deploy manual do GitHub Pages. A trilha de orçamento passou a citar o Caderno de Educação Financeira do Banco Central.
+- Incluído o arquivo público exigido pelo Search Console para verificar o prefixo do InvestProfit na conta Google escolhida pelo proprietário.
 
 ## 2026-12-13 — Auditoria técnica de SEO da etapa 9.1
 
