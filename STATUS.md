@@ -49,6 +49,7 @@ Atualizado em 13/12/2026. A publicação indexável foi autorizada e preparada n
 - A propriedade do Search Console, a seleção de canônicas pelo Google e a elegibilidade pública de resultados enriquecidos aguardam acesso e versão pública autorizada.
 - Após autorização de publicação, nove entradas revisadas foram incluídas no artefato indexável. Os 46 testes passaram na raiz e sob `/invest/`. A checagem do artefato real confirmou 18 canônicas e 204 vínculos internos e fragmentos.
 - A conta Google já conectada foi escolhida pelo proprietário. O arquivo oficial de comprovação do prefixo foi incorporado ao artefato estático, pendente de confirmação no Search Console após o deploy.
+- O primeiro CI com o arquivo de comprovação falhou na formatação. A exclusão específica no Prettier preserva o arquivo baixado sem alterações.
 
 ## Entregas e verificações da 8.2
 
