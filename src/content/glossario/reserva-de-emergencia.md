@@ -4,7 +4,7 @@ slug: reserva-de-emergencia
 title: Reserva de emergência
 definition: Dinheiro separado para cobrir gastos urgentes e inesperados ou manter despesas essenciais durante uma perda de renda.
 example: Se a renda cair e faltarem R$ 800 para as despesas essenciais do mês, a família pode usar essa quantia da reserva e planejar a reposição quando o orçamento permitir.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 subcategoryId: reserva-de-emergencia
 relatedTermIds:
@@ -14,6 +14,9 @@ relatedGuideIds:
   - montar-reserva-de-emergencia
   - montar-orcamento-mensal
 authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-13"
 origin:
   kind: original
   description: Texto original preparado pelo Codex para o InvestProfit.

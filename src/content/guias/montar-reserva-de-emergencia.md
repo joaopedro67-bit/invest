@@ -3,13 +3,16 @@ kind: guia
 slug: montar-reserva-de-emergencia
 title: Como começar uma reserva de emergência
 summary: Estime suas despesas essenciais, escolha um cenário para se preparar e transforme a estimativa em uma meta de aportes.
-status: em-revisao
+status: aprovado
 categoryId: planejamento-financeiro
 subcategoryId: reserva-de-emergencia
 level: iniciante
 readingMinutes: 3
 educationalNotice: Este material é educativo e informativo. As orientações são gerais e não constituem consultoria financeira personalizada nem recomendação de investimento.
 authorId: investprofit
+reviewerIds:
+  - joaopedro67-bit
+reviewedAt: "2026-12-13"
 origin:
   kind: original
   description: Texto original preparado pelo Codex para o InvestProfit.

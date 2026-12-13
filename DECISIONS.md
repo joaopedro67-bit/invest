@@ -50,3 +50,9 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-042 | Registrado | Aprovar para uso editorial o guia de despesas anuais e os quatro verbetes iniciais. | O proprietário confirmou a leitura e o aceite de todos os itens em 12/12/2026. O parecer está registrado nas entradas e na [fila editorial](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81). |
 | D-043 | Aprovado | Executar a etapa 8.2 de expansão do catálogo. | O proprietário autorizou expressamente a etapa. [Roadmap](ROADMAP.md). |
 | D-044 | Registrado | Priorizar o objetivo Montar uma reserva e planejar duas conferências após publicação autorizada. | Um guia e um verbete atendem à lacuna inicial com capacidade de revisão para os dois itens. O calendário prevê primeira semana e seis meses. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82). |
+
+## 2026-12-13
+
+| ID | Estado | Decisão ou questão | Justificativa ou condição |
+| --- | --- | --- | --- |
+| D-045 | Registrado | Aprovar para uso editorial o guia e o verbete de reserva de emergência. | O proprietário confirmou a revisão e o aceite das duas entradas. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82). |
