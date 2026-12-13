@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+A propriedade HTTPS do Simula e Poupa está verificada no Search Console. O sitemap foi processado e a indexação da home foi solicitada. Consulte o painel para acompanhar a inclusão no índice.
+
 O build de produção do Cloudflare Workers na `main` usa `https://simulaepoupa.com` como origem e habilita a indexação. Acompanhe o sitemap em Search Console pela propriedade correspondente ao domínio próprio.
 
 O conteúdo do commit `d339e57` está público em [simulaepoupa.com](https://simulaepoupa.com/). Preserve os commits remotos de configuração. A indexação requer revisão da origem usada no build e da hospedagem que serve o domínio. [Verificações da publicação](STATUS.md#publicação-do-simula-e-poupa).

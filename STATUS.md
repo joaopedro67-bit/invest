@@ -4,7 +4,7 @@
 
 - O commit `0ac82f8` foi publicado. A home está sem `noindex`, e o [sitemap](https://simulaepoupa.com/sitemap.xml) e o [robots.txt](https://simulaepoupa.com/robots.txt) respondem HTTP 200.
 - As 30 URLs do sitemap responderam HTTP 200 com canônica HTTPS correspondente e sem `noindex`. Busca e favoritos continuam com `noindex`. O build local passou com 57 testes, e o CI remoto passou na raiz e em subdiretório.
-- Próxima etapa recomendada: enviar o sitemap na propriedade do domínio próprio no Google Search Console e acompanhar o rastreamento.
+- Em 13/12/2026, o Google Search Console verificou automaticamente a propriedade de prefixo `https://simulaepoupa.com/` pelo provedor do domínio. O sitemap ficou com status **Processado**, com 30 páginas encontradas. O teste ao vivo mostrou que a home pode ser indexada, e o Google confirmou o pedido na fila de rastreamento prioritário. Acompanhar a efetiva indexação no painel.
 
 ## Publicação do Simula e Poupa
 

@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Search Console do domínio próprio
+
+- Registradas a propriedade HTTPS verificada, a leitura de 30 páginas no sitemap e a confirmação do pedido de indexação da home.
+
 ## 2026-12-13 — Indexação no domínio próprio
 
 - Configurado o build de produção do Cloudflare Workers para gerar canônicas HTTPS, sitemap e robots.txt. Buscas, favoritos e páginas de erro continuam fora do índice.
