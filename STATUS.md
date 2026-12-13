@@ -1,8 +1,10 @@
 # Estado do projeto
 
+Publicado em 13/12/2026 por autorização expressa, commit 14b39e8. No Chrome público, 20 de 20 preços coincidiram com as respostas das APIs às 11h51 de Brasília. Fechamentos da B3 de 11/12. CI e Workers Builds passaram.
+
 ## Bolsa e cotações
 
-- Em 13/12/2026, a atualização local passou a exibir preços reais em reais nos 20 ativos. São quatro ações com fechamento de pregão anterior, dez criptos e seis moedas. A home e o menu destacam a Bolsa. Os seis logotipos foram preservados. A publicação requer pedido expresso.
+- Em 13/12/2026, a atualização local passou a exibir preços reais em reais nos 20 ativos. São quatro ações com fechamento de pregão anterior, dez criptos e seis moedas. A home e o menu destacam a Bolsa. Os seis logotipos foram preservados. Publicado no domínio próprio.
 - Passaram os 66 testes de `npm run verify` e os 15 testes do artefato com a configuração de produção local. No Chrome, os 20 preços apareceram tanto com as APIs acessíveis quanto com respostas HTTP 429 simuladas, quando os valores ficaram rotulados como arquivo. Testadas as quatro abas em sete larguras de 320 a 1366 px, a busca, o cache e os gráficos de PETR4, BTC e DOT. O histórico pode faltar em caso de bloqueio da fonte.
 - Arquivos desta revisão em `src/` — `components/SiteHeader.astro`, `data/market-snapshot.json`, `lib/market.ts`, `pages/[institution].astro`, `pages/index.astro`, `pages/mercado.astro` e `scripts/market.ts`. Testes em `tests/market.test.mjs` e `tests/site.test.mjs`. Registros em STATUS, HANDOFF, MEMORY, CHANGELOG e DECISIONS.
 

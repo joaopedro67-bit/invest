@@ -1,6 +1,8 @@
 # Contexto para a próxima sessão
 
-O [painel público](https://simulaepoupa.com/mercado/) ainda tem a versão de câmbio. O build local usa os mesmos 20 ativos em desenvolvimento e produção, com menu destacado e fechamento de ações anterior ao dia atual. Consulte D-069 e D-070. Aguarde pedido expresso para publicar. O envio à main dispara o build público.
+Publicado em 13/12/2026 por autorização expressa, commit 14b39e8. No Chrome público, 20 de 20 preços coincidiram com as respostas das APIs às 11h51 de Brasília. Fechamentos da B3 de 11/12. CI e Workers Builds passaram.
+
+O painel público está atualizado. Novas publicações exigem autorização.
 
 Na publicação autorizada, confira as datas de todas as fontes no domínio próprio e teste as quatro abas. O build indexável tenta renovar as referências no HTML. Se houver falha, usa [preços datados](src/data/market-snapshot.json) obtidos das fontes em 13/12/2026. O navegador busca cotações ao abrir a página, com cache por dois minutos e opção de atualização periódica. Preserve a data de cada preço e não distribua um feed dos dados.
 

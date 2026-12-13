@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Publicado em 13/12/2026 por autorização expressa, commit 14b39e8. No Chrome público, 20 de 20 preços coincidiram com as respostas das APIs às 11h51 de Brasília. Fechamentos da B3 de 11/12. CI e Workers Builds passaram.
+
 ## 2026-12-13 — Preços dos 20 ativos e organização da Bolsa
 
 - Destacados o menu e o acesso na página inicial. Organizadas as calculadoras em uma grade e as cotações em lista com gráfico, filtros e busca.
