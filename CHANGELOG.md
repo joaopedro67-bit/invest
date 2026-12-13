@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-12 — Expansão editorial da etapa 8.2
+
+- Adicionados o guia e o verbete de reserva de emergência em revisão, com acesso pela página Objetivos e vínculos ao catálogo e à calculadora de meta financeira.
+- Registrado o calendário de conferência e manutenção editorial vinculado à publicação.
+
 ## 2026-12-12 — Aceite editorial da etapa 8.1
 
 - Registrada a revisão humana do guia de despesas anuais e dos quatro verbetes. As cinco entradas passaram ao estado `aprovado`.

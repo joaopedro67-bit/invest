@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 12/12/2026. A etapa **8.1 — Produção e revisão de conteúdos-piloto** foi concluída com a revisão humana do guia de despesas anuais e dos quatro verbetes. A publicação técnica em vigor está registrada abaixo.
+Atualizado em 12/12/2026. A etapa **8.2 — Ampliação do catálogo** está em revisão humana. A publicação técnica em vigor está registrada abaixo.
 
 ## Entregas da 0.1
 
@@ -36,10 +36,17 @@ Atualizado em 12/12/2026. A etapa **8.1 — Produção e revisão de conteúdos-
 | Definir licença de código e política de reutilização de conteúdo | [Licenciamento](docs/CONTENT-LICENSING.md) |
 | Atualizar a cadeia de otimização SVG quando houver versão compatível e reavaliar antes de usar esse processamento | [DECISIONS.md](DECISIONS.md) |
 | Autorização de publicação do piloto | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Autorização da etapa 8.2 para ampliar o catálogo | [ROADMAP.md](ROADMAP.md) |
+| Revisão humana do guia e do verbete de reserva de emergência | [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82) |
 | Autorização individual para outras calculadoras, incluindo reserva de emergência | [Backlog](BACKLOG.md) |
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
+
+## Entregas e verificações da 8.2
+
+- Adicionados um guia, um verbete e a subcategoria de reserva de emergência. A página Objetivos oferece acesso ao guia quando a entrada está visível. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
+- Conferidos os exemplos em centavos, o caminho a partir de Objetivos, a subcategoria e os vínculos entre guia, glossário, piloto de orçamento e calculadora. As seis páginas verificadas responderam HTTP 200 na prévia sob `/invest/`.
+- Formatação, lint, tipos, build e 46 testes passaram na raiz. O build e os 46 testes passaram sob `/invest/`. Os dois conteúdos em revisão e os seus links ficaram fora do artefato público.
+- O calendário prevê conferência na primeira semana após uma publicação autorizada e reavaliação em seis meses. A data de revisão editorial depende do parecer humano.
 
 ## Entregas e verificações da 8.1
 

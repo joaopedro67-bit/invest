@@ -11,6 +11,11 @@
       "id": "orcamento-pessoal",
       "title": "Orçamento pessoal",
       "categoryId": "planejamento-financeiro"
+    },
+    {
+      "id": "reserva-de-emergencia",
+      "title": "Reserva de emergência",
+      "categoryId": "planejamento-financeiro"
     }
   ],
   "tags": [],

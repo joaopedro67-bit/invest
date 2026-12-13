@@ -48,3 +48,13 @@ O proprietário confirmou `joaopedro67-bit` como responsável pela revisão huma
 Na revisão, confira se as fontes sustentam as afirmações, se a linguagem e os exemplos são claros e se os créditos, o uso editorial e o aviso educacional estão corretos. Registre o parecer por item. Quando houver ajustes, registre a correção e encaminhe a versão atualizada para aceite. A publicação é uma ação posterior e depende de autorização própria.
 
 Na checagem técnica, a extração automática da FAQ do Banco Central usada na trilha devolveu apenas o título do portal. O Caderno do mesmo órgão confirmou a definição de orçamento. O verbete em revisão passou a apontar diretamente para o Caderno. O link da trilha aprovada ficou registrado para conferência na revisão anterior à publicação. [Caderno do Banco Central](https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/cuidando_do_seu_dinheiro_gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf#page=23).
+## Expansão e calendário da etapa 8.2
+
+O catálogo já responde como montar um orçamento e planejar contas anuais. O objetivo **Montar uma reserva** ainda carecia de uma leitura prática e de uma definição no glossário. A expansão acrescenta uma subcategoria em Planejamento financeiro com dois conteúdos em revisão.
+
+| Ordem | Conteúdo | Conexões | Conferência |
+| --- | --- | --- | --- |
+| 1 | [Como começar uma reserva de emergência](../src/content/guias/montar-reserva-de-emergencia.md) | Verbete e calculadora de meta financeira. | Banco Central e CVM. Exemplo ilustrativo de meta, saldo e prazo. |
+| 2 | [Reserva de emergência](../src/content/glossario/reserva-de-emergencia.md) | Guia novo, guia de orçamento e verbetes Despesa e Orçamento pessoal. | Definição e exemplo de uso com base na CVM. |
+
+O recorte mantém a fila compatível com um revisor. Os temas **Sair das dívidas** e **Começar a investir** ficam na fila futura. O calendário começa com a revisão humana antes de qualquer publicação autorizada. Na primeira semana após publicar, conferir navegação, fontes e links cruzados. Seis meses após publicar, conferir novamente a vigência das fontes, os exemplos e os destinos. Antecipar a revisão quando houver aviso de erro ou mudança de fonte. O registro de `reviewedAt` segue a data real do parecer. Usar `updatedAt` quando houver alteração editorial substantiva e documentar a correção no histórico.

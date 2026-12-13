@@ -9,8 +9,11 @@ import {
 
 const home = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const { tracks } = await getEditorialPageEntries();
+const { guides, tracks } = await getEditorialPageEntries();
 const budgetTrack = tracks.find((track) => track.id === "primeiro-orcamento");
+const reserveGuide = guides.find(
+  (guide) => guide.id === "montar-reserva-de-emergencia",
+);
 ---
 
 <BaseLayout
@@ -47,6 +50,11 @@ const budgetTrack = tracks.find((track) => track.id === "primeiro-orcamento");
         {goal.id === "organizar-financas" && budgetTrack && (
           <p>
             <a href={editorialHref(budgetTrack)}>{budgetTrack.data.title}</a>
+          </p>
+        )}
+        {goal.id === "montar-reserva" && reserveGuide && (
+          <p>
+            <a href={editorialHref(reserveGuide)}>{reserveGuide.data.title}</a>
           </p>
         )}
       </section>

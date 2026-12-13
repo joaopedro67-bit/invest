@@ -19,8 +19,9 @@ As etapas 0.1 e 0.2 concluíram a fundação. A etapa 1.1 implantou a infraestru
 - A etapa 7.1 adicionou favoritos de conteúdos e ferramentas. Os identificadores são versionados, isolados por caminho base e gerenciados em `/favoritos/`. [Política aprovada](docs/PRIVACY.md#política-de-favoritos-locais) · [Modelo](docs/DATA-MODEL.md#favoritos-locais).
 - A etapa 7.2 adicionou o histórico opcional nas duas calculadoras. Os parâmetros validados expiram em 30 dias, com exclusão no próximo acesso, e permitem reproduzir o cálculo sem persistir o resultado. O primeiro formato é a versão 1. [Política](docs/PRIVACY.md#histórico-local-de-simulações) · [Modelo](docs/DATA-MODEL.md#histórico-local-de-simulações).
 - A etapa 8.1 foi concluída. `joaopedro67-bit` revisou o guia de despesas anuais e os quatro verbetes em 12/12/2026. Os cinco estão aprovados e disponíveis na prévia. [Fila e evidências](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+- A etapa 8.2 adicionou um guia e um verbete de reserva de emergência, com acesso a partir de Objetivos e calendário pós-publicação. As duas entradas aguardam parecer humano. [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
 - Escolhas aprovadas, propostas e hipóteses têm estados explícitos em [DECISIONS.md](DECISIONS.md). Veja bloqueios em [STATUS.md](STATUS.md) e alterações em [CHANGELOG.md](CHANGELOG.md).
 
 ## Próxima etapa
 
-Aguardar autorização para a etapa 8.2 e definir as lacunas prioritárias do catálogo. Para publicar os conteúdos aprovados, seguir o fluxo manual com autorização própria e conferir a FAQ citada na trilha de orçamento. [Roadmap](ROADMAP.md) · [Fila de revisão](docs/CONTENT-STRATEGY.md#fila-de-revisão-da-etapa-81).
+Registrar o parecer humano das duas entradas da etapa 8.2 e atualizar `reviewedAt` e o estado conforme o resultado. A etapa 9.1 e a publicação exigem autorizações próprias. Antes da publicação, conferir a FAQ citada na trilha de orçamento. [Roadmap](ROADMAP.md) · [Expansão e calendário](docs/CONTENT-STRATEGY.md#expansão-e-calendário-da-etapa-82).
