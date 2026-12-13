@@ -72,7 +72,8 @@ test("histórico opt-in acompanha só as duas calculadoras e usa armazenamento l
     assert.match(html, /data-history-save\b[^>]*hidden/);
     assert.match(html, /data-history-clear\b[^>]*hidden/);
     assert.match(html, /data-history-status role="status"/);
-    assert.match(html, /expira após 30 dias/);
+    assert.match(html, /calcular\. Ela expira após 30 dias/);
+    assert.match(html, /calculadora\. Outras pessoas/);
     const code = await getModule(html, "data-simulation-history");
     assert.match(code, /\blocalStorage\b/);
     assert.doesNotMatch(

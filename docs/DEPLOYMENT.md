@@ -1,6 +1,6 @@
 # Publicação estática
 
-**Estado em 13/12/2026.** A versão indexável do commit `5a8a650` está publicada e verificada. O destino é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. A fonte do Pages é GitHub Actions. O [endereço público](https://joaopedro67-bit.github.io/invest/) usa HTTPS obrigatório e caminho base `/invest`. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49076553073).
+**Estado em 13/12/2026.** A versão indexável do commit `5803a11` está publicada e verificada. O destino é o repositório público [joaopedro67-bit/invest](https://github.com/joaopedro67-bit/invest), na branch `main`. A fonte do Pages é GitHub Actions. O [endereço público](https://joaopedro67-bit.github.io/invest/) usa HTTPS obrigatório e caminho base `/invest`. [Execução de publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49077849874).
 
 ## Verificação e configuração do destino
 

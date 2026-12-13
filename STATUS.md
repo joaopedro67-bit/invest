@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 13/12/2026. A etapa **10.1 — Auditoria geral de qualidade** foi executada, com duas correções numéricas verificadas localmente e publicação pendente.
+Atualizado em 13/12/2026. As correções de juros compostos estão publicadas. A etapa **10.2 — Acessibilidade** tem verificação automatizada e manual no Chromium. Os testes com leitor de tela e aparelho físico estão pendentes.
 
 ## Entregas da 0.1
 
@@ -40,10 +40,16 @@ Atualizado em 13/12/2026. A etapa **10.1 — Auditoria geral de qualidade** foi 
 | Fonte compatível para BTC/BRL | [Backlog](BACKLOG.md) |
 | Contatos de segurança, privacidade e revisão editorial | [SECURITY.md](SECURITY.md), [privacidade](docs/PRIVACY.md) e [conformidade editorial](docs/EDITORIAL-COMPLIANCE.md) |
 
+## Entregas e verificações da 10.2
+
+- Lighthouse com nota 100 em sete rotas públicas. Verificados teclado, foco, status acessíveis, contraste e reflow em 320 CSS px. [Relatório de acessibilidade](docs/ACCESSIBILITY.md#auditoria-da-etapa-102-em-13122026).
+- Corrigida localmente a separação das frases do aviso de histórico. Os 47 testes passaram na raiz e sob `/invest/`. A correção de texto aguarda autorização de publicação.
+
 ## Entregas e verificações da 10.1
 
 - Auditoria dos cálculos, PTAX, catálogo, privacidade e dependências. Conferência independente de 1.608 projeções de juros compostos e 3.200 resultados de meta financeira. [Relatório de qualidade](docs/QUALITY-AUDIT.md).
 - Corrigidos o arredondamento próximo de meio centavo em saldos altos e a conversão de taxas muito próximas de −100%.
+- O deploy indexável publicou `5803a11`. A calculadora pública reproduziu os saldos corrigidos de R$ 900.500.008,99 e R$ 158.555.194,67 após abrir a versão nova sem o cache anterior. O sitemap permaneceu com 18 URLs. [CI](https://github.com/joaopedro67-bit/invest/actions/runs/49077753198) · [Deploy](https://github.com/joaopedro67-bit/invest/actions/runs/49077849874).
 - As 18 URLs canônicas e as três fontes institucionais responderam HTTP 200. A PTAX respondeu para USD e EUR. O npm identificou quatro dependências moderadas na cadeia de SVG e nenhum alerta alto ou crítico.
 - Formatação, lint, tipos, build e 47 testes passaram na raiz. O build indexável e os 47 testes passaram sob `/invest/`. A triagem de padrões de credenciais e a conferência de exclusão de arquivos privados do artefato passaram.
 

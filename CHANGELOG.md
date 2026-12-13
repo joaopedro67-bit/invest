@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-13 — Publicação numérica e auditoria de acessibilidade
+
+- Publicadas e revalidadas na calculadora as duas correções de juros compostos.
+- Iniciada a auditoria de acessibilidade com sete páginas. Corrigida localmente a separação das frases do aviso de histórico.
+
 ## 2026-12-13 — Auditoria geral de qualidade da etapa 10.1
 
 - Conferidos cálculos, cotação, catálogo, privacidade e dependências. Corrigidos dois casos de precisão em juros compostos, com regressões automatizadas.

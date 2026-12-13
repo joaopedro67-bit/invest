@@ -1,6 +1,6 @@
 # Auditoria de qualidade da etapa 10.1
 
-Em 13/12/2026, a auditoria cobriu os motores de cálculo, a integração PTAX, a edição do catálogo, o tratamento local de dados e as dependências. A versão pública consultada era `5a8a650`. As correções de juros compostos foram verificadas no ambiente local.
+Em 13/12/2026, a auditoria cobriu os motores de cálculo, a integração PTAX, a edição do catálogo, o tratamento local de dados e as dependências. A versão pública consultada inicialmente era `5a8a650`. As correções de juros compostos foram publicadas no commit `5803a11` e conferidas na interface pública. [Publicação](https://github.com/joaopedro67-bit/invest/actions/runs/49077849874).
 
 | Área | Método | Resultado |
 | --- | --- | --- |
@@ -16,6 +16,6 @@ Em 13/12/2026, a auditoria cobriu os motores de cálculo, a integração PTAX, a
 - Arredondamento próximo a meio centavo. Com R$ 900.499.999,99 a 0,000001% em um mês, o valor decimal de R$ 900.500.008,9949999999 deve sair como R$ 900.500.008,99. O motor antes exibia R$ 900.500.009,00. Para taxas representáveis com até seis casas decimais, o cálculo resolve o arredondamento próximo do empate com aritmética racional quando a taxa é mensal ou quando o prazo corresponde a anos inteiros sem aportes.
 - Conversão de taxas próximas de −100%. Com R$ 735.943.447,73, aporte inicial de R$ 4.573,36, taxa anual de −99,999999% e um mês, o valor passou de R$ 158.555.194,59 para R$ 158.555.194,67, que coincide com a referência decimal. O cálculo usa a unidade decimal da taxa para formar o fator positivo pequeno antes da conversão para ponto flutuante.
 
-Os exemplos são dados de teste. A maioria das projeções ainda usa precisão dupla. A auditoria não é uma garantia formal para todas as entradas possíveis. A publicação das correções segue o processo manual. A auditoria de navegação móvel e acessibilidade está na etapa 10.2. [Metodologia](DATA-MODEL.md#juros-compostos) · [Privacidade](PRIVACY.md) · [Segurança](../SECURITY.md).
+Os exemplos são dados de teste. A maioria das projeções ainda usa precisão dupla. A auditoria cobre os cenários declarados. A auditoria de navegação móvel e acessibilidade está na etapa 10.2. [Metodologia](DATA-MODEL.md#juros-compostos) · [Acessibilidade](ACCESSIBILITY.md) · [Privacidade](PRIVACY.md) · [Segurança](../SECURITY.md).
 
 Fontes consultadas para a conferência. [Metodologia de depósitos regulares do Banco Central](https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaAplicacaoDepositosRegulares.do?method=exibirMetodologiaAplicacaoDepositosRegulares) · [Série PTAX](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) · [Aviso 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [Aviso 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [Aviso 3](https://github.com/advisories/GHSA-9j36-46c5-8qff).
