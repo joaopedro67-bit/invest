@@ -21,6 +21,8 @@
 
 ## AdSense e assinatura editorial
 
+- Em 13/12/2026, o painel mostrou `simulaepoupa.com` cadastrado com status **Precisa de revisão**. A meta tag indicada pelo Google e o `ads.txt` foram configurados no build local de produção. A verificação e o envio dependem de publicar esses arquivos no domínio mediante autorização expressa.
+
 - A preparação local gera a meta tag na home e o `ads.txt` na raiz em produção HTTPS indexável, quando configurada com o identificador do editor. As páginas Sobre e Privacidade foram atualizadas. O [procedimento de ativação](docs/ADSENSE.md) depende do domínio próprio, do identificador e da análise do Google.
 - A verificação completa passou com 56 testes. Os testes do artefato passaram com identificador fictício na raiz e no caminho `/invest/`. Um identificador malformado foi rejeitado pelo build.
 

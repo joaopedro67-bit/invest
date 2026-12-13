@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2026-12-13 — Identificador de verificação AdSense
+
+- Configurado o identificador público fornecido pelo AdSense para a meta tag e o `ads.txt` no build de produção do domínio próprio.
+
 ## 2026-12-13 — Search Console do domínio próprio
 
 - Registradas a propriedade HTTPS verificada, a leitura de 30 páginas no sitemap e a confirmação do pedido de indexação da home.

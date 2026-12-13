@@ -7,6 +7,11 @@ const site =
   env.PAGES_ORIGIN ||
   (productionWorker ? "https://simulaepoupa.com" : undefined);
 const indexable = env.PAGES_INDEXABLE ?? (productionWorker ? "true" : "false");
+const publisher =
+  env.ADSENSE_PUBLISHER_ID ??
+  (productionWorker && site?.replace(/\/$/, "") === "https://simulaepoupa.com"
+    ? "ca-pub-7117057813414509"
+    : "");
 
 export default defineConfig({
   output: "static",
@@ -17,6 +22,7 @@ export default defineConfig({
   vite: {
     define: {
       "import.meta.env.PAGES_INDEXABLE": JSON.stringify(indexable),
+      "import.meta.env.ADSENSE_PUBLISHER_ID": JSON.stringify(publisher),
     },
   },
 });

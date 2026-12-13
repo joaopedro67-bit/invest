@@ -21,7 +21,12 @@ test("a verificação do AdSense usa somente a raiz indexável e não carrega an
     new URL("privacidade/index.html", output),
     "utf8",
   );
-  const publisher = env.ADSENSE_PUBLISHER_ID?.trim();
+  const publisher =
+    env.ADSENSE_PUBLISHER_ID?.trim() ??
+    (productionWorker &&
+    siteOrigin?.replace(/\/$/, "") === "https://simulaepoupa.com"
+      ? "ca-pub-7117057813414509"
+      : "");
   const enabled = publisher && base === "/" && indexable;
   const file = new URL("ads.txt", output);
   assert.doesNotMatch(

@@ -4,7 +4,7 @@
 
 - O nome atual é **Simula e Poupa**, o contato é `simulaepoupa@gmail.com` e o domínio público verificado é `simulaepoupa.com`. Identificadores anteriores de autoria e armazenamento são mantidos para compatibilidade.
 - A revisão aparece ao público como **Equipe editorial do Simula e Poupa**.
-- O proprietário pretende usar o domínio próprio para o AdSense. O identificador real de editor ainda não foi informado.
+- O domínio próprio está cadastrado no AdSense. O identificador público de editor está configurado para o build de produção.
 - Produto brasileiro em português do Brasil, voltado a educação financeira, investimentos, organização das finanças e simulações educativas.
 - Priorizar custo inicial zero, experiência móvel, acessibilidade, desempenho, SEO, precisão e manutenção simples. Evitar infraestrutura paga, backend complexo, banco remoto e autenticação na fundação.
 - Adotar GitHub para versionamento e planejar GitHub Pages sob o endereço padrão real da conta e do repositório. Usar GitHub Actions na infraestrutura posterior, conforme a configuração aprovada.
