@@ -49,7 +49,7 @@ const change = quoteChange(reading?.change ?? null);
       {reading && change}
     </p>
     <p class="meta">
-      {reading?.source ?? "Fechamento PTAX de"}
+      {reading?.source ?? "Fechamento PTAX de"}{" "}
       <time data-quote-observed datetime={reading?.timestamp.value}>
         {reading?.timestamp.label}
       </time>

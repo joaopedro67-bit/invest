@@ -72,6 +72,7 @@ function mount(section: HTMLElement) {
   const error = form.querySelector<HTMLParagraphElement>("#conversor-erro")!;
   const result = form.querySelector<HTMLOutputElement>("output")!;
   const readings = new Map<Currency, QuoteReading>();
+  const snapshot = JSON.parse(section.dataset.ptax!);
 
   function currentDirection() {
     return directions[direction.value as keyof typeof directions];
@@ -109,7 +110,7 @@ function mount(section: HTMLElement) {
     )!;
     card.querySelector<HTMLElement>("[data-quote-reading]")!.hidden = !reading;
     message.hidden = Boolean(reading);
-    message.textContent = "Cotação indisponível";
+    message.textContent = reading ? "" : "Cotação indisponível";
     if (!reading) {
       readings.delete(currency);
       return;
@@ -132,26 +133,40 @@ function mount(section: HTMLElement) {
   async function loadQuote(currency: Currency, force: boolean) {
     const key = `investprofit:ptax:v1:${currency}`;
     const cached = readCache(key);
+    const backup = [
+      cached,
+      readings.get(currency),
+      quoteReading(snapshot[currency], Date.now()),
+    ]
+      .filter((item): item is QuoteReading => Boolean(item))
+      .sort(
+        (a, b) =>
+          b.quote.observedAt - a.quote.observedAt ||
+          b.quote.fetchedAt - a.quote.fetchedAt,
+      )[0];
     if (
       !force &&
       cached &&
+      backup === cached &&
       Date.now() - cached.quote.fetchedAt < cacheDuration
     ) {
       renderQuote(currency, cached);
       return;
     }
-    if (!readings.has(currency)) {
+    if (backup) {
+      renderQuote(currency, quoteReading(backup.quote, Date.now(), true));
+    } else {
       section.querySelector(
         `[data-quote="${currency}"] [data-quote-status]`,
       )!.textContent = "Consultando cotação…";
     }
     try {
       const quote = await fetchClosingQuote(currency);
+      if (backup && quote.observedAt < backup.quote.observedAt) return;
       saveCache(key, quote);
       renderQuote(currency, quoteReading(quote, Date.now()));
     } catch {
-      const last = readings.get(currency) ?? cached;
-      renderQuote(currency, quoteReading(last?.quote, Date.now(), true));
+      renderQuote(currency, quoteReading(backup?.quote, Date.now(), true));
     }
   }
 

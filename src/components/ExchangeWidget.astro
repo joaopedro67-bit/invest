@@ -3,10 +3,27 @@ import FavoriteToggle from "./FavoriteToggle.astro";
 import MoneyField from "./MoneyField.astro";
 import QuoteCard from "./QuoteCard.astro";
 import { tools } from "../data/tools";
-import { currencies } from "../lib/ptax";
+import { currencies, fetchClosingQuote } from "../lib/ptax";
+import archive from "../data/ptax-snapshot.json";
+
+const snapshot = { ...archive };
+if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
+  await Promise.allSettled(
+    currencies.map(async (currency) => {
+      const closing = await fetchClosingQuote(currency);
+      if (closing.observedAt >= snapshot[currency].observedAt)
+        Object.assign(snapshot, { [currency]: closing });
+    }),
+  );
+}
 ---
 
-<section id="cotacoes" aria-labelledby="titulo-cotacoes" data-exchange>
+<section
+  id="cotacoes"
+  aria-labelledby="titulo-cotacoes"
+  data-exchange
+  data-ptax={JSON.stringify(snapshot)}
+>
   <h2 id="titulo-cotacoes">Cotações e conversor de moedas</h2>
   <p class="description">
     Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação

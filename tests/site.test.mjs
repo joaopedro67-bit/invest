@@ -330,6 +330,13 @@ test("a home entrega o widget sem cotação pré-preenchida e sem campos de envi
   assert.match(html, /id="cotacoes"/);
   assert.match(html, /data-quote="USD"/);
   assert.match(html, /data-quote="EUR"/);
+  const backup = JSON.parse(
+    html.match(/data-ptax="([^"]+)"/)[1].replaceAll("&quot;", '"'),
+  );
+  for (const pair of ["USD", "EUR"]) {
+    assert.ok(backup[pair].rate > 0);
+    assert.ok(backup[pair].observedAt <= backup[pair].fetchedAt);
+  }
   assert.match(html, /Banco Central do Brasil/);
   assert.match(html, /<noscript>.*Ative o JavaScript/);
   const form = html.match(/<form[^>]*data-converter[^>]*>.*?<\/form>/s)?.[0];

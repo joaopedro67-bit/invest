@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+13/12/2026 — Correção local na home. Reserva PTAX de até sete dias para dólar e euro, renovada no build indexável. Conversões testadas com o Banco Central bloqueado. 66 testes passaram. Aguardar pedido de publicação.
+
 Publicado em 13/12/2026 por autorização expressa, commit 14b39e8. No Chrome público, 20 de 20 preços coincidiram com as respostas das APIs às 11h51 de Brasília. Fechamentos da B3 de 11/12. CI e Workers Builds passaram.
 
 O painel público está atualizado. Novas publicações exigem autorização.
