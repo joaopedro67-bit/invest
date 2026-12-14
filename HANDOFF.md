@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — SEO da Home publicado em b6bb9eb. Conferidos título, descrição, canônica e ausência de noindex. Search Console confirmou Home indexada, solicitação de novo rastreamento na fila prioritária e sitemap processado com 32 páginas descobertas. Acompanhar exibição na busca.
+
 14/12/2026 — SEO local da Home atualizado para destacar calculadoras de investimentos e simuladores no título, descrição e texto visível. Build e 16 testes do site passaram. Aguardar autorização para publicar.
 
 14/12/2026 — Publicado e87aa1b. Conferidos imagem, filtro, 11 ferramentas, simulações de dívida e ração a 360 px, links de afiliado e sitemap no domínio oficial. A rota /mercado/ retorna 404 conforme a remoção solicitada.
