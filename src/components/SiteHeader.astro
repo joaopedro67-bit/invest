@@ -14,7 +14,7 @@ const currentPath = Astro.url.pathname;
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={home}>
+    <a class="brand" href={home} aria-label="Simula e Poupa">
       <Image
         src={symbol}
         alt=""
@@ -23,7 +23,9 @@ const currentPath = Astro.url.pathname;
         format="webp"
         loading="eager"
       />
-      <span>Simula e Poupa</span>
+      <span class="wordmark">
+        Simula <i>e</i> <span>Poupa</span>
+      </span>
     </a>
     {links.length > 0 && (
       <nav aria-label="Navegação principal">
@@ -86,14 +88,27 @@ const currentPath = Astro.url.pathname;
     gap: var(--space-2);
     min-block-size: var(--target);
     color: var(--ink);
-    font-weight: 750;
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    white-space: nowrap;
     text-decoration: none;
   }
 
   .brand img {
     display: block;
-    inline-size: 2rem;
-    block-size: 2rem;
+    inline-size: 1.65em;
+    block-size: 1.65em;
+  }
+  .wordmark span {
+    color: var(--accent);
+  }
+  .wordmark i {
+    font:
+      italic 600 0.9em Georgia,
+      serif;
+    color: var(--ink-muted);
   }
 
   ul {
@@ -129,7 +144,7 @@ const currentPath = Astro.url.pathname;
   nav a.market:hover {
     background: var(--accent-hover);
   }
-  @media (max-width: 61rem) {
+  @media (max-width: 69rem) {
     .header-inner {
       gap: 0.3rem 0.6rem;
     }
