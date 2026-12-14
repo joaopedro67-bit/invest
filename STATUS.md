@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — SEO local da Home atualizado para destacar calculadoras de investimentos e simuladores no título, descrição e texto visível. Build e 16 testes do site passaram. Aguardar autorização para publicar.
+
 14/12/2026 — Publicado e87aa1b. Conferidos imagem, filtro, 11 ferramentas, simulações de dívida e ração a 360 px, links de afiliado e sitemap no domínio oficial. A rota /mercado/ retorna 404 conforme a remoção solicitada.
 
 14/12/2026 — Atualização local. Home com imagem gerada a partir de referência do proprietário e filtro instantâneo para 11 ferramentas. Removida a Bolsa, preservado o conversor PTAX. Quitação de dívidas e custo de ração integrados à busca, favoritos e sitemap. Quiz somente em dívidas entre as duas novas rotas. Passaram 64 testes e a conferência no Chrome. Aguardar autorização para publicar.

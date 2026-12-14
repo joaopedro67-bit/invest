@@ -88,3 +88,4 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-075 | Registrado | Em 14/12/2026, identificar a comissão e limitar o Desafio Controle Financeiro à organização financeira, três ferramentas, guias e trilha de planejamento. | Evitar publicidade sem relação com o tema. |
 | D-076 | Registrado | Em 14/12/2026, destacar o nome com azul-marinho, verde-petróleo e conjunção em itálico. | Ajuste tipográfico solicitado sem mudar o símbolo. |
 | D-077 | Aprovado | Em 14/12/2026, retirar a Bolsa e substituir D-067 a D-070. Incluir busca instantânea, duas calculadoras e imagem inspirada no retrato fornecido. | Pedido do proprietário para priorizar ferramentas práticas. |
+| D-078 | Registrado | Em 14/12/2026, priorizar calculadoras de investimentos e simuladores na Home. | Pedido do proprietário para destacar o uso das ferramentas nos resultados da busca. |

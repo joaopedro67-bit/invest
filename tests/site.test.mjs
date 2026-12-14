@@ -248,10 +248,9 @@ test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
-  const title =
-    "Simula e Poupa: Simuladores Financeiros, Juros Compostos e Cotações";
+  const title = "Calculadoras de Investimentos e Simuladores | Simula e Poupa";
   const description =
-    "Simule investimentos, calcule juros compostos, acompanhe cotações e organize suas finanças gratuitamente com as ferramentas do Simula e Poupa.";
+    "Quanto seu dinheiro pode render? Simule juros compostos com aportes mensais, compare prazos e descubra quanto guardar para atingir sua meta. Grátis e sem cadastro.";
   assert.equal(html.match(/<title>/g)?.length, 1);
   assert.ok(html.includes(`<title>${title}</title>`));
   assert.ok(html.includes(`name="description" content="${description}"`));
@@ -263,7 +262,10 @@ test("a página inicial é gerada como HTML em português", async () => {
       assert.ok(html.includes(`"${key}" content="${description}"`));
     }
   }
-  assert.match(html, /<h1\b[^>]*>Calculadoras financeiras gratuitas<\/h1>/);
+  assert.match(
+    html,
+    /<h1\b[^>]*>Calculadoras de investimentos e simuladores<\/h1>/,
+  );
   if (indexable) {
     assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
     assert.match(
