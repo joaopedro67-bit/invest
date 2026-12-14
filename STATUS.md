@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — Cabeçalho e simulador de orçamento mensal prontos localmente. npm run verify passou com 65 testes. Chrome conferido entre 320 e 1275 px, incluindo busca e cálculo. Sem publicação.
+
 14/12/2026 — SEO da Home publicado em b6bb9eb. Conferidos título, descrição, canônica e ausência de noindex. Search Console confirmou Home indexada, solicitação de novo rastreamento na fila prioritária e sitemap processado com 32 páginas descobertas. Acompanhar exibição na busca.
 
 14/12/2026 — SEO local da Home atualizado para destacar calculadoras de investimentos e simuladores no título, descrição e texto visível. Build e 16 testes do site passaram. Aguardar autorização para publicar.

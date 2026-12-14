@@ -10,6 +10,12 @@ interface Props {
 const { links = [] } = Astro.props;
 const home = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
+const icons: Record<string, string> = {
+  Início: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
+  Calculadoras: "M5 2h14v20H5z M8 6h8v3H8z M9 13h.5m5 0h.5M9 17h.5m5 0h.5",
+  Objetivos: "M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 0v4h4",
+  Favoritos: "M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z",
+};
 ---
 
 <header class="site-header">
@@ -24,7 +30,7 @@ const currentPath = Astro.url.pathname;
         loading="eager"
       />
       <span class="wordmark">
-        Simula <i>e</i> <span>Poupa</span>
+        Simula e <span>Poupa</span>
       </span>
     </a>
     {links.length > 0 && (
@@ -37,6 +43,11 @@ const currentPath = Astro.url.pathname;
                 class:list={{ tools: href === home + "#calculadoras" }}
                 aria-current={href === currentPath ? "page" : undefined}
               >
+                {icons[label] && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icons[label]} />
+                  </svg>
+                )}
                 {label}
               </a>
             </li>
@@ -44,9 +55,39 @@ const currentPath = Astro.url.pathname;
         </ul>
       </nav>
     )}
+    <form
+      role="search"
+      aria-label="Busca geral"
+      action={home + "busca/"}
+      data-header-search
+    >
+      <input
+        type="search"
+        aria-label="Buscar ferramentas e conteúdos"
+        placeholder="Buscar no site"
+        maxlength="100"
+        autocomplete="off"
+      />
+      <button type="submit" aria-label="Pesquisar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+      </button>
+    </form>
     <ReadingPreferences />
   </div>
 </header>
+<script>
+  const search = document.querySelector<HTMLFormElement>(
+    "[data-header-search]",
+  );
+  search?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const term = search.querySelector("input")!.value.trim();
+    location.assign(search.action + "#q=" + encodeURIComponent(term));
+  });
+</script>
 
 <style>
   .site-header {
@@ -63,7 +104,7 @@ const currentPath = Astro.url.pathname;
 
   .header-inner {
     justify-content: space-between;
-    gap: var(--space-2) var(--space-5);
+    gap: 0.65rem;
     padding-block: var(--space-2);
   }
 
@@ -89,21 +130,61 @@ const currentPath = Astro.url.pathname;
   .wordmark span {
     color: var(--accent);
   }
-  .wordmark i {
-    font:
-      italic 600 0.9em Georgia,
-      serif;
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  form {
+    display: flex;
+    align-items: center;
+    flex: 1 1 10rem;
+    max-width: 16rem;
+    border: 1px solid var(--control-border);
+    border-radius: 2rem;
+    background: var(--surface-muted);
+    padding-left: 1rem;
+  }
+  input,
+  button {
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    font: inherit;
+    min-height: var(--target);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+  }
+  input::placeholder {
     color: var(--ink-muted);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    min-width: var(--target);
+    cursor: pointer;
+    color: var(--accent);
+    border-radius: 50%;
+  }
+  button:hover {
+    background: var(--accent-soft);
   }
 
   ul {
-    gap: var(--space-1) var(--space-3);
+    gap: 0.2rem;
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
   nav a {
+    gap: 0.35rem;
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target);
@@ -129,7 +210,7 @@ const currentPath = Astro.url.pathname;
   nav a.tools:hover {
     background: var(--accent-hover);
   }
-  @media (max-width: 69rem) {
+  @media (max-width: 70rem) {
     .header-inner {
       gap: 0.3rem 0.6rem;
     }
@@ -142,21 +223,21 @@ const currentPath = Astro.url.pathname;
       justify-content: space-between;
     }
   }
-  @media (max-width: 33rem) {
+  @media (max-width: 40rem) {
+    form {
+      order: 2;
+      flex-basis: 100%;
+      max-width: none;
+    }
     ul {
-      font-size: 0.875rem;
+      font-size: clamp(0.75rem, 3.45vw, 0.9rem);
     }
-    nav a {
-      padding-inline: 0.3rem;
-    }
-    li:has(.tools) {
-      order: -1;
-      width: 100%;
-    }
-    .tools {
-      width: 100%;
-      justify-content: center;
-      font-size: 1rem;
+    nav a,
+    nav a.tools {
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.35rem 0.25rem;
+      min-width: var(--target);
     }
   }
 </style>

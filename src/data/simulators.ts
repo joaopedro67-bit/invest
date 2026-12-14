@@ -140,6 +140,19 @@ export const simulators = {
     method:
       "Subtraímos as despesas da renda líquida. O corte reduz as despesas, e a projeção anual multiplica a redução por 12. A projeção presume que o corte se repete todos os meses.",
   },
+  "orcamento-mensal": {
+    title: "Simulador de orçamento mensal",
+    description:
+      "Some gastos fixos e variáveis e veja se a meta de economia cabe na sua renda.",
+    fields: [
+      { id: "income", label: "Renda líquida mensal", min: 1 },
+      { id: "fixed", label: "Gastos fixos do mês", min: 0 },
+      { id: "variable", label: "Gastos variáveis do mês", min: 0 },
+      { id: "savings", label: "Meta de economia mensal", min: 0, value: "0" },
+    ],
+    method:
+      "Use a renda que chega à sua conta após os descontos. Some aluguel e outras contas fixas em um campo e despesas variáveis, como mercado e transporte, no outro. O saldo é a renda menos esses dois grupos. Descontamos a meta de economia separadamente para mostrar quanto ainda sobra ou falta no mês.",
+  },
 } satisfies Record<
   string,
   {

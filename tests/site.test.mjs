@@ -167,7 +167,9 @@ test("histórico opt-in acompanha só as duas calculadoras e usa armazenamento l
 test("a busca estática preserva os links e começa com navegação funcional sem JavaScript", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");
   const search = await readFile(new URL("busca/index.html", output), "utf8");
-  assert.ok(home.includes(`href="${base}busca/"`));
+  assert.ok(home.includes(`action="${base}busca/"`));
+  for (const html of [home, search])
+    assert.ok(html.includes(`href="${base}ferramentas/orcamento-mensal/"`));
   assert.ok(search.includes(`href="${base}#cotacoes"`));
   assert.ok(search.includes(`href="${base}objetivos/#sair-das-dividas"`));
   assert.ok(search.includes(`href="${base}ferramentas/juros-compostos/"`));
@@ -177,7 +179,7 @@ test("a busca estática preserva os links e começa com navegação funcional se
   assert.ok(search.includes(`href="${base}trilhas/primeiro-orcamento/"`));
   assert.ok(search.includes(`href="${base}glossario/saldo-do-orcamento/"`));
   assert.doesNotMatch(
-    search.match(/<form[\s\S]+?<\/form>/)?.[0] ?? "",
+    search.match(/<form hidden[\s\S]+?<\/form>/)?.[0] ?? "",
     /\bname=/,
   );
   await getModule(search, "data-search-query");

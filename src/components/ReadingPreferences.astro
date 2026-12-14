@@ -1,6 +1,10 @@
 <details data-reading-preferences hidden>
-  <summary>Opções de leitura</summary>
+  <summary aria-label="Opções de leitura">
+    <strong aria-hidden="true">Aa</strong>
+    <span>Leitura</span>
+  </summary>
   <div class="controls">
+    <strong>Opções de leitura</strong>
     <button type="button" data-reading="largeText" aria-pressed="false">
       Texto maior
     </button>
@@ -12,10 +16,19 @@
 
 <script>
   const root = document.documentElement;
-  const panel = document.querySelector<HTMLElement>(
+  const panel = document.querySelector<HTMLDetailsElement>(
     "[data-reading-preferences]",
   );
   if (panel) {
+    document.addEventListener("click", (event) => {
+      if (!event.composedPath().includes(panel)) panel.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && panel.open) {
+        panel.open = false;
+        panel.querySelector("summary")!.focus();
+      }
+    });
     const key = `simulaepoupa:leitura:${import.meta.env.BASE_URL}`;
     const settings = { largeText: false, contrast: false };
     try {
@@ -56,6 +69,7 @@
 
 <style>
   details {
+    position: relative;
     color: var(--ink);
     font-size: var(--size-small);
     max-inline-size: 100%;
@@ -63,14 +77,63 @@
   summary {
     cursor: pointer;
     min-block-size: var(--target);
-    align-content: center;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0 0.8rem;
+    border-radius: 2rem;
+    border: 1px solid var(--border);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary strong {
+    font-size: 1.2rem;
+    letter-spacing: -0.05em;
+  }
+  summary::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 0.2rem;
+  }
+  details[open] summary::after {
+    transform: rotate(225deg);
+    margin-bottom: 0;
+  }
+  @media (max-width: 25rem) {
+    summary span {
+      display: none;
+    }
+    summary {
+      padding: 0 0.5rem;
+    }
   }
   .controls {
-    display: flex;
-    flex-wrap: wrap;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 10;
+    width: min(16rem, 90vw);
+    padding: 1rem;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border);
+    box-shadow: 0 0.6rem 2rem #10243c20;
+    background: var(--surface);
+    display: grid;
     gap: var(--space-2);
   }
   button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--control-border);
@@ -78,6 +141,28 @@
     min-block-size: var(--target);
     font: inherit;
     padding-inline: var(--space-2);
+  }
+  button::after {
+    content: "";
+    width: 2.15rem;
+    height: 1.2rem;
+    border-radius: 1rem;
+    background:
+      radial-gradient(
+        circle at 0.6rem center,
+        var(--surface) 0.38rem,
+        transparent 0.41rem
+      ),
+      var(--ink-muted);
+  }
+  button[aria-pressed="true"]::after {
+    background:
+      radial-gradient(
+        circle at right 0.6rem center,
+        var(--surface) 0.38rem,
+        transparent 0.41rem
+      ),
+      var(--accent);
   }
   button[aria-pressed="true"] {
     background: var(--accent-soft);

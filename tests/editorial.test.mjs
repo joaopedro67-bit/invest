@@ -278,6 +278,7 @@ export async function GET() {
         "ferramentas/parcela-ou-a-vista/",
         "ferramentas/reserva-de-emergencia/",
         "ferramentas/corte-de-gastos/",
+        "ferramentas/orcamento-mensal/",
         "ferramentas/planejamento/conversor-de-unidades/",
         "ferramentas/planejamento/criacao-e-engorda/",
         "ferramentas/planejamento/inflacao-e-poder-de-compra/",

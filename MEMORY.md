@@ -2,6 +2,8 @@
 
 ## Diretrizes do proprietário
 
+- O “e” de Simula e Poupa deve seguir a mesma tipografia e peso de Simula. Manter ícones na navegação e busca geral visível.
+
 - O nome atual é **Simula e Poupa**, o contato é `simulaepoupa@gmail.com` e o domínio público verificado é `simulaepoupa.com`. Identificadores anteriores de autoria e armazenamento são mantidos para compatibilidade.
 - A revisão aparece ao público como **Equipe editorial do Simula e Poupa**.
 - O domínio próprio está cadastrado no AdSense. O identificador público de editor está configurado para o build de produção.

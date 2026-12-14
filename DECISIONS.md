@@ -89,3 +89,5 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-076 | Registrado | Em 14/12/2026, destacar o nome com azul-marinho, verde-petróleo e conjunção em itálico. | Ajuste tipográfico solicitado sem mudar o símbolo. |
 | D-077 | Aprovado | Em 14/12/2026, retirar a Bolsa e substituir D-067 a D-070. Incluir busca instantânea, duas calculadoras e imagem inspirada no retrato fornecido. | Pedido do proprietário para priorizar ferramentas práticas. |
 | D-078 | Registrado | Em 14/12/2026, priorizar calculadoras de investimentos e simuladores na Home. | Pedido do proprietário para destacar o uso das ferramentas nos resultados da busca. |
+| D-079 | Registrado | Em 14/12/2026, substituir o itálico de D-076 pela tipografia de Simula e usar ícones e busca no cabeçalho. | Uniformizar a marca e facilitar o acesso ao catálogo a pedido do proprietário. |
+| D-080 | Proposta local | Em 14/12/2026, incluir orçamento mensal com meta de economia. | Complementar a ferramenta de corte de gastos e preencher a grade com 12 ferramentas. |

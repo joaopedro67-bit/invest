@@ -63,7 +63,18 @@ if (page) {
     input.focus();
     updateResults();
   });
+  function applyHeaderQuery() {
+    const query = new URLSearchParams(location.hash.slice(1)).get("q");
+    if (query === null) return;
+    form.reset();
+    input.value = query.slice(0, 100);
+    updateResults();
+    history.replaceState(null, "", location.pathname + location.search);
+    input.focus();
+  }
+  window.addEventListener("hashchange", applyHeaderQuery);
   window.addEventListener("pageshow", updateResults);
-  updateResults();
   form.hidden = false;
+  applyHeaderQuery();
+  updateResults();
 }

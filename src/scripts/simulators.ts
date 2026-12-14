@@ -7,6 +7,7 @@ import {
   planSpending,
   planDebt,
   planFeed,
+  planBudget,
 } from "../lib/simulators";
 
 const money = (cents: number) => formatBRL(cents / 100);
@@ -16,6 +17,25 @@ const percent = new Intl.NumberFormat("pt-BR", {
 });
 
 const results = {
+  "orcamento-mensal": (data: Record<string, number>) => {
+    const { expenses, balance, afterGoal, share } = planBudget(data);
+    return {
+      values: [
+        ["Despesas totais", money(expenses)],
+        ["Renda usada nas despesas", percent.format(share)],
+        ["Saldo antes da meta", money(balance)],
+        ["Saldo após reservar a meta", money(afterGoal)],
+      ],
+      tip:
+        balance < 0
+          ? "As despesas já superam a renda. Confira os lançamentos e identifique os gastos que podem ser reduzidos."
+          : afterGoal < 0
+            ? "A meta supera o saldo disponível em " +
+              money(-afterGoal) +
+              ". Teste outro valor para guardar."
+            : "O orçamento fecha. Confira se você incluiu despesas ocasionais, como material escolar ou manutenção.",
+    };
+  },
   "quitacao-de-dividas": (data: Record<string, number>) => {
     const { payment, current, accelerated, savings, monthsSaved } =
       planDebt(data);

@@ -2,11 +2,25 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   planDebt,
+  planBudget,
   planFeed,
   comparePayments,
   planReserve,
   planSpending,
 } from "../src/lib/simulators.ts";
+
+test("orçamento distingue saldo, meta, déficit e renda inválida", () => {
+  const data = { income: 10000, fixed: 4000, variable: 3000, savings: 3000 };
+  assert.deepEqual(planBudget(data), {
+    expenses: 7000,
+    balance: 3000,
+    afterGoal: 0,
+    share: 0.7,
+  });
+  assert.equal(planBudget({ ...data, variable: 7001 }).balance, -1001);
+  assert.throws(() => planBudget({ ...data, income: 0 }), RangeError);
+  assert.throws(() => planBudget({ ...data, fixed: -1 }), RangeError);
+});
 
 test("o parcelamento compara o total e a diferença sobre o preço à vista", () => {
   const { monthlyRate, ...totals } = comparePayments(100_000, 30_000, 4);

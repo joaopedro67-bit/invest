@@ -1,3 +1,26 @@
+export function planBudget({
+  income,
+  fixed,
+  variable,
+  savings,
+}: Record<string, number>) {
+  if (
+    ![income, fixed, variable, savings].every(
+      (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e11,
+    ) ||
+    income === 0
+  )
+    throw new RangeError("Confira a renda e os valores mensais.");
+  const expenses = fixed + variable;
+  const balance = income - expenses;
+  return {
+    expenses,
+    balance,
+    afterGoal: balance - savings,
+    share: expenses / income,
+  };
+}
+
 export function comparePayments(cash: number, payment: number, count: number) {
   const total = payment * count;
   const difference = total - cash;
