@@ -45,6 +45,26 @@ body {
   margin: 0;
 }
 
+/* A faixa central segue a mesma largura do conteúdo. */
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root:not([data-high-contrast]) body {
+    --margin-width: max(var(--space-4), (100% - var(--content-width)) / 2);
+    --dots: radial-gradient(circle, #08786a30 1px, transparent 1.2px);
+    background:
+      linear-gradient(
+        to right,
+        transparent,
+        var(--surface-muted) var(--margin-width),
+        var(--surface-muted) calc(100% - var(--margin-width)),
+        transparent
+      ),
+      url("./margens.svg") left top / 16rem 40rem repeat-y,
+      url("./margens.svg") right -10rem top 18rem / 16rem 40rem repeat-y,
+      var(--dots) center top / 1.125rem 1.125rem,
+      linear-gradient(90deg, #e2f3ef, #edf4fa);
+  }
+}
+
 .container {
   width: min(100% - 2 * var(--space-4), var(--content-width));
   margin-inline: auto;

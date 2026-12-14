@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="640" viewBox="0 0 256 640">
+  <defs>
+    <path id="onda" d="M-30 0C-30 170 150 165 150 320S-30 470-30 640"/>
+  </defs>
+  <g fill="none" stroke="#08786a" stroke-opacity=".16">
+    <use href="#onda"/>
+    <use href="#onda" x="12"/>
+    <use href="#onda" x="24"/>
+    <use href="#onda" x="36"/>
+    <use href="#onda" x="48"/>
+    <use href="#onda" x="60"/>
+    <use href="#onda" x="72"/>
+    <use href="#onda" x="84"/>
+  </g>
+</svg>

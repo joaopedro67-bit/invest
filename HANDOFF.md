@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Fundo lateral com curvas e pontos em prévia local. 65 testes passaram. Conferidos início, objetivos e juros a 320 e 1275 px e remoção do fundo em alto contraste. Sem publicação.
+
 14/12/2026 — Publicado 4484bfb em simulaepoupa.com. CI passou nos dois caminhos. Chrome público confirmou filtros (12/4/4/4), conversão, oito objetivos, quatro novos destinos e preferências de leitura. Sem rolagem horizontal a 320, 768 e 1275 px.
 
 14/12/2026 — Prévia com novos atalhos, câmbio reorganizado, oito objetivos e quatro preferências de leitura. 65 testes passaram. Chrome validou conversão, quatro links novos, persistência e restauração das preferências. Sem publicação.
