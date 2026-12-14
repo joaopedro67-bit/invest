@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Publicado f5038eb com tema escuro, margens, selos e ajustes PTAX. 65 testes e CI passaram. Chrome público confirmou 12 selos, tema persistente na calculadora, alto contraste e restauração do padrão a 320 px.
+
 14/12/2026 — Prévia local com 12 selos, Meta financeira em destaque e consulta automática de PTAX visível após 15 minutos. 65 testes passaram. Chrome confirmou falha simulada, recuperação e conversão preservada. Sem publicação.
 
 14/12/2026 — Fundo lateral com curvas e pontos em prévia local. 65 testes passaram. Conferidos início, objetivos e juros a 320 e 1275 px e remoção do fundo em alto contraste. Sem publicação.
