@@ -1,4 +1,5 @@
 ---
+import Icon from "../../components/Icon.astro";
 import DesafioFinanceiro from "../../components/DesafioFinanceiro.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
@@ -33,7 +34,9 @@ const description =
     items={[{ label: "Início", href: base }, { label: "Meta financeira" }]}
   />
   <header class="tool-intro">
-    <h1>Calculadora de meta financeira</h1>
+    <h1>
+      <Icon tile /> Calculadora de meta financeira
+    </h1>
     <p>
       Descubra quanto guardar por mês ou estime em quanto tempo seu aporte
       alcança a meta.
@@ -85,7 +88,9 @@ const description =
         />
       </div>
       <div class="actions">
-        <button type="submit">Calcular</button>
+        <button type="submit">
+          <Icon name="calculadoras" /> Calcular
+        </button>
         <button type="button" class="secondary" data-goal-reset>
           Limpar
         </button>

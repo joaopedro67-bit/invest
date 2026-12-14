@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
@@ -116,6 +117,7 @@ const identity = Astro.url.pathname === base &&
           </p>
           <a href={canonical?.href ?? Astro.url.pathname}>{title}</a>
           <button type="button" data-copy-tool>
+            <Icon name="copiar" />
             Copiar link
           </button>
           <span role="status"></span>
@@ -148,19 +150,29 @@ const identity = Astro.url.pathname === base &&
         <nav aria-label="Informações institucionais">
           <ul>
             <li>
-              <a href={`${base}sobre/`}>Sobre</a>
+              <a href={`${base}sobre/`}>
+                <Icon name="sobre" /> Sobre
+              </a>
             </li>
             <li>
-              <a href={`${base}contato/`}>Contato</a>
+              <a href={`${base}contato/`}>
+                <Icon name="contato" /> Contato
+              </a>
             </li>
             <li>
-              <a href={`${base}privacidade/`}>Política de Privacidade</a>
+              <a href={`${base}privacidade/`}>
+                <Icon name="privacidade" /> Política de Privacidade
+              </a>
             </li>
             <li>
-              <a href={`${base}termos-de-uso/`}>Termos de Uso</a>
+              <a href={`${base}termos-de-uso/`}>
+                <Icon name="termos-de-uso" /> Termos de Uso
+              </a>
             </li>
             <li>
-              <a href={`${base}direitos-autorais/`}>Direitos Autorais</a>
+              <a href={`${base}direitos-autorais/`}>
+                <Icon name="direitos-autorais" /> Direitos Autorais
+              </a>
             </li>
           </ul>
         </nav>
@@ -223,6 +235,7 @@ const identity = Astro.url.pathname === base &&
   }
 
   .footer-inner a {
+    gap: 0.35rem;
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target);

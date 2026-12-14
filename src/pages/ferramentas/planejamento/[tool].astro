@@ -1,4 +1,5 @@
 ---
+import Icon from "../../../components/Icon.astro";
 import type { GetStaticPaths } from "astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../../components/FavoriteToggle.astro";
@@ -31,7 +32,9 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
     items={[{ label: "Início", href: base }, { label: tool.title }]}
   />
   <header>
-    <h1>{tool.title}</h1>
+    <h1>
+      <Icon tile /> {tool.title}
+    </h1>
     <p>{tool.description}</p>
     <FavoriteToggle id={`ferramenta:${slug}`} />
   </header>
@@ -112,7 +115,9 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
           </div>
         ))}
       </div>
-      <button type="submit">Calcular</button>
+      <button type="submit">
+        <Icon name="calculadoras" /> Calcular
+      </button>
       <p class="field-error" data-planning-error tabindex="-1" hidden>
         O resultado monetário excede o limite de R$ 1 trilhão. Reduza os
         valores, a taxa ou o prazo e tente de novo.
@@ -132,6 +137,7 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
     <dl></dl>
     <p data-tip></p>
     <button type="button" data-copy>
+      <Icon name="copiar" />
       Copiar resultado
     </button>
     <div class="field" data-copy-fallback hidden>

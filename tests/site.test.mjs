@@ -190,7 +190,10 @@ test("a calculadora de meta oferece dois modos e processa os campos localmente",
   const home = await readFile(new URL("index.html", output), "utf8");
   const html = await readFile(new URL(`${path}index.html`, output), "utf8");
   assert.ok(home.includes(`href="${base}${path}"`));
-  assert.match(html, /<h1[^>]*>Calculadora de meta financeira/);
+  assert.match(
+    html,
+    /<h1[^>]*>\s*<svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>\s*Calculadora de meta financeira\s*<\/h1>/,
+  );
   const form = html.match(/<form[^>]*\bdata-goal-form[\s\S]*?<\/form>/)?.[0];
   assert.ok(form);
   assert.match(form, /<fieldset disabled\b/);
@@ -224,7 +227,10 @@ test("a calculadora está no caminho base e processa os campos localmente", asyn
   const html = await readFile(new URL(`${path}index.html`, output), "utf8");
   const home = await readFile(new URL("index.html", output), "utf8");
   assert.ok(home.includes(`href="${base}${path}"`));
-  assert.match(html, /<h1[^>]*>Calculadora de juros compostos/);
+  assert.match(
+    html,
+    /<h1[^>]*>\s*<svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>\s*Calculadora de juros compostos\s*<\/h1>/,
+  );
   const form = html.match(
     /<form[^>]*\bdata-compound-form[\s\S]*?<\/form>/,
   )?.[0];
@@ -346,7 +352,9 @@ test("a página 404 é gerada como arquivo estático e aponta para a inicial", a
 
   assert.match(html, /<h1>Página não encontrada<\/h1>/);
   const links = [
-    ...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g),
+    ...html
+      .replace(/<svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>/g, "")
+      .matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g),
   ];
   assert.ok(
     links.some(

@@ -1,4 +1,5 @@
 ---
+import Icon from "../../components/Icon.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import MoneyField from "../../components/MoneyField.astro";
@@ -32,7 +33,9 @@ const description =
     items={[{ label: "Início", href: base }, { label: "Juros compostos" }]}
   />
   <header class="intro">
-    <h1>Calculadora de juros compostos</h1>
+    <h1>
+      <Icon tile /> Calculadora de juros compostos
+    </h1>
     <p>
       Estime o saldo ao longo do tempo e veja quanto do resultado vem dos
       aportes e dos juros.
@@ -109,7 +112,9 @@ const description =
         </p>
       </div>
       <div class="actions">
-        <button type="submit">Simular</button>
+        <button type="submit">
+          <Icon name="calculadoras" /> Simular
+        </button>
         <button type="reset" class="secondary">
           Limpar
         </button>

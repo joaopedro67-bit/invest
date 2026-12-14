@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 interface Props {
   id: string;
 }
@@ -7,7 +8,7 @@ const { id } = Astro.props;
 
 <div data-favorite-control={id} class="favorite-control" hidden>
   <button type="button" class="favorite-button" data-favorite-toggle>
-    Salvar nos favoritos
+    <Icon name="favoritos" /> <span>Salvar nos favoritos</span>
   </button>
   <p role="status" class="meta" data-favorite-feedback></p>
 </div>

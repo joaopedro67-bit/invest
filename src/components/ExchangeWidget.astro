@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import FavoriteToggle from "./FavoriteToggle.astro";
 import MoneyField from "./MoneyField.astro";
 import QuoteCard from "./QuoteCard.astro";
@@ -90,7 +91,9 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
         <MoneyField id="conversor-valor" label="Valor em dólares" unit="US$" />
       </div>
       <p class="conversion-error" id="conversor-erro" hidden></p>
-      <button type="submit">Converter valor</button>
+      <button type="submit">
+        <Icon name="cotacoes" /> Converter valor
+      </button>
     </fieldset>
     <output
       for="conversor-direcao conversor-valor"

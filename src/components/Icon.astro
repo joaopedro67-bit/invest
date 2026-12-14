@@ -1,0 +1,98 @@
+---
+interface Props {
+  name?: string;
+  tile?: boolean;
+}
+const { name = Astro.url.pathname, tile = false } = Astro.props;
+const target = "M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 0v4h4";
+const shield = "M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6";
+const growth = "M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6";
+const wallet =
+  "M20 8V5H5a2 2 0 0 0 0 4h16v11H5q-2 0-2-2V7M21 12h-5a2 2 0 0 0 0 4h5";
+const book = "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15";
+const debt = "M5 3h14v18l-3-2-4 2-4-2-3 2ZM8 7h8m-8 6 3 3 5-5";
+const paths: Record<string, string> = {
+  inicio: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
+  calculadoras: "M5 2h14v20H5z M8 6h8v3H8z M9 13h.5m5 0h.5M9 17h.5m5 0h.5",
+  objetivos: target,
+  favoritos: "M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z",
+  busca: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
+  "juros-compostos": growth,
+  "meta-financeira": target,
+  "quitacao-de-dividas": debt,
+  "custo-de-racao":
+    "M12 22V9M12 15Q3 15 3 6q9 0 9 9ZM12 18q0-9 9-9 0 9-9 9ZM12 9Q7 5 12 2q5 3 0 7Z",
+  "parcela-ou-a-vista": "M2 5h20v14H2ZM2 10h20M6 15h4",
+  "reserva-de-emergencia": shield,
+  "corte-de-gastos":
+    "M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 8l13 12M8 16 21 4",
+  "orcamento-mensal": wallet,
+  "criacao-e-engorda":
+    "M6 9 3 6l5-2 4 1 4-1 5 2-3 3v7a6 6 0 0 1-12 0ZM6 9Q1 10 2 5m16 4q5 1 4-4M9 10v1m6-1v1m-9 5q6-5 12 0m-8 1v1m4-1v1",
+  "conversor-de-unidades":
+    "M3 7h18l-4-4m4 14H3l4 4M6 7v3m5-3v2m5-2v3m-8 4v3m5-2v2m5-3v3",
+  "perdas-na-criacao": "M3 3v18h18M6 7l5 5 4-3 6 7m-6 0h6v-6",
+  "inflacao-e-poder-de-compra":
+    "M3 8h18l-1 13H4ZM8 10V6a4 4 0 0 1 8 0v4m-6 8 4-5m-5 0h.1m5.8 5h.1",
+  "organizar-financas": wallet,
+  "sair-das-dividas": debt,
+  "montar-reserva": shield,
+  "comecar-a-investir": growth,
+  cotacoes: "M3 8h18l-5-5m5 13H3l5 5",
+  categorias: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
+  glossario: book,
+  guias: book,
+  trilhas: "M5 21V3m0 1q4-3 8 0t8 0v10q-4 3-8 0t-8 0",
+  sobre: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.2",
+  contato: "M2 5h20v14H2ZM2 6l10 8L22 6",
+  privacidade: shield,
+  "termos-de-uso": "M5 2h10l4 4v16H5ZM9 8h3m-3 5h6m-6 4h6",
+  "direitos-autorais":
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 9a4.3 4.3 0 1 0 0 6",
+  copiar: "M8 8h13v13H8ZM15 5V3H3v12h2",
+  historico: "M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2",
+};
+const parts = (
+  name.startsWith(import.meta.env.BASE_URL)
+    ? name.slice(import.meta.env.BASE_URL.length)
+    : name
+)
+  .split(/[/#]/)
+  .filter(Boolean);
+const path = paths[parts.at(-1) ?? "inicio"] ?? paths[parts[0]] ?? book;
+---
+
+<svg
+  class:list={["icon", { tile }]}
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.85"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={path} />
+</svg>
+<style>
+  .icon {
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    flex: none;
+  }
+  .tile {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.43rem;
+    border-radius: 0.7rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  :global([data-saved]) .icon {
+    fill: currentColor;
+  }
+</style>

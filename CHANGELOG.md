@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+14/12/2026 — Ícones SVG locais nas ferramentas, objetivos, cartões de conteúdo, favoritos, controles e rodapé. A estrela acompanha o estado salvo.
+
 14/12/2026 — Uniformizada a tipografia da marca. Adicionados ícones, busca geral no cabeçalho, painel de leitura com interruptores e simulador de orçamento mensal com meta de economia.
 
 14/12/2026 — SEO da Home publicado em b6bb9eb. Conferidos título, descrição, canônica e ausência de noindex. Search Console confirmou Home indexada, solicitação de novo rastreamento na fila prioritária e sitemap processado com 32 páginas descobertas. Acompanhar exibição na busca.

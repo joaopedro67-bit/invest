@@ -1,4 +1,5 @@
 ---
+import Icon from "../../components/Icon.astro";
 import DesafioFinanceiro from "../../components/DesafioFinanceiro.astro";
 import type { GetStaticPaths } from "astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
@@ -29,7 +30,9 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     items={[{ label: "Início", href: base }, { label: tool.title }]}
   />
   <header>
-    <h1>{tool.title}</h1>
+    <h1>
+      <Icon tile /> {tool.title}
+    </h1>
     <p>{tool.description}</p>
     <FavoriteToggle id={`ferramenta:${slug}`} />
   </header>
@@ -114,7 +117,9 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
         );
       })}
       <div class="actions">
-        <button type="submit">Calcular</button>
+        <button type="submit">
+          <Icon name="calculadoras" /> Calcular
+        </button>
         <button type="reset">Limpar</button>
       </div>
     </fieldset>

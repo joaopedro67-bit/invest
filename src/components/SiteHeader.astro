@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import symbol from "../../Logo/investprofit-simbolo-v1.png";
 import ReadingPreferences from "./ReadingPreferences.astro";
@@ -10,12 +11,6 @@ interface Props {
 const { links = [] } = Astro.props;
 const home = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
-const icons: Record<string, string> = {
-  Início: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
-  Calculadoras: "M5 2h14v20H5z M8 6h8v3H8z M9 13h.5m5 0h.5M9 17h.5m5 0h.5",
-  Objetivos: "M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 0v4h4",
-  Favoritos: "M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z",
-};
 ---
 
 <header class="site-header">
@@ -43,11 +38,7 @@ const icons: Record<string, string> = {
                 class:list={{ tools: href === home + "#calculadoras" }}
                 aria-current={href === currentPath ? "page" : undefined}
               >
-                {icons[label] && (
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={icons[label]} />
-                  </svg>
-                )}
+                <Icon name={href} />
                 {label}
               </a>
             </li>
@@ -69,10 +60,7 @@ const icons: Record<string, string> = {
         autocomplete="off"
       />
       <button type="submit" aria-label="Pesquisar">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10" cy="10" r="7" />
-          <path d="m15 15 6 6" />
-        </svg>
+        <Icon name="busca" />
       </button>
     </form>
     <ReadingPreferences />
@@ -130,15 +118,7 @@ const icons: Record<string, string> = {
   .wordmark span {
     color: var(--accent);
   }
-  svg {
-    width: 1.2rem;
-    height: 1.2rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+
   form {
     display: flex;
     align-items: center;

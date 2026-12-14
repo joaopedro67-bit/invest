@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 interface Props {
   href: string;
   title: string;
@@ -21,7 +22,7 @@ const {
 <article class="panel">
   {(category || readingMinutes != null) && (
     <p class="meta">
-      {category}
+      <Icon name={href} /> {category}
       {category && readingMinutes != null && " · "}
       {readingMinutes != null && `${readingMinutes} min de leitura`}
     </p>

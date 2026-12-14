@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 interface Props {
   href: string;
   variant?: "primary" | "secondary";
@@ -8,12 +9,14 @@ const { href, variant = "primary" } = Astro.props;
 ---
 
 <a class:list={["action", variant]} {href}>
+  <Icon name={href} />
   <slot />
 </a>
 
 <style>
   .action {
     display: inline-flex;
+    gap: 0.4rem;
     align-items: center;
     justify-content: center;
     min-block-size: var(--target);

@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { goals } from "../data/goals";
@@ -140,7 +141,9 @@ const filters = [
   <Breadcrumb items={[{ label: "Início", href: base }, { label: "Busca" }]} />
   <section data-catalog-search aria-labelledby="titulo-busca">
     <header>
-      <h1 id="titulo-busca">Busca</h1>
+      <h1 id="titulo-busca">
+        <Icon tile /> Busca
+      </h1>
       <p>Encontre conteúdos, objetivos e ferramentas de educação financeira.</p>
     </header>
 
@@ -154,7 +157,9 @@ const filters = [
           maxlength="120"
           aria-controls="resultados-busca"
         />
-        <button type="submit">Buscar</button>
+        <button type="submit">
+          <Icon name="busca" /> Buscar
+        </button>
       </div>
       {filters.length > 0 && (
         <fieldset>

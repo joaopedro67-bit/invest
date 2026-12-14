@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Ícones e cabeçalho aguardam revisão local. Manter os símbolos em src/components/Icon.astro e só publicar mediante pedido.
+
 14/12/2026 — Aguardar revisão do cabeçalho e do orçamento mensal, escolhido para completar 12 ferramentas. Produção permanece em b6bb9eb. Publicar somente mediante pedido expresso.
 
 14/12/2026 — SEO da Home publicado em b6bb9eb. Conferidos título, descrição, canônica e ausência de noindex. Search Console confirmou Home indexada, solicitação de novo rastreamento na fila prioritária e sitemap processado com 32 páginas descobertas. Acompanhar exibição na busca.

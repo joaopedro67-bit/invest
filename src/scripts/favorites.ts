@@ -35,7 +35,7 @@ function refresh() {
   const snapshot = store.read();
   for (const { root, id, button, feedback } of controls) {
     const saved = snapshot.state === "ready" && snapshot.ids.includes(id);
-    button.textContent = saved
+    button.querySelector("span")!.textContent = saved
       ? "Remover dos favoritos"
       : "Salvar nos favoritos";
     button.toggleAttribute("data-saved", saved);

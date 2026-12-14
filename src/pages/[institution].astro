@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import type { GetStaticPaths } from "astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -55,7 +56,9 @@ const contact = "simulaepoupa@gmail.com";
 <BaseLayout title={`${title} | Simula e Poupa`} {description} {canonical}>
   <Breadcrumb items={[{ label: "Início", href: base }, { label: title }]} />
   <article class="institution">
-    <h1>{title}</h1>
+    <h1>
+      <Icon tile /> {title}
+    </h1>
     {page === "sobre" && (
       <>
         <p>
