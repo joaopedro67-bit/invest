@@ -44,8 +44,49 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       <p>Ative o JavaScript para calcular neste navegador.</p>
     </noscript>
     <fieldset disabled>
+      {(slug === "quitacao-de-dividas" || slug === "custo-de-racao") && (
+        <div class="count">
+          <label for="mode">
+            {slug === "quitacao-de-dividas"
+              ? "Calcular a partir de"
+              : "Preço informado por"}
+          </label>
+          <select id="mode">
+            {slug === "quitacao-de-dividas" ? (
+              <>
+                <option value="payment">Parcela atual</option>
+                <option value="term">Prazo restante</option>
+              </>
+            ) : (
+              <>
+                <option value="kg">Quilo</option>
+                <option value="bag">Saca</option>
+              </>
+            )}
+          </select>
+        </div>
+      )}
       {tool.fields.map((field) => {
         const id = field.id;
+        if ("example" in field)
+          return (
+            <div
+              class="count"
+              data-mode={"mode" in field ? field.mode : undefined}
+            >
+              <label for={id}>{field.label}</label>
+              <input
+                {id}
+                type="text"
+                maxlength="22"
+                inputmode={"whole" in field ? "numeric" : "decimal"}
+                placeholder={field.example}
+                autocomplete="off"
+                aria-describedby={id + "-error"}
+              />
+              <p class="field-error" id={id + "-error"} hidden></p>
+            </div>
+          );
         return "whole" in field ? (
           <div class="count">
             <label for={id}>{field.label}</label>
@@ -92,6 +133,21 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   <section class="calculator" aria-labelledby="metodo">
     <h2 id="metodo">Como calculamos</h2>
     <p>{tool.method}</p>
+    {slug === "quitacao-de-dividas" && (
+      <p>
+        Compare o custo efetivo total das propostas de negociação. Se houver
+        várias dívidas, identifique as de juros mais altos e preserve o dinheiro
+        das despesas essenciais. Confirme como o credor aplica o pagamento
+        extra.
+      </p>
+    )}
+    {slug === "custo-de-racao" && (
+      <p>
+        Desperdício no cocho, fase de crescimento, clima e preço do frete
+        alteram o custo. Pese a ração e acompanhe o ganho de peso no mesmo
+        período para comparar lotes.
+      </p>
+    )}
     {slug === "parcela-ou-a-vista" && (
       <p>
         <a
@@ -111,6 +167,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   {(slug === "corte-de-gastos" || slug === "reserva-de-emergencia") && (
     <DesafioFinanceiro />
   )}
+  {slug === "quitacao-de-dividas" && <DesafioFinanceiro quiz />}
 </BaseLayout>
 
 <script>
@@ -130,7 +187,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     display: grid;
     gap: var(--space-4);
   }
-  .count {
+  .count:not([hidden]) {
     display: grid;
     gap: var(--space-1);
   }
@@ -138,6 +195,12 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     font-weight: 650;
   }
   .count input,
+  .count select {
+    width: 100%;
+    min-width: 0;
+  }
+  .count input,
+  .count select,
   button {
     color: var(--ink);
     font: inherit;

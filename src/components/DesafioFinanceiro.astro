@@ -1,5 +1,6 @@
 ---
 import { desafioFinanceiroUrl } from "../data/affiliate";
+const { quiz = false } = Astro.props;
 ---
 
 <aside aria-label="Publicidade do Desafio Controle Financeiro">
@@ -9,7 +10,10 @@ import { desafioFinanceiroUrl } from "../data/affiliate";
     target="_blank"
     rel="noopener noreferrer sponsored nofollow"
   >
-    Conhecer o Desafio Controle Financeiro na Kiwify (abre em nova aba)
+    {quiz
+      ? "Fazer o quiz do Desafio Controle Financeiro"
+      : "Conhecer o Desafio Controle Financeiro na Kiwify"}{" "}
+    (abre em nova aba)
   </a>
   <p>
     O Simula e Poupa pode receber uma comissão se você comprar por este link.

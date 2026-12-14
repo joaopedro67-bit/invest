@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  planDebt,
+  planFeed,
   comparePayments,
   planReserve,
   planSpending,
@@ -53,4 +55,57 @@ test("o corte mostra saldo positivo ou negativo e a redução acumulada", () => 
     after: 50_000,
     yearly: 0,
   });
+});
+
+test("pagamentos no fim do mês, juros e última parcela ajustada", () => {
+  const result = planDebt({
+    debt: 10000,
+    rate: 1000,
+    payment: 6000,
+    extra: 5000,
+  });
+  assert.deepEqual(result.current, { months: 2, total: 1500 });
+  assert.deepEqual(result.accelerated, { months: 1, total: 1000 });
+  assert.equal(result.savings, 500);
+  assert.equal(result.monthsSaved, 1);
+});
+test("prazo fixo e taxa zero", () => {
+  const result = planDebt({ debt: 120000, rate: 0, term: 12, extra: 10000 });
+  assert.equal(result.payment, 10000);
+  assert.equal(result.monthsSaved, 6);
+  assert.equal(result.savings, 0);
+  assert.equal(planDebt({ debt: 10000, rate: 1000, term: 2 }).payment, 5762);
+});
+test("recusa dívidas sem amortização e durações excessivas", () => {
+  for (const payment of [0, 1, 1000, -1, NaN])
+    assert.throws(() => planDebt({ debt: 10000, rate: 1000, payment }));
+  assert.throws(() => planDebt({ debt: 999999, rate: 0, payment: 1 }));
+  assert.throws(() => planDebt({ debt: 1000, rate: 0, term: 1201 }));
+});
+test("preço em centavos por saca ou kg é equivalente", () => {
+  const common = {
+    animals: 10,
+    intake: 0.125,
+    days: 30,
+    weight: 50,
+    gain: 1.5,
+  };
+  const byBag = planFeed({ ...common, bagPrice: 10000 });
+  assert.deepEqual(byBag, planFeed({ ...common, kgPrice: 200 }));
+  assert.deepEqual(byBag, {
+    kg: 37.5,
+    bags: 0.75,
+    daily: 250,
+    total: 7500,
+    perAnimal: 750,
+    ratio: 2.5,
+    perGain: 500,
+  });
+});
+test("peso da saca é opcional somente com preço por kg", () => {
+  const common = { animals: 2, intake: 1, days: 10, gain: 2 };
+  assert.equal(planFeed({ ...common, kgPrice: 200 }).bags, undefined);
+  assert.throws(() => planFeed({ ...common, bagPrice: 12000 }));
+  for (const gain of [0, -1, Infinity, NaN])
+    assert.throws(() => planFeed({ ...common, kgPrice: 200, gain }));
 });

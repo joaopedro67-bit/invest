@@ -12,6 +12,7 @@ test("publicidade restrita ao controle financeiro e links externos protegidos", 
   const allowed = new Set(
     [
       "objetivos",
+      "ferramentas/quitacao-de-dividas",
       "ferramentas/meta-financeira",
       "ferramentas/corte-de-gastos",
       "ferramentas/reserva-de-emergencia",
@@ -45,31 +46,6 @@ test("publicidade restrita ao controle financeiro e links externos protegidos", 
   assert.equal(allowed.size, 0);
 });
 
-test("o painel é acessível pelo menu e traz os seis logotipos como ativos locais", async () => {
-  const home = await readFile(new URL("index.html", output), "utf8");
-  const market = await readFile(new URL("mercado/index.html", output), "utf8");
-  assert.ok(home.includes(`href="${base}mercado/"`));
-  assert.match(home, /Ver Bolsa e cotações/);
-  assert.doesNotMatch(market, /prévia local|data-restricted|Carregando/i);
-  assert.equal((market.match(/data-asset="/g) ?? []).length, 20);
-  assert.equal((market.match(/data-quote-price[^>]*>R\$/g) ?? []).length, 26);
-  for (const id of [
-    "petr4",
-    "vale3",
-    "itub4",
-    "mglu3",
-    "bitcoin",
-    "ethereum",
-  ]) {
-    const asset = market.match(
-      new RegExp(`src="(${base}_astro/${id}-logo[^"]+)"`),
-    )?.[1];
-    assert.ok(asset, `Logotipo ausente: ${id}`);
-    assert.ok(
-      (await readFile(new URL(asset.slice(base.length), output))).length > 0,
-    );
-  }
-});
 const productionWorker =
   env.WORKERS_CI === "1" && env.WORKERS_CI_BRANCH === "main";
 const siteOrigin =
@@ -446,4 +422,20 @@ test("a folha de estilos referenciada pelas páginas está no artefato", async (
       html.includes(`<link rel="stylesheet" href="${base}${stylesheet}"`),
     );
   }
+});
+
+test("busca e navegação incluem as novas ferramentas e excluem a Bolsa", async () => {
+  for (const path of [
+    "index.html",
+    "busca/index.html",
+    "favoritos/index.html",
+  ]) {
+    const page = await readFile(new URL(path, output), "utf8");
+    assert.doesNotMatch(page, /mercado\/|Bolsa e cotações/);
+    for (const slug of ["quitacao-de-dividas", "custo-de-racao"])
+      assert.ok(page.includes("ferramentas/" + slug + "/"), path);
+  }
+  await assert.rejects(readFile(new URL("mercado/index.html", output)), {
+    code: "ENOENT",
+  });
 });

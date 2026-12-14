@@ -1,6 +1,98 @@
 import { planningTools } from "./planning-tools";
 
 export const simulators = {
+  "quitacao-de-dividas": {
+    title: "Calculadora de quitação de dívidas e amortização",
+    description:
+      "Compare juros e prazos ao antecipar pagamentos com um valor extra mensal.",
+    fields: [
+      {
+        id: "debt",
+        label: "Saldo atual da dívida (R$)",
+        min: 1,
+        example: "10.000,00",
+      },
+      { id: "rate", label: "Juros mensais (%)", min: 0, example: "1,5" },
+      {
+        id: "payment",
+        label: "Parcela atual (R$)",
+        min: 1,
+        example: "500,00",
+        mode: "payment",
+      },
+      {
+        id: "term",
+        label: "Prazo restante (meses)",
+        min: 1,
+        example: "24",
+        mode: "term",
+        whole: true,
+      },
+      {
+        id: "extra",
+        label: "Amortização extra mensal (R$, opcional)",
+        min: 0,
+        example: "0,00",
+      },
+    ],
+    method:
+      "Informe o saldo devedor e a taxa mensal. Escolha a parcela ou o prazo restante. Com prazo, calculamos uma prestação fixa pela tabela Price. A cada mês, aplicamos os juros ao saldo e descontamos a prestação e o extra no fim do mês. A última parcela é ajustada ao saldo. Não incluímos tarifas, seguros ou multas.",
+  },
+  "custo-de-racao": {
+    title: "Calculadora de custo de ração e conversão alimentar",
+    description:
+      "Calcule o consumo do lote, o custo por animal e o gasto por quilo de peso ganho.",
+    fields: [
+      {
+        id: "animals",
+        label: "Animais no lote",
+        min: 1,
+        whole: true,
+        example: "50",
+      },
+      {
+        id: "intake",
+        label: "Consumo por animal (kg/dia)",
+        min: 0.000001,
+        example: "0,125",
+      },
+      {
+        id: "days",
+        label: "Período (dias)",
+        min: 1,
+        whole: true,
+        example: "30",
+      },
+      {
+        id: "kgPrice",
+        label: "Preço por kg (R$)",
+        min: 1,
+        mode: "kg",
+        example: "2,50",
+      },
+      {
+        id: "bagPrice",
+        label: "Preço por saca (R$)",
+        min: 1,
+        mode: "bag",
+        example: "125,00",
+      },
+      {
+        id: "weight",
+        label: "Peso da saca (kg, opcional para preço por kg)",
+        min: 0.000001,
+        example: "50",
+      },
+      {
+        id: "gain",
+        label: "Ganho de peso por animal no período (kg)",
+        min: 0.000001,
+        example: "1,8",
+      },
+    ],
+    method:
+      "Informe as médias por animal. Multiplicamos o consumo diário pelo lote e pelos dias. Para converter em sacas, informe o peso da embalagem. O custo considera a fração consumida. A conversão alimentar divide a ração consumida pelo peso ganho pelo lote.",
+  },
   "parcela-ou-a-vista": {
     title: "Calculadora de parcela ou à vista",
     description:
@@ -60,6 +152,8 @@ export const simulators = {
       min: number;
       whole?: boolean;
       value?: string;
+      example?: string;
+      mode?: string;
     }[];
   }
 >;
@@ -67,13 +161,6 @@ export const simulators = {
 export type Simulator = keyof typeof simulators;
 
 export const newTools = [
-  {
-    id: "ferramenta:mercado",
-    title: "Bolsa e cotações",
-    path: "mercado/",
-    description:
-      "Consulte cotações em reais e explore dados de referência de câmbio, criptoativos e ações.",
-  },
   ...Object.entries(simulators).map(([slug, tool]) => ({
     id: `ferramenta:${slug}`,
     title: tool.title,
