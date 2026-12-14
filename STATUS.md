@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — Prévia local com busca arredondada, caminho de navegação e Favoritos revisados. No Chrome, testados seleção da grade, inclusão e remoção de favorito e largura de 320 px.
+
 14/12/2026 — Ícones aplicados localmente. npm run verify passou com 65 testes. Conferidas 18 páginas no Chrome a 320 e 1280 px sem rolagem horizontal.
 
 14/12/2026 — Cabeçalho e simulador de orçamento mensal prontos localmente. npm run verify passou com 65 testes. Chrome conferido entre 320 e 1275 px, incluindo busca e cálculo. Sem publicação.

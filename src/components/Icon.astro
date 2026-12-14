@@ -75,7 +75,8 @@ const path = paths[parts.at(-1) ?? "inicio"] ?? paths[parts[0]] ?? book;
   aria-hidden="true"
   focusable="false"
 >
-  <path d={path} />
+  <path fill-rule="evenodd" d={path} />
+  {path === target && <circle cx="12" cy="12" r="1.5" />}
 </svg>
 <style>
   .icon {
@@ -92,7 +93,16 @@ const path = paths[parts.at(-1) ?? "inicio"] ?? paths[parts[0]] ?? book;
     color: var(--accent);
     background: var(--accent-soft);
   }
+  :global(a:is([aria-current], :focus-visible, :hover, :active)) .icon,
+  :global(button:is(:focus-visible, :hover, :active)) .icon,
+  :global(h1) .icon,
   :global([data-saved]) .icon {
+    fill: currentColor;
+    fill-opacity: 0.32;
+  }
+  :global(a[aria-current]) .icon,
+  :global([data-saved]) .icon {
+    fill-opacity: 1;
     fill: currentColor;
   }
 </style>

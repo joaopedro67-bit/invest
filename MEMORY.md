@@ -2,6 +2,8 @@
 
 ## Diretrizes do proprietário
 
+- Destacar em verde os ícones selecionados, preservando o contraste no modo de leitura.
+
 - Usar ícones discretos no estilo do menu em todo o site, sem sobrecarregar a leitura.
 
 - O “e” de Simula e Poupa deve seguir a mesma tipografia e peso de Simula. Manter ícones na navegação e busca geral visível.

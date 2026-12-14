@@ -1,4 +1,5 @@
 ---
+import ActionLink from "../components/ActionLink.astro";
 import Icon from "../components/Icon.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { tools } from "../data/tools";
@@ -39,7 +40,6 @@ const catalog = [
   <section data-favorite-manager aria-labelledby="titulo-favoritos">
     <header>
       <h1 id="titulo-favoritos" tabindex="-1">
-        <Icon tile />
         Favoritos
       </h1>
       <p>
@@ -52,11 +52,24 @@ const catalog = [
     </noscript>
     <div data-favorites-content hidden>
       <p class="meta" data-favorite-status role="status"></p>
-      <p data-favorite-empty hidden>
-        Sua lista está vazia. Abra um conteúdo ou ferramenta e escolha Salvar
-        nos favoritos.
-        <a href={`${base}busca/`}>Explorar conteúdos</a>
-      </p>
+      <div class="empty panel" data-favorite-empty hidden>
+        <div class="star">
+          <Icon name="favoritos" />
+        </div>
+        <h2>Sua lista está vazia</h2>
+        <p>
+          Abra uma calculadora ou um guia e escolha{" "}
+          <strong>Salvar nos favoritos</strong> para encontrar tudo aqui.
+        </p>
+        <div class="actions">
+          <ActionLink href={base + "#calculadoras"}>
+            Ver calculadoras
+          </ActionLink>
+          <ActionLink href={base + "busca/"} variant="secondary">
+            Explorar conteúdos
+          </ActionLink>
+        </div>
+      </div>
       <ul class="favorites" data-favorite-list hidden></ul>
       <button type="button" class="clear" data-favorite-clear hidden>
         Remover todos os favoritos
@@ -72,7 +85,10 @@ const catalog = [
     </template>
     <template data-favorite-row>
       <li class="panel row">
-        <a></a>
+        <a>
+          <Icon name="favoritos" tile />
+          <span></span>
+        </a>
         <span data-favorite-missing hidden></span>
         <button type="button" data-favorite-remove>
           Remover
@@ -91,7 +107,41 @@ const catalog = [
     display: none;
   }
 
+  .empty {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .star {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.9rem;
+  }
+  .empty p {
+    max-width: 46ch;
+    margin: 0.7rem auto 1.4rem;
+    color: var(--ink-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+  .row a:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1 1 15rem;
+  }
   section {
+    margin-inline: auto;
     max-inline-size: 48rem;
   }
 

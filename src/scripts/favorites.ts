@@ -135,7 +135,7 @@ if (manager) {
         "[data-favorite-remove]",
       )!;
       if (page) {
-        link.textContent = page.title;
+        link.querySelector("span")!.textContent = page.title;
         link.href = page.href;
       } else {
         link.hidden = true;

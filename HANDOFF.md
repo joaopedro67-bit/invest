@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Revisar a prévia de Favoritos e o destaque de seção no menu. Mudanças locais sem autorização de publicação.
+
 14/12/2026 — Ícones e cabeçalho aguardam revisão local. Manter os símbolos em src/components/Icon.astro e só publicar mediante pedido.
 
 14/12/2026 — Aguardar revisão do cabeçalho e do orçamento mensal, escolhido para completar 12 ferramentas. Produção permanece em b6bb9eb. Publicar somente mediante pedido expresso.

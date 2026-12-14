@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+14/12/2026 — Foco arredondado na busca, ícones com preenchimento, navegação com casa e setas, cartões de favoritos e atalhos para a lista vazia.
+
 14/12/2026 — Ícones SVG locais nas ferramentas, objetivos, cartões de conteúdo, favoritos, controles e rodapé. A estrela acompanha o estado salvo.
 
 14/12/2026 — Uniformizada a tipografia da marca. Adicionados ícones, busca geral no cabeçalho, painel de leitura com interruptores e simulador de orçamento mensal com meta de economia.
