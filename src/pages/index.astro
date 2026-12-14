@@ -53,6 +53,20 @@ const groups = [
     ],
   },
 ];
+const badges: Record<string, string> = {
+  "juros-compostos": "Investimentos",
+  "meta-financeira": "Em destaque",
+  "reserva-de-emergencia": "Proteção financeira",
+  "inflacao-e-poder-de-compra": "Inflação",
+  "orcamento-mensal": "Planejamento",
+  "quitacao-de-dividas": "Amortização",
+  "parcela-ou-a-vista": "Comparação",
+  "corte-de-gastos": "Economia",
+  "custo-de-racao": "Alimentação",
+  "criacao-e-engorda": "Produção",
+  "perdas-na-criacao": "Perdas do lote",
+  "conversor-de-unidades": "Conversão",
+};
 const ordered = groups.flatMap(({ label, slugs }) =>
   slugs.map((slug) => {
     const tool = calculators.find((item) => item.id === "ferramenta:" + slug);
@@ -60,7 +74,8 @@ const ordered = groups.flatMap(({ label, slugs }) =>
     return {
       ...tool,
       group: label,
-      featured: slug === "juros-compostos" || slug === "orcamento-mensal",
+      badge: badges[slug] ?? label,
+      featured: slug === "meta-financeira",
     };
   }),
 );
@@ -165,6 +180,9 @@ const goalsHref = `${base}objetivos/`;
           </h3>
 
           <p>{tool.description}</p>
+          <span class="badge">
+            {tool.featured && <Icon name="favoritos" />} {tool.badge}
+          </span>
         </a>
       ))}
     </nav>
@@ -471,6 +489,24 @@ const goalsHref = `${base}objetivos/`;
     align-items: stretch;
     margin-top: 0.85rem;
   }
+  .goal-card .badge {
+    grid-column: 1/-1;
+    justify-self: start;
+    align-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 650;
+    padding: 0.2rem 0.65rem;
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+    border-radius: 2rem;
+  }
+  .goal-card[data-featured] .badge {
+    background: var(--accent);
+    color: var(--surface);
+  }
   .goal-card[data-featured] {
     border-color: var(--accent);
     box-shadow: inset 0 2px var(--accent);
@@ -492,6 +528,7 @@ const goalsHref = `${base}objetivos/`;
   .goal-card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     align-content: start;
     align-items: center;
     gap: var(--space-2);
@@ -510,6 +547,8 @@ const goalsHref = `${base}objetivos/`;
   }
 
   .goal-card p {
+    margin: 0;
+    align-self: start;
     grid-column: 1 / -1;
     color: var(--ink-muted);
     font-size: var(--size-small);

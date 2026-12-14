@@ -96,3 +96,4 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-083 | Registrado | Em 14/12/2026, agrupar a grade em três temas e usar bordas em juros e orçamento. | Facilitar a escolha sem atribuir popularidade sem dados. |
 | D-084 | Registrado | Em 14/12/2026, manter quatro atalhos na Home e oito objetivos na página completa. | Ampliar as opções sem duplicar a grade. |
 | D-085 | Registrado | Em 14/12/2026, limitar a decoração do fundo às margens e desativá-la em alto contraste. | Preservar a leitura de textos e cálculos. |
+| D-086 | Registrado | Em 14/12/2026, destacar Meta financeira sem afirmar liderança de acessos não verificada. Separar falha na consulta da idade do fechamento. | Manter selos e avisos fiéis aos dados. |

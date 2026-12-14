@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — Prévia local com 12 selos, Meta financeira em destaque e consulta automática de PTAX visível após 15 minutos. 65 testes passaram. Chrome confirmou falha simulada, recuperação e conversão preservada. Sem publicação.
+
 14/12/2026 — Fundo lateral com curvas e pontos em prévia local. 65 testes passaram. Conferidos início, objetivos e juros a 320 e 1275 px e remoção do fundo em alto contraste. Sem publicação.
 
 14/12/2026 — Publicado 4484bfb em simulaepoupa.com. CI passou nos dois caminhos. Chrome público confirmou filtros (12/4/4/4), conversão, oito objetivos, quatro novos destinos e preferências de leitura. Sem rolagem horizontal a 320, 768 e 1275 px.

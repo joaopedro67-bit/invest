@@ -130,9 +130,11 @@ function mount(section: HTMLElement) {
     showTime(card.querySelector("[data-quote-fetched]")!, quote.fetchedAt);
   }
 
+  const unconfirmed = new Set<Currency>();
   async function loadQuote(currency: Currency, force: boolean) {
     const key = `investprofit:ptax:v1:${currency}`;
     const cached = readCache(key);
+    unconfirmed.delete(currency);
     const backup = [
       cached,
       readings.get(currency),
@@ -154,7 +156,7 @@ function mount(section: HTMLElement) {
       return;
     }
     if (backup) {
-      renderQuote(currency, quoteReading(backup.quote, Date.now(), true));
+      renderQuote(currency, quoteReading(backup.quote, Date.now()));
     } else {
       section.querySelector(
         `[data-quote="${currency}"] [data-quote-status]`,
@@ -162,16 +164,21 @@ function mount(section: HTMLElement) {
     }
     try {
       const quote = await fetchClosingQuote(currency);
-      if (backup && quote.observedAt < backup.quote.observedAt) return;
+      if (backup && quote.observedAt < backup.quote.observedAt) {
+        unconfirmed.add(currency);
+        return;
+      }
       saveCache(key, quote);
       renderQuote(currency, quoteReading(quote, Date.now()));
     } catch {
-      renderQuote(currency, quoteReading(backup?.quote, Date.now(), true));
+      unconfirmed.add(currency);
+      renderQuote(currency, quoteReading(backup?.quote, Date.now()));
     }
   }
 
   let loading = false;
   let started = false;
+  let lastCheck = 0;
   async function update(force: boolean) {
     if (loading || (started && !force)) return;
     started = true;
@@ -181,6 +188,7 @@ function mount(section: HTMLElement) {
     await Promise.all(currencies.map((currency) => loadQuote(currency, force)));
     refresh.removeAttribute("aria-disabled");
     loading = false;
+    lastCheck = Date.now();
     const available = [...readings.values()];
     status.textContent = !available.length
       ? "Cotações indisponíveis. Tente atualizar novamente."
@@ -188,9 +196,13 @@ function mount(section: HTMLElement) {
         ? "Há cotações desatualizadas. Confira as datas dos boletins."
         : available.length < currencies.length
           ? "Uma das cotações está indisponível."
-          : "Cotações PTAX disponíveis.";
+          : unconfirmed.size
+            ? "Último fechamento salvo. Não foi possível confirmar se há novo boletim."
+            : "Cotações PTAX disponíveis.";
+    const recalculate = Boolean(result.value && input.value);
     fieldset.disabled = !available.length;
     syncConverter();
+    if (recalculate && !input.disabled) form.requestSubmit();
   }
 
   refresh.disabled = false;
@@ -227,10 +239,21 @@ function mount(section: HTMLElement) {
       : `Aproximadamente ${value}`;
   });
 
+  function checkVisible() {
+    if (!started || document.hidden || Date.now() - lastCheck < cacheDuration)
+      return;
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) void update(true);
+  }
+  window.setInterval(checkVisible, 60000);
+  document.addEventListener("visibilitychange", checkVisible);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      observer.disconnect();
+      if (started) {
+        checkVisible();
+        return;
+      }
       void update(false);
     });
     observer.observe(section);
