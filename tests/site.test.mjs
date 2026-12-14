@@ -249,7 +249,7 @@ test("a página inicial é gerada como HTML em português", async () => {
       assert.ok(html.includes(`"${key}" content="${description}"`));
     }
   }
-  assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
+  assert.match(html, /<h1\b[^>]*>Calculadoras financeiras gratuitas<\/h1>/);
   if (indexable) {
     assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
     assert.match(

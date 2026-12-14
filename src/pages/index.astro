@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import ActionLink from "../components/ActionLink.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { tools } from "../data/tools";
 import { goals } from "../data/goals";
 import { newTools } from "../data/simulators";
 import heroImage from "../assets/organizando-as-financas.png";
@@ -11,6 +12,17 @@ import {
   getEditorialPageEntries,
 } from "../lib/editorial-content";
 
+const calculators = [
+  {
+    ...tools.compoundInterest,
+    description: "Compare o valor investido com os juros acumulados mês a mês.",
+  },
+  {
+    ...tools.savingsGoal,
+    description: "Descubra quanto guardar por mês para atingir sua meta.",
+  },
+  ...newTools.filter((tool) => tool.path.startsWith("ferramentas/")),
+];
 const catalog = await getEditorialPageEntries();
 const hasCategories =
   getCategoryListings(Object.values(catalog).flat()).length > 0;
@@ -26,19 +38,20 @@ const goalsHref = `${base}objetivos/`;
 >
   <section class="hero" aria-labelledby="titulo-inicial">
     <div class="hero-content">
-      <h1 id="titulo-inicial">Aprenda a cuidar do seu dinheiro.</h1>
+      <h1 id="titulo-inicial">Calculadoras financeiras gratuitas</h1>
       <p>
-        Educação financeira para organizar suas contas e tomar decisões com mais
-        clareza.
+        Simule investimentos, compare parcelas ou descubra quanto guardar por
+        mês.
       </p>
       <div class="hero-actions">
-        <ActionLink href={`${base}mercado/`}>
-          Ver Bolsa e cotações <span aria-hidden="true">↗</span>
+        <ActionLink href={base + tools.compoundInterest.path}>
+          Calcular juros compostos
         </ActionLink>
-        <ActionLink href="#objetivos" variant="secondary">
-          Escolher um objetivo
+        <ActionLink href="#calculadoras" variant="secondary">
+          Todas as calculadoras
         </ActionLink>
       </div>
+      <a href={base + "mercado/"}>Ver Bolsa e cotações</a>
     </div>
     <div class="hero-media">
       <Image
@@ -55,6 +68,37 @@ const goalsHref = `${base}objetivos/`;
     </div>
   </section>
 
+  <section
+    id="calculadoras"
+    tabindex="-1"
+    class="goal-section"
+    aria-labelledby="titulo-ferramentas"
+  >
+    <h2 id="titulo-ferramentas">Qual cálculo você quer fazer?</h2>
+    <nav class="catalog-links" aria-label="Calculadoras e simuladores">
+      {calculators.map((tool) => (
+        <a class="goal-card" href={base + tool.path}>
+          <h3>
+            {tool.title
+              .replace(/^(Calculadora|Simulador) de /, "")
+              .replace(/^./, (v) => v.toUpperCase())}
+          </h3>
+          <span class="goal-arrow" aria-hidden="true">
+            →
+          </span>
+          <p>{tool.description}</p>
+        </a>
+      ))}
+    </nav>
+    <div class="hero-actions">
+      <ActionLink href="#cotacoes" variant="secondary">
+        Converter dólar e euro
+      </ActionLink>
+      <ActionLink href="#objetivos" variant="secondary">
+        Escolher um objetivo
+      </ActionLink>
+    </div>
+  </section>
   <section
     class="goal-section"
     id="objetivos"
@@ -75,20 +119,6 @@ const goalsHref = `${base}objetivos/`;
         </li>
       ))}
     </ul>
-    <h2 class="tools-title">Calculadoras e simuladores</h2>
-    <nav class="catalog-links" aria-label="Calculadoras e simuladores">
-      <a href={`${base}ferramentas/juros-compostos/`}>
-        Simular juros compostos
-      </a>
-      <a href={`${base}ferramentas/meta-financeira/`}>
-        Calcular meta financeira
-      </a>
-      {newTools
-        .filter((tool) => tool.path !== "mercado/")
-        .map((tool) => (
-          <a href={`${base}${tool.path}`}>{tool.title}</a>
-        ))}
-    </nav>
     <nav class="hero-actions" aria-label="Explorar conteúdo">
       {hasCategories && (
         <ActionLink href={`${base}categorias/`} variant="secondary">
@@ -111,43 +141,18 @@ const goalsHref = `${base}objetivos/`;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-  .hero-actions span {
-    margin-inline-start: 0.6rem;
-  }
-  .tools-title {
-    margin-top: var(--space-6);
-  }
   .catalog-links {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-    overflow: hidden;
+    gap: var(--space-3);
     margin-bottom: 1rem;
   }
   .catalog-links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    background: var(--surface);
-    padding: 1rem;
-    font-weight: 600;
-    text-decoration: none;
+    border-top: 3px solid var(--accent);
   }
-  .catalog-links a::after {
-    content: "→";
+  .hero-content > a {
+    font-weight: 650;
   }
-  .catalog-links a:hover {
-    background: var(--accent-soft);
-    text-decoration: underline;
-  }
-  .catalog-links a:focus-visible {
-    outline-offset: -3px;
-  }
-
   .hero {
     display: grid;
     overflow: hidden;
@@ -165,9 +170,9 @@ const goalsHref = `${base}objetivos/`;
   }
 
   .hero h1 {
-    max-inline-size: 13ch;
+    max-inline-size: 16ch;
     margin: 0;
-    font-size: clamp(2.3rem, 5.1vw, 4rem);
+    font-size: clamp(1.75rem, 4.1vw, 3.35rem);
     font-weight: 780;
     text-wrap: balance;
   }
@@ -187,7 +192,7 @@ const goalsHref = `${base}objetivos/`;
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
     object-position: 56% center;
   }
@@ -262,6 +267,18 @@ const goalsHref = `${base}objetivos/`;
   }
 
   @media (min-width: 46rem) {
+    .catalog-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: var(--space-3);
+      margin-bottom: 1rem;
+    }
+    .catalog-links a {
+      border-top: 3px solid var(--accent);
+    }
+    .hero-content > a {
+      font-weight: 650;
+    }
     .hero {
       grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
     }

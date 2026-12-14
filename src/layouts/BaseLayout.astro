@@ -19,6 +19,7 @@ const publisher =
   Astro.url.pathname === base ? adsensePublisher(Astro.site) : undefined;
 const navigation = links ?? [
   { href: base, label: "Início" },
+  { href: base + "#calculadoras", label: "Calculadoras" },
   { href: `${base}mercado/`, label: "Bolsa e cotações" },
   { href: `${base}objetivos/`, label: "Objetivos" },
   { href: `${base}busca/`, label: "Busca" },
@@ -108,7 +109,35 @@ const identity = Astro.url.pathname === base &&
     <SiteHeader links={navigation} />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
+      {Astro.url.pathname.startsWith(base + "ferramentas/") && (
+        <details class="panel cite">
+          <summary>Compartilhar ou citar esta ferramenta</summary>
+          <p>
+            Use este link em um artigo, aula ou mensagem. Ele não inclui os
+            valores da simulação.
+          </p>
+          <a href={canonical?.href ?? Astro.url.pathname}>{title}</a>
+          <button type="button" data-copy-tool>
+            Copiar link
+          </button>
+          <span role="status"></span>
+        </details>
+      )}
     </main>
+    <script>
+      const copy =
+        document.querySelector<HTMLButtonElement>("[data-copy-tool]");
+      copy?.addEventListener("click", async () => {
+        const url = copy.parentElement!.querySelector("a")!.href;
+        const status = copy.nextElementSibling!;
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = "Link copiado.";
+        } catch {
+          status.textContent = "Copie o endereço do link acima.";
+        }
+      });
+    </script>
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>
@@ -143,6 +172,26 @@ const identity = Astro.url.pathname === base &&
 </html>
 
 <style>
+  .cite {
+    margin-top: var(--space-5);
+  }
+  .cite summary {
+    font-weight: 700;
+    cursor: pointer;
+    min-height: var(--target);
+  }
+  .cite button {
+    display: block;
+    margin-block: 0.75rem;
+    background: var(--accent);
+    color: var(--surface);
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: var(--radius-interactive);
+    min-height: var(--target);
+    font: inherit;
+    cursor: pointer;
+  }
   .site-footer {
     border-block-start: 1px solid var(--border);
     background: var(--surface);

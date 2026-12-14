@@ -84,3 +84,4 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-071 | Registrado | Usar fechamento PTAX datado no conversor da home se a consulta falhar, respeitando sete dias e indicando atraso. | Mantém a mesma referência de venda mesmo na primeira visita. |
 | D-072 | Registrado | Fixar URLs dos ícones e da imagem social, preservando o símbolo aprovado. | Evitar mudanças de endereço entre builds e informar o nome do site ao Google. |
 | D-073 | Registrado | Em 14/12/2026, aplicar o título exato solicitado também em og:site_name somente na home. | Preserva o nome curto nas demais páginas. |
+| D-074 | Registrado | Destacar calculadoras e facilitar citações por URL limpa. | O proprietário priorizou as ferramentas e mencionou backlinks. |
