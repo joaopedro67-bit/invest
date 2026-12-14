@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+14/12/2026 — Home local com filtros por tema, objetivos compactos e benefícios em destaque. 65 testes passaram. Conferidos busca, filtros e presença do conversor no Chrome, com layout de 320 a 1275 px. Aguardar pedido de publicação.
+
 14/12/2026 — Publicado 2e89dd7 em simulaepoupa.com. Verificados 12 cartões, busca, inclusão e remoção de favoritos e orçamento no sitemap. 65 testes locais e CI passaram.
 
 14/12/2026 — Foco arredondado na busca, ícones com preenchimento, navegação com casa e setas, cartões de favoritos e atalhos para a lista vazia.

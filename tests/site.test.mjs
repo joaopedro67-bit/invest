@@ -305,7 +305,12 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
     "comecar-a-investir",
   ];
 
-  assert.ok(html.includes('href="#objetivos"'));
+  assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 4);
+  assert.equal(html.match(/data-group=/g)?.length, 12);
+  assert.doesNotMatch(
+    html,
+    /Converter dólar e euro|O que você quer fazer agora/,
+  );
   assert.ok(html.includes('id="objetivos"'));
   assert.ok(html.includes(`href="${base}objetivos/"`));
   for (const id of ids) {

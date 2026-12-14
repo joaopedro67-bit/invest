@@ -24,6 +24,48 @@ const calculators = [
   },
   ...newTools.filter((tool) => tool.path.startsWith("ferramentas/")),
 ];
+const groups = [
+  {
+    label: "Finanças e Investimentos",
+    slugs: [
+      "juros-compostos",
+      "meta-financeira",
+      "reserva-de-emergencia",
+      "inflacao-e-poder-de-compra",
+    ],
+  },
+  {
+    label: "Dívidas e Orçamento",
+    slugs: [
+      "orcamento-mensal",
+      "quitacao-de-dividas",
+      "parcela-ou-a-vista",
+      "corte-de-gastos",
+    ],
+  },
+  {
+    label: "Agro e Produção",
+    slugs: [
+      "custo-de-racao",
+      "criacao-e-engorda",
+      "perdas-na-criacao",
+      "conversor-de-unidades",
+    ],
+  },
+];
+const ordered = groups.flatMap(({ label, slugs }) =>
+  slugs.map((slug) => {
+    const tool = calculators.find((item) => item.id === "ferramenta:" + slug);
+    if (!tool) throw new Error("Ferramenta ausente: " + slug);
+    return {
+      ...tool,
+      group: label,
+      featured: slug === "juros-compostos" || slug === "orcamento-mensal",
+    };
+  }),
+);
+if (new Set(ordered.map((tool) => tool.id)).size !== calculators.length)
+  throw new Error("Revise as categorias das calculadoras.");
 const catalog = await getEditorialPageEntries();
 const hasCategories =
   getCategoryListings(Object.values(catalog).flat()).length > 0;
@@ -41,9 +83,14 @@ const goalsHref = `${base}objetivos/`;
     <div class="hero-content">
       <h1 id="titulo-inicial">Calculadoras de investimentos e simuladores</h1>
       <p>
-        Simule juros compostos com aportes mensais e descubra quanto guardar por
-        mês para atingir sua meta. Grátis e sem cadastro.
+        Simule investimentos, organize seu orçamento e calcule os custos de
+        produção e alimentação do seu rebanho.
       </p>
+      <ul class="benefits">
+        {["Grátis", "Sem cadastro", "Resultado na hora"].map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
       <div class="hero-actions">
         <ActionLink href={base + tools.compoundInterest.path}>
           Calcular juros compostos
@@ -86,11 +133,30 @@ const goalsHref = `${base}objetivos/`;
         />
         <button type="button">Limpar</button>
       </div>
+      <div class="filters" role="group" aria-label="Filtrar por categoria">
+        {["Todos", ...groups.map((group) => group.label)].map(
+          (label, index) => (
+            <button
+              type="button"
+              data-filter={index === 0 ? "" : label}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              {label}
+            </button>
+          ),
+        )}
+      </div>
       <p class="meta" role="status"></p>
     </search>
     <nav class="catalog-links" aria-label="Calculadoras e simuladores">
-      {calculators.map((tool) => (
-        <a class="goal-card" href={base + tool.path} data-name={tool.title}>
+      {ordered.map((tool) => (
+        <a
+          class="goal-card"
+          href={base + tool.path}
+          data-name={tool.title}
+          data-group={tool.group}
+          data-featured={tool.featured || undefined}
+        >
           <Icon name={tool.path} tile />
           <h3>
             {tool.title
@@ -102,44 +168,23 @@ const goalsHref = `${base}objetivos/`;
         </a>
       ))}
     </nav>
-    <div class="hero-actions">
-      <ActionLink href="#cotacoes" variant="secondary">
-        Converter dólar e euro
-      </ActionLink>
-      <ActionLink href="#objetivos" variant="secondary">
-        Escolher um objetivo
-      </ActionLink>
-    </div>
-  </section>
-  <section
-    class="goal-section"
-    id="objetivos"
-    tabindex="-1"
-    aria-labelledby="titulo-objetivos"
-  >
-    <h2 id="titulo-objetivos">O que você quer fazer agora?</h2>
-    <ul class="goal-grid">
+    <nav
+      class="shortcuts"
+      id="objetivos"
+      tabindex="-1"
+      aria-labelledby="titulo-objetivos"
+    >
+      <h3 id="titulo-objetivos">Objetivos</h3>
       {goals.map((goal) => (
-        <li>
-          <a class="goal-card" href={`${goalsHref}#${goal.id}`}>
-            <Icon name={goal.id} tile />
-            <h3>{goal.title}</h3>
-
-            <p>{goal.summary}</p>
-          </a>
-        </li>
+        <a href={goalsHref + "#" + goal.id}>
+          <Icon name={goal.id} /> {goal.title}
+        </a>
       ))}
-    </ul>
-    <nav class="hero-actions" aria-label="Explorar conteúdo">
-      {hasCategories && (
-        <ActionLink href={`${base}categorias/`} variant="secondary">
-          Categorias
-        </ActionLink>
-      )}
+    </nav>
+    <nav class="resources" aria-label="Explorar conteúdo">
+      {hasCategories && <a href={base + "categorias/"}>Categorias</a>}
       {catalog.glossary.length > 0 && (
-        <ActionLink href={`${base}glossario/`} variant="secondary">
-          Glossário
-        </ActionLink>
+        <a href={base + "glossario/"}>Glossário</a>
       )}
     </nav>
   </section>
@@ -159,15 +204,32 @@ const goalsHref = `${base}objetivos/`;
       text: normalize(card.dataset.name + " " + card.textContent),
     }),
   );
+  const buttons = search.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  let group = "";
+  function selectGroup(value: string) {
+    group = value;
+    for (const button of buttons)
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === group),
+      );
+    filter();
+  }
+  for (const button of buttons)
+    button.addEventListener("click", () =>
+      selectGroup(button.dataset.filter ?? ""),
+    );
   function filter() {
     const words = normalize(query.value.trim()).split(/\s+/);
     let count = 0;
     for (const { card, text } of cards) {
-      card.hidden = !words.every((word) => text.includes(word));
+      card.hidden =
+        (group !== "" && card.dataset.group !== group) ||
+        !words.every((word) => text.includes(word));
       if (!card.hidden) count++;
     }
     status.textContent = !count
-      ? "Nenhuma ferramenta encontrada. Tente outra palavra."
+      ? "Nenhuma ferramenta encontrada. Tente outra palavra ou limpe os filtros."
       : count === 1
         ? "1 ferramenta"
         : count + " ferramentas";
@@ -175,7 +237,7 @@ const goalsHref = `${base}objetivos/`;
   query.addEventListener("input", filter);
   search.querySelector("button")!.addEventListener("click", () => {
     query.value = "";
-    filter();
+    selectGroup("");
     query.focus();
   });
   search.hidden = false;
@@ -224,7 +286,7 @@ const goalsHref = `${base}objetivos/`;
   }
   .catalog-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
     margin-bottom: 1rem;
   }
@@ -245,7 +307,8 @@ const goalsHref = `${base}objetivos/`;
     justify-items: start;
     gap: clamp(var(--space-3), 2vw, var(--space-5));
     min-inline-size: 0;
-    padding: clamp(var(--space-5), 4.6vw, 3.75rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    gap: 1.15rem;
   }
 
   .hero h1 {
@@ -285,13 +348,101 @@ const goalsHref = `${base}objetivos/`;
     margin-block-end: var(--space-4);
   }
 
-  .goal-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: 0;
+  .goal-section,
+  .hero {
+    --secondary: color-mix(in srgb, var(--ink-muted) 55%, var(--ink));
+  }
+  .goal-section .meta,
+  .goal-section .goal-card p,
+  .hero .hero-content p {
+    color: var(--secondary);
+  }
+  .benefits,
+  .filters,
+  .shortcuts,
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .benefits {
     margin: 0;
+    padding: 0;
     list-style: none;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+  .benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .benefits li::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.34rem;
+    border: solid var(--accent);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translateY(-2px);
+  }
+  .filters {
+    gap: 0.5rem;
+    margin-block: 1rem 0.6rem;
+  }
+  .filters button {
+    border-radius: 2rem;
+    min-height: var(--target);
+    font-size: 0.9rem;
+    border-color: var(--control-border);
+  }
+  .filters button:hover {
+    background: var(--accent-soft);
+  }
+  .filters button[aria-pressed="true"] {
+    color: var(--surface);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .shortcuts {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius-panel);
+    justify-content: space-between;
+  }
+  .shortcuts h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .shortcuts a,
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: var(--target);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .resources {
+    margin-top: 0.4rem;
+  }
+  .goal-card[data-featured] {
+    border-color: var(--accent);
+    box-shadow: inset 0 2px var(--accent);
+  }
+  @media (max-width: 38rem) {
+    .shortcuts {
+      display: grid;
+      gap: 0;
+    }
+    .filters button {
+      font-size: 0.82rem;
+      padding-inline: 0.65rem;
+    }
+    .benefits {
+      gap: 0.4rem 0.75rem;
+    }
   }
 
   .goal-card {
@@ -328,23 +479,7 @@ const goalsHref = `${base}objetivos/`;
     text-decoration: underline;
   }
 
-  @media (min-width: 35rem) {
-    .goal-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (min-width: 46rem) {
-    .catalog-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-      gap: var(--space-3);
-      margin-bottom: 1rem;
-    }
-
-    .hero-content > a {
-      font-weight: 650;
-    }
     .hero {
       grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
     }
@@ -354,9 +489,17 @@ const goalsHref = `${base}objetivos/`;
     }
   }
 
-  @media (min-width: 65rem) {
-    .goal-grid {
+  @media (min-width: 42rem) {
+    .catalog-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 69rem) {
+    .catalog-links {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .goal-card h3 {
+      font-size: 1.06rem;
     }
   }
 </style>
