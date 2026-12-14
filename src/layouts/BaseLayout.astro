@@ -64,7 +64,10 @@ const identity = Astro.url.pathname === base &&
           content={schema?.["@type"] === "Article" ? "article" : "website"}
         />
         <meta property="og:locale" content="pt_BR" />
-        <meta property="og:site_name" content="Simula e Poupa" />
+        <meta
+          property="og:site_name"
+          content={Astro.url.pathname === base ? title : "Simula e Poupa"}
+        />
         <meta property="og:image" content={socialImage} />
         <meta property="og:image:type" content="image/png" />
         <meta name="twitter:card" content="summary" />

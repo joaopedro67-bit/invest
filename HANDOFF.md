@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — SEO da home atualizado localmente. Título, descrição, Open Graph e Twitter conferidos no build com origem HTTPS. Passaram 15 testes do site. Aguardar pedido de publicação.
+
+13/12/2026 — Publicação 54468aa verificada com ícones e PTAX na home. Search Console indicou página indexada e confirmou novo pedido na fila prioritária.
+
 13/12/2026 — Favicon estável e identidade WebSite, Open Graph e Twitter no layout global. Os 66 testes passaram na configuração de produção local. Aguardar autorização para publicar e conferir a home e os ícones no domínio.
 
 13/12/2026 — Correção local na home. Reserva PTAX de até sete dias para dólar e euro, renovada no build indexável. Conversões testadas com o Banco Central bloqueado. 66 testes passaram. Aguardar pedido de publicação.

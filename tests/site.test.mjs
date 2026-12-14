@@ -234,7 +234,21 @@ test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
-  assert.match(html, /<title>Simula e Poupa \| Educação financeira<\/title>/);
+  const title =
+    "Simula e Poupa: Simuladores Financeiros, Juros Compostos e Cotações";
+  const description =
+    "Simule investimentos, calcule juros compostos, acompanhe cotações e organize suas finanças gratuitamente com as ferramentas do Simula e Poupa.";
+  assert.equal(html.match(/<title>/g)?.length, 1);
+  assert.ok(html.includes(`<title>${title}</title>`));
+  assert.ok(html.includes(`name="description" content="${description}"`));
+  if (siteOrigin) {
+    for (const key of ["og:title", "og:site_name", "twitter:title"]) {
+      assert.ok(html.includes(`"${key}" content="${title}"`));
+    }
+    for (const key of ["og:description", "twitter:description"]) {
+      assert.ok(html.includes(`"${key}" content="${description}"`));
+    }
+  }
   assert.match(html, /<h1\b[^>]*>Aprenda a cuidar do seu dinheiro\.<\/h1>/);
   if (indexable) {
     assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
