@@ -175,16 +175,35 @@ const goalsHref = `${base}objetivos/`;
       aria-labelledby="titulo-objetivos"
     >
       <h3 id="titulo-objetivos">Objetivos</h3>
-      {goals.map((goal) => (
+      {goals.slice(0, 4).map((goal) => (
         <a href={goalsHref + "#" + goal.id}>
           <Icon name={goal.id} /> {goal.title}
         </a>
       ))}
     </nav>
     <nav class="resources" aria-label="Explorar conteúdo">
-      {hasCategories && <a href={base + "categorias/"}>Categorias</a>}
+      <a href={goalsHref}>
+        <Icon name="objetivos" tile />
+        <span>
+          Todos os objetivos
+          <small>Veja os {goals.length} planos passo a passo</small>
+        </span>
+      </a>
+      {hasCategories && (
+        <a href={base + "categorias/"}>
+          <Icon name="categorias" tile />
+          <span>
+            Categorias<small>Explore por assunto</small>
+          </span>
+        </a>
+      )}
       {catalog.glossary.length > 0 && (
-        <a href={base + "glossario/"}>Glossário</a>
+        <a href={base + "glossario/"}>
+          <Icon name="glossario" tile />
+          <span>
+            Glossário<small>Entenda os termos financeiros</small>
+          </span>
+        </a>
       )}
     </nav>
   </section>
@@ -424,8 +443,33 @@ const goalsHref = `${base}objetivos/`;
     font-weight: 600;
     font-size: 0.92rem;
   }
+  .resources small {
+    display: block;
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .resources a {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    padding: 0.8rem;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .resources a:hover {
+    border-color: var(--accent);
+  }
+  .resources a::after {
+    content: "→";
+    margin-left: auto;
+    font-size: 1.2rem;
+  }
   .resources {
-    margin-top: 0.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: stretch;
+    margin-top: 0.85rem;
   }
   .goal-card[data-featured] {
     border-color: var(--accent);

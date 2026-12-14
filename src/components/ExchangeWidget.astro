@@ -25,83 +25,97 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   data-exchange
   data-ptax={JSON.stringify(snapshot)}
 >
-  <h2 id="titulo-cotacoes">Cotações e conversor de moedas</h2>
-  <p class="description">
-    Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação
-    compara os dois fechamentos mais recentes disponíveis.
-  </p>
-  <FavoriteToggle id={tools.exchange.id} />
-  <div class="quote-grid">
-    {currencies.map((currency) => (
-      <QuoteCard
-        pair={`${currency}/BRL`}
-        quote={{ state: "waiting" }}
-        {currency}
-      />
-    ))}
-  </div>
-  <p class="meta">
-    Fonte{" "}
-    <a
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios"
-    >
-      Banco Central do Brasil
-    </a>
-    ·{" "}
-    <a
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://opendatacommons.org/licenses/odbl/1-0/"
-    >
-      Licença ODbL 1.0
-    </a>
-    · Horário de Brasília
-  </p>
-  <button class="refresh" type="button" data-exchange-refresh disabled>
-    Atualizar cotações
-  </button>
-  <p class="meta" data-exchange-status role="status"></p>
-  <noscript>
-    <p>Ative o JavaScript para consultar as cotações e usar o conversor.</p>
-  </noscript>
-
-  <form
-    class="panel converter"
-    data-converter
-    aria-labelledby="titulo-conversor"
-  >
-    <h3 id="titulo-conversor">Conversor de moedas</h3>
-    <p class="meta" id="conversor-premissas">
-      Estimativa educacional com base no fechamento da PTAX. As taxas de bancos
-      e corretoras podem ser diferentes. A estimativa exclui impostos e tarifas.
-    </p>
-    <fieldset disabled>
-      <div class="conversion-fields">
-        <div class="direction-field">
-          <label for="conversor-direcao">Converter</label>
-          <select id="conversor-direcao" autocomplete="off">
-            <option value="USD:BRL">Dólar para real</option>
-            <option value="BRL:USD">Real para dólar</option>
-            <option value="EUR:BRL">Euro para real</option>
-            <option value="BRL:EUR">Real para euro</option>
-          </select>
-        </div>
-        <MoneyField id="conversor-valor" label="Valor em dólares" unit="US$" />
+  <header>
+    <div>
+      <h2 id="titulo-cotacoes">
+        <Icon name="cotacoes" tile /> Cotações e conversor de moedas
+      </h2>
+      <p class="description">
+        Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A
+        variação compara os dois fechamentos mais recentes disponíveis.
+      </p>
+    </div>
+    <FavoriteToggle id={tools.exchange.id} />
+  </header>
+  <div class="exchange-body">
+    <div>
+      <div class="quote-grid">
+        {currencies.map((currency) => (
+          <QuoteCard
+            pair={`${currency}/BRL`}
+            quote={{ state: "waiting" }}
+            {currency}
+          />
+        ))}
       </div>
-      <p class="conversion-error" id="conversor-erro" hidden></p>
-      <button type="submit">
-        <Icon name="cotacoes" /> Converter valor
+      <p class="meta">
+        Fonte{" "}
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios"
+        >
+          Banco Central do Brasil
+        </a>
+        ·{" "}
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://opendatacommons.org/licenses/odbl/1-0/"
+        >
+          Licença ODbL 1.0
+        </a>
+        · Horário de Brasília
+      </p>
+      <button class="refresh" type="button" data-exchange-refresh disabled>
+        Atualizar cotações
       </button>
-    </fieldset>
-    <output
-      for="conversor-direcao conversor-valor"
-      aria-describedby="conversor-premissas"
-      data-conversion-result
-      aria-live="polite"
-    ></output>
-  </form>
+      <p class="meta" data-exchange-status role="status"></p>
+      <noscript>
+        <p>Ative o JavaScript para consultar as cotações e usar o conversor.</p>
+      </noscript>
+    </div>
+    <form
+      class="panel converter"
+      data-converter
+      aria-labelledby="titulo-conversor"
+    >
+      <h3 id="titulo-conversor">Conversor de moedas</h3>
+      <p class="meta" id="conversor-premissas">
+        Estimativa educacional com base no fechamento da PTAX. As taxas de
+        bancos e corretoras podem ser diferentes. A estimativa exclui impostos e
+        tarifas.
+      </p>
+      <fieldset disabled>
+        <div class="conversion-fields">
+          <div class="direction-field">
+            <label for="conversor-direcao">Converter</label>
+            <select id="conversor-direcao" autocomplete="off">
+              <option value="USD:BRL">Dólar para real</option>
+              <option value="BRL:USD">Real para dólar</option>
+              <option value="EUR:BRL">Euro para real</option>
+              <option value="BRL:EUR">Real para euro</option>
+            </select>
+          </div>
+          <MoneyField
+            id="conversor-valor"
+            label="Valor em dólares"
+            unit="US$"
+          />
+        </div>
+        <p class="conversion-error" id="conversor-erro" hidden></p>
+        <button type="submit">
+          <Icon name="cotacoes" /> Converter valor
+        </button>
+      </fieldset>
+      <output
+        for="conversor-direcao conversor-valor"
+        aria-describedby="conversor-premissas"
+        data-conversion-result
+        aria-live="polite"
+      ></output>
+    </form>
+  </div>
 </section>
 
 <script>
@@ -173,9 +187,47 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   }
 
   .converter {
-    margin-block-start: var(--space-3);
+    border-top: 3px solid var(--accent);
+    min-width: 0;
   }
-
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  section {
+    background: var(--accent-soft);
+    border-radius: 1.25rem;
+    padding: clamp(0.75rem, 2vw, 1.6rem);
+  }
+  .exchange-body {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exchange-body > div {
+    min-width: 0;
+  }
+  .converter h3 {
+    margin-bottom: 0.5rem;
+  }
+  fieldset button {
+    width: 100%;
+  }
+  output:not(:empty) {
+    background: var(--accent-soft);
+    padding: 0.75rem;
+    border-radius: 0.6rem;
+  }
+  @media (min-width: 68rem) {
+    .exchange-body {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    .converter .conversion-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .converter fieldset {
     min-inline-size: 0;
     padding: 0;

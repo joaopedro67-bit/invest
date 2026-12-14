@@ -53,4 +53,45 @@ export const goals = [
       href: "https://www.gov.br/investidor/pt-br/investir/antes-de-investir",
     },
   },
+  {
+    id: "meta-financeira",
+    title: "Planejar uma viagem",
+    summary: "Estime quanto juntar até a data da viagem.",
+    steps: [
+      "Some transporte, hospedagem, alimentação e passeios. Desconte o que já foi pago.",
+      "Informe o valor restante e o prazo para simular quanto guardar por mês.",
+    ],
+    tool: "Calcular minha meta",
+  },
+  {
+    id: "corte-de-gastos",
+    title: "Reduzir gastos recorrentes",
+    summary: "Compare despesas antes e depois de um corte.",
+    steps: [
+      "Liste assinaturas e mensalidades e marque as que você pouco usa.",
+      "Teste uma redução no simulador e compare a sobra mensal antes e depois da mudança.",
+    ],
+    tool: "Simular corte de gastos",
+  },
+  {
+    id: "parcela-ou-a-vista",
+    title: "Planejar uma compra",
+    summary: "Compare o preço à vista e o total parcelado.",
+    steps: [
+      "Anote o preço com desconto, a quantidade de parcelas e o valor de cada uma.",
+      "Compare os totais e confira como cada opção muda o orçamento dos próximos meses.",
+    ],
+    tool: "Comparar formas de pagamento",
+  },
+  {
+    id: "inflacao-e-poder-de-compra",
+    planning: true,
+    title: "Acompanhar o poder de compra",
+    summary: "Explore como os preços afetam uma meta futura.",
+    steps: [
+      "Escolha uma despesa de hoje e defina o prazo que quer analisar.",
+      "Simule diferentes taxas de inflação e compare o valor necessário para manter a mesma compra.",
+    ],
+    tool: "Simular inflação",
+  },
 ] as const;

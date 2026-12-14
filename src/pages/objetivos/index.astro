@@ -28,9 +28,7 @@ const reserveGuide = guides.find(
   />
   <header class="goals-intro">
     <h1>Objetivos financeiros</h1>
-    <p>
-      Encontre os primeiros passos e as fontes oficiais para o seu objetivo.
-    </p>
+    <p>Escolha um objetivo e siga os passos para começar.</p>
   </header>
   <div class="steps-grid">
     {goals.map((goal) => (
@@ -49,9 +47,27 @@ const reserveGuide = guides.find(
           ))}
         </ol>
         <p>
-          <a target="_blank" rel="noopener noreferrer" href={goal.source.href}>
-            {goal.source.label}
-          </a>
+          {"source" in goal ? (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={goal.source.href}
+            >
+              {goal.source.label}
+            </a>
+          ) : (
+            <a
+              href={
+                home +
+                "ferramentas/" +
+                ("planning" in goal ? "planejamento/" : "") +
+                goal.id +
+                "/"
+              }
+            >
+              {goal.tool} →
+            </a>
+          )}
         </p>
         {goal.id === "organizar-financas" && budgetTrack && (
           <p>

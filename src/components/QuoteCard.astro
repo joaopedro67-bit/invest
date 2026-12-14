@@ -23,7 +23,12 @@ const change = quoteChange(reading?.change ?? null);
 ---
 
 <article class="panel" data-quote={currency}>
-  <h3>{pair}</h3>
+  <h3>
+    {currency && (
+      <span aria-hidden="true">{currency === "USD" ? "$" : "€"}</span>
+    )}{" "}
+    {pair}
+  </h3>
   <p class="meta" data-quote-status hidden={Boolean(reading)}>
     {quote.state === "loading"
       ? "Consultando cotação…"
@@ -63,6 +68,16 @@ const change = quoteChange(reading?.change ?? null);
 </article>
 
 <style>
+  h3 span {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-right: 0.25rem;
+  }
   article,
   .reading {
     display: grid;

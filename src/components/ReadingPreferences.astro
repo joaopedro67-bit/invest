@@ -5,11 +5,21 @@
   </summary>
   <div class="controls">
     <strong>Opções de leitura</strong>
+    <small>Ajustes salvos neste navegador</small>
     <button type="button" data-reading="largeText" aria-pressed="false">
       Texto maior
     </button>
     <button type="button" data-reading="contrast" aria-pressed="false">
       Alto contraste
+    </button>
+    <button type="button" data-reading="spacing" aria-pressed="false">
+      Mais espaço entre linhas
+    </button>
+    <button type="button" data-reading="links" aria-pressed="false">
+      Sublinhar links
+    </button>
+    <button type="button" class="reset">
+      Restaurar padrão
     </button>
   </div>
 </details>
@@ -30,17 +40,26 @@
       }
     });
     const key = `simulaepoupa:leitura:${import.meta.env.BASE_URL}`;
-    const settings = { largeText: false, contrast: false };
+    const settings = {
+      largeText: false,
+      contrast: false,
+      spacing: false,
+      links: false,
+    };
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null");
       settings.largeText = saved?.largeText === true;
       settings.contrast = saved?.contrast === true;
+      settings.spacing = saved?.spacing === true;
+      settings.links = saved?.links === true;
     } catch {
       /* Os controles funcionam na página mesmo sem armazenamento. */
     }
 
     const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-reading]");
     function render() {
+      root.toggleAttribute("data-spacing", settings.spacing);
+      root.toggleAttribute("data-links", settings.links);
       root.toggleAttribute("data-large-text", settings.largeText);
       root.toggleAttribute("data-high-contrast", settings.contrast);
       for (const button of buttons) {
@@ -54,7 +73,7 @@
         settings[setting] = !settings[setting];
         render();
         try {
-          if (settings.largeText || settings.contrast)
+          if (Object.values(settings).some(Boolean))
             localStorage.setItem(key, JSON.stringify(settings));
           else localStorage.removeItem(key);
         } catch {
@@ -63,6 +82,19 @@
       });
     }
     render();
+    panel.querySelector(".reset")!.addEventListener("click", () => {
+      settings.largeText =
+        settings.contrast =
+        settings.spacing =
+        settings.links =
+          false;
+      render();
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        /* Preferências restauradas nesta página. */
+      }
+    });
     panel.hidden = false;
   }
 </script>
@@ -120,7 +152,9 @@
     right: 0;
     top: calc(100% + 0.5rem);
     z-index: 10;
-    width: min(16rem, 90vw);
+    width: min(20rem, 90vw);
+    max-height: calc(100dvh - 5rem);
+    overflow: auto;
     padding: 1rem;
     border-radius: var(--radius-panel);
     border: 1px solid var(--border);
@@ -142,7 +176,36 @@
     font: inherit;
     padding-inline: var(--space-2);
   }
-  button::after {
+  .controls strong {
+    font-size: 1.05rem;
+  }
+  small {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+  .controls button {
+    gap: 0.5rem;
+    text-align: left;
+    border-color: var(--border);
+    font-weight: 600;
+  }
+  .controls button:hover {
+    background: var(--accent-soft);
+  }
+  .controls .reset {
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  :global(html[data-spacing] main :is(p, li, dd, dt, label)) {
+    line-height: 2;
+  }
+  :global(html[data-links] body a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  button[data-reading]::after {
+    flex: none;
     content: "";
     width: 2.15rem;
     height: 1.2rem;
