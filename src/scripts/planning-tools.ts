@@ -250,6 +250,8 @@ if (form) {
     if ("url" in profile) {
       const link = document.createElement("a");
       link.href = profile.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
       link.textContent = profile.source;
       note.append(" ", link);
     }

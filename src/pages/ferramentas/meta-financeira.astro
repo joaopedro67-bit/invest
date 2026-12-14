@@ -1,4 +1,5 @@
 ---
+import DesafioFinanceiro from "../../components/DesafioFinanceiro.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import MoneyField from "../../components/MoneyField.astro";
@@ -136,7 +137,11 @@ const description =
     </p>
     <p>
       A CVM explica como definir uma meta de poupança com valor e prazo no
-      <a href="https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/livros-cvm/livro-top-planejamento-financeiro-pessoal/#page=47">
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/livros-cvm/livro-top-planejamento-financeiro-pessoal/#page=47"
+      >
         livro de planejamento financeiro pessoal
       </a>
       .
@@ -147,6 +152,7 @@ const description =
       navegador.
     </Notice>
   </section>
+  <DesafioFinanceiro />
 </BaseLayout>
 
 <script>

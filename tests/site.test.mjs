@@ -1,11 +1,49 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
+import { desafioFinanceiroUrl } from "../src/data/affiliate.ts";
 import { env } from "node:process";
 import { test } from "node:test";
 import { URL } from "node:url";
 
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
+
+test("publicidade restrita ao controle financeiro e links externos protegidos", async () => {
+  const allowed = new Set(
+    [
+      "objetivos",
+      "ferramentas/meta-financeira",
+      "ferramentas/corte-de-gastos",
+      "ferramentas/reserva-de-emergencia",
+      "guias/montar-orcamento-mensal",
+      "guias/montar-reserva-de-emergencia",
+      "guias/planejar-despesas-anuais",
+      "trilhas/primeiro-orcamento",
+    ].map((path) => path + "/index.html"),
+  );
+  for (const file of await readdir(output, { recursive: true })) {
+    if (!file.endsWith(".html")) continue;
+    const path = file.replaceAll("\\", "/");
+    const html = await readFile(new URL(path, output), "utf8");
+    const expected = allowed.delete(path);
+    assert.equal(
+      html.split(desafioFinanceiroUrl).length - 1,
+      expected ? 1 : 0,
+      path,
+    );
+    if (expected) assert.match(html, /Publicidade · Link de afiliado/);
+    for (const [tag, href] of html.matchAll(
+      /<a\b[^>]*href="(https?:\/\/[^"]+)"[^>]*>/g,
+    )) {
+      if (siteOrigin && new URL(href).origin === new URL(siteOrigin).origin)
+        continue;
+      assert.match(tag, /target="_blank"/, path + tag);
+      assert.match(tag, /rel="noopener noreferrer/, path + tag);
+      if (href === desafioFinanceiroUrl) assert.match(tag, /sponsored/);
+    }
+  }
+  assert.equal(allowed.size, 0);
+});
 
 test("o painel é acessível pelo menu e traz os seis logotipos como ativos locais", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");

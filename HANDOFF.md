@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Desafio Controle Financeiro em oito páginas de planejamento pessoal. URL em src/data/affiliate.ts. Verificados isolamento, links externos, larguras de 320 e 1280 px e 67 testes. Apenas local.
+
 14/12/2026 — Home local com nove ferramentas antes dos objetivos, juros compostos em destaque e link para citação em cada ferramenta. 66 testes passaram. Não publicar até novo pedido. Nenhuma divulgação externa realizada.
 
 14/12/2026 — SEO da home atualizado localmente. Título, descrição, Open Graph e Twitter conferidos no build com origem HTTPS. Passaram 15 testes do site. Aguardar pedido de publicação.

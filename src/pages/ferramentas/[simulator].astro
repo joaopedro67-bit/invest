@@ -1,4 +1,5 @@
 ---
+import DesafioFinanceiro from "../../components/DesafioFinanceiro.astro";
 import type { GetStaticPaths } from "astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
@@ -93,7 +94,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <p>{tool.method}</p>
     {slug === "parcela-ou-a-vista" && (
       <p>
-        <a href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaFinanciamentoPrestacoesFixas.do?method=exibirMetodologiaFinanciamentoPrestacoesFixas">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www3.bcb.gov.br/CALCIDADAO/publico/exibirMetodologiaFinanciamentoPrestacoesFixas.do?method=exibirMetodologiaFinanciamentoPrestacoesFixas"
+        >
           Metodologia de prestações fixas do Banco Central
         </a>
       </p>
@@ -103,6 +108,9 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       financeira, recomendação de investimento ou promessa de ganho.
     </Notice>
   </section>
+  {(slug === "corte-de-gastos" || slug === "reserva-de-emergencia") && (
+    <DesafioFinanceiro />
+  )}
 </BaseLayout>
 
 <script>

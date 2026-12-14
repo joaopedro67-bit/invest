@@ -1,0 +1,36 @@
+---
+import { desafioFinanceiroUrl } from "../data/affiliate";
+---
+
+<aside aria-label="Publicidade do Desafio Controle Financeiro">
+  <strong>Publicidade · Link de afiliado</strong>
+  <a
+    href={desafioFinanceiroUrl}
+    target="_blank"
+    rel="noopener noreferrer sponsored nofollow"
+  >
+    Conhecer o Desafio Controle Financeiro na Kiwify (abre em nova aba)
+  </a>
+  <p>
+    O Simula e Poupa pode receber uma comissão se você comprar por este link.
+  </p>
+</aside>
+
+<style>
+  aside {
+    margin-block-start: var(--space-5);
+    padding: var(--space-4);
+    background: var(--accent-soft);
+    border-radius: var(--radius-panel);
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-hover);
+  }
+</style>

@@ -48,7 +48,13 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
     {slug === "criacao-e-engorda" && (
       <p data-profile-note role="status">
         <span>{animalProfiles.cattle.note}</span>{" "}
-        <a href={animalProfiles.cattle.url}>{animalProfiles.cattle.source}</a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href={animalProfiles.cattle.url}
+        >
+          {animalProfiles.cattle.source}
+        </a>
       </p>
     )}
     <noscript>
@@ -143,7 +149,9 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
       <ul>
         {tool.links.map(([url, label]) => (
           <li>
-            <a href={url}>{label}</a>
+            <a target="_blank" rel="noopener noreferrer" href={url}>
+              {label}
+            </a>
           </li>
         ))}
       </ul>
