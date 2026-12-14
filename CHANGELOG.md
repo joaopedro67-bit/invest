@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+14/12/2026 — Atualização local. Home com imagem gerada a partir de referência do proprietário e filtro instantâneo para 11 ferramentas. Removida a Bolsa, preservado o conversor PTAX. Quitação de dívidas e custo de ração integrados à busca, favoritos e sitemap. Quiz somente em dívidas entre as duas novas rotas. Passaram 64 testes e a conferência no Chrome. Aguardar autorização para publicar.
+
 14/12/2026 — Publicado 7250d28 com marca em duas cores, SEO da home, calculadoras destacadas e afiliado contextual. 67 testes passaram. Conferidos domínio, meta financeira e criação animal. Aguardar novo pedido para publicar novamente.
 
 14/12/2026 — Desafio Controle Financeiro em oito páginas de planejamento pessoal. URL em src/data/affiliate.ts. Verificados isolamento, links externos, larguras de 320 e 1280 px e 67 testes. Apenas local.

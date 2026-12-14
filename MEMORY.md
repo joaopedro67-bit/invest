@@ -10,7 +10,7 @@
 - Adotar GitHub para versionamento e planejar GitHub Pages sob o endereço padrão real da conta e do repositório. Usar GitHub Actions na infraestrutura posterior, conforme a configuração aprovada.
 - Pedir autorização expressa para avançar de etapa. Qualquer mudança em decisão aprovada exige justificativa e autorização.
 - Publicar o site somente mediante pedido expresso do proprietário. As alterações podem ser preparadas e testadas entre publicações.
-- Bolsa e cotações deve ser fácil de encontrar na entrada do site. Os 20 ativos devem exibir preços reais com data, inclusive quando uma fonte falhar. As ações usam fechamento anterior e a aplicação distingue dados de arquivo. Ver D-069 e D-070.
+- Priorizar calculadoras e simuladores com busca instantânea. O proprietário retirou a Bolsa em 14/12/2026. Manter o conversor PTAX separado e ferramentas rurais sem afiliado financeiro.
 - Trabalhar com marca e conteúdo próprios. Preservar a logo oficial em `Logo/` e obter autorização antes de alterá-la. Identidade completa é uma etapa independente.
 - Usar dados reais com fonte e data, rotular exemplos ilustrativos e exigir revisão humana. Cálculos e conversões devem manter entradas no navegador.
 - Os cenários educativos de criação animal usam referências técnicas editáveis. Identifique a unidade, o período e a base de peso de cada estimativa ao revisar os perfis.

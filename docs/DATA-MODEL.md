@@ -124,3 +124,9 @@ Cada calculadora tem uma chave `investprofit:simulacoes:<caminho-base>:<ferramen
 O histórico guarda até 20 registros por calculadora. A ferramenta filtra os registros com 30 dias completos e tenta removê-los ao acessar o histórico. A gravação revalida o esquema e o domínio das respectivas fórmulas. A reabertura passa pelo formulário e recalcula o resultado com os parâmetros salvos.
 
 Esta é a primeira versão persistida. Os testes confirmam a reabertura do formato 1 e a preservação de uma versão incompatível até limpeza explícita. Uma futura alteração de esquema deve incluir uma migração a partir de registros reais da versão 1 e testes com exemplos desse formato.
+
+## Quitação e custo de ração
+
+A dívida é calculada em centavos. A taxa mensal admite duas casas decimais. Juros arredondados ao centavo antes de cada pagamento, com parcela final limitada ao saldo. Por prazo, busca binária da menor parcela inteira em centavos que quita dentro do prazo, até 1.200 meses. A economia compara juros acumulados com e sem o extra.
+
+Na ração, consumo em kg por animal por dia vezes dias e animais. O preço unitário é direto ou dividido pelo peso da saca. Sacas são frações consumidas. A conversão divide kg consumidos pelo ganho do lote no período. O custo por kg ganho usa a mesma base. Sem peso de saca no modo por kg, não há conversão em sacas.
