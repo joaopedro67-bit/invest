@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — Publicado 2e89dd7 em simulaepoupa.com. Verificados 12 cartões, busca, inclusão e remoção de favoritos e orçamento no sitemap. 65 testes locais e CI passaram.
+
 14/12/2026 — Prévia local com busca arredondada, caminho de navegação e Favoritos revisados. No Chrome, testados seleção da grade, inclusão e remoção de favorito e largura de 320 px.
 
 14/12/2026 — Ícones aplicados localmente. npm run verify passou com 65 testes. Conferidas 18 páginas no Chrome a 320 e 1280 px sem rolagem horizontal.

@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+14/12/2026 — Publicado 2e89dd7 em simulaepoupa.com. Verificados 12 cartões, busca, inclusão e remoção de favoritos e orçamento no sitemap. 65 testes locais e CI passaram.
+
 14/12/2026 — Revisar a prévia de Favoritos e o destaque de seção no menu. Mudanças locais sem autorização de publicação.
 
 14/12/2026 — Ícones e cabeçalho aguardam revisão local. Manter os símbolos em src/components/Icon.astro e só publicar mediante pedido.
