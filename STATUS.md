@@ -1,5 +1,7 @@
 # Estado do projeto
 
+14/12/2026 — Publicado 4484bfb em simulaepoupa.com. CI passou nos dois caminhos. Chrome público confirmou filtros (12/4/4/4), conversão, oito objetivos, quatro novos destinos e preferências de leitura. Sem rolagem horizontal a 320, 768 e 1275 px.
+
 14/12/2026 — Prévia com novos atalhos, câmbio reorganizado, oito objetivos e quatro preferências de leitura. 65 testes passaram. Chrome validou conversão, quatro links novos, persistência e restauração das preferências. Sem publicação.
 
 14/12/2026 — Home local com filtros por tema, objetivos compactos e benefícios em destaque. 65 testes passaram. Conferidos busca, filtros e presença do conversor no Chrome, com layout de 320 a 1275 px. Aguardar pedido de publicação.
