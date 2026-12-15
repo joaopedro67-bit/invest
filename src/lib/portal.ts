@@ -402,7 +402,7 @@ add(
   }),
 );
 add(
-  home,
+  "Energia",
   "energia-eletrica",
   "Energia elétrica",
   "Estime o custo de aparelhos pelo tempo de uso e tarifa local.",
@@ -778,6 +778,332 @@ add(
     return { "Viagens (unidades)": n, "Frete total": t, "Por tonelada": t / q };
   },
 );
+const startNew = tools.length;
+const biz = "Empreendedorismo";
+add(
+  inv,
+  "aposentadoria",
+  "Aposentadoria complementar",
+  "Calcule o aporte para financiar uma renda por prazo determinado.",
+  [
+    money("Reserva atual", 10000),
+    money("Renda mensal complementar", 2000),
+    count("Anos até se aposentar", 25, 100),
+    count("Anos de retiradas", 20, 100),
+    pct("Retorno real anual líquido", 3),
+  ],
+  "Descontamos as retiradas mensais no fim de cada mês e acumulamos os aportes até a aposentadoria pela taxa mensal equivalente. Valores de hoje, saldo final zero. Não calcula benefício do INSS.",
+  (p, v, a, b, r) => {
+    const i = Math.log1p(r / 100) / 12,
+      target = i ? (v * -Math.expm1(-12 * b * i)) / Math.expm1(i) : v * b * 12,
+      gap = Math.max(0, target - p * Math.exp(12 * a * i));
+    return {
+      "Capital na aposentadoria": target,
+      "Aporte mensal": i
+        ? (gap * Math.expm1(i)) / Math.expm1(12 * a * i)
+        : gap / (12 * a),
+    };
+  },
+);
+add(
+  job,
+  "horas-extras",
+  "Horas extras",
+  "Estime a remuneração bruta das horas adicionais.",
+  [
+    money("Salário base", 2200),
+    positive("Divisor mensal em horas", 220),
+    positive("Horas extras", 10),
+    field("Adicional (%)", 50, 50, 1000),
+  ],
+  "Divida a base pelo divisor contratual e multiplique por 1 mais o adicional em fração. Mínimo de 50% para hora extra comum. Sem DSR, adicional noturno, reflexos ou descontos.",
+  (s, d, h, a) => ({
+    "Hora normal": s / d,
+    "Hora extra": (s / d) * (1 + a / 100),
+    "Total adicional bruto": (s / d) * (1 + a / 100) * h,
+  }),
+);
+add(
+  job,
+  "seguro-desemprego",
+  "Seguro-desemprego",
+  "Estime a parcela do trabalhador formal pela média dos três últimos salários.",
+  [money("Média salarial", 2800, 0.01), count("Parcelas concedidas", 4, 5, 3)],
+  "Tabela MTE desde 11/01/2026. Até R$ 2.222,17 usamos 80%. Depois somamos metade do excedente a R$ 1.777,74 até R$ 3.703,99. Piso de R$ 1.621 e teto tabelado de R$ 2.518,65. Estimativa em centavos antes de eventual arredondamento administrativo.",
+  (s, n) => {
+    const v = round(
+      Math.max(
+        1621,
+        s <= 2222.17
+          ? s * 0.8
+          : s <= 3703.99
+            ? 1777.74 + (s - 2222.17) / 2
+            : 2518.65,
+      ),
+    );
+    return { "Parcela tabelada": v, "Total estimado": v * n };
+  },
+);
+add(
+  "Impostos",
+  "irpf",
+  "IRPF anual",
+  "Estime o ajuste anual simplificado de 2026, exercício 2027.",
+  [
+    money("Rendimentos tributáveis sujeitos ao ajuste anual", 80000),
+    money("Imposto já recolhido sobre esses rendimentos", 3000),
+  ],
+  "Desconto de 20% limitado a R$ 17.640. Aplique a tabela anual da Receita à base e reduza o imposto em até R$ 2.694,15 até R$ 60 mil ou conforme a faixa decrescente até R$ 88.200. Sem tributação mínima de altas rendas, incentivos ou deduções legais.",
+  (r, p) => {
+    const b = round(r - Math.min(r * 0.2, 17640)),
+      t =
+        b <= 29145.6
+          ? 0
+          : b <= 33919.8
+            ? b * 0.075 - 2185.92
+            : b <= 45012.6
+              ? b * 0.15 - 4729.91
+              : b <= 55976.16
+                ? b * 0.225 - 8105.85
+                : b * 0.275 - 10904.66,
+      d = r <= 60000 ? 2694.15 : r < 88200 ? 8429.73 - 0.095575 * r : 0,
+      v = round(Math.max(0, round(t) - round(Math.max(0, d))));
+    return {
+      "Base anual": b,
+      "Imposto devido": v,
+      "A pagar": Math.max(0, v - p),
+      "A restituir": Math.max(0, p - v),
+    };
+  },
+);
+add(
+  "Impostos",
+  "mei",
+  "MEI · DAS mensal",
+  "Confira o custo do DAS do MEI comum em 2026.",
+  [
+    option(
+      "Atividade",
+      "Comércio ou indústria",
+      "Serviços",
+      "Comércio e serviços",
+    ),
+    count("Meses ativos em 2026", 12, 12),
+  ],
+  "Contribuição de 5% do mínimo de R$ 1.621, mais R$ 1 de ICMS e/ou R$ 5 de ISS conforme atividade. Sem multas, juros ou MEI caminhoneiro.",
+  (a, n) => {
+    const v = 81.05 + [1, 5, 6][a];
+    return { "DAS mensal": v, "Total no período": v * n };
+  },
+);
+add(
+  fin,
+  "consorcio",
+  "Consórcio",
+  "Compare o valor da carta com a soma das parcelas.",
+  [
+    money("Carta de crédito", 50000, 0.01),
+    count("Meses", 60, 600),
+    pct("Administração total", 15),
+    pct("Fundo de reserva total", 2),
+    money("Seguro mensal", 0),
+  ],
+  "Somamos administração e fundo sobre a carta e distribuímos em parcelas uniformes com seguro. Sem reajustes, lances ou devoluções.",
+  (v, n, a, f, s) => {
+    const total = v * (1 + (a + f) / 100) + s * n;
+    return {
+      "Parcela média": total / n,
+      Total: total,
+      "Acima da carta": total - v,
+    };
+  },
+);
+add(
+  fin,
+  "emprestimo-pessoal",
+  "Empréstimo pessoal",
+  "Estime prestações fixas com despesas financiadas.",
+  [
+    money("Crédito recebido", 5000, 0.01),
+    pct("Juros efetivos mensais", 3),
+    count("Parcelas", 24, 600),
+    money("Tarifas e IOF financiados", 100),
+  ],
+  "Price sobre crédito mais despesas, primeira prestação após um mês. O custo em reais é o total menos o valor recebido. Não calcula o CET.",
+  (v, i, n, f) => {
+    const l = loan(v + f, i, n, false);
+    return { ...l, "Custo além do crédito": l.Total - v };
+  },
+);
+add(
+  fin,
+  "juros-cartao",
+  "Juros do cartão",
+  "Projete o rotativo de uma fatura até o próximo vencimento.",
+  [
+    money("Fatura de compras", 1500, 0.01),
+    money("Pagamento no vencimento", 500),
+    pct("Taxa mensal rotativa", 12),
+  ],
+  "Um ciclo mensal sobre o saldo de compras após pagamento válido. Exclui IOF, atraso, encargos anteriores e novas compras. Taxa limitada a 100% neste modelo.",
+  (v, p, r) => {
+    if (p > v) throw Error("Pagamento maior que a fatura.");
+    return {
+      Saldo: v - p,
+      Juros: ((v - p) * r) / 100,
+      "Próxima fatura": (v - p) * (1 + r / 100),
+    };
+  },
+);
+add(
+  car,
+  "gasolina-etanol",
+  "Gasolina ou etanol",
+  "Compare o custo por quilômetro com o rendimento do seu veículo.",
+  [
+    money("Gasolina por litro", 6, 0.01),
+    positive("Gasolina (km/L)", 12),
+    money("Etanol por litro", 4, 0.01),
+    positive("Etanol (km/L)", 8),
+    positive("Trajeto (km)", 100),
+  ],
+  "Preço por litro dividido pelos quilômetros por litro. O preço de equilíbrio do etanol iguala o custo por km dos dois combustíveis.",
+  (g, x, e, y, d) => ({
+    "Gasolina por km": g / x,
+    "Etanol por km": e / y,
+    "Trajeto com gasolina": (d * g) / x,
+    "Trajeto com etanol": (d * e) / y,
+    "Etanol no equilíbrio por litro": (g * y) / x,
+  }),
+);
+add(
+  "Energia",
+  "energia-solar",
+  "Energia solar",
+  "Estime economia e prazo simples de retorno de painéis solares.",
+  [
+    money("Instalação", 18000, 0.01),
+    money("Conta mensal atual", 450),
+    money("Conta residual estimada", 100),
+    money("Manutenção anual", 200),
+  ],
+  "Economia anual igual a doze diferenças mensais menos manutenção. Dividimos o investimento pela economia positiva. Sem financiamento, degradação ou reajustes.",
+  (v, a, b, m): Values => {
+    const s = 12 * (a - b) - m;
+    return s > 0
+      ? { "Economia anual": s, "Retorno (anos)": v / s }
+      : { "Saldo anual sem retorno positivo": s };
+  },
+);
+add(
+  "Construção civil",
+  "custo-construcao",
+  "Custo de construção",
+  "Projete um orçamento de obra por metro quadrado.",
+  [
+    positive("Área (m²)", 80),
+    money("Custo por m²", 2000, 0.01),
+    money("Extras fora do custo unitário", 15000),
+    pct("Contingência", 10),
+  ],
+  "Área vezes custo local por metro quadrado mais extras. A reserva incide sobre o subtotal completo.",
+  (a, c, e, r) => {
+    const s = a * c + e;
+    return {
+      Subtotal: s,
+      Reserva: (s * r) / 100,
+      Total: s * (1 + r / 100),
+      "Total por m²": (s * (1 + r / 100)) / a,
+    };
+  },
+);
+add(
+  biz,
+  "margem-lucro",
+  "Margem de lucro",
+  "Meça quanto da receita permanece após custos e despesas.",
+  [
+    money("Receita líquida", 12000, 0.01),
+    money("Custos", 7000),
+    money("Demais despesas e tributos", 2000),
+  ],
+  "Resultado do período dividido pela receita líquida, em percentual. Use valores do mesmo período sem repetir deduções.",
+  (v, c, d) => ({
+    Resultado: v - c - d,
+    "Margem (%)": (100 * (v - c - d)) / v,
+  }),
+);
+add(
+  biz,
+  "preco-venda",
+  "Preço de venda",
+  "Calcule o preço necessário para atingir a margem desejada.",
+  [
+    money("Custo unitário com rateio", 60, 0.01),
+    pct("Taxas e tributos sobre a venda", 10),
+    pct("Margem desejada sobre a venda", 30),
+  ],
+  "Dividimos o custo pela fração do preço que sobra após taxas e margem. Inclua embalagem e custos fixos rateados.",
+  (c, t, m) => {
+    if (t + m >= 100) throw Error("Taxas e margem devem somar menos de 100%.");
+    const v = (c * 100) / (100 - t - m);
+    return {
+      "Preço unitário": v,
+      "Taxas por venda": (v * t) / 100,
+      "Lucro unitário": (v * m) / 100,
+    };
+  },
+);
+add(
+  biz,
+  "funcionario-clt",
+  "Custo de funcionário CLT",
+  "Estime o orçamento anual de um empregado comum em regime CLT.",
+  [
+    money("Salário bruto mensal", 3000, 0.01),
+    money("Benefícios anuais líquidos para a empresa", 5000),
+    pct("Outros encargos patronais efetivos", 20),
+  ],
+  "Doze salários já incluem o mês de férias. Acrescentamos 13º e um terço de férias, FGTS de 8% e encargos informados sobre a remuneração anual. Ano integral, sem rescisão, aprendiz ou afastamento.",
+  (v, b, r) => {
+    const s = v * (13 + 1 / 3),
+      t = s * (1.08 + r / 100) + b;
+    return {
+      "Remuneração anual": s,
+      "FGTS anual": s * 0.08,
+      "Custo anual": t,
+      "Média mensal": t / 12,
+    };
+  },
+);
+add(
+  "Impostos",
+  "importacao",
+  "Importação de encomendas",
+  "Estime o custo de uma remessa internacional para pessoa física no RTS.",
+  [
+    positive("Mercadorias (US$)", 40),
+    field("Frete e seguro (US$)", 10),
+    positive("Câmbio aduaneiro (R$/US$)", 5),
+    field("ICMS do destino (%)", 17, 17, 20),
+    option("Regime", "Remessa Conforme", "Fora do programa"),
+  ],
+  "RTS até US$ 3 mil. No programa desde 12/05/2026, II zero até US$ 50 e 60% menos US$ 30 acima. Fora dele, 60%. ICMS por dentro sobre valor aduaneiro mais II. Sem serviços postais, IOF ou exceções.",
+  (p, f, x, r, o) => {
+    const u = round(p + f);
+    if (u > 3000) throw Error("O valor aduaneiro supera US$ 3.000.");
+    const v = u * x,
+      i = Math.max(0, u * 0.6 - (o ? 0 : 30)) * x,
+      t = (v + i) / (1 - r / 100);
+    return {
+      "Valor aduaneiro": v,
+      "Imposto de importação": i,
+      ICMS: t - v - i,
+      Total: t,
+    };
+  },
+);
+export const recentSlugs = new Set(tools.slice(startNew).map((t) => t.slug));
 export const portalLinks = portal.map(
   ({ title, description, slug, category }) => ({
     title,

@@ -1,5 +1,5 @@
 ---
-import { portalLinks } from "../lib/portal";
+import { portalLinks, recentSlugs } from "../lib/portal";
 import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import ActionLink from "../components/ActionLink.astro";
@@ -101,16 +101,16 @@ const goalsHref = `${base}objetivos/`;
 ---
 
 <BaseLayout
-  title="Calculadoras de Investimentos e Simuladores | Simula e Poupa"
-  description="Quanto seu dinheiro pode render? Simule juros compostos com aportes mensais, compare prazos e descubra quanto guardar para atingir sua meta. Grátis e sem cadastro."
+  title="Simuladores e calculadoras online gratuitas | Simula e Poupa"
+  description="Planeje suas finanças, simule investimentos, calcule salários, financiamentos e custos de produção rural. Tudo grátis e sem cadastro."
   {canonical}
 >
   <section class="hero" aria-labelledby="titulo-inicial">
     <div class="hero-content">
-      <h1 id="titulo-inicial">Calculadoras de investimentos e simuladores</h1>
+      <h1 id="titulo-inicial">Simuladores e calculadoras online gratuitas</h1>
       <p>
-        Simule investimentos, organize seu orçamento e calcule os custos de
-        produção e alimentação do seu rebanho.
+        Planeje suas finanças, simule investimentos, calcule salários,
+        financiamentos e custos de produção rural. Tudo grátis e sem cadastro.
       </p>
       <ul class="benefits">
         {["Grátis", "Sem cadastro", "Resultado na hora"].map((item) => (
@@ -166,7 +166,7 @@ const goalsHref = `${base}objetivos/`;
         <button type="button">Limpar</button>
       </div>
       <div class="filters" role="group" aria-label="Filtrar por categoria">
-        {["Todos", ...groups.map((group) => group.label)].map(
+        {["Todos", ...groups.slice(0, 4).map((group) => group.label)].map(
           (label, index) => (
             <button
               type="button"
@@ -177,6 +177,12 @@ const goalsHref = `${base}objetivos/`;
             </button>
           ),
         )}
+        <select aria-label="Mais categorias" data-more>
+          <option value="">Mais categorias</option>
+          {groups.slice(4).map((g) => (
+            <option value={g.label}>{g.label}</option>
+          ))}
+        </select>
       </div>
       <div class="filters extra">
         <button type="button" data-view="new" aria-pressed="false">
@@ -188,6 +194,7 @@ const goalsHref = `${base}objetivos/`;
         <button type="button" data-view="recent" aria-pressed="false">
           Usadas recentemente
         </button>
+        <a href={base + "painel/"}>Meu painel financeiro →</a>
         <a href={base + "indicadores/"}>Indicadores econômicos →</a>
       </div>
       <p class="meta" role="status"></p>
@@ -199,9 +206,7 @@ const goalsHref = `${base}objetivos/`;
           href={base + tool.path}
           data-name={tool.title}
           data-key={tool.id}
-          data-new={
-            portalLinks.some((item) => item.id === tool.id) ? "yes" : "no"
-          }
+          data-new={recentSlugs.has(tool.id.slice(11)) ? "yes" : "no"}
           data-group={tool.group}
           data-featured={tool.featured || undefined}
         >
@@ -300,9 +305,14 @@ const goalsHref = `${base}objetivos/`;
     }),
   );
   const buttons = search.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const more = search.querySelector<HTMLSelectElement>("[data-more]")!;
+  more.onchange = () => selectGroup(more.value);
   let group = "";
   function selectGroup(value: string) {
     group = value;
+    more.value = Array.from(more.options).some((o) => o.value === value)
+      ? value
+      : "";
     if (!value) view = "";
     for (const button of buttons)
       button.setAttribute(
@@ -532,6 +542,16 @@ const goalsHref = `${base}objetivos/`;
   .filters {
     gap: 0.5rem;
     margin-block: 1rem 0.6rem;
+  }
+  .filters select {
+    max-width: 100%;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    border-radius: 2rem;
+    min-height: var(--target);
   }
   .filters button {
     border-radius: 2rem;

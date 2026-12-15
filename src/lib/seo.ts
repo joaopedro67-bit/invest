@@ -4,6 +4,7 @@ export const coreIndexablePaths = [
   "",
   "objetivos/",
   "indicadores/",
+  "painel/",
   "ferramentas/juros-compostos/",
   "ferramentas/meta-financeira/",
   ...newTools.map(({ path }) => path),

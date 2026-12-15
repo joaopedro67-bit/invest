@@ -77,6 +77,13 @@ const entries: Result[] = [
     kind: "ferramenta" as const,
     href: base + "indicadores/",
   },
+  {
+    title: "Painel financeiro pessoal",
+    description: "Organize receitas, despesas e vencimentos neste aparelho.",
+    terms: "calendário contas orçamento",
+    kind: "ferramenta" as const,
+    href: base + "painel/",
+  },
   ...newTools.map((tool) => ({
     title: tool.title,
     description: tool.description,

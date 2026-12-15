@@ -1,6 +1,15 @@
 const box = document.querySelector<HTMLElement>("[data-toolkit]");
 if (box) setup(box);
 function setup(box: HTMLElement) {
+  if (location.hash === "#incorporar" && window.self !== window.top) {
+    document
+      .querySelectorAll<HTMLElement>(
+        ".site-header,.site-footer,.breadcrumb,.cite,.related,.favorite-control,[data-simulation-history],.skip-link",
+      )
+      .forEach((el) => (el.style.display = "none"));
+    box.hidden = true;
+    return;
+  }
   const find = (s: string) => box.querySelector<HTMLElement>(s)!;
   const form = document.querySelector<HTMLFormElement>("main form")!;
   const result = document.querySelector<HTMLElement>(
@@ -131,17 +140,20 @@ function setup(box: HTMLElement) {
         row.append(td);
       }
       tbody.append(row);
-      if (/^R\$\s*[\d.,]+$/.test(value)) {
-        const n = Number(
-          value
-            .replace(/^R\$\s*/, "")
-            .replaceAll(".", "")
-            .replace(",", "."),
-        );
-        if (n > 0) amounts.push([label, n, value]);
+      for (const [index, amount] of cells.slice(1).entries()) {
+        if (/^-?R\$\s*[\d.,]+$/.test(amount)) {
+          const n = Number(
+            amount
+              .replace(/^-?R\$\s*/, "")
+              .replaceAll(".", "")
+              .replace(",", "."),
+          );
+          if (n > 0)
+            amounts.push([label + (index ? " · anterior" : ""), n, amount]);
+        }
       }
     }
-    find("[data-chart]").hidden = amounts.length < 2;
+    find("[data-chart]").hidden = amounts.length < 1;
     const scale = box.querySelector<HTMLSelectElement>("[data-scale]")!;
     scale.onchange = render;
     const max =
@@ -177,7 +189,94 @@ function setup(box: HTMLElement) {
   };
   if (result.querySelector("[data-copy]"))
     find("[data-copy-values]").hidden = true;
+
+  const graph = box.querySelector<HTMLDetailsElement>("[data-chart]")!;
+  let open = false;
+  window.addEventListener("beforeprint", () => {
+    open = graph.open;
+    graph.open = true;
+  });
+  window.addEventListener("afterprint", () => {
+    graph.open = open;
+  });
   find("[data-print]").onclick = () => window.print();
+  const clean = location.origin + location.pathname;
+  const embed = document.querySelector<HTMLTextAreaElement>("[data-embed]")!;
+  const iframe = document.createElement("iframe");
+  iframe.src = clean + "#incorporar";
+  iframe.title = title;
+  iframe.loading = "lazy";
+  iframe.setAttribute("credentialless", "");
+  iframe.referrerPolicy = "no-referrer";
+  iframe.style.cssText = "width:100%;height:760px;border:0";
+  embed.value = iframe.outerHTML;
+  document.querySelector<HTMLButtonElement>("[data-copy-embed]")!.onclick =
+    async () => {
+      const msg = embed.parentElement!.querySelector("[role=status]")!;
+      try {
+        await navigator.clipboard.writeText(embed.value);
+        msg.textContent = "Código copiado.";
+      } catch {
+        embed.select();
+        msg.textContent = "Copie a seleção.";
+      }
+    };
+  find("[data-link]").onclick = async () => {
+    if (
+      !confirm(
+        "Qualquer pessoa com o link verá os valores preenchidos. Copiar mesmo assim?",
+      )
+    )
+      return;
+    try {
+      await navigator.clipboard.writeText(
+        clean +
+          "#simular=" +
+          encodeURIComponent(JSON.stringify(fields.map((f) => f.value))),
+      );
+      status.textContent = "Link da simulação copiado.";
+    } catch {
+      status.textContent = "Não foi possível copiar o link.";
+    }
+  };
+  if (location.hash.startsWith("#simular=")) {
+    window.addEventListener(
+      "load",
+      () => {
+        try {
+          const raw = location.hash.slice(9);
+          if (raw.length > 8192) throw Error();
+          const data: unknown = JSON.parse(decodeURIComponent(raw));
+          if (
+            !Array.isArray(data) ||
+            data.length !== fields.length ||
+            !data.every(
+              (v, i) =>
+                typeof v === "string" &&
+                v.length <= 100 &&
+                (fields[i] instanceof HTMLSelectElement
+                  ? Array.from(fields[i].options).some((o) => o.value === v)
+                  : fields[i].maxLength === 60
+                    ? /^[^<>]*$/.test(v)
+                    : /^[0-9., -]*$/.test(v)),
+            )
+          )
+            throw Error();
+          auto.checked = false;
+          fields.forEach((field, i) => {
+            field.value = data[i];
+            for (const event of ["input", "change"])
+              field.dispatchEvent(new Event(event, { bubbles: true }));
+          });
+          form.requestSubmit();
+        } catch {
+          status.textContent = "Link de simulação inválido ou incompatível.";
+        }
+      },
+      { once: true },
+    );
+  }
+
   find("[data-share]").onclick = () => {
     const message = confirm(
       "Incluir valores no WhatsApp? Escolha Cancelar para compartilhar apenas o link.",

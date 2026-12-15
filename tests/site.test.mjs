@@ -256,9 +256,9 @@ test("a página inicial é gerada como HTML em português", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
 
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
-  const title = "Calculadoras de Investimentos e Simuladores | Simula e Poupa";
+  const title = "Simuladores e calculadoras online gratuitas | Simula e Poupa";
   const description =
-    "Quanto seu dinheiro pode render? Simule juros compostos com aportes mensais, compare prazos e descubra quanto guardar para atingir sua meta. Grátis e sem cadastro.";
+    "Planeje suas finanças, simule investimentos, calcule salários, financiamentos e custos de produção rural. Tudo grátis e sem cadastro.";
   assert.equal(html.match(/<title>/g)?.length, 1);
   assert.ok(html.includes(`<title>${title}</title>`));
   assert.ok(html.includes(`name="description" content="${description}"`));
@@ -272,7 +272,7 @@ test("a página inicial é gerada como HTML em português", async () => {
   }
   assert.match(
     html,
-    /<h1\b[^>]*>Calculadoras de investimentos e simuladores<\/h1>/,
+    /<h1\b[^>]*>Simuladores e calculadoras online gratuitas<\/h1>/,
   );
   if (indexable) {
     assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
@@ -305,8 +305,8 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
     "comecar-a-investir",
   ];
 
-  assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 9);
-  assert.equal(html.match(/data-group=/g)?.length, 47);
+  assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 5);
+  assert.equal(html.match(/data-group=/g)?.length, 62);
   assert.doesNotMatch(
     html,
     /Converter dólar e euro|O que você quer fazer agora/,

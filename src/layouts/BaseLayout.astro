@@ -144,7 +144,11 @@ const identity = Astro.url.pathname === base &&
       )}
     </main>
     <script>
-      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      if (
+        window.self === window.top &&
+        import.meta.env.PROD &&
+        "serviceWorker" in navigator
+      ) {
         window.addEventListener("load", () => {
           void navigator.serviceWorker
             .register(import.meta.env.BASE_URL + "sw.js", {

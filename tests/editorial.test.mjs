@@ -273,6 +273,7 @@ export async function GET() {
         "",
         "objetivos/",
         "indicadores/",
+        "painel/",
         ...portalLinks.map((item) => item.path),
         "ferramentas/quitacao-de-dividas/",
         "ferramentas/custo-de-racao/",

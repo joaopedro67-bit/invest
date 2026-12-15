@@ -10,8 +10,8 @@ test("indicadores só aceitam datas válidas já iniciadas em Brasília", () => 
   assert.equal(observed("13/12/2026", now), true);
   assert.equal(observed("31/02/2026", now), false);
 });
-test("35 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
-  assert.equal(new Set(portal.map((t) => t.slug)).size, 35);
+test("50 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
+  assert.equal(new Set(portal.map((t) => t.slug)).size, 50);
   for (const t of portal) {
     const args = t.fields.map((f) => f.example);
     assert.ok(Object.values(evaluate(t, args)).every(Number.isFinite));
@@ -132,4 +132,36 @@ test("produção, custos e conversões rurais", () => {
     run("transporte-producao", 41, 20, 50, 4, 20)["Frete total"],
     660,
   );
+});
+
+test("cenários independentes das 15 novas ferramentas", () => {
+  const near = (a, b) =>
+    assert.ok(Math.abs(a - b) < 0.005, String(a) + " ≠ " + b);
+  near(run("aposentadoria", 0, 1000, 10, 20, 0)["Aporte mensal"], 2000);
+  near(run("horas-extras", 2200, 220, 10, 50)["Total adicional bruto"], 150);
+  for (const [avg, v] of [
+    [1000, 1621],
+    [2222.17, 1777.74],
+    [3000, 2166.66],
+    [3704, 2518.65],
+  ])
+    near(run("seguro-desemprego", avg, 3)["Parcela tabelada"], v);
+  near(run("irpf", 60000, 0)["Imposto devido"], 0);
+  near(run("irpf", 100000, 0)["Imposto devido"], 11744.34);
+  near(run("mei", 2, 12)["Total no período"], 1044.6);
+  near(run("consorcio", 10000, 10, 10, 5, 2).Total, 11520);
+  near(run("emprestimo-pessoal", 1000, 10, 1, 50).Total, 1155);
+  near(run("juros-cartao", 1000, 500, 10).Juros, 50);
+  near(run("gasolina-etanol", 6, 12, 4, 8, 100)["Trajeto com etanol"], 50);
+  near(run("energia-solar", 12000, 300, 100, 0)["Retorno (anos)"], 5);
+  near(run("custo-construcao", 50, 1000, 0, 10).Total, 55000);
+  near(run("margem-lucro", 100, 70, 10)["Margem (%)"], 20);
+  near(run("preco-venda", 60, 10, 30)["Preço unitário"], 100);
+  near(run("funcionario-clt", 3000, 0, 0)["Custo anual"], 43200);
+  near(run("importacao", 45, 5, 5, 20, 0).Total, 312.5);
+  near(run("importacao", 100, 0, 5, 20, 0).Total, 812.5);
+  near(run("importacao", 50, 0, 5, 20, 1).Total, 500);
+  assert.throws(() => run("importacao", 3000, 1, 5, 20, 1));
+  assert.throws(() => run("preco-venda", 1, 20, 80));
+  assert.throws(() => run("juros-cartao", 1, 2, 10));
 });

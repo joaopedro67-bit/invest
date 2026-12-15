@@ -3,7 +3,13 @@ import { help } from "../../../data/tool-help";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../../components/FavoriteToggle.astro";
-import { portal, evaluate, display, type Tool } from "../../../lib/portal";
+import {
+  portal,
+  recentSlugs,
+  evaluate,
+  display,
+  type Tool,
+} from "../../../lib/portal";
 export function getStaticPaths() {
   return portal.map(({ slug }) => ({ params: { slug } }));
 }
@@ -16,47 +22,119 @@ const example = Object.entries(
     tool.fields.map((f) => f.example),
   ),
 );
+const refs: Record<string, string[][]> = {
+  "seguro-desemprego": [
+    [
+      "MTE · Tabela 2026",
+      "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego/",
+    ],
+  ],
+  irpf: [
+    [
+      "Receita Federal · Tabela anual",
+      "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+    ],
+  ],
+  mei: [
+    [
+      "PGMEI · DAS 2026",
+      "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3",
+    ],
+  ],
+  importacao: [
+    [
+      "Receita Federal · RTS",
+      "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao",
+    ],
+  ],
+  consorcio: [
+    [
+      "BCB · Consórcios",
+      "https://www.bcb.gov.br/meubc/faqs/p/como-e-feito-o-calculo-do-valor-das-prestacoes",
+    ],
+  ],
+  "juros-cartao": [
+    ["BCB · Rotativo", "https://www.bcb.gov.br/detalhenoticia/775/noticia"],
+  ],
+  "gasolina-etanol": [
+    [
+      "Inmetro · PBE",
+      "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2026/tabela-pbe-veicular-2026-e-atualizada-com-novos-modelos-e-versoes",
+    ],
+  ],
+  "energia-solar": [
+    [
+      "ANEEL · Geração distribuída",
+      "https://www.gov.br/aneel/pt-br/assuntos/geracao-distribuida/",
+    ],
+  ],
+  "custo-construcao": [
+    [
+      "IBGE · SINAPI",
+      "https://www.ibge.gov.br/estatisticas/economicas/servicos/9270-sistema-nacional-de-pesquisa-de-custos-e-indices-da-construcao-civil.html",
+    ],
+  ],
+};
 const sources =
-  tool.category === "Trabalho e salário"
+  refs[tool.slug] ??
+  (["emprestimo-pessoal", "aposentadoria"].includes(tool.slug)
     ? [
         [
-          "INSS 2026",
-          "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/",
-        ],
-        [
-          "Receita Federal · IR 2026",
-          "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
-        ],
-        [
-          "FGTS",
-          "https://www.fgts.gov.br/Paginas/subpaginas/recolhimento-empregado.aspx",
-        ],
-        [
-          "CLT",
-          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
-        ],
-        ["13º salário", "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm"],
-        [
-          "Lei do FGTS",
-          "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+          "BCB · Calculadora do Cidadão",
+          "https://www.bcb.gov.br/acessoinformacao/calculadoradocidadao",
         ],
       ]
-    : tool.category === "Investimentos"
+    : ["margem-lucro", "preco-venda"].includes(tool.slug)
       ? [
           [
-            "Tesouro Direto",
-            "https://tesourodireto.com.br/sobre-o-tesouro/regras-e-regulamento",
-          ],
-          [
-            "Lei 11.033",
-            "https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm",
-          ],
-          [
-            "Poupança · BCB",
-            "https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca",
+            "Sebrae · Formação de preço",
+            "https://eadlms.sebrae.com.br/courses/novo-sebrae/sefo18/pdf/apostila_como_definir_preco_venda.pdf",
           ],
         ]
-      : [];
+      : tool.slug === "funcionario-clt" ||
+          tool.category === "Trabalho e salário"
+        ? [
+            [
+              "INSS 2026",
+              "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/",
+            ],
+            [
+              "Receita Federal · IR 2026",
+              "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+            ],
+            [
+              "FGTS",
+              "https://www.fgts.gov.br/Paginas/subpaginas/recolhimento-empregado.aspx",
+            ],
+            [
+              "CLT",
+              "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+            ],
+            [
+              "13º salário",
+              "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm",
+            ],
+            [
+              "Lei do FGTS",
+              "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+            ],
+          ]
+        : tool.category === "Investimentos"
+          ? [
+              [
+                "Tesouro Direto",
+                "https://tesourodireto.com.br/sobre-o-tesouro/regras-e-regulamento",
+              ],
+              [
+                "Lei 11.033",
+                "https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm",
+              ],
+              [
+                "Poupança · BCB",
+                "https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca",
+              ],
+            ]
+          : []);
 const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
 ---
 
@@ -138,9 +216,15 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
     </p>
     <h2>Método e limites</h2>
     <p>{tool.method}</p>
+    <p>
+      Atualização da ferramenta em{" "}
+      {recentSlugs.has(tool.slug) ? "15/12/2026" : "14/12/2026"}.{" "}
+      {sources.length === 0 &&
+        "Base de cálculo: dados informados e relações aritméticas descritas acima."}
+    </p>
     {sources.length > 0 && (
       <p>
-        Referência em 14/12/2026 ·{" "}
+        Fontes ·{" "}
         {sources.map(([name, url]) => (
           <a target="_blank" rel="noopener noreferrer" href={url}>
             {name}{" "}

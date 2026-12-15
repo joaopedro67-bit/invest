@@ -46,12 +46,15 @@ const related = catalog
       <button data-snapshot>Guardar cenário</button>
       <button data-compare>Comparar com a próxima conta</button>
       <button data-copy-values>Copiar resultados</button>
+      <button data-link>Copiar link com valores</button>
       <button data-print>Imprimir / salvar PDF</button>
       <button data-csv>Baixar CSV</button>
       <button data-share>Compartilhar pelo WhatsApp</button>
     </div>
     <p class="meta">
-      Ao compartilhar, você escolhe se inclui os resultados na mensagem.
+      O link com valores inclui suas entradas. Compartilhe apenas dados que
+      possam ser vistos por outras pessoas. Ao compartilhar pelo WhatsApp, você
+      escolhe se inclui os resultados na mensagem.
     </p>
     <div class="scroll">
       <table>
@@ -67,7 +70,7 @@ const related = catalog
       </table>
     </div>
     <details data-chart>
-      <summary>Comparar valores em reais</summary>
+      <summary>Comparar valores em reais (barras em valor absoluto)</summary>
       <label>
         Escala do gráfico{" "}
         <select data-scale>
@@ -96,11 +99,43 @@ const related = catalog
     </details>
   </section>
 )}
+<details class="panel cite">
+  <summary>Incorporar esta calculadora</summary>
+  <p>
+    Copie o código para o HTML do seu site. A calculadora abre sem valores
+    pessoais.
+  </p>
+  <textarea
+    readonly
+    aria-label="Código de incorporação"
+    rows="5"
+    data-embed
+  ></textarea>
+  <button type="button" data-copy-embed>
+    Copiar código
+  </button>
+  <span role="status"></span>
+</details>
+{current && !("category" in current) && (
+  <p class="meta">
+    Referência de cálculo · 14/12/2026 · Dados fornecidos pelo usuário. Consulte
+    a metodologia e as premissas desta página.
+  </p>
+)}
 <nav class="related" aria-label="Ferramentas relacionadas">
   <h2>Continue simulando</h2>
   {related.map((item) => (
     <a href={base + item.path}>{item.title}</a>
   ))}
+  <a href={base + "painel/"}>Meu painel financeiro</a>
+  <a
+    href={
+      "mailto:simulaepoupa@gmail.com?subject=" +
+      encodeURIComponent("Reportar erro · " + current?.title)
+    }
+  >
+    Reportar erro
+  </a>
   <a href={base + "indicadores/"}>Indicadores econômicos</a>
 </nav>
 <script>
@@ -156,9 +191,31 @@ const related = catalog
     height: 1.5rem;
     accent-color: var(--accent);
   }
+  textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    padding: 0.6rem;
+  }
   @media print {
+    .toolkit {
+      break-inside: auto;
+    }
+    .toolkit .scroll {
+      overflow: visible;
+    }
+    .toolkit :global(meter) {
+      print-color-adjust: exact;
+    }
+    .toolkit [data-chart] {
+      break-inside: avoid;
+    }
+
     .toolkit :global(button),
-    details,
+    details:not([data-chart]),
     summary,
     label,
     .related,

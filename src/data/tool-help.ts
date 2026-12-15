@@ -1,4 +1,64 @@
 export const help: Record<string, [string, string, string?]> = {
+  "custo-construcao": [
+    "Qual referência usar?",
+    "Consulte o SINAPI do estado e mês da obra. Confira se terreno, projetos e licenças já estão no orçamento.",
+  ],
+  "margem-lucro": [
+    "A margem pode ser negativa?",
+    "Sim. Quando os gastos superam a receita, o sinal negativo mostra o prejuízo por cem reais vendidos.",
+  ],
+  "preco-venda": [
+    "Margem é igual a acréscimo?",
+    "A margem usa o preço como base. Um item de R$ 60 vendido por R$ 100 tem margem de 40% antes das taxas.",
+  ],
+  "funcionario-clt": [
+    "Que taxa informar?",
+    "Use a carga efetiva do regime da empresa sem FGTS. O exemplo é hipotético e pode variar conforme a atividade.",
+  ],
+  importacao: [
+    "O frete entra no limite?",
+    "Sim. Some mercadoria, frete e seguro antes de verificar a faixa. Confira o ICMS do estado de destino.",
+  ],
+  consorcio: [
+    "A primeira parcela garante a carta?",
+    "A contemplação depende das regras de sorteio e lance do grupo. Confira também como o crédito será reajustado.",
+  ],
+  "emprestimo-pessoal": [
+    "Onde entram as tarifas?",
+    "Informe só despesas incluídas no financiamento. Se a taxa já incorpora esses valores, evite contá-los duas vezes.",
+  ],
+  "juros-cartao": [
+    "Posso repetir o rotativo todo mês?",
+    "O saldo só fica no rotativo até o vencimento seguinte. Pagamentos abaixo do mínimo podem gerar encargos diferentes.",
+  ],
+  "gasolina-etanol": [
+    "Por que medir o consumo?",
+    "O rendimento muda entre trânsito urbano e estrada. Compare trajetos semelhantes com cada combustível.",
+  ],
+  "energia-solar": [
+    "A conta pode continuar chegando?",
+    "Inclua na conta residual o custo de disponibilidade, a iluminação pública e os componentes tarifários não compensados.",
+  ],
+  aposentadoria: [
+    "Por que usar retorno real?",
+    "Para comparar o poder de compra da renda futura com suas despesas atuais, desconte inflação e custos do retorno.",
+  ],
+  "horas-extras": [
+    "Como informar meia hora?",
+    "Use 0,5 hora. Confira o divisor e o adicional da convenção coletiva antes de calcular.",
+  ],
+  "seguro-desemprego": [
+    "O cálculo confirma meu direito?",
+    "Não. Consulte o número de parcelas no requerimento. Outras modalidades, como emprego doméstico, seguem regras próprias.",
+  ],
+  irpf: [
+    "Incluo o décimo terceiro?",
+    "Não inclua rendas isentas ou tributadas exclusivamente na fonte. Separe o imposto correspondente ao ajuste anual.",
+  ],
+  mei: [
+    "E se não houver vendas?",
+    "O valor mensal é fixo enquanto o MEI estiver ativo. Verifique as guias de cada competência no PGMEI.",
+  ],
   "juros-compostos": [
     "Quando o aporte começa a render?",
     "No início do mês ele participa dos juros daquele mês. No fim, só do próximo.",
