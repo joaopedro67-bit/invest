@@ -194,6 +194,43 @@ function inflationResult({ n, s }: Inputs): Result {
 
 const form = document.querySelector<HTMLFormElement>("[data-planning-tool]");
 if (form) {
+  const useIndex = form.querySelector<HTMLButtonElement>("[data-use-index]");
+  if (useIndex) {
+    const index = form.querySelector<HTMLSelectElement>("#serie-mensal")!;
+    const rate = form.querySelector<HTMLInputElement>("#rate")!;
+    const period = form.querySelector<HTMLSelectElement>("#rateUnit")!;
+    const note = form.querySelector<HTMLElement>("[data-index-status]")!;
+    useIndex.onclick = async () => {
+      const before = rate.value;
+      useIndex.disabled = true;
+      try {
+        const { getIndicator } = await import("../lib/series");
+        const id = index.value;
+        const item = await getIndicator(Number(id));
+        if (before !== rate.value || id !== index.value) return;
+        if (!item) throw Error();
+        period.value = "month";
+        rate.value = item.value.toLocaleString("pt-BR", {
+          maximumFractionDigits: 4,
+        });
+        rate.dispatchEvent(new Event("input", { bubbles: true }));
+        note.textContent =
+          "BCB · " +
+          index.selectedOptions[0].text +
+          " · " +
+          item.date +
+          (item.offline ? " · Dado salvo" : "") +
+          " · Repetição mensal hipotética.";
+      } catch {
+        note.textContent = "Índice indisponível. Informe a taxa manualmente.";
+      } finally {
+        useIndex.disabled = false;
+      }
+    };
+    form.addEventListener("input", () => {
+      note.textContent = "";
+    });
+  }
   const slug = form.dataset.planningTool as PlanningSlug;
   const fields = planningTools[slug].fields;
   const control = (id: string) =>

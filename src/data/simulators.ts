@@ -1,3 +1,4 @@
+import { portalLinks } from "../lib/portal";
 import { planningTools } from "./planning-tools";
 
 export const simulators = {
@@ -174,6 +175,7 @@ export const simulators = {
 export type Simulator = keyof typeof simulators;
 
 export const newTools = [
+  ...portalLinks,
   ...Object.entries(simulators).map(([slug, tool]) => ({
     id: `ferramenta:${slug}`,
     title: tool.title,

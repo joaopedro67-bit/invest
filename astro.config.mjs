@@ -1,3 +1,4 @@
+import offline from "./src/offline.mjs";
 import { env } from "node:process";
 import { defineConfig } from "astro/config";
 
@@ -15,6 +16,7 @@ const publisher =
 
 export default defineConfig({
   output: "static",
+  integrations: [offline],
   site,
   base: env.PAGES_BASE_PATH || "/",
   trailingSlash: "always",

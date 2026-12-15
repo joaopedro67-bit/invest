@@ -3,6 +3,7 @@ import { newTools } from "../data/simulators";
 export const coreIndexablePaths = [
   "",
   "objetivos/",
+  "indicadores/",
   "ferramentas/juros-compostos/",
   "ferramentas/meta-financeira/",
   ...newTools.map(({ path }) => path),

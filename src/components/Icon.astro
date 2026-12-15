@@ -59,7 +59,10 @@ const parts = (
 )
   .split(/[/#]/)
   .filter(Boolean);
-const path = paths[parts.at(-1) ?? "inicio"] ?? paths[parts[0]] ?? book;
+const path =
+  paths[parts.at(-1) ?? "inicio"] ??
+  (parts[0] === "ferramentas" ? paths.calculadoras : paths[parts[0]]) ??
+  book;
 ---
 
 <svg

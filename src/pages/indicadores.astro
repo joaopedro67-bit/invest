@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ExchangeWidget from "../components/ExchangeWidget.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { series } from "../lib/series";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Indicadores econômicos do Brasil | Simula e Poupa"
+  description="Consulte Selic, CDI, inflação, salário mínimo, câmbio e índice de commodities agropecuárias com fontes e datas."
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Indicadores" }]}
+  />
+  <h1>Indicadores econômicos</h1>
+  <p>
+    Última observação de cada série do Banco Central. As séries mensais usam a
+    data de referência do mês. Consultas ficam em cache por uma hora.
+  </p>
+  <div class="cards">
+    {series.map(([id, label, unit]) => (
+      <article class="panel">
+        <h2>{label}</h2>
+        <p data-series={id} data-unit={unit} role="status">
+          Consulte a fonte se o valor não carregar.
+        </p>
+        <a
+          href={
+            "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=" +
+            id
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BCB · SGS {id}
+        </a>
+      </article>
+    ))}
+    <article class="panel">
+      <h2>Salário mínimo nacional</h2>
+      <p>R$ 1.621,00 por mês em 2026. Vigência desde 01/01/2026.</p>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm"
+      >
+        Decreto 12.797/2025
+      </a>
+    </article>
+    <article class="panel">
+      <h2>Preços agrícolas</h2>
+      <p>
+        O IC-Br é um índice agregado. Para preços por produto, região e unidade,
+        consulte o painel oficial.
+      </p>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://consultaprecosdemercado.conab.gov.br/"
+      >
+        Preços da Conab
+      </a>
+    </article>
+  </div>
+  <ExchangeWidget />
+</BaseLayout>
+<script>
+  import { getIndicator } from "../lib/series";
+  document
+    .querySelectorAll<HTMLElement>("[data-series]")
+    .forEach(async (el) => {
+      el.textContent = "Consultando…";
+      const data = await getIndicator(Number(el.dataset.series));
+      el.textContent = data
+        ? (data.offline
+            ? "Consulta indisponível. Último registro salvo · "
+            : "") +
+          data.value.toLocaleString("pt-BR", { maximumFractionDigits: 5 }) +
+          " " +
+          el.dataset.unit +
+          " · " +
+          data.date +
+          " · Consulta em " +
+          new Date(data.checked).toLocaleString("pt-BR")
+        : "Indisponível no momento.";
+    });
+</script>
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  .cards h2 {
+    font-size: 1.25rem;
+  }
+</style>

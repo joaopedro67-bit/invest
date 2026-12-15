@@ -69,6 +69,20 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
         Use vírgula para decimais. Por exemplo, 1.250,50 significa mil duzentos
         e cinquenta vírgula cinquenta.
       </p>
+      {slug === "inflacao-e-poder-de-compra" && (
+        <div>
+          <label for="serie-mensal">Referência mensal opcional</label>
+          <select id="serie-mensal">
+            <option value="433">IPCA</option>
+            <option value="188">INPC</option>
+            <option value="189">IGP-M</option>
+          </select>{" "}
+          <button type="button" data-use-index>
+            Usar último índice mensal
+          </button>
+          <p role="status" data-index-status></p>
+        </div>
+      )}
       <div class="fields">
         {tool.fields.map((field) => (
           <div

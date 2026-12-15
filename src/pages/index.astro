@@ -1,4 +1,5 @@
 ---
+import { portalLinks } from "../lib/portal";
 import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import ActionLink from "../components/ActionLink.astro";
@@ -26,7 +27,7 @@ const calculators = [
 ];
 const groups = [
   {
-    label: "Finanças e Investimentos",
+    label: "Investimentos",
     slugs: [
       "juros-compostos",
       "meta-financeira",
@@ -35,7 +36,7 @@ const groups = [
     ],
   },
   {
-    label: "Dívidas e Orçamento",
+    label: "Finanças pessoais",
     slugs: [
       "orcamento-mensal",
       "quitacao-de-dividas",
@@ -44,15 +45,19 @@ const groups = [
     ],
   },
   {
-    label: "Agro e Produção",
-    slugs: [
-      "custo-de-racao",
-      "criacao-e-engorda",
-      "perdas-na-criacao",
-      "conversor-de-unidades",
-    ],
+    label: "Agropecuária",
+    slugs: ["custo-de-racao", "criacao-e-engorda", "perdas-na-criacao"],
   },
 ];
+groups.push({ label: "Conversores", slugs: ["conversor-de-unidades"] });
+for (const item of portalLinks) {
+  let group = groups.find((g) => g.label === item.category);
+  if (!group) {
+    group = { label: item.category, slugs: [] };
+    groups.push(group);
+  }
+  group.slugs.push(item.id.slice(11));
+}
 const badges: Record<string, string> = {
   "juros-compostos": "Investimentos",
   "meta-financeira": "Em destaque",
@@ -81,6 +86,12 @@ const ordered = groups.flatMap(({ label, slugs }) =>
 );
 if (new Set(ordered.map((tool) => tool.id)).size !== calculators.length)
   throw new Error("Revise as categorias das calculadoras.");
+ordered.sort(
+  (a, b) =>
+    Number(b.featured) - Number(a.featured) ||
+    Number(Boolean(badges[b.id.slice(11)])) -
+      Number(Boolean(badges[a.id.slice(11)])),
+);
 const catalog = await getEditorialPageEntries();
 const hasCategories =
   getCategoryListings(Object.values(catalog).flat()).length > 0;
@@ -143,9 +154,15 @@ const goalsHref = `${base}objetivos/`;
         <input
           type="search"
           id="tool-query"
-          placeholder="Ex.: juros, dívidas, ração…"
+          placeholder="Ex.: juros, férias, diesel…"
+          list="suggestions"
           autocomplete="off"
         />
+        <datalist id="suggestions">
+          {ordered.map((tool) => (
+            <option value={tool.title} />
+          ))}
+        </datalist>
         <button type="button">Limpar</button>
       </div>
       <div class="filters" role="group" aria-label="Filtrar por categoria">
@@ -161,6 +178,18 @@ const goalsHref = `${base}objetivos/`;
           ),
         )}
       </div>
+      <div class="filters extra">
+        <button type="button" data-view="new" aria-pressed="false">
+          Novidades
+        </button>
+        <button type="button" data-view="favorites" aria-pressed="false">
+          Favoritos
+        </button>
+        <button type="button" data-view="recent" aria-pressed="false">
+          Usadas recentemente
+        </button>
+        <a href={base + "indicadores/"}>Indicadores econômicos →</a>
+      </div>
       <p class="meta" role="status"></p>
     </search>
     <nav class="catalog-links" aria-label="Calculadoras e simuladores">
@@ -169,6 +198,10 @@ const goalsHref = `${base}objetivos/`;
           class="goal-card"
           href={base + tool.path}
           data-name={tool.title}
+          data-key={tool.id}
+          data-new={
+            portalLinks.some((item) => item.id === tool.id) ? "yes" : "no"
+          }
           data-group={tool.group}
           data-featured={tool.featured || undefined}
         >
@@ -186,6 +219,9 @@ const goalsHref = `${base}objetivos/`;
         </a>
       ))}
     </nav>
+    <button hidden id="expand" type="button">
+      Mostrar todas as ferramentas
+    </button>
     <nav
       class="shortcuts"
       id="objetivos"
@@ -229,6 +265,28 @@ const goalsHref = `${base}objetivos/`;
 </BaseLayout>
 
 <script>
+  import { createFavoriteStore, favoriteStorageKey } from "../lib/favorites";
+  const base = import.meta.env.BASE_URL;
+  const store = createFavoriteStore(
+    () => localStorage,
+    favoriteStorageKey(base),
+  );
+  const expand = document.querySelector<HTMLButtonElement>("#expand")!;
+  const views = document.querySelectorAll<HTMLButtonElement>(
+    "#tool-search [data-view]",
+  );
+  let view = "",
+    expanded = false;
+  expand.addEventListener("click", () => {
+    expanded = !expanded;
+    filter();
+  });
+  for (const btn of views)
+    btn.addEventListener("click", () => {
+      view = btn.dataset.view === view ? "" : btn.dataset.view!;
+      expanded = false;
+      filter();
+    });
   const search = document.querySelector<HTMLElement>("#tool-search")!;
   const query = search.querySelector("input")!;
   const status = search.querySelector("p")!;
@@ -245,6 +303,7 @@ const goalsHref = `${base}objetivos/`;
   let group = "";
   function selectGroup(value: string) {
     group = value;
+    if (!value) view = "";
     for (const button of buttons)
       button.setAttribute(
         "aria-pressed",
@@ -259,29 +318,76 @@ const goalsHref = `${base}objetivos/`;
   function filter() {
     const words = normalize(query.value.trim()).split(/\s+/);
     let count = 0;
+    const saved = store.read();
+    let recent: string[] = [];
+    try {
+      const v = JSON.parse(localStorage.getItem("sep:recent:" + base) || "[]");
+      if (Array.isArray(v)) recent = v;
+    } catch {
+      /* armazenamento opcional */
+    }
+    for (const btn of views)
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+    const compact = !group && !view && !query.value.trim();
+
     for (const { card, text } of cards) {
       card.hidden =
         (group !== "" && card.dataset.group !== group) ||
         !words.every((word) => text.includes(word));
-      if (!card.hidden) count++;
+      if (
+        (view === "new" && card.dataset.new !== "yes") ||
+        (view === "favorites" &&
+          (saved.state !== "ready" ||
+            !saved.ids.includes(card.dataset.key!))) ||
+        (view === "recent" && !recent.includes(card.pathname))
+      )
+        card.hidden = true;
+      if (!card.hidden) {
+        count++;
+        if (compact && !expanded && count > 12) card.hidden = true;
+      }
     }
-    status.textContent = !count
-      ? "Nenhuma ferramenta encontrada. Tente outra palavra ou limpe os filtros."
-      : count === 1
-        ? "1 ferramenta"
-        : count + " ferramentas";
+    expand.hidden = !compact || count <= 12;
+    expand.textContent = expanded
+      ? "Mostrar menos"
+      : "Ver todas as " + count + " ferramentas";
+    status.textContent =
+      compact && !expanded
+        ? "12 de " + count + " ferramentas"
+        : !count
+          ? "Nenhuma ferramenta encontrada. Tente outra palavra ou limpe os filtros."
+          : count === 1
+            ? "1 ferramenta"
+            : count + " ferramentas";
   }
   query.addEventListener("input", filter);
   search.querySelector("button")!.addEventListener("click", () => {
     query.value = "";
+    view = "";
+    expanded = false;
     selectGroup("");
     query.focus();
   });
+  window.addEventListener("pageshow", filter);
   search.hidden = false;
   filter();
 </script>
 
 <style>
+  #expand {
+    color: var(--surface);
+    background: var(--accent);
+    border: none;
+    border-radius: 0.6rem;
+    min-height: var(--target);
+    padding: 0.6rem 1rem;
+    font: inherit;
+    cursor: pointer;
+  }
+  .extra a {
+    align-self: center;
+    font-weight: 650;
+  }
   .goal-card[hidden] {
     display: none;
   }

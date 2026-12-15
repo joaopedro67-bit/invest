@@ -205,3 +205,22 @@ summary:focus-visible {
 .numeric {
   font-variant-numeric: tabular-nums;
 }
+
+@media print {
+  .site-header,
+  .site-footer,
+  .related,
+  .cite,
+  .favorite-control,
+  .skip-link,
+  main button {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import ToolActions from "../components/ToolActions.astro";
 import Icon from "../components/Icon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
@@ -51,6 +52,8 @@ const identity = Astro.url.pathname === base &&
     <meta name="apple-mobile-web-app-title" content="Simula e Poupa" />
     {publisher && <meta name="google-adsense-account" content={publisher} />}
     {!indexable && <meta name="robots" content="noindex" />}
+    <link rel="manifest" href={base + "app.webmanifest"} />
+    <meta name="theme-color" content="#08786a" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
@@ -81,6 +84,21 @@ const identity = Astro.url.pathname === base &&
       </>
     )}
     {indexable && schema && <StructuredData data={schema} />}
+    {indexable &&
+      !schema &&
+      Astro.url.pathname.startsWith(base + "ferramentas/") && (
+        <StructuredData
+          data={{
+            "@type": "WebApplication",
+            name: title.split(" | ")[0],
+            url: canonical?.href,
+            description,
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Web",
+            isAccessibleForFree: true,
+          }}
+        />
+      )}
     {indexable && identity && <StructuredData data={identity} />}
     <link
       rel="icon"
@@ -108,6 +126,7 @@ const identity = Astro.url.pathname === base &&
     <SiteHeader links={navigation} />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
+      {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
       {Astro.url.pathname.startsWith(base + "ferramentas/") && (
         <details class="panel cite">
           <summary>Compartilhar ou citar esta ferramenta</summary>
@@ -125,6 +144,17 @@ const identity = Astro.url.pathname === base &&
       )}
     </main>
     <script>
+      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          void navigator.serviceWorker
+            .register(import.meta.env.BASE_URL + "sw.js", {
+              updateViaCache: "none",
+            })
+            .catch(() => {
+              /* O site permanece disponível online. */
+            });
+        });
+      }
       const copy =
         document.querySelector<HTMLButtonElement>("[data-copy-tool]");
       copy?.addEventListener("click", async () => {

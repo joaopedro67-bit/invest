@@ -1,0 +1,32 @@
+const prefix="simula:"+self.registration.scope+":"
+const key=prefix+version
+const allowed=new Set(assets.map(path=>new URL(path,self.registration.scope).href))
+self.addEventListener("install",event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(key)
+    for(let i=0;i<assets.length;i+=6){
+      await cache.addAll(assets.slice(i,i+6).map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})))
+    }
+  })())
+})
+self.addEventListener("activate",event=>{
+  event.waitUntil((async()=>{
+    for(const name of await caches.keys()) if(name.startsWith(prefix)&&name!==key)await caches.delete(name)
+    await self.clients.claim()
+  })())
+})
+self.addEventListener("fetch",event=>{
+  const req=event.request
+  if(req.method!=="GET"||!allowed.has(req.url))return
+  event.respondWith((async()=>{
+    const cache=await caches.open(key)
+    // Only versioned, same-origin static assets from the build allowlist.
+    const saved=await cache.match(req.url,{ignoreVary:true})
+    if(saved&&req.url.includes("/_astro/"))return saved
+    try{
+      const response=await fetch(req)
+      if(response.status>=500&&saved)return saved
+      return response
+    }catch(error){if(saved)return saved;throw error}
+  })())
+})

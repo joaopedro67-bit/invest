@@ -1,0 +1,23 @@
+{
+  "name": "Simula e Poupa",
+  "short_name": "Simula e Poupa",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "background_color": "#f4f7fa",
+  "theme_color": "#08786a",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "simula-e-poupa.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

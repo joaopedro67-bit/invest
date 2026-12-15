@@ -1,0 +1,257 @@
+---
+import { help } from "../../../data/tool-help";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import FavoriteToggle from "../../../components/FavoriteToggle.astro";
+import { portal, evaluate, display, type Tool } from "../../../lib/portal";
+export function getStaticPaths() {
+  return portal.map(({ slug }) => ({ params: { slug } }));
+}
+const tool = portal.find((t) => t.slug === Astro.params.slug) as Tool;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const example = Object.entries(
+  evaluate(
+    tool,
+    tool.fields.map((f) => f.example),
+  ),
+);
+const sources =
+  tool.category === "Trabalho e salário"
+    ? [
+        [
+          "INSS 2026",
+          "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal/",
+        ],
+        [
+          "Receita Federal · IR 2026",
+          "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+        ],
+        [
+          "FGTS",
+          "https://www.fgts.gov.br/Paginas/subpaginas/recolhimento-empregado.aspx",
+        ],
+        [
+          "CLT",
+          "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+        ],
+        ["13º salário", "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm"],
+        [
+          "Lei do FGTS",
+          "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm",
+        ],
+      ]
+    : tool.category === "Investimentos"
+      ? [
+          [
+            "Tesouro Direto",
+            "https://tesourodireto.com.br/sobre-o-tesouro/regras-e-regulamento",
+          ],
+          [
+            "Lei 11.033",
+            "https://planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033compilado.htm",
+          ],
+          [
+            "Poupança · BCB",
+            "https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca",
+          ],
+        ]
+      : [];
+const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
+---
+
+<BaseLayout
+  title={"Calculadora de " + tool.title + " | Simula e Poupa"}
+  description={tool.description}
+  {canonical}
+  schema={{
+    "@type": "WebApplication",
+    name: tool.title,
+    description: tool.description,
+    url: canonical?.href,
+    applicationCategory: ["Agropecuária", "Conversores"].includes(tool.category)
+      ? "UtilitiesApplication"
+      : "FinanceApplication",
+    operatingSystem: "Web",
+    isAccessibleForFree: true,
+  }}
+>
+  <Breadcrumb
+    items={[
+      { label: "Início", href: base },
+      { label: "Calculadoras", href: base + "#calculadoras" },
+      { label: tool.title },
+    ]}
+  />
+  <h1>{tool.title}</h1>
+  <p>{tool.description}</p>
+  <FavoriteToggle id={"ferramenta:" + tool.slug} />
+  <form class="panel" data-portal={tool.slug}>
+    <h2>Dados da simulação</h2>
+    <p>Use vírgula para decimais. Os exemplos são ilustrativos.</p>
+    <noscript>Ative o JavaScript para calcular.</noscript>
+    <fieldset disabled>
+      {tool.fields.map((f, i) => (
+        <div>
+          <label for={"field" + i}>{f.label}</label>
+          {f.options ? (
+            <select id={"field" + i}>
+              {f.options.map((o, j) => (
+                <option value={j}>{o}</option>
+              ))}
+            </select>
+          ) : (
+            <input
+              id={"field" + i}
+              required
+              maxlength="24"
+              inputmode={f.integer ? "numeric" : "decimal"}
+              autocomplete="off"
+              placeholder={"Ex.: " + f.example.toLocaleString("pt-BR")}
+            />
+          )}
+          {i === 0 && f.label.includes("Remuneração mensal") && (
+            <button type="button" data-import="minimum">
+              Usar mínimo nacional de 2026
+            </button>
+          )}
+          {f.series && (
+            <button type="button" data-import={f.series}>
+              Usar {f.series === 432 ? "Selic" : "CDI"} como hipótese
+            </button>
+          )}
+        </div>
+      ))}
+    </fieldset>
+    <p role="status" data-message></p>
+    <button type="submit">Calcular</button> <button type="reset">Limpar</button>
+  </form>
+  <section class="panel" data-portal-result hidden>
+    <h2 tabindex="-1">Resultado estimado</h2>
+    <dl></dl>
+  </section>
+  <section class="guide">
+    <h2>Como usar</h2>
+    <p>
+      Informe {fieldText}. Selecione Calcular e altere uma premissa por vez para
+      comparar os resultados.
+    </p>
+    <h2>Método e limites</h2>
+    <p>{tool.method}</p>
+    {sources.length > 0 && (
+      <p>
+        Referência em 14/12/2026 ·{" "}
+        {sources.map(([name, url]) => (
+          <a target="_blank" rel="noopener noreferrer" href={url}>
+            {name}{" "}
+          </a>
+        ))}
+      </p>
+    )}
+    <p>
+      Estimativa educativa, sem garantia de resultado ou orientação profissional
+      individual.
+    </p>
+    <h2>Exemplo de {tool.title.toLowerCase()}</h2>
+    <ul>
+      {tool.fields.map((f) => (
+        <li>
+          {f.label} ·{" "}
+          {f.options?.[f.example] ?? f.example.toLocaleString("pt-BR")}
+        </li>
+      ))}
+    </ul>
+    <p>
+      {example
+        .map(([key, value]) => key + " " + display(key, value))
+        .join(" · ")}
+    </p>
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>{help[tool.slug][0]}</summary>
+      <p>{help[tool.slug][1]}</p>
+    </details>
+    <details>
+      <summary>Posso substituir os valores do exemplo?</summary>
+      <p>
+        Sim. Para comparar cenários, mantenha a mesma unidade em{" "}
+        {tool.fields[0].label.toLowerCase()} e verifique o período de referência
+        antes de repetir a conta.
+      </p>
+    </details>
+  </section>
+</BaseLayout>
+<script>
+  import "../../../scripts/portal";
+</script>
+<style>
+  fieldset {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+  fieldset div {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+  label,
+  summary,
+  button {
+    font-weight: 650;
+    cursor: pointer;
+  }
+  input,
+  select,
+  button {
+    font: inherit;
+    min-height: var(--target);
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    max-width: 100%;
+    min-width: 0;
+  }
+  button {
+    margin-top: 0.5rem;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  button[type="submit"] {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  section,
+  h2 {
+    margin-top: 1.4rem;
+  }
+  .panel h2 {
+    margin-top: 0;
+  }
+  .guide {
+    max-width: 75ch;
+  }
+  summary {
+    padding-block: 0.75rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+  dl :global(dd) {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+  .guide a {
+    margin-right: 0.6rem;
+  }
+</style>

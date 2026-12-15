@@ -1,3 +1,4 @@
+import { portalLinks } from "../src/lib/portal.ts";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
@@ -271,6 +272,8 @@ export async function GET() {
       [
         "",
         "objetivos/",
+        "indicadores/",
+        ...portalLinks.map((item) => item.path),
         "ferramentas/quitacao-de-dividas/",
         "ferramentas/custo-de-racao/",
         "ferramentas/juros-compostos/",

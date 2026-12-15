@@ -69,10 +69,18 @@ const entries: Result[] = [
     kind: "ferramenta" as const,
     href: `${base}${tools.savingsGoal.path}`,
   },
+  {
+    title: "Indicadores econômicos",
+    description:
+      "Selic, CDI, IPCA, INPC, IGP-M, salário mínimo, agro e câmbio.",
+    terms: "inflação preço moeda",
+    kind: "ferramenta" as const,
+    href: base + "indicadores/",
+  },
   ...newTools.map((tool) => ({
     title: tool.title,
     description: tool.description,
-    terms: "planejamento dinheiro orçamento juros poupar",
+    terms: "category" in tool ? String(tool.category) : tool.title,
     kind: "ferramenta" as const,
     href: `${base}${tool.path}`,
   })),
