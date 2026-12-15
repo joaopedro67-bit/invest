@@ -1,5 +1,7 @@
 # Estado do projeto
 
+15/12/2026 — Publicação aa2ff9f confirmada. Antes do envio, 32 das 33 URLs do sitemap estavam no Google. Indexação solicitada para Orçamento mensal. Após publicação, 69 URLs com HTTP 200, canonical própria e sem noindex. Search Console confirmou reenvio do sitemap. Acompanhar as 36 novas e Orçamento mensal.
+
 15/12/2026 — Atualização local com 47 calculadoras, indicadores, cenários e PWA. 71 testes passaram. Consultar [relatório](docs/ATUALIZACAO-PORTAL.md) para validações e limites. Revisão do proprietário antes de publicar.
 
 14/12/2026 — Publicado f5038eb com tema escuro, margens, selos e ajustes PTAX. 65 testes e CI passaram. Chrome público confirmou 12 selos, tema persistente na calculadora, alto contraste e restauração do padrão a 320 px.
