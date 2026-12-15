@@ -1,5 +1,7 @@
 # Registro de decisões
 
+15/12/2026 — Implementado localmente a pedido do proprietário. Reutilizar portal e impressão do navegador. Aposentadoria modela renda complementar, IRPF usa ajuste simplificado de 2026. Compartilhar entradas somente com confirmação, via fragmento. Agenda em armazenamento local para dispensar cadastro.
+
 Registre decisões em ordem cronológica, com estado, motivo e condição de revisão. Uma proposta passa a aprovada após autorização explícita registrada aqui.
 
 ## 2026-12-12

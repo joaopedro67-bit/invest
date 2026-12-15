@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+15/12/2026 — Sem publicação. Chrome local confirmou filtro, persistência e baixa de despesa a 360 px, links de juros compostos e preço de venda, comparação, gráfico em impressão e iframe em outra origem local. Antes de publicar, revisar escopos tributários e trabalhistas. Revalidar tabelas ao mudar o ano. Não houve auditoria externa nem teste manual individual das 62 páginas.
+
 15/12/2026 — Publicação aa2ff9f confirmada. Antes do envio, 32 das 33 URLs do sitemap estavam no Google. Indexação solicitada para Orçamento mensal. Após publicação, 69 URLs com HTTP 200, canonical própria e sem noindex. Search Console confirmou reenvio do sitemap. Acompanhar as 36 novas e Orçamento mensal.
 
 15/12/2026 — Atualização local com 47 calculadoras, indicadores, cenários e PWA. 71 testes passaram. Consultar [relatório](docs/ATUALIZACAO-PORTAL.md) para validações e limites. Revisão do proprietário antes de publicar.
