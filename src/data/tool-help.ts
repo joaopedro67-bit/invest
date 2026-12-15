@@ -1,0 +1,202 @@
+export const help: Record<string, [string, string, string?]> = {
+  "juros-compostos": [
+    "Quando o aporte começa a render?",
+    "No início do mês ele participa dos juros daquele mês. No fim, só do próximo.",
+    "Com R$ 1.000 iniciais e 1% ao mês sem aportes, dois meses dão R$ 1.020,10.",
+  ],
+  "meta-financeira": [
+    "O prazo inclui juros?",
+    "Não. O cálculo distribui o valor que falta entre os aportes.",
+    "Uma meta de R$ 900 com R$ 300 já guardados requer seis aportes de R$ 100.",
+  ],
+  "reserva-de-emergencia": [
+    "Devo incluir todas as despesas?",
+    "Use os gastos que precisaria manter durante uma interrupção da renda.",
+    "R$ 2.000 por mês por três meses equivalem a R$ 6.000.",
+  ],
+  "orcamento-mensal": [
+    "Onde coloco a meta de economia?",
+    "Informe a meta no campo separado para não descontá-la duas vezes.",
+    "Renda de R$ 3.000 menos gastos de R$ 2.200 e meta de R$ 500 deixa R$ 300.",
+  ],
+  "corte-de-gastos": [
+    "O corte precisa se repetir?",
+    "A projeção anual supõe o mesmo corte em todos os meses.",
+    "Reduzir R$ 45 por mês representa R$ 540 em um ano.",
+  ],
+  "quitacao-de-dividas": [
+    "Por que uma parcela pode não quitar a dívida?",
+    "Se o pagamento não supera os juros do mês, o saldo não diminui.",
+    "Uma dívida de R$ 1.000 a 2% gera R$ 20 de juros no primeiro mês.",
+  ],
+  "parcela-ou-a-vista": [
+    "O parcelamento sem juros pode sair mais caro?",
+    "Sim, se existir um desconto exclusivo para pagamento à vista.",
+    "Dez parcelas de R$ 100 superam o preço à vista de R$ 950 em R$ 50.",
+  ],
+  "custo-de-racao": [
+    "Qual ganho de peso devo usar?",
+    "Informe o ganho médio por animal no período, sem incluir o peso inicial.",
+    "Dois animais a 3 kg diários durante dez dias consomem 60 kg.",
+  ],
+  "criacao-e-engorda": [
+    "Sacos e quilos são equivalentes?",
+    "Só após aplicar o peso de cada embalagem. Verifique também a unidade de tempo.",
+    "Um animal consumindo 15 kg por mês usa 0,3 saco de 50 kg em um mês.",
+  ],
+  "conversor-de-unidades": [
+    "Uma caixa sempre tem a mesma quantidade?",
+    "Não. Use a capacidade real da embalagem negociada.",
+    "Uma caixa de 360 ovos equivale a 30 dúzias.",
+  ],
+  "perdas-na-criacao": [
+    "Por que o custo unitário aumenta?",
+    "Os gastos informados são distribuídos entre as unidades que restam.",
+    "Com R$ 900 gastos e 90 unidades finais, o custo é R$ 10 por unidade.",
+  ],
+  "inflacao-e-poder-de-compra": [
+    "O valor nominal diminui?",
+    "Sem movimentação o número de reais fica igual, mas a quantidade de bens comprados pode mudar.",
+    "Uma cesta de R$ 100 com alta de 5% passa a custar R$ 105.",
+  ],
+  "cdb-lci-lca": [
+    "Posso digitar 110 para um título que paga 110% do CDI?",
+    "Não. O campo pede uma taxa efetiva anual em porcentagem, não a fração do CDI.",
+  ],
+  "tesouro-direto": [
+    "Este cálculo serve para venda antes do prazo?",
+    "Não. Na venda antecipada o preço de mercado pode mudar o saldo, inclusive gerar perda.",
+  ],
+  "comparador-renda-fixa": [
+    "Como ler uma diferença negativa?",
+    "O produto B teve saldo líquido maior nas condições simuladas. Liquidez e risco não entram nessa diferença.",
+  ],
+  poupanca: [
+    "Por que o prazo usa meses inteiros?",
+    "A conta considera apenas aniversários completos, sem remuneração proporcional por dias.",
+  ],
+  "salario-liquido": [
+    "Onde incluo vale e plano de saúde?",
+    "Informe a parte descontada do pagamento em outros descontos, sem somar INSS ou IRRF novamente.",
+  ],
+  ferias: [
+    "O valor é adicional ao salário integral?",
+    "A remuneração dos dias de férias substitui o pagamento desses dias. O terço é mostrado à parte.",
+  ],
+  "decimo-terceiro": [
+    "Como tratar a primeira parcela?",
+    "Informe o adiantamento já recebido para descontá-lo do valor líquido anual.",
+  ],
+  rescisao: [
+    "A multa está somada às verbas brutas?",
+    "Não. A multa é exibida separadamente e usa a base rescisória informada, que pode diferir do saldo da conta.",
+  ],
+  fgts: [
+    "Incluo o décimo terceiro em cada mês?",
+    "Não. Informe a soma das bases adicionais do período uma única vez.",
+  ],
+  "financiamento-veiculos": [
+    "Incluo a entrada no preço?",
+    "Use o preço integral do veículo. O simulador desconta a entrada antes de calcular os juros.",
+  ],
+  "financiamento-imobiliario": [
+    "O cálculo considera correção do saldo?",
+    "O saldo é nominal. Atualizações por índices e seguros do contrato podem alterar as prestações.",
+  ],
+  "sac-price": [
+    "Por que as primeiras parcelas diferem?",
+    "No SAC a amortização é constante. Na Price o valor total da prestação é constante e a amortização varia.",
+  ],
+  "aluguel-ou-compra": [
+    "O aluguel sobe durante a simulação?",
+    "O aluguel é constante. Para testar uma média maior, guarde um cenário e recalcule.",
+  ],
+  "independencia-financeira": [
+    "O capital estimado garante renda vitalícia?",
+    "Não. A retirada é hipotética e não simula a sequência de ganhos e perdas.",
+  ],
+  "energia-eletrica": [
+    "Como usar um aparelho que liga e desliga?",
+    "Informe horas equivalentes em funcionamento efetivo ou use uma medição de consumo.",
+  ],
+  "consumo-combustivel": [
+    "Como medir o rendimento?",
+    "Divida os quilômetros percorridos pelos litros necessários para completar o tanque até o mesmo nível.",
+  ],
+  "custo-viagem": [
+    "Devo informar os custos por pessoa?",
+    "Informe os gastos do grupo. O rateio é feito apenas ao final.",
+  ],
+  assinaturas: [
+    "Como tratar um plano anual?",
+    "Inclua o preço anual integral apenas no campo de planos anuais.",
+  ],
+  "reajuste-salarial": [
+    "Qual inflação usar?",
+    "Escolha a variação acumulada no mesmo intervalo do reajuste salarial.",
+  ],
+  "descontos-porcentagens": [
+    "Dois descontos iguais se somam?",
+    "A segunda redução incide no preço já descontado. Repita a conta com o novo preço.",
+  ],
+  "lucro-bovinos": [
+    "Como incluir o custo do pasto?",
+    "Some a parte do custeio atribuída ao lote durante a criação.",
+  ],
+  "custo-arroba": [
+    "Uso o peso da carcaça ou do animal vivo?",
+    "Use o peso vivo. O rendimento informado já faz a conversão para carcaça.",
+  ],
+  "producao-leiteira": [
+    "Incluo vacas secas?",
+    "Conte apenas as vacas em lactação para manter a média por animal compatível.",
+  ],
+  "lotacao-pastagem": [
+    "A lotação indica quantos animais ainda cabem?",
+    "Não. O cálculo mede a ocupação atual e não estima disponibilidade de pasto.",
+  ],
+  "plantio-hectare": [
+    "Incluo os custos da colheita?",
+    "Para isolar o plantio, use apenas despesas de implantação da lavoura.",
+  ],
+  "produtividade-graos": [
+    "Uso a área plantada ou colhida?",
+    "A conta usa a área efetivamente colhida. Use o mesmo critério ao comparar safras.",
+  ],
+  "arrendamento-rural": [
+    "A cotação fica travada?",
+    "O cenário usa o mesmo preço por saca em todas as safras. Teste preços diferentes separadamente.",
+  ],
+  "hectares-alqueires": [
+    "Qual alqueire selecionar?",
+    "Informe os metros quadrados correspondentes ao alqueire indicado no documento da área.",
+  ],
+  "custo-silagem": [
+    "O custo é por tonelada de matéria seca?",
+    "Não. É por tonelada de material aproveitável após as perdas indicadas.",
+  ],
+  "equilibrio-rural": [
+    "Por que o volume mínimo é inteiro?",
+    "A conta pressupõe unidades indivisíveis de venda e arredonda para cima.",
+  ],
+  "agua-animais": [
+    "O resultado inclui limpeza das instalações?",
+    "Não. O volume representa somente o consumo diário informado para cada animal.",
+  ],
+  "lucro-hectare": [
+    "Como comparar duas áreas?",
+    "Use a mesma safra e inclua as mesmas categorias de custos nas duas contas.",
+  ],
+  "maquinas-agricolas": [
+    "Onde entra o combustível?",
+    "Inclua o gasto por hora no custo de operação, sem somá-lo novamente ao total.",
+  ],
+  "diesel-rural": [
+    "Posso somar máquinas diferentes?",
+    "Use a média ponderada pelas horas trabalhadas ou calcule cada máquina separadamente.",
+  ],
+  "transporte-producao": [
+    "A última viagem parcial custa menos?",
+    "A simulação cobra o mesmo trajeto e extras em todas as viagens.",
+  ],
+};

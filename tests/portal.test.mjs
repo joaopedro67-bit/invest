@@ -1,0 +1,135 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { portal, evaluate, loan, fixed, payroll } from "../src/lib/portal.ts";
+import { observed } from "../src/lib/series.ts";
+import { readFile } from "node:fs/promises";
+import { URL } from "node:url";
+test("indicadores só aceitam datas válidas já iniciadas em Brasília", () => {
+  const now = Date.parse("2026-12-14T02:00:00Z");
+  assert.equal(observed("14/12/2026", now), false);
+  assert.equal(observed("13/12/2026", now), true);
+  assert.equal(observed("31/02/2026", now), false);
+});
+test("35 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
+  assert.equal(new Set(portal.map((t) => t.slug)).size, 35);
+  for (const t of portal) {
+    const args = t.fields.map((f) => f.example);
+    assert.ok(Object.values(evaluate(t, args)).every(Number.isFinite));
+    for (const [i, f] of t.fields.entries())
+      for (const value of [NaN, Infinity, f.min - 1, f.max + 1])
+        assert.throws(() => evaluate(t, args.with(i, value)), t.slug);
+    const html = await readFile(
+      new URL(
+        "../dist/ferramentas/calculo/" + t.slug + "/index.html",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    assert.ok(
+      html.includes("data-toolkit") &&
+        html.includes("data-portal=") &&
+        html.includes("data-favorite-toggle"),
+    );
+  }
+});
+function run(slug, ...values) {
+  return evaluate(
+    portal.find((t) => t.slug === slug),
+    values,
+  );
+}
+test("IR regressivo, isenção, taxa zero e alíquotas nas fronteiras", () => {
+  for (const [d, r] of [
+    [180, 0.225],
+    [181, 0.2],
+    [360, 0.2],
+    [361, 0.175],
+    [720, 0.175],
+    [721, 0.15],
+  ]) {
+    const x = fixed(10000, 10, d);
+    assert.ok(
+      Math.abs(x["Imposto de renda"] - x["Rendimento bruto"] * r) < 0.0051,
+    );
+  }
+  assert.equal(run("cdb-lci-lca", 2, 1000, 10, 365)["Saldo líquido"], 1100);
+  assert.equal(run("poupanca", 1000, 0, 0, 12).Saldo, 1000);
+  assert.ok(Math.abs(run("poupanca", 1000, 8.5, 0, 12).Saldo - 1059.5) < 0.001);
+  assert.equal(
+    run("tesouro-direto", 10000, 10, 365, 20)["Saldo líquido"],
+    10805,
+  );
+  assert.equal(
+    run("comparador-renda-fixa", 1000, 365, 1, 10, 0, 10)[
+      "Diferença A menos B"
+    ],
+    17.5,
+  );
+});
+test("folha e direitos trabalhistas", () => {
+  assert.equal(payroll(1621, 0).INSS, 121.58);
+  assert.equal(payroll(5000, 0).IRRF, 0);
+  assert.equal(payroll(6000, 0).IRRF, 385.1);
+  assert.equal(payroll(10000, 0).INSS, payroll(8475.55, 0).INSS);
+  assert.equal(run("fgts", 3000, 12, 0, 3000)["Depósitos no período"], 3120);
+  assert.equal(run("ferias", 3000, 30)["Total bruto"], 4000);
+  assert.equal(run("decimo-terceiro", 3000, 6, 0, 0).Bruto, 1500);
+  assert.equal(
+    run("rescisao", 3000, 15, 30, 6, 6, 0, 5000)["Verbas brutas"],
+    8000,
+  );
+  assert.equal(run("reajuste-salarial", 1000, 5, 5)["Variação real (%)"], 0);
+});
+test("financiamentos, orçamento e deslocamento", () => {
+  assert.equal(loan(1200, 0, 12, false).Total, 1200);
+  assert.equal(loan(1200, 1, 12, true).Juros, 78);
+  assert.ok(loan(1200, 1, 12, false).Juros > 78);
+  assert.throws(() => run("financiamento-veiculos", 500, 500, 0, 1, 0));
+  assert.equal(
+    run("financiamento-imobiliario", 200000, 50000, 0, 150, 0)[
+      "Primeira parcela"
+    ],
+    1000,
+  );
+  assert.equal(
+    run("aluguel-ou-compra", 100000, 500, 100, 0, 0, 12)[
+      "Compra menos aluguel"
+    ],
+    4800,
+  );
+  assert.equal(
+    run("independencia-financeira", 1000, 4, 0)["Capital alvo"],
+    300000,
+  );
+  assert.equal(run("energia-eletrica", 1000, 1, 2, 30, 0.5).Custo, 30);
+  assert.equal(run("consumo-combustivel", 100, 10, 5).Total, 50);
+  assert.equal(run("custo-viagem", 100, 10, 5, 10, 40, 2)["Por viajante"], 50);
+  assert.equal(run("assinaturas", 50, 120, 10)["Novo total anual"], 600);
+  assert.equal(run("descontos-porcentagens", 100, 25)["Com desconto"], 75);
+});
+test("produção, custos e conversões rurais", () => {
+  assert.equal(run("lucro-bovinos", 2, 100, 150, 20).Resultado, 80);
+  assert.equal(run("custo-arroba", 300, 50, 100)["Custo por arroba"], 10);
+  assert.equal(run("producao-leiteira", 5, 10, 2, 3, 50).Resultado, 250);
+  assert.equal(run("lotacao-pastagem", 5, 10, 450, 450)["Lotação (UA/ha)"], 2);
+  assert.equal(run("plantio-hectare", 2, 1000, 500, 100)["Por hectare"], 800);
+  assert.equal(
+    run("produtividade-graos", 1, 10, 30000, 60)["Produtividade (sc/ha)"],
+    50,
+  );
+  assert.equal(run("arrendamento-rural", 10, 5, 120, 2).Total, 12000);
+  assert.equal(run("hectares-alqueires", 1, 1, 24200)["Hectares (ha)"], 2.42);
+  assert.equal(run("custo-silagem", 100, 20, 800)["Por tonelada útil"], 10);
+  assert.throws(() => run("equilibrio-rural", 100, 5, 5));
+  assert.equal(run("agua-animais", 10, 50, 2)["Volume (m³)"], 1);
+  assert.equal(run("lucro-hectare", 5, 4000, 4500)["Lucro por hectare"], -100);
+  assert.equal(
+    run("maquinas-agricolas", 10000, 2000, 1000, 10, 2)["Custo do serviço"],
+    36,
+  );
+  assert.equal(run("diesel-rural", 10, 5, 20, 6)["Custo por hectare"], 60);
+  assert.equal(
+    run("transporte-producao", 41, 20, 50, 4, 20)["Frete total"],
+    660,
+  );
+});
