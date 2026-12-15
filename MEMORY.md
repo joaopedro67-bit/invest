@@ -77,3 +77,5 @@ Os orçamentos móveis aprovados são 100.000 bytes para a home, 35.000 para o g
 Na etapa 10.1, a auditoria encontrou e corrigiu dois erros de precisão em juros compostos. O relatório registra a conferência independente e o recorte de aritmética racional. [Auditoria de qualidade](docs/QUALITY-AUDIT.md).
 
 A etapa 10.2 usa testes automatizados, teclado e inspeção da árvore de acessibilidade como evidências separadas. O relatório identifica os testes com leitor de tela e aparelho físico que ainda faltam. [Acessibilidade](docs/ACCESSIBILITY.md).
+
+- Em 15/12/2026 o proprietário solicitou catálogo ampliado, PWA e exportações locais. Não usar estatísticas inventadas, ativar publicidade ou publicar sem autorização.
