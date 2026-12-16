@@ -1103,6 +1103,96 @@ add(
     };
   },
 );
+add(
+  home,
+  "mudanca-cidade",
+  "Mudança de cidade",
+  "Some os desembolsos únicos da mudança.",
+  [
+    money("Frete", 1000, 0.01),
+    money("Instalação", 100),
+    money("Moradia temporária", 100),
+    money("Reserva para imprevistos", 100),
+  ],
+  "Some os desembolsos únicos da mudança. Separe cauções recuperáveis dos gastos definitivos.",
+  (...v) => ({ Desembolso: v.reduce((a, b) => a + b, 0) }),
+);
+add(
+  biz,
+  "retorno-empresarial",
+  "Retorno do investimento empresarial",
+  "Divida o lucro do período pelo capital aplicado.",
+  [
+    money("Capital investido", 1000, 0.01),
+    money("Receita no período", 100),
+    money("Despesas no período", 100),
+  ],
+  "Divida o lucro do período pelo capital aplicado. Compare projetos com o mesmo horizonte.",
+  (c, r, d) => ({ Lucro: r - d, "Retorno (%)": (100 * (r - d)) / c }),
+);
+add(
+  biz,
+  "depreciacao-linear",
+  "Depreciação linear",
+  "Distribua a diferença entre aquisição e valor residual pela vida útil.",
+  [
+    money("Custo de aquisição", 1000, 0.01),
+    money("Valor residual", 100),
+    count("Vida útil em anos", 4),
+  ],
+  "Distribua a diferença entre aquisição e valor residual pela vida útil. Estimativa gerencial antes de efeitos fiscais.",
+  (c, r, n) => {
+    if (r > c) throw Error("O residual supera o custo.");
+    return {
+      "Depreciação anual": (c - r) / n,
+      "Depreciação mensal": (c - r) / n / 12,
+    };
+  },
+);
+add(
+  home,
+  "divisao-despesas",
+  "Divisão de despesas",
+  "Divisão igual em centavos.",
+  [money("Despesa do grupo", 1000, 0.01), count("Participantes", 4)],
+  "Divisão igual em centavos. Distribua os centavos restantes entre participantes distintos.",
+  (v, n) => {
+    const cents = Math.round(v * 100);
+    return {
+      "Cota básica": Math.floor(cents / n) / 100,
+      "Pessoas que acrescentam um centavo (pessoas)": cents % n,
+    };
+  },
+);
+add(
+  biz,
+  "custo-producao-unitario",
+  "Custo de produção por unidade",
+  "Rateie os gastos do lote sobre as unidades que podem ser vendidas, descontando refugos.",
+  [
+    money("Custo fixo do lote", 1000, 0.01),
+    money("Custo variável do lote", 100),
+    count("Unidades aproveitáveis", 4),
+  ],
+  "Rateie os gastos do lote sobre as unidades que podem ser vendidas, descontando refugos.",
+  (f, v, n) => ({ "Custo do lote": f + v, "Custo unitário": (f + v) / n }),
+);
+add(
+  home,
+  "descontos-progressivos",
+  "Descontos sucessivos",
+  "Cada desconto incide sobre o saldo da etapa anterior.",
+  [
+    money("Preço original", 1000, 0.01),
+    pct("Primeiro desconto", 10),
+    pct("Segundo desconto", 10),
+  ],
+  "Cada desconto incide sobre o saldo da etapa anterior.",
+  (p, a, b) => ({
+    "Preço final": p * (1 - a / 100) * (1 - b / 100),
+    "Desconto efetivo (%)": a + b - (a * b) / 100,
+  }),
+);
 export const recentSlugs = new Set(tools.slice(startNew).map((t) => t.slug));
 export const portalLinks = portal.map(
   ({ title, description, slug, category }) => ({

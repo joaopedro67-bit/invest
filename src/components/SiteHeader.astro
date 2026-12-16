@@ -61,6 +61,8 @@ const currentPath = Astro.url.pathname;
     >
       <input
         type="search"
+        aria-keyshortcuts="Control+k Meta+k"
+        title="Buscar no site (Ctrl+K)"
         aria-label="Buscar ferramentas e conteúdos"
         placeholder="Buscar no site"
         maxlength="100"
@@ -97,6 +99,12 @@ const currentPath = Astro.url.pathname;
   const search = document.querySelector<HTMLFormElement>(
     "[data-header-search]",
   );
+  window.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      search?.querySelector("input")?.focus();
+    }
+  });
   search?.addEventListener("submit", (event) => {
     event.preventDefault();
     const term = search.querySelector("input")!.value.trim();

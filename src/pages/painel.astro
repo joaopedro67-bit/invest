@@ -59,6 +59,17 @@ const base = import.meta.env.BASE_URL;
             max="9999-12-31"
           />
         </label>
+        <label>
+          Ocorrências mensais
+          <input
+            type="number"
+            id="repeat"
+            min="1"
+            max="120"
+            value="1"
+            required
+          />
+        </label>
         <button disabled id="add">
           Adicionar ao calendário
         </button>
@@ -79,6 +90,40 @@ const base = import.meta.env.BASE_URL;
       </label>
       <div id="summary" aria-live="polite"></div>
       <ul id="agenda"></ul>
+      <details>
+        <summary>Dados do calendário</summary>
+        <button id="backup">Exportar JSON</button>
+        <label>
+          Restaurar calendário de arquivo JSON
+          <input type="file" accept=".json" id="restore" />
+        </label>
+        <button id="erase">Apagar calendário</button>
+      </details>
+      <details class="report">
+        <summary>Relatório e evolução financeira</summary>
+        <label>
+          Período de comparação
+          <select id="comparison">
+            <option value="month">Mês anterior</option>
+            <option value="year">Mesmo mês do ano anterior</option>
+          </select>
+        </label>
+        <p id="trend"></p>
+        <table>
+          <caption>Saldos previstos nos últimos seis meses</caption>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Saldo</th>
+              <th>Magnitude</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+        <button type="button" id="print-report">
+          Imprimir / salvar PDF
+        </button>
+      </details>
       <a href={base + "#calculadoras"}>Explorar calculadoras</a>
     </section>
   </div>
@@ -103,6 +148,50 @@ const base = import.meta.env.BASE_URL;
   function render() {
     const list = document.getElementById("agenda")!;
     list.replaceChildren();
+    const totals = new Map<string, number>();
+    for (const item of items) {
+      const period = item.due.slice(0, 7);
+      totals.set(period, (totals.get(period) ?? 0) + item.cents);
+    }
+    const [year, number] = month.value.split("-").map(Number);
+    const period = (offset: number) => {
+      const d = new Date(Date.UTC(year, number - 1 + offset, 1));
+      return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 7) : "";
+    };
+    const previous = period(input("comparison").value === "year" ? -12 : -1);
+    const current = totals.get(month.value) ?? 0;
+    document.getElementById("trend")!.textContent = totals.has(previous)
+      ? "Diferença do saldo previsto em relação a " +
+        previous +
+        ": " +
+        money(current - totals.get(previous)!)
+      : "Sem lançamentos no período de comparação.";
+    const history = document.getElementById("history")!;
+    history.replaceChildren();
+    const periods = Array.from({ length: 6 }, (_, i) => period(i - 5));
+    const scale = Math.max(
+      1,
+      ...periods.map((p) => Math.abs(totals.get(p) ?? 0)),
+    );
+    for (const p of periods) {
+      const row = document.createElement("tr");
+      for (const value of [
+        p,
+        totals.has(p) ? money(totals.get(p)!) : "Sem registros",
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      const cell = document.createElement("td"),
+        bar = document.createElement("meter");
+      bar.max = scale;
+      bar.value = Math.abs(totals.get(p) ?? 0);
+      bar.setAttribute("aria-label", "Magnitude do saldo em " + p);
+      cell.append(bar);
+      row.append(cell);
+      history.append(row);
+    }
     const selected = items
       .filter((x) => x.due.slice(0, 7) === month.value)
       .sort((a, b) => a.due.localeCompare(b.due));
@@ -188,6 +277,55 @@ const base = import.meta.env.BASE_URL;
         [position]?.focus();
     return true;
   }
+  input("comparison").onchange = render;
+  input("print-report").onclick = () => window.print();
+  input("backup").onclick = () => {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ schema: "agenda-v1", items })], {
+        type: "application/json",
+      }),
+    );
+    a.href = url;
+    a.download = "calendario.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  input("erase").onclick = () => {
+    if (confirm("Apagar todos os lançamentos do calendário?")) save([]);
+  };
+  input("restore").onchange = async () => {
+    const picker = input("restore"),
+      file = picker.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 5000000) throw Error();
+      const data = JSON.parse(await file.text());
+      if (
+        data.schema !== "agenda-v1" ||
+        !Array.isArray(data.items) ||
+        !data.items.every(
+          (x: Item) =>
+            x &&
+            typeof x.memo === "string" &&
+            x.memo.trim().length > 0 &&
+            x.memo.length <= 60 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(x.due) &&
+            new Date(x.due).toISOString().slice(0, 10) === x.due &&
+            Number.isSafeInteger(x.cents) &&
+            Math.abs(x.cents) <= 99999999999 &&
+            typeof x.done === "boolean",
+        )
+      )
+        throw Error();
+      if (confirm("Substituir o calendário pelos lançamentos do arquivo?"))
+        save(data.items);
+    } catch {
+      msg.textContent = "Arquivo de calendário inválido.";
+    } finally {
+      picker.value = "";
+    }
+  };
   month.onchange = () => {
     render();
     if (month.validity.valid && month.value) due.value = month.value + "-01";
@@ -222,16 +360,31 @@ const base = import.meta.env.BASE_URL;
         "Informe uma descrição e um valor positivo sem separador de milhares.";
       return;
     }
+    if (
+      Number(due.value.slice(0, 4)) * 12 +
+        Number(due.value.slice(5, 7)) +
+        Number(input("repeat").value) -
+        1 >
+      9999 * 12 + 12
+    ) {
+      msg.textContent = "Prazo fora do calendário.";
+      return;
+    }
     month.value = due.value.slice(0, 7);
     if (
       save([
         ...items,
-        {
-          memo,
-          due: due.value,
-          cents: input("kind").value === "out" ? -cents : cents,
-          done: false,
-        },
+        ...Array.from({ length: Number(input("repeat").value) }, (_, i) => {
+          const [y, m, d] = due.value.split("-").map(Number);
+          const last = new Date(Date.UTC(y, m + i, 0)).getUTCDate();
+          const day = new Date(Date.UTC(y, m - 1 + i, Math.min(d, last)));
+          return {
+            memo,
+            due: day.toISOString().slice(0, 10),
+            cents: input("kind").value === "out" ? -cents : cents,
+            done: false,
+          };
+        }),
       ])
     ) {
       input("memo").value = input("amount").value = "";
@@ -240,6 +393,28 @@ const base = import.meta.env.BASE_URL;
   };
 </script>
 <style>
+  .report {
+    margin-block: 1rem;
+  }
+  .report table {
+    width: 100%;
+    text-align: left;
+    margin-block: 1rem;
+  }
+  .report :global(meter) {
+    max-width: 4rem;
+    width: 100%;
+  }
+  @media print {
+    .layout {
+      display: block;
+    }
+    .layout section:first-child,
+    .report label,
+    .report button {
+      display: none;
+    }
+  }
   .layout {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));

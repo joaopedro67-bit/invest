@@ -165,40 +165,66 @@ const goalsHref = `${base}objetivos/`;
         </datalist>
         <button type="button">Limpar</button>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar por categoria">
-        {["Todos", ...groups.slice(0, 4).map((group) => group.label)].map(
-          (label, index) => (
-            <button
-              type="button"
-              data-filter={index === 0 ? "" : label}
-              aria-pressed={index === 0 ? "true" : "false"}
-            >
-              {label}
-            </button>
-          ),
-        )}
-        <select aria-label="Mais categorias" data-more>
-          <option value="">Mais categorias</option>
-          {groups.slice(4).map((g) => (
-            <option value={g.label}>{g.label}</option>
-          ))}
-        </select>
-      </div>
-      <div class="filters extra">
-        <button type="button" data-view="new" aria-pressed="false">
-          Novidades
-        </button>
-        <button type="button" data-view="favorites" aria-pressed="false">
-          Favoritos
-        </button>
-        <button type="button" data-view="recent" aria-pressed="false">
-          Usadas recentemente
-        </button>
-        <a href={base + "painel/"}>Meu painel financeiro →</a>
-        <a href={base + "indicadores/"}>Indicadores econômicos →</a>
-      </div>
+      <details class="catalog-filters">
+        <summary>
+          Filtrar ferramentas <span data-filter-note></span>
+        </summary>
+        <div class="filters" role="group" aria-label="Filtrar por categoria">
+          {["Todos", ...groups.slice(0, 4).map((group) => group.label)].map(
+            (label, index) => (
+              <button
+                type="button"
+                data-filter={index === 0 ? "" : label}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {label}
+              </button>
+            ),
+          )}
+          <select aria-label="Mais categorias" data-more>
+            <option value="">Mais categorias</option>
+            {groups.slice(4).map((g) => (
+              <option value={g.label}>{g.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="filters extra">
+          <button type="button" data-view="new" aria-pressed="false">
+            Novidades
+          </button>
+          <button type="button" data-view="favorites" aria-pressed="false">
+            Favoritos
+          </button>
+          <button type="button" data-view="recent" aria-pressed="false">
+            Usadas recentemente
+          </button>
+        </div>
+      </details>
       <p class="meta" role="status"></p>
     </search>
+    <nav class="quick-links" aria-label="Acessos rápidos">
+      <a href={base + "painel/"}>
+        <Icon name="orcamento-mensal" tile />
+        <span>
+          <strong>Meu painel financeiro</strong>
+          <small>Organize contas e vencimentos</small>
+        </span>
+      </a>
+      <a href={goalsHref}>
+        <Icon name="objetivos" tile />
+        <span>
+          <strong>Objetivos financeiros</strong>
+          <small>Encontre por onde começar</small>
+        </span>
+      </a>
+      <a href={base + "indicadores/"}>
+        <Icon name="selic" tile />
+        <span>
+          <strong>Indicadores econômicos</strong>
+          <small>Consulte juros, inflação e câmbio</small>
+        </span>
+      </a>
+    </nav>
     <nav class="catalog-links" aria-label="Calculadoras e simuladores">
       {ordered.map((tool) => (
         <a
@@ -218,9 +244,11 @@ const goalsHref = `${base}objetivos/`;
           </h3>
 
           <p>{tool.description}</p>
-          <span class="badge">
-            {tool.featured && <Icon name="favoritos" />} {tool.badge}
-          </span>
+          {tool.featured && (
+            <span class="badge">
+              <Icon name="favoritos" /> {tool.badge}
+            </span>
+          )}
         </a>
       ))}
     </nav>
@@ -240,14 +268,11 @@ const goalsHref = `${base}objetivos/`;
         </a>
       ))}
     </nav>
-    <nav class="resources" aria-label="Explorar conteúdo">
-      <a href={goalsHref}>
-        <Icon name="objetivos" tile />
-        <span>
-          Todos os objetivos
-          <small>Veja os {goals.length} planos passo a passo</small>
-        </span>
-      </a>
+    <nav
+      class="resources"
+      aria-label="Explorar conteúdo"
+      hidden={!hasCategories && !catalog.glossary.length}
+    >
       {hasCategories && (
         <a href={base + "categorias/"}>
           <Icon name="categorias" tile />
@@ -301,7 +326,9 @@ const goalsHref = `${base}objetivos/`;
     document.querySelectorAll<HTMLAnchorElement>(".catalog-links a"),
     (card) => ({
       card,
-      text: normalize(card.dataset.name + " " + card.textContent),
+      text: normalize(
+        [card.dataset.name, card.dataset.group, card.textContent].join(" "),
+      ),
     }),
   );
   const buttons = search.querySelectorAll<HTMLButtonElement>("[data-filter]");
@@ -354,16 +381,24 @@ const goalsHref = `${base}objetivos/`;
         card.hidden = true;
       if (!card.hidden) {
         count++;
-        if (compact && !expanded && count > 12) card.hidden = true;
+        if (compact && !expanded && count > 8) card.hidden = true;
       }
     }
-    expand.hidden = !compact || count <= 12;
+    expand.hidden = !compact || count <= 8;
     expand.textContent = expanded
       ? "Mostrar menos"
       : "Ver todas as " + count + " ferramentas";
+    search.querySelector("[data-filter-note]")!.textContent = [
+      group,
+      Array.from(views)
+        .find((btn) => btn.dataset.view === view)
+        ?.textContent?.trim(),
+    ]
+      .filter(Boolean)
+      .join(" · ");
     status.textContent =
-      compact && !expanded
-        ? "12 de " + count + " ferramentas"
+      compact && !expanded && count > 8
+        ? "8 de " + count + " ferramentas"
         : !count
           ? "Nenhuma ferramenta encontrada. Tente outra palavra ou limpe os filtros."
           : count === 1
@@ -384,6 +419,49 @@ const goalsHref = `${base}objetivos/`;
 </script>
 
 <style>
+  .catalog-filters {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.8rem;
+  }
+  .catalog-filters summary {
+    cursor: pointer;
+    min-height: var(--target);
+    align-content: center;
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .catalog-filters summary span {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-inline-start: 0.4rem;
+  }
+  .quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.7rem;
+    margin-block: 1rem;
+  }
+  .quick-links a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .quick-links a:hover {
+    border-color: var(--accent);
+  }
+  .quick-links small {
+    display: block;
+    color: var(--ink-muted);
+  }
+
   #expand {
     color: var(--surface);
     background: var(--accent);

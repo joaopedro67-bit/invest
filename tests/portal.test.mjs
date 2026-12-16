@@ -10,8 +10,8 @@ test("indicadores só aceitam datas válidas já iniciadas em Brasília", () => 
   assert.equal(observed("13/12/2026", now), true);
   assert.equal(observed("31/02/2026", now), false);
 });
-test("50 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
-  assert.equal(new Set(portal.map((t) => t.slug)).size, 50);
+test("56 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
+  assert.equal(new Set(portal.map((t) => t.slug)).size, 56);
   for (const t of portal) {
     const args = t.fields.map((f) => f.example);
     assert.ok(Object.values(evaluate(t, args)).every(Number.isFinite));
@@ -164,4 +164,22 @@ test("cenários independentes das 15 novas ferramentas", () => {
   assert.throws(() => run("importacao", 3000, 1, 5, 20, 1));
   assert.throws(() => run("preco-venda", 1, 20, 80));
   assert.throws(() => run("juros-cartao", 1, 2, 10));
+});
+
+test("projeções domésticas e empresariais conciliam custos, percentuais e centavos", () => {
+  assert.equal(run("mudanca-cidade", 500, 300, 200, 100).Desembolso, 1100);
+  assert.equal(run("retorno-empresarial", 1000, 500, 800)["Retorno (%)"], -30);
+  assert.equal(run("depreciacao-linear", 1200, 0, 5)["Depreciação mensal"], 20);
+  assert.throws(() => run("depreciacao-linear", 100, 200, 2));
+  assert.equal(
+    run("divisao-despesas", 10, 3)[
+      "Pessoas que acrescentam um centavo (pessoas)"
+    ],
+    1,
+  );
+  assert.equal(
+    run("custo-producao-unitario", 600, 400, 5)["Custo unitário"],
+    200,
+  );
+  assert.equal(run("descontos-progressivos", 100, 20, 10)["Preço final"], 72);
 });

@@ -1,4 +1,29 @@
 export const help: Record<string, [string, string, string?]> = {
+  "mudanca-cidade": [
+    "Como interpretar a estimativa?",
+    "Some os desembolsos únicos da mudança. Separe cauções recuperáveis dos gastos definitivos.",
+  ],
+  "retorno-empresarial": [
+    "Como interpretar a estimativa?",
+    "Divida o lucro do período pelo capital aplicado. Compare projetos com o mesmo horizonte.",
+  ],
+  "depreciacao-linear": [
+    "Como interpretar a estimativa?",
+    "Distribua a diferença entre aquisição e valor residual pela vida útil. Estimativa gerencial antes de efeitos fiscais.",
+  ],
+  "divisao-despesas": [
+    "Como interpretar a estimativa?",
+    "Divisão igual em centavos. Distribua os centavos restantes entre participantes distintos.",
+  ],
+  "custo-producao-unitario": [
+    "Como interpretar a estimativa?",
+    "Rateie os gastos do lote sobre as unidades que podem ser vendidas, descontando refugos.",
+  ],
+  "descontos-progressivos": [
+    "Como interpretar a estimativa?",
+    "Cada desconto incide sobre o saldo da etapa anterior.",
+  ],
+
   "custo-construcao": [
     "Qual referência usar?",
     "Consulte o SINAPI do estado e mês da obra. Confira se terreno, projetos e licenças já estão no orçamento.",

@@ -306,7 +306,7 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   ];
 
   assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 5);
-  assert.equal(html.match(/data-group=/g)?.length, 62);
+  assert.equal(html.match(/data-group=/g)?.length, 68);
   assert.doesNotMatch(
     html,
     /Converter dólar e euro|O que você quer fazer agora/,
@@ -316,6 +316,17 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   for (const id of ids) {
     assert.ok(html.includes(`href="${base}objetivos/#${id}"`));
     assert.ok(goalsPage.includes(`id="${id}" tabindex="-1"`));
+  }
+  for (const path of [
+    "painel/",
+    "ferramentas/meta-financeira/",
+    "ferramentas/calculo/mudanca-cidade/",
+    "ferramentas/calculo/preco-venda/",
+    "ferramentas/custo-de-racao/",
+    "ferramentas/calculo/divisao-despesas/",
+  ]) {
+    assert.ok(goalsPage.includes(`href="${base}${path}"`));
+    await readFile(new URL(path + "index.html", output));
   }
   assert.match(goalsPage, /<nav aria-label="Caminho da página"/);
   assert.ok(goalsPage.includes(`href="${base}objetivos/" aria-current="page"`));

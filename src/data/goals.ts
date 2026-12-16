@@ -94,4 +94,129 @@ export const goals = [
     ],
     tool: "Simular inflação",
   },
+  {
+    id: "estudar-com-planejamento",
+    title: "Planejar os custos dos estudos",
+    summary: "Some mensalidades, materiais e transporte no período.",
+    steps: [
+      "Some mensalidades, materiais e transporte no período.",
+      "Divida o total ainda não coberto pelo número de meses até o início dos estudos.",
+    ],
+    tool: "Calcular quanto guardar",
+    path: "ferramentas/meta-financeira/",
+    icon: "guias",
+  },
+  {
+    id: "avaliar-mudanca",
+    title: "Preparar uma mudança de cidade",
+    summary: "Orce o frete, a instalação e a moradia temporária.",
+    steps: [
+      "Orce o frete, a instalação e a moradia temporária.",
+      "Separe esse desembolso das despesas mensais no novo endereço.",
+    ],
+    tool: "Estimar custo da mudança",
+    path: "ferramentas/calculo/mudanca-cidade/",
+    icon: "inicio",
+  },
+  {
+    id: "precificar-produto",
+    title: "Definir o preço de um produto",
+    summary: "Anote materiais, embalagens e custos fixos por unidade.",
+    steps: [
+      "Anote materiais, embalagens e custos fixos por unidade.",
+      "Compare preços com diferentes taxas e margens antes de definir um cenário.",
+    ],
+    tool: "Calcular preço de venda",
+    path: "ferramentas/calculo/preco-venda/",
+    icon: "calculadoras",
+  },
+  {
+    id: "planejar-lote",
+    title: "Estimar os custos de um lote",
+    summary:
+      "Registre o número de animais e estime o consumo de ração por dia.",
+    steps: [
+      "Registre o número de animais e estime o consumo de ração por dia.",
+      "Compare períodos usando a mesma unidade de peso e o mesmo preço de referência.",
+    ],
+    tool: "Calcular custo de ração",
+    path: "ferramentas/custo-de-racao/",
+    icon: "custo-de-racao",
+  },
+  {
+    id: "acompanhar-contas",
+    title: "Organizar as contas de cada mês",
+    summary: "Registre receitas, despesas e vencimentos no calendário.",
+    steps: [
+      "Registre receitas, despesas e vencimentos no calendário.",
+      "Marque os pagamentos realizados e compare o saldo previsto com o realizado.",
+    ],
+    tool: "Abrir painel financeiro",
+    path: "painel/",
+    icon: "historico",
+  },
+  {
+    id: "dividir-gastos",
+    title: "Dividir os gastos de um grupo",
+    summary: "Some apenas as despesas que todos concordaram em dividir.",
+    steps: [
+      "Some apenas as despesas que todos concordaram em dividir.",
+      "Confira a cota de cada pessoa e distribua os centavos restantes.",
+    ],
+    tool: "Dividir despesas",
+    path: "ferramentas/calculo/divisao-despesas/",
+    icon: "conversor-de-unidades",
+  },
+  {
+    id: "planejar-energia-solar",
+    title: "Avaliar energia solar",
+    summary:
+      "Separe a conta de luz atual, o orçamento de instalação e os custos de manutenção.",
+    steps: [
+      "Separe a conta de luz atual, o orçamento de instalação e os custos de manutenção.",
+      "Compare cenários com contas residuais diferentes.",
+    ],
+    tool: "Simular economia com energia solar",
+    path: "ferramentas/calculo/energia-solar/",
+    icon: "selic",
+  },
+  {
+    id: "comparar-combustiveis",
+    title: "Escolher combustível para um trajeto",
+    summary:
+      "Anote os dois preços por litro e o rendimento do veículo com cada combustível.",
+    steps: [
+      "Anote os dois preços por litro e o rendimento do veículo com cada combustível.",
+      "Compare o custo por quilômetro para o mesmo trajeto.",
+    ],
+    tool: "Comparar gasolina e etanol",
+    path: "ferramentas/calculo/gasolina-etanol/",
+    icon: "cotacoes",
+  },
+  {
+    id: "orcamento-de-obra",
+    title: "Estimar o orçamento de uma obra",
+    summary:
+      "Registre a área e use cotações locais para estimar o custo por metro quadrado.",
+    steps: [
+      "Registre a área e use cotações locais para estimar o custo por metro quadrado.",
+      "Separe os gastos extras e teste uma reserva para imprevistos.",
+    ],
+    tool: "Estimar custo de construção",
+    path: "ferramentas/calculo/custo-construcao/",
+    icon: "inicio",
+  },
+  {
+    id: "planejar-renda-futura",
+    title: "Planejar uma renda no futuro",
+    summary:
+      "Defina por quantos anos pretende fazer retiradas e qual renda mensal deseja simular.",
+    steps: [
+      "Defina por quantos anos pretende fazer retiradas e qual renda mensal deseja simular.",
+      "Compare aportes com hipóteses diferentes de retorno real líquido.",
+    ],
+    tool: "Simular renda complementar",
+    path: "ferramentas/calculo/aposentadoria/",
+    icon: "meta-financeira",
+  },
 ] as const;

@@ -1,8 +1,31 @@
 ---
+import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { series } from "../lib/series";
+const icons: Record<number, string> = {
+  432: "selic",
+  4389: "cdi",
+  433: "ipca",
+  188: "inpc",
+  189: "igpm",
+  27575: "commodities",
+};
+const toolLinks: Record<number, [string, string]> = {
+  432: ["ferramentas/calculo/poupanca/", "Simular rendimento da poupança"],
+  4389: ["ferramentas/calculo/cdb-lci-lca/", "Simular renda fixa"],
+  433: [
+    "ferramentas/planejamento/inflacao-e-poder-de-compra/",
+    "Simular perda do poder de compra",
+  ],
+  188: ["ferramentas/orcamento-mensal/", "Rever o orçamento mensal"],
+  189: ["ferramentas/calculo/aluguel-ou-compra/", "Comparar aluguel e compra"],
+  27575: [
+    "ferramentas/calculo/custo-producao-unitario/",
+    "Estimar custo por unidade",
+  ],
+};
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -22,7 +45,10 @@ const base = import.meta.env.BASE_URL;
   <div class="cards">
     {series.map(([id, label, unit]) => (
       <article class="panel">
-        <h2>{label}</h2>
+        <h2>
+          <Icon name={icons[id]} tile />
+          {label}
+        </h2>
         <p data-series={id} data-unit={unit} role="status">
           Consulte a fonte se o valor não carregar.
         </p>
@@ -36,10 +62,16 @@ const base = import.meta.env.BASE_URL;
         >
           BCB · SGS {id}
         </a>
+        <a class="use-indicator" href={base + toolLinks[id][0]}>
+          {toolLinks[id][1]} →
+        </a>
       </article>
     ))}
     <article class="panel">
-      <h2>Salário mínimo nacional</h2>
+      <h2>
+        <Icon name="orcamento-mensal" tile />
+        Salário mínimo nacional
+      </h2>
       <p>R$ 1.621,00 por mês em 2026. Vigência desde 01/01/2026.</p>
       <a
         target="_blank"
@@ -48,9 +80,18 @@ const base = import.meta.env.BASE_URL;
       >
         Decreto 12.797/2025
       </a>
+      <a
+        class="use-indicator"
+        href={base + "ferramentas/calculo/salario-liquido/"}
+      >
+        Simular salário líquido →
+      </a>
     </article>
     <article class="panel">
-      <h2>Preços agrícolas</h2>
+      <h2>
+        <Icon name="precos-agricolas" tile />
+        Preços agrícolas
+      </h2>
       <p>
         O IC-Br é um índice agregado. Para preços por produto, região e unidade,
         consulte o painel oficial.
@@ -61,6 +102,12 @@ const base = import.meta.env.BASE_URL;
         href="https://consultaprecosdemercado.conab.gov.br/"
       >
         Preços da Conab
+      </a>
+      <a
+        class="use-indicator"
+        href={base + "ferramentas/calculo/lucro-hectare/"}
+      >
+        Estimar lucro por hectare →
       </a>
     </article>
   </div>
@@ -100,6 +147,21 @@ const base = import.meta.env.BASE_URL;
     });
 </script>
 <style>
+  .use-indicator {
+    display: block;
+    margin-block-start: 0.7rem;
+    font-weight: 650;
+  }
+  .cards h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .cards h2 :global(svg) {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
