@@ -101,3 +101,7 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 | D-086 | Registrado | Em 14/12/2026, destacar Meta financeira sem afirmar liderança de acessos não verificada. Separar falha na consulta da idade do fechamento. | Manter selos e avisos fiéis aos dados. |
 | D-087 | Registrado | Em 14/12/2026, oferecer modo escuro opcional em Leitura. | Salvar a escolha no navegador e alternar entre tema escuro e alto contraste sem sobrepor paletas. |
 | D-087a | Registrado | Em 15/12/2026, ampliar o catálogo com formulários comuns, dados públicos e suporte offline. | Preservar as rotas e manter salvamento automático opcional em dispositivos compartilhados. |
+
+15/12/2026 — Registrado a pedido do proprietário. Consolidar documentos de continuidade, preservar versões integrais no arquivo e adicionar comando de leitura compacta por tema.
+
+Registrado na prévia local: limitar a primeira lista a oito ferramentas, manter filtros agrupados e representar os indicadores com ícones decorativos do site.

@@ -35,3 +35,6 @@ O Simula e Poupa é uma plataforma brasileira de educação financeira. A memór
 7. Informe os arquivos modificados.
 8. Informe erros, riscos, limitações e pendências.
 9. Indique a próxima etapa recomendada e aguarde autorização para começar outra etapa.
+
+## Economia de contexto
+Execute npm run context no início. Use npm run context -- tema para consultar roadmap e decisões por assunto. Consulte históricos em docs/archive somente quando necessário. Mantenha STATUS e HANDOFF curtos, atualizando o estado vigente. Pesquise com rg antes de abrir arquivos extensos. Preserve as verificações necessárias.
