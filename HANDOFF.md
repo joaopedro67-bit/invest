@@ -37,4 +37,4 @@ Prévia de expansão: sete centrais novas no diretório, registros estruturados 
 
 Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
 
-16/12/2026 — Entrada da Home agora dura 1,35 s e as revelações na rolagem 720 ms, com atalhos e cotações incluídos. `npm run verify` passou (82 testes); deploy ainda deve ser confirmado após a autorização expressa de publicação.
+16/12/2026 — Publicado o commit `7d2c257` no GitHub Pages com indexação mantida. Home e diretório `/centrais/` verificados em HTTPS; 13 centrais publicadas e 68 ferramentas na Home. Entrada da Home: 1,35 s; revelação na rolagem: 720 ms. `npm run verify`: 82 testes aprovados.

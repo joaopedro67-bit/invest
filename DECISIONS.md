@@ -125,3 +125,5 @@ Registrado: integrar a expansão ao armazenamento, perfis e navegação existent
 Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
 
 16/12/2026 — Registrado: tornar mais perceptíveis e lentas as animações da Home e da rolagem, sem excesso e respeitando `prefers-reduced-motion`. A entrada da Home usa 1,35 s; a revelação ao rolar, 720 ms.
+
+16/12/2026 — Publicação aprovada e concluída pelo workflow do GitHub Pages, com indexação habilitada para preservar a configuração existente. Commit de código: `7d2c257`.

@@ -33,3 +33,5 @@ Prévia de expansão: sete centrais novas no diretório, registros estruturados 
 Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
 
 16/12/2026 — Animação da Home mais lenta e revelações ao rolar aplicadas também aos atalhos e à seção de cotações. Movimento reduzido preservado. 82 testes e build aprovados.
+
+Publicação do commit `7d2c257` no GitHub Pages concluída com indexação mantida. Home e diretório de 13 centrais verificados em HTTPS.
