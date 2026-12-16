@@ -1,0 +1,363 @@
+---
+const { id } = Astro.props;
+---
+
+{id === "fitness" && (
+  <>
+    <section class="panel">
+      <h2>Treino e recuperação</h2>
+      <p>
+        Registre o que foi feito e como se sentiu. A carga total soma séries,
+        repetições e carga externa. Os registros são descritivos.
+      </p>
+      <details>
+        <summary>Biblioteca de movimentos e ficha editável</summary>
+        <ul>
+          <li>Pernas · agachamento, avanço, elevação de panturrilha</li>
+          <li>Costas · remada e puxada</li>
+          <li>Peito · flexão e supino</li>
+          <li>Ombros · elevação lateral e desenvolvimento</li>
+          <li>Tronco · prancha e ponte</li>
+        </ul>
+        <p>
+          No campo Ficha, monte sua própria lista na ordem em que pretende
+          registrar os exercícios.
+        </p>
+        <button type="button" data-plan>
+          Carregar ficha de registro
+        </button>
+      </details>
+      <div data-fitness-report aria-live="polite"></div>
+    </section>
+  </>
+)}
+{["fitness", "produtividade"].includes(id) && (
+  <section class="panel">
+    <h2>
+      {id === "fitness" ? "Cronômetro de descanso" : "Temporizador de foco"}
+    </h2>
+    <form data-center-timer>
+      <label>
+        Duração em segundos{" "}
+        <input
+          name="seconds"
+          type="number"
+          min="1"
+          max="7200"
+          required
+          value={id === "fitness" ? 60 : 1500}
+        />
+      </label>
+      <button>Iniciar</button>
+      <button type="button" data-stop>
+        Parar
+      </button>
+    </form>
+    <output data-timer-clock>00:00</output>
+    <p role="status" data-timer-status></p>
+  </section>
+)}
+{id === "studio" && (
+  <section class="panel">
+    <h2>Testar calculadora personalizada</h2>
+    <p>
+      Use A1 e B1 para representar as entradas. Exemplo de estrutura:{" "}
+      <code>=A1*B1</code>. Salve o modelo em Novo registro.
+    </p>
+    <form data-studio-form>
+      <label>
+        Usar modelo salvo{" "}
+        <select data-studio-model>
+          <option value="">Preencher manualmente</option>
+        </select>
+      </label>
+      <label>
+        <span data-studio-left>Entrada A1</span>
+        <input type="number" name="left" required step="any" />
+      </label>
+      <label>
+        <span data-studio-right>Entrada B1</span>
+        <input type="number" name="right" required step="any" />
+      </label>
+      <label>
+        Fórmula{" "}
+        <input name="formula" maxlength="50" required placeholder="=A1+B1" />
+      </label>
+      <button>Calcular</button>
+    </form>
+    <button type="button" data-studio-export>
+      Exportar calculadora selecionada
+    </button>
+    <label>
+      Importar calculadora JSON{" "}
+      <input type="file" accept=".json,application/json" data-studio-import />
+    </label>
+    <p role="status" data-studio-result></p>
+  </section>
+)}
+<script>
+  import { sheetValue } from "../lib/sheet";
+  import {
+    addRecord,
+    download,
+    profile,
+    readWorkspace,
+    localDay,
+  } from "../lib/workspace";
+  const timer = document.querySelector<HTMLFormElement>("[data-center-timer]");
+  if (timer) {
+    let interval: number | undefined;
+    const clock = document.querySelector("[data-timer-clock]")!,
+      status = document.querySelector("[data-timer-status]")!;
+    const stop = () => {
+      window.clearInterval(interval);
+      interval = undefined;
+    };
+    timer.querySelector<HTMLButtonElement>("[data-stop]")!.onclick = () => {
+      stop();
+      status.textContent = "Temporizador parado.";
+    };
+    timer.onsubmit = (e) => {
+      e.preventDefault();
+      stop();
+      const seconds = Number(new FormData(timer).get("seconds"));
+      if (!Number.isInteger(seconds) || seconds < 1 || seconds > 7200) return;
+      const end = Date.now() + seconds * 1000;
+      const tick = () => {
+        const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        clock.textContent =
+          Math.floor(remaining / 60) +
+          ":" +
+          String(remaining % 60).padStart(2, "0");
+        if (!remaining) {
+          stop();
+          status.textContent = "Tempo concluído.";
+        }
+      };
+      status.textContent = "Temporizador iniciado.";
+      tick();
+      interval = window.setInterval(tick, 250);
+    };
+  }
+  const recordForm =
+    document.querySelector<HTMLFormElement>("[data-record-form]");
+  const plan = document.querySelector<HTMLButtonElement>("[data-plan]");
+  if (plan && recordForm)
+    plan.onclick = () => {
+      const type = recordForm.elements.namedItem("kind") as HTMLSelectElement;
+      type.value = "Ficha";
+      type.dispatchEvent(new Event("change"));
+      const name = recordForm.elements.namedItem("name") as HTMLInputElement;
+      name.value = "Minha ficha";
+      (
+        recordForm.elements.namedItem("extra-plan") as HTMLTextAreaElement
+      ).value = "Exercício — séries — repetições — observações";
+      name.focus();
+    };
+  const studio = document.querySelector<HTMLFormElement>("[data-studio-form]");
+  const studioModels = studio?.querySelector<HTMLSelectElement>(
+    "[data-studio-model]",
+  );
+  let models: ReturnType<typeof profile>["records"] = [];
+  if (studio && studioModels) {
+    const status = document.querySelector("[data-studio-result]")!;
+    const activate = (
+      data: { left?: string; right?: string; formula?: string } = {},
+    ) => {
+      (studio.elements.namedItem("formula") as HTMLInputElement).value =
+        data.formula ?? "";
+      document.querySelector("[data-studio-left]")!.textContent =
+        data.left || "Entrada A1";
+      document.querySelector("[data-studio-right]")!.textContent =
+        data.right || "Entrada B1";
+    };
+    document.querySelector<HTMLButtonElement>("[data-studio-export]")!.onclick =
+      () => {
+        const item = models.find((x) => x.id === studioModels.value);
+        if (!item?.details?.formula) {
+          status.textContent = "Escolha um modelo salvo.";
+          return;
+        }
+        download(
+          "calculadora.json",
+          JSON.stringify(
+            {
+              schema: 1,
+              type: "simula-calculator",
+              name: item.name,
+              fields: item.details,
+            },
+            null,
+            2,
+          ),
+          "application/json",
+        );
+      };
+    const picker = document.querySelector<HTMLInputElement>(
+      "[data-studio-import]",
+    )!;
+    picker.onchange = async () => {
+      try {
+        const file = picker.files?.[0];
+        if (!file) return;
+        if (file.size > 10000) throw Error();
+        const data = JSON.parse(await file.text());
+        const { left, right, formula } = data.fields ?? {};
+        if (
+          data.schema !== 1 ||
+          data.type !== "simula-calculator" ||
+          typeof data.name !== "string" ||
+          !data.name.trim() ||
+          data.name.length > 120 ||
+          typeof left !== "string" ||
+          left.length > 120 ||
+          typeof right !== "string" ||
+          right.length > 120 ||
+          typeof formula !== "string" ||
+          formula.length > 50 ||
+          !/^=\s*(?:[AB]1|[+-]?\d+(?:[.,]\d+)?)\s*[+*\/-]\s*(?:[AB]1|[+-]?\d+(?:[.,]\d+)?)$/i.test(
+            formula,
+          )
+        )
+          throw Error();
+        addRecord({
+          center: "studio",
+          kind: "Calculadora personalizada",
+          name: data.name.trim(),
+          date: localDay(),
+          value: null,
+          details: { left, right, formula },
+        });
+        location.reload();
+      } catch {
+        status.textContent = "Arquivo de calculadora inválido.";
+      } finally {
+        picker.value = "";
+      }
+    };
+    studioModels.onchange = () => {
+      const selected = models.find((x) => x.id === studioModels.value);
+      activate(selected?.details);
+    };
+    studio.onsubmit = (e) => {
+      e.preventDefault();
+      const fields = new FormData(studio),
+        out = document.querySelector("[data-studio-result]")!;
+      try {
+        out.textContent = sheetValue(
+          {
+            A1: String(fields.get("left")),
+            B1: String(fields.get("right")),
+            C1: String(fields.get("formula")),
+          },
+          "C1",
+        ).toLocaleString("pt-BR");
+      } catch (error) {
+        out.textContent = (error as Error).message;
+      }
+    };
+  }
+  function refresh() {
+    try {
+      const records = profile(readWorkspace()).records.filter(
+        (r) => !r.deleted,
+      );
+      if (studioModels) {
+        const previous = studioModels.value;
+        models = records.filter(
+          (r) =>
+            r.center === "studio" && r.kind === "Calculadora personalizada",
+        );
+        studioModels.replaceChildren(
+          new Option("Preencher manualmente", ""),
+          ...models.map((r) => new Option(r.name, r.id)),
+        );
+        if (models.some((r) => r.id === previous))
+          studioModels.value = previous;
+      }
+      const report = document.querySelector("[data-fitness-report]");
+      if (!report) return;
+      const groups = new Map<string, number>(),
+        recordsByExercise = new Map<string, number>();
+      const today = new Date(localDay() + "T00:00:00Z"),
+        monday = new Date(today);
+      monday.setUTCDate(today.getUTCDate() - ((today.getUTCDay() + 6) % 7));
+      const start = monday.toISOString().slice(0, 10);
+      for (const r of records.filter(
+        (r) => r.center === "fitness" && r.kind === "Série" && r.details,
+      )) {
+        const d = r.details!;
+        if (
+          r.date >= start &&
+          r.date <= localDay() &&
+          d.muscle &&
+          Number(d.sets) > 0
+        )
+          groups.set(d.muscle, (groups.get(d.muscle) ?? 0) + Number(d.sets));
+        if (d.exercise && d.kg)
+          recordsByExercise.set(
+            d.exercise,
+            Math.max(recordsByExercise.get(d.exercise) ?? 0, Number(d.kg)),
+          );
+      }
+      report.replaceChildren();
+      for (const [heading, data, unit] of [
+        ["Séries nesta semana", groups, "séries"],
+        ["Maiores cargas registradas por exercício", recordsByExercise, "kg"],
+      ] as const) {
+        const title = document.createElement("h3");
+        title.textContent = heading;
+        report.append(title);
+        if (!data.size) {
+          report.append("Sem registros para exibir.");
+          continue;
+        }
+        for (const [label, value] of data) {
+          const p = document.createElement("p");
+          const bar = document.createElement("meter");
+          bar.max = Math.max(1, ...data.values());
+          bar.value = value;
+          bar.setAttribute("aria-label", label);
+          p.append(
+            label + " · " + value.toLocaleString("pt-BR") + " " + unit + " ",
+            bar,
+          );
+          report.append(p);
+        }
+      }
+    } catch {
+      /* O perfil pode estar indisponível no navegador. */
+    }
+  }
+  document.addEventListener("sep:workspace-updated", refresh);
+  window.addEventListener("storage", refresh);
+  refresh();
+</script>
+<style>
+  section {
+    margin-block: 1rem;
+  }
+  form label {
+    display: block;
+    margin-block: 0.5rem;
+  }
+  input,
+  select,
+  button {
+    font: inherit;
+    min-height: var(--target);
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 0.45rem;
+    padding: 0.4rem;
+  }
+  output {
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+  meter {
+    width: min(12rem, 100%);
+  }
+</style>

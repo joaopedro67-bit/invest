@@ -1,5 +1,5 @@
 ---
-import { centers } from "../data/centers";
+import { centers, coreCenterIds } from "../data/centers";
 import Icon from "./Icon.astro";
 const { mobile = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -11,7 +11,32 @@ const base = import.meta.env.BASE_URL;
       <Icon name="categorias" /> Centrais
     </summary>
     <nav aria-label="Centrais da plataforma">
-      {centers.map((center) => {
+      {centers
+        .filter((center) => coreCenterIds.has(center.id))
+        .map((center) => {
+          const href = base + "centrais/" + center.id + "/";
+          return (
+            <a
+              href={href}
+              aria-current={Astro.url.pathname === href ? "page" : undefined}
+            >
+              <Icon name={center.icon} />
+              <span>{center.name}</span>
+            </a>
+          );
+        })}
+      <a href={base + "centrais/"}>
+        <Icon name="categorias" />
+        <span>Todas</span>
+      </a>
+    </nav>
+  </details>
+)}
+{mobile && (
+  <nav class="central-mobile" aria-label="Centrais no celular">
+    {centers
+      .filter((center) => coreCenterIds.has(center.id))
+      .map((center) => {
         const href = base + "centrais/" + center.id + "/";
         return (
           <a
@@ -23,23 +48,10 @@ const base = import.meta.env.BASE_URL;
           </a>
         );
       })}
-    </nav>
-  </details>
-)}
-{mobile && (
-  <nav class="central-mobile" aria-label="Centrais no celular">
-    {centers.map((center) => {
-      const href = base + "centrais/" + center.id + "/";
-      return (
-        <a
-          href={href}
-          aria-current={Astro.url.pathname === href ? "page" : undefined}
-        >
-          <Icon name={center.icon} />
-          <span>{center.name}</span>
-        </a>
-      );
-    })}
+    <a href={base + "centrais/"}>
+      <Icon name="categorias" />
+      <span>Todas</span>
+    </a>
   </nav>
 )}
 <style>

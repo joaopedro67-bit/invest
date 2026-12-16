@@ -310,7 +310,7 @@ summary:focus-visible {
   }
 
   [data-scroll-reveal="entering"]:not(:focus-within, :target, :has(:target)) {
-    animation: sep-scroll-in 430ms var(--motion-ease) var(--reveal-delay, 0ms)
+    animation: sep-scroll-in 720ms var(--motion-ease) var(--reveal-delay, 0ms)
       both;
   }
 

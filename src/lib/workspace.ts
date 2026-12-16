@@ -1,3 +1,4 @@
+import { centers } from "../data/centers";
 export type Snapshot = {
   title: string;
   path: string;
@@ -13,6 +14,7 @@ export type RecordItem = {
   snapshot?: Snapshot;
   deleted?: boolean;
   done?: boolean;
+  details?: Record<string, string>;
 };
 export type Workspace = {
   active: string;
@@ -31,9 +33,16 @@ function validRecord(item: RecordItem) {
     (item.deleted !== undefined && typeof item.deleted !== "boolean") ||
     (item.done !== undefined && typeof item.done !== "boolean") ||
     !short(item.id, 100) ||
-    !["simula", "poupa", "investe", "agro", "negocios", "economia"].includes(
-      item.center,
-    ) ||
+    (item.details !== undefined &&
+      (!item.details ||
+        Array.isArray(item.details) ||
+        typeof item.details !== "object" ||
+        Object.entries(item.details).length > 16 ||
+        Object.entries(item.details).some(
+          ([k, v]) =>
+            !/^[-a-z]+$/.test(k) || typeof v !== "string" || v.length > 1600,
+        ))) ||
+    !centers.some((center) => center.id === item.center) ||
     !short(item.kind, 60) ||
     !short(item.name, 120) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(item.date) ||

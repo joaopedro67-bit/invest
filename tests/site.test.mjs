@@ -339,7 +339,7 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   );
 });
 
-test("a demonstração conecta as seis centrais a dashboards existentes no build", async () => {
+test("a demonstração e o diretório conectam as centrais a dashboards no build", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
   assert.match(html, /class="center-demo"/);
   for (const name of [
@@ -475,4 +475,27 @@ test("calculadoras preservam o link e dispensam código de incorporação", asyn
     headers,
     /^\/ferramentas\/\*\r?\n {2}Content-Security-Policy: frame-ancestors 'none'/m,
   );
+});
+
+test("o diretório reúne as sete novas centrais e cada uma abre no build", async () => {
+  const directory = await readFile(
+    new URL("centrais/index.html", output),
+    "utf8",
+  );
+  for (const id of [
+    "fitness",
+    "casa",
+    "veiculos",
+    "imoveis",
+    "studio",
+    "produtividade",
+    "documentos",
+  ]) {
+    assert.ok(directory.includes(`href="${base}centrais/${id}/"`));
+    const page = await readFile(
+      new URL(`centrais/${id}/index.html`, output),
+      "utf8",
+    );
+    assert.ok(page.includes(`data-workspace="${id}"`));
+  }
 });

@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { centers } from "../../data/centers";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Centrais | Simula e Poupa"
+  description="Explore todos os espaços do Simula e Poupa."
+>
+  <h1>Centrais</h1>
+  <nav aria-label="Todas as centrais">
+    <ul class="central-links">
+      {centers.map((center) => (
+        <li>
+          <a class="panel" href={base + "centrais/" + center.id + "/"}>
+            <Icon name={center.icon} tile />
+            <strong>{center.name}</strong>
+            <span>{center.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</BaseLayout>
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  a {
+    display: grid;
+    gap: 0.5rem;
+    text-decoration: none;
+    height: 100%;
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  a span {
+    color: var(--ink-muted);
+  }
+</style>

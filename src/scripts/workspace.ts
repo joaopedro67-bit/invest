@@ -1,3 +1,4 @@
+import { recordFields, recordMeasures } from "../data/record-fields";
 import { encryptBackup, decryptBackup } from "../lib/private-backup";
 import { cashReport, diagnosis, seasonal } from "../lib/local-analysis";
 import { parseStatement } from "../lib/statements";
@@ -131,11 +132,48 @@ const moneyType = (type: string) =>
     "Projeto",
     "Tarefa",
   ].includes(type) && !unitFor(type);
+const extra = get("[data-extra-fields]");
+let editing: string | undefined;
+const lanes = ["A fazer", "Em andamento", "Concluído"];
+function drawFields(values: Record<string, string> = {}) {
+  extra.replaceChildren();
+  for (const [key, title, type] of recordFields[kind.value] ?? []) {
+    const label = document.createElement("label");
+    const field =
+      type === "text" && ["notes", "plan"].includes(key)
+        ? document.createElement("textarea")
+        : document.createElement("input");
+    if (field instanceof HTMLInputElement) {
+      field.type = type ?? "text";
+      if (type === "number") {
+        field.min = key === "rate" ? "-100" : "0";
+        field.max = "1000000000";
+        field.step = "any";
+      }
+      if (type === "date") {
+        field.min = "1900-01-01";
+        field.max = "9999-12-31";
+      }
+    }
+    field.maxLength = 1600;
+    field.name = "extra-" + key;
+    field.value = values[key] ?? "";
+    label.append(title, field);
+    extra.append(label);
+  }
+}
 const updateUnit = () => {
+  const structured = Boolean(recordFields[kind.value]);
+  amount.hidden = structured;
+  unit.hidden = structured;
+  amount.disabled = structured;
+  drawFields();
+
   unit.textContent =
     unitFor(kind.value) ??
     (moneyType(kind.value) ? "Valor em reais" : "Valor numérico, se aplicável");
-  amount.required = Boolean(unitFor(kind.value) || moneyType(kind.value));
+  amount.required =
+    !structured && Boolean(unitFor(kind.value) || moneyType(kind.value));
 };
 kind.onchange = updateUnit;
 updateUnit();
@@ -160,6 +198,7 @@ function update(action: (fresh: Workspace) => void) {
   }
 }
 function render() {
+  document.dispatchEvent(new Event("sep:workspace-updated"));
   selector.replaceChildren(
     ...data.profiles.map((p) => new Option(p.name, p.name)),
   );
@@ -250,8 +289,32 @@ function render() {
   const host = get("[data-records]");
   host.replaceChildren();
   get("[data-comparison]").replaceChildren();
+  const columns = new Map(
+    lanes.map((lane) => {
+      const section = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = lane;
+      section.append(heading);
+      return [lane, section];
+    }),
+  );
+  const board = document.createElement("div");
+  board.className = "record-board";
+  if (center === "produtividade") {
+    board.append(...columns.values());
+    host.append(board);
+  }
+
   for (const item of records.filter((x) =>
-    (x.name + " " + x.kind + " " + x.date)
+    (
+      x.name +
+      " " +
+      x.kind +
+      " " +
+      x.date +
+      " " +
+      Object.values(x.details ?? {}).join(" ")
+    )
       .toLocaleLowerCase("pt-BR")
       .includes(query),
   )) {
@@ -285,6 +348,112 @@ function render() {
       }
     };
     row.append(name, paragraph);
+    for (const [key, title] of recordFields[item.kind] ?? []) {
+      const value = item.details?.[key];
+      if (!value) continue;
+      const line = document.createElement("p");
+      line.textContent = title + ": " + value;
+      row.append(line);
+    }
+    for (const value of recordMeasures(item.kind, item.details)) {
+      const line = document.createElement("p");
+      line.textContent = value;
+      row.append(line);
+    }
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Editar";
+    editButton.onclick = () => {
+      const option = Array.from(kind.options).find(
+        (x) => x.value === item.kind,
+      );
+      if (!option) {
+        status.textContent = "Este registro é editado na ferramenta de origem.";
+        return;
+      }
+      editing = item.id;
+      kind.value = item.kind;
+      const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+      nameInput.value = item.name;
+      date.value = item.date;
+      amount.value = item.value?.toString() ?? "";
+      updateUnit();
+      drawFields(item.details);
+      get<HTMLButtonElement>("[data-save-entry]").textContent =
+        "Salvar alteração";
+      get<HTMLButtonElement>("[data-cancel-entry]").hidden = false;
+      nameInput.focus();
+    };
+    if (!item.snapshot) row.append(editButton);
+    if (center === "documentos") {
+      const print = document.createElement("button");
+      print.type = "button";
+      print.textContent = "Imprimir documento";
+      print.onclick = async () => {
+        const area = get("[data-print-document]");
+        const copy = row.cloneNode(true) as HTMLElement;
+        copy.querySelectorAll("button").forEach((x) => x.remove());
+        area.replaceChildren(copy);
+        const picker =
+          document.querySelector<HTMLInputElement>("[data-print-logo]");
+        const file = picker?.files?.[0];
+        let uri: string | undefined;
+        if (file) {
+          if (
+            !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+            file.size > 2_000_000
+          ) {
+            status.textContent =
+              "Use uma imagem PNG, JPEG ou WebP de até 2 MB.";
+            return;
+          }
+          uri = URL.createObjectURL(file);
+          const logo = document.createElement("img");
+          logo.src = uri;
+          logo.alt = "Logotipo informado";
+          logo.width = 120;
+          try {
+            await logo.decode();
+            area.prepend(logo);
+          } catch {
+            URL.revokeObjectURL(uri);
+            status.textContent = "Não foi possível abrir a imagem.";
+            return;
+          }
+        }
+
+        area.hidden = false;
+        document.body.classList.add("single-document");
+        window.print();
+        document.body.classList.remove("single-document");
+        area.hidden = true;
+        if (uri) URL.revokeObjectURL(uri);
+      };
+      row.append(print);
+    }
+    const lane = item.done
+      ? "Concluído"
+      : item.details?.stage === "Em andamento"
+        ? "Em andamento"
+        : "A fazer";
+    if (center === "produtividade" && item.kind === "Tarefa") {
+      const label = document.createElement("label");
+      label.textContent = "Coluna ";
+      const select = document.createElement("select");
+      select.append(...lanes.map((x) => new Option(x, x)));
+      select.value = lane;
+      select.onchange = () =>
+        update((d) => {
+          const task = profile(d).records.find((r) => r.id === item.id);
+          if (task) {
+            task.details = { ...task.details, stage: select.value };
+            task.done = select.value === "Concluído";
+          }
+        });
+      label.append(select);
+      row.append(label);
+    }
+
     if (item.kind === "Tarefa" || item.kind === "Dívida") {
       const label = document.createElement("label");
       const check = document.createElement("input");
@@ -330,7 +499,9 @@ function render() {
       row.append(label);
     }
     row.append(remove);
-    host.append(row);
+    if (center === "produtividade" && item.kind === "Tarefa")
+      columns.get(lane)!.append(row);
+    else host.append(row);
   }
   if (!host.children.length) host.textContent = "Nenhum registro para exibir.";
 }
@@ -439,19 +610,57 @@ if (load()) {
       d.active = name;
     });
   };
+  get("[data-cancel-entry]").onclick = () => {
+    editing = undefined;
+    form.reset();
+    date.value = localDay();
+    updateUnit();
+    get("[data-save-entry]").textContent = "Salvar registro";
+    get("[data-cancel-entry]").hidden = true;
+  };
   form.onsubmit = (event) => {
     event.preventDefault();
     const fields = new FormData(form);
     try {
       const before = readWorkspace();
-      addRecord({
+      const details = Object.fromEntries(
+        Array.from(fields)
+          .filter(([key, v]) => key.startsWith("extra-") && String(v).trim())
+          .map(([key, v]) => [key.slice(6), String(v).trim()]),
+      );
+      const entry = {
         center,
         kind: kind.value,
         name: String(fields.get("name")).trim(),
         date: date.value,
-        value: amount.value === "" ? null : amount.valueAsNumber,
-      });
-      remember(before, readWorkspace());
+        value:
+          amount.disabled || amount.value === "" ? null : amount.valueAsNumber,
+        details,
+      };
+      if (editing) {
+        const id = editing;
+        if (
+          !update((d) => {
+            const target = profile(d).records.find((r) => r.id === id);
+            if (!target || target.deleted) throw Error();
+            Object.assign(target, entry, {
+              details: {
+                ...details,
+                ...(target.details?.stage
+                  ? { stage: target.details.stage }
+                  : {}),
+              },
+            });
+          })
+        )
+          return;
+      } else {
+        addRecord(entry);
+        remember(before, readWorkspace());
+      }
+      editing = undefined;
+      get("[data-save-entry]").textContent = "Salvar registro";
+      get("[data-cancel-entry]").hidden = true;
       form.reset();
       date.value = localDay();
       updateUnit();
@@ -569,7 +778,17 @@ if (load()) {
                 metric,
                 value,
               ])
-            : [[x.date, x.kind, x.name, x.value, "", ""]],
+            : Object.entries(x.details ?? {}).length
+              ? Object.entries(x.details ?? {}).map(([key, value]) => [
+                  x.date,
+                  x.kind,
+                  x.name,
+                  x.value,
+                  (recordFields[x.kind] ?? []).find((f) => f[0] === key)?.[1] ??
+                    key,
+                  value,
+                ])
+              : [[x.date, x.kind, x.name, x.value, "", ""]],
         ),
     ];
     download(

@@ -7,8 +7,11 @@ const targets = [
   ":scope > .goal-section > search",
   ":scope > .goal-section > .shortcuts",
   ".catalog-links > .goal-card",
+  ".shortcuts > h3",
+  ".shortcuts > a",
   ".quick-links > a",
   ".resources > a",
+  "#cotacoes > *",
   ".steps-grid > .steps",
   ".cards > .panel",
   ".central-links > a",
@@ -57,7 +60,7 @@ function setUpScrollMotion() {
         orderByGroup.set(group, order + 1);
         element.style.setProperty(
           "--reveal-delay",
-          Math.min(order * 45, 135) + "ms",
+          Math.min(order * 65, 195) + "ms",
         );
         element.dataset.scrollReveal = "entering";
         element.addEventListener("animationcancel", () => finish(element), {

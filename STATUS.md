@@ -31,3 +31,11 @@ Prévia local com marca v2 aprovada na opção 10, cabeçalho otimizado, favicon
 Prévia com a marca v2 transparente no cabeçalho e entrada em sequência de cartões e painéis ao rolar. Painéis expansíveis abrem suavemente em navegadores compatíveis. Chrome validou a home e a central Simula, movimento reduzido e larguras de 360 e 1280 px. Build, lint, tipos e 79 testes passaram.
 
 Ajuste final autorizado para publicação. O cabeçalho usa a logo transparente com base reta nas letras i e l. Removida a interface de incorporação externa, preservados os links diretos e adicionada a proteção contra enquadramento de calculadoras na hospedagem Cloudflare.
+
+Publicação do commit afadf97 confirmada em simulaepoupa.com. Nova logo servida, interface de incorporação removida e proteção de iframe ativa nas calculadoras. Os 80 testes passaram.
+
+Prévia de expansão: sete centrais novas no diretório, registros estruturados compartilhados, treino e recuperação, tarefas em Kanban, Studio com fórmulas de duas entradas, impressão individual de documentos e novos tipos Agro. Rotas anteriores preservadas. Pendências incluem ferramentas independentes de mapa, genealogia navegável, calendário unificado, widgets arrastáveis e cofre ativo.
+
+Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
+
+16/12/2026 — Animação de entrada da Home ajustada para 1,35 s; revelações ao rolar ajustadas para 720 ms e ampliadas aos atalhos e blocos de cotações. Movimento reduzido permanece respeitado. `npm run verify`: 82 testes aprovados, lint, tipos e build aprovados. Publicação autorizada, aguardando confirmar o deploy.

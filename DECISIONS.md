@@ -119,3 +119,9 @@ Registrado: aplicar a escrita da opção 10 ao símbolo de círculos verdes e se
 Registrado: aplicar entradas na rolagem uma vez por visita e manter o conteúdo acessível por foco, link direto ou movimento reduzido. Exportar a marca do cabeçalho com transparência sem alterar o original arquivado.
 
 Ajuste final autorizado para publicação. O cabeçalho usa a logo transparente com base reta nas letras i e l. Removida a interface de incorporação externa, preservados os links diretos e adicionada a proteção contra enquadramento de calculadoras na hospedagem Cloudflare.
+
+Registrado: integrar a expansão ao armazenamento, perfis e navegação existentes. A barra principal preserva os atalhos centrais e o diretório reúne toda a expansão.
+
+Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
+
+16/12/2026 — Registrado: tornar mais perceptíveis e lentas as animações da Home e da rolagem, sem excesso e respeitando `prefers-reduced-motion`. A entrada da Home usa 1,35 s; a revelação ao rolar, 720 ms.
