@@ -298,6 +298,10 @@ const goalsHref = `${base}objetivos/`;
 </BaseLayout>
 
 <script>
+  import {
+    getPrivacyPreference,
+    privacyEvent,
+  } from "../lib/privacy-preferences";
   import { createFavoriteStore, favoriteStorageKey } from "../lib/favorites";
   const base = import.meta.env.BASE_URL;
   const store = createFavoriteStore(
@@ -362,7 +366,7 @@ const goalsHref = `${base}objetivos/`;
     let recent: string[] = [];
     try {
       const v = JSON.parse(localStorage.getItem("sep:recent:" + base) || "[]");
-      if (Array.isArray(v)) recent = v;
+      if (getPrivacyPreference() === "optional" && Array.isArray(v)) recent = v;
     } catch {
       /* armazenamento opcional */
     }
@@ -417,12 +421,19 @@ const goalsHref = `${base}objetivos/`;
     query.focus();
   });
   window.addEventListener("pageshow", filter);
+  window.addEventListener(privacyEvent, filter);
+  window.addEventListener("storage", filter);
   search.hidden = false;
   filter();
 </script>
 
 <style>
   .center-demo {
+    background: var(--surface);
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    margin: clamp(0.65rem, 2vw, 1.3rem);
+
     padding: clamp(1rem, 3vw, 2rem);
     display: grid;
     gap: 0.45rem;
@@ -446,6 +457,8 @@ const goalsHref = `${base}objetivos/`;
     font-weight: 700;
   }
   .center-demo [open] {
+    background: var(--accent-soft);
+
     border-color: var(--accent);
   }
   .center-demo details p {
@@ -596,15 +609,6 @@ const goalsHref = `${base}objetivos/`;
 
   .hero-media {
     min-inline-size: 0;
-  }
-
-  .hero-media img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 56% center;
   }
 
   .goal-section {
@@ -806,10 +810,6 @@ const goalsHref = `${base}objetivos/`;
   @media (min-width: 46rem) {
     .hero {
       grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
-    }
-
-    .hero-media img {
-      block-size: 100%;
     }
   }
 

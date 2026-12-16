@@ -1,6 +1,6 @@
-# Logotipo do InvestProfit
+# Identidade do Simula e Poupa
 
-O nome atual do site é **Simula e Poupa**. O cabeçalho usa o símbolo sem texto ao lado do nome em HTML. As imagens desta pasta preservam a identidade anterior para registro.
+O proprietário escolheu a opção 10 para a escrita do **Simula e Poupa**, com os círculos verdes entrelaçados e a seta branca. O [original v2](simula-e-poupa-logo-v2.png) preserva a composição aprovada como referência. O cabeçalho usa uma versão transparente e otimizada, e os ícones públicos usam apenas o símbolo. A identidade anterior v1 permanece arquivada abaixo.
 
 O proprietário aprovou o [logotipo oficial v1](investprofit-logo-v1.png) em 12/12/2026. O original tem 2.172 × 724 px, transparência e formato PNG RGBA. Foi gerado com ImageGen a partir do prompt abaixo.
 
@@ -15,3 +15,5 @@ A etapa 2.2 guardou o [símbolo para favicon](investprofit-simbolo-v1.png), deri
 ## Prompt do favicon
 
 > Use case: precise-object-edit. Create a favicon derivative of the supplied approved InvestProfit logo. Edit target is the supplied transparent PNG. Isolate the existing two-page emblem at the far left and remove only the wordmark and surrounding empty horizontal canvas. Preserve the original navy front page and teal rear page, the negative-space fold, silhouettes, orientation, overlap relationship and relative proportions. Reframe the intact emblem centered on a square transparent canvas, occupying about 82% of width and height. No text, badge, outline, shadow, background, additional shapes or reinterpretation. The mark should remain legible at 16 and 32 pixels.
+
+A aplicação no cabeçalho usa o derivado transparente com os traços inferiores de i e l alinhados à base da palavra Simula.

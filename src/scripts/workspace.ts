@@ -1,3 +1,5 @@
+import { encryptBackup, decryptBackup } from "../lib/private-backup";
+import { cashReport, diagnosis, seasonal } from "../lib/local-analysis";
 import { parseStatement } from "../lib/statements";
 import {
   addRecord,
@@ -26,6 +28,95 @@ const kind = form.elements.namedItem("kind") as HTMLSelectElement;
 const amount = form.elements.namedItem("value") as HTMLInputElement;
 date.value = localDay();
 let data: Workspace;
+type Revision = { before: Workspace; after: Workspace };
+const undo: Revision[] = [],
+  redo: Revision[] = [];
+const remember = (before: Workspace, after: Workspace) => {
+  undo.push({ before, after: structuredClone(after) });
+  if (undo.length > 8) undo.shift();
+  redo.length = 0;
+};
+function revise(from: Revision[], to: Revision[], reverse: boolean) {
+  try {
+    const item = from.at(-1);
+    if (!item) return;
+    const expected = reverse ? item.after : item.before;
+    if (JSON.stringify(readWorkspace()) !== JSON.stringify(expected)) {
+      undo.length = redo.length = 0;
+      load();
+      status.textContent =
+        "Os dados mudaram em outra página. O histórico desta aba foi reiniciado.";
+      return;
+    }
+    const target = reverse ? item.before : item.after;
+    saveWorkspace(target);
+    from.pop();
+    to.push(item);
+    selected.clear();
+    load();
+    status.textContent = reverse
+      ? "Última alteração desfeita."
+      : "Alteração refeita.";
+  } catch {
+    showError();
+  }
+}
+const analysisMonth = root.querySelector<HTMLInputElement>(
+  "[data-analysis-month]",
+);
+if (analysisMonth) {
+  analysisMonth.value = localDay().slice(0, 7);
+  analysisMonth.onchange = () =>
+    renderAnalysis(profile(data).records.filter((x) => x.center === center));
+}
+function renderAnalysis(items: ReturnType<typeof profile>["records"]) {
+  if (!analysisMonth) return;
+  const report = cashReport(items),
+    recent = report.slice(-12);
+  get("[data-diagnosis]").textContent = diagnosis(report, analysisMonth.value);
+  const host = get("[data-trends]");
+  host.replaceChildren();
+  const max = Math.max(1, ...recent.flatMap((x) => [x.income, x.expense]));
+  for (const row of recent) {
+    const section = document.createElement("p");
+    section.append(row.month + " · Saldo " + currency.format(row.balance));
+    for (const [label, value] of [
+      ["Receitas", row.income],
+      ["Despesas", row.expense],
+    ] as const) {
+      const meter = document.createElement("meter");
+      meter.max = max;
+      meter.value = value;
+      meter.setAttribute("aria-label", label + " em " + row.month);
+      section.append(
+        document.createElement("br"),
+        label + " " + currency.format(value) + " ",
+        meter,
+      );
+    }
+    host.append(section);
+  }
+  if (center === "agro" || center === "negocios") {
+    const p = document.createElement("p");
+    const summary = seasonal(report);
+    p.textContent = summary.length
+      ? "Receita média por mês (ao menos dois anos registrados): " +
+        summary
+          .map(
+            (x) =>
+              String(x.month).padStart(2, "0") +
+              " · " +
+              currency.format(x.average) +
+              " (" +
+              x.observations +
+              ")",
+          )
+          .join(" | ")
+      : "Para analisar sazonalidade, registre o mesmo mês em pelo menos dois anos.";
+    host.append(p);
+  }
+}
+
 const selected = new Set<string>();
 const currency = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -33,9 +124,13 @@ const currency = new Intl.NumberFormat("pt-BR", {
 });
 const unitFor = (type: string) => type.match(/\((kg|cabeças|unidades)\)$/)?.[1];
 const moneyType = (type: string) =>
-  !["Propriedade", "Produto", "Observação econômica", "Projeto"].includes(
-    type,
-  ) && !unitFor(type);
+  ![
+    "Propriedade",
+    "Produto",
+    "Observação econômica",
+    "Projeto",
+    "Tarefa",
+  ].includes(type) && !unitFor(type);
 const updateUnit = () => {
   unit.textContent =
     unitFor(kind.value) ??
@@ -51,8 +146,10 @@ function showError() {
 function update(action: (fresh: Workspace) => void) {
   try {
     const fresh = readWorkspace();
+    const before = structuredClone(fresh);
     action(fresh);
     saveWorkspace(fresh);
+    remember(before, fresh);
     data = fresh;
     render();
     status.textContent = "Dados locais atualizados.";
@@ -67,7 +164,53 @@ function render() {
     ...data.profiles.map((p) => new Option(p.name, p.name)),
   );
   selector.value = data.active;
-  const records = profile(data).records.filter((i) => i.center === center);
+  const all = profile(data).records.filter((i) => i.center === center);
+  const records = all.filter((i) => !i.deleted);
+  const today = localDay();
+  const upcoming = new Date(today + "T00:00:00Z");
+  upcoming.setUTCDate(upcoming.getUTCDate() + 7);
+  const limit = upcoming.toISOString().slice(0, 10);
+  const tasks = records.filter(
+    (i) => (i.kind === "Tarefa" || i.kind === "Dívida") && !i.done,
+  );
+  const late = tasks.filter((i) => i.date < today).length;
+  const soon = tasks.filter((i) => i.date >= today && i.date <= limit).length;
+  get("[data-deadlines]").textContent = tasks.length
+    ? late + " vencidas · " + soon + " com vencimento nos próximos 7 dias"
+    : "";
+  renderAnalysis(records);
+  get<HTMLButtonElement>("[data-undo]").disabled = !undo.length;
+  get<HTMLButtonElement>("[data-redo]").disabled = !redo.length;
+  const trash = get("[data-trash]");
+  trash.replaceChildren();
+  for (const item of all.filter((i) => i.deleted)) {
+    const restore = document.createElement("button");
+    restore.type = "button";
+    restore.textContent = "Restaurar " + item.name;
+    restore.onclick = () =>
+      update((d) => {
+        const r = profile(d).records.find((x) => x.id === item.id);
+        if (r) delete r.deleted;
+      });
+    const erase = document.createElement("button");
+    erase.type = "button";
+    erase.textContent = "Excluir definitivamente";
+    erase.onclick = () => {
+      if (confirm("Excluir definitivamente " + item.name + "?")) {
+        update((d) => {
+          const p = profile(d);
+          p.records = p.records.filter((r) => r.id !== item.id);
+        });
+        undo.length = redo.length = 0;
+        render();
+      }
+    };
+    const row = document.createElement("p");
+    row.append(restore, erase);
+    trash.append(row);
+  }
+  if (!trash.children.length) trash.textContent = "Lixeira vazia.";
+
   const summary = get("[data-summary]");
   summary.textContent =
     records.length + " registros no perfil " + data.active + ".";
@@ -129,18 +272,33 @@ function render() {
       .join(" · ");
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.textContent = "Excluir";
+    remove.textContent = "Mover para lixeira";
     remove.setAttribute("aria-label", "Excluir " + item.name);
     remove.onclick = () => {
       if (confirm("Excluir " + item.name + "?")) {
         selected.delete(item.id);
         update((d) => {
           const p = profile(d);
-          p.records = p.records.filter((r) => r.id !== item.id);
+          const entry = p.records.find((r) => r.id === item.id);
+          if (entry) entry.deleted = true;
         });
       }
     };
     row.append(name, paragraph);
+    if (item.kind === "Tarefa" || item.kind === "Dívida") {
+      const label = document.createElement("label");
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = Boolean(item.done);
+      check.onchange = () =>
+        update((d) => {
+          const task = profile(d).records.find((x) => x.id === item.id);
+          if (task) task.done = check.checked;
+        });
+      label.append(check, " Concluído");
+      row.append(label);
+    }
+
     if (item.snapshot) {
       const details = document.createElement("details");
       const heading = document.createElement("summary");
@@ -187,6 +345,8 @@ function load() {
   }
 }
 if (load()) {
+  get("[data-undo]").onclick = () => revise(undo, redo, true);
+  get("[data-redo]").onclick = () => revise(redo, undo, false);
   const statement = root.querySelector<HTMLInputElement>("[data-statement]");
   if (statement)
     statement.onchange = async () => {
@@ -283,6 +443,7 @@ if (load()) {
     event.preventDefault();
     const fields = new FormData(form);
     try {
+      const before = readWorkspace();
       addRecord({
         center,
         kind: kind.value,
@@ -290,12 +451,38 @@ if (load()) {
         date: date.value,
         value: amount.value === "" ? null : amount.valueAsNumber,
       });
+      remember(before, readWorkspace());
       form.reset();
       date.value = localDay();
       updateUnit();
       if (load()) status.textContent = "Registro salvo.";
     } catch {
       showError();
+    }
+  };
+  const password = get<HTMLInputElement>("[data-backup-password]");
+  get<HTMLButtonElement>("[data-encrypted-backup]").onclick = async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    button.disabled = true;
+    try {
+      const encrypted = await encryptBackup(
+        JSON.stringify({ schema: 1, workspace: readWorkspace() }),
+        password.value,
+      );
+      download(
+        "centrais-protegidas.json",
+        JSON.stringify(encrypted),
+        "application/json",
+      );
+      status.textContent = "Backup criptografado exportado.";
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "Não foi possível proteger o backup.";
+    } finally {
+      password.value = "";
+      button.disabled = false;
     }
   };
   get("[data-backup]").onclick = () =>
@@ -310,7 +497,11 @@ if (load()) {
       const file = input.files?.[0];
       if (!file) return;
       if (file.size > 5e6) throw Error();
-      const parsed = JSON.parse(await file.text());
+      let parsed = JSON.parse(await file.text());
+      if (parsed.schema === 2) {
+        parsed = JSON.parse(await decryptBackup(parsed, password.value));
+        password.value = "";
+      }
       if (parsed.schema !== 1) throw Error();
       const restored = validate(parsed.workspace);
       if (
@@ -319,6 +510,7 @@ if (load()) {
         )
       ) {
         saveWorkspace(restored);
+        undo.length = redo.length = 0;
         selected.clear();
         if (load()) status.textContent = "Backup restaurado.";
       }
@@ -326,6 +518,7 @@ if (load()) {
       showError();
     } finally {
       input.value = "";
+      password.value = "";
     }
   };
   get("[data-clear]").onclick = () => {
@@ -336,6 +529,17 @@ if (load()) {
       });
     }
   };
+  let restoreReport = false;
+  const reportDetails = analysisMonth?.closest("details");
+  window.addEventListener("beforeprint", () => {
+    if (reportDetails) {
+      restoreReport = reportDetails.open;
+      reportDetails.open = true;
+    }
+  });
+  window.addEventListener("afterprint", () => {
+    if (reportDetails) reportDetails.open = restoreReport;
+  });
   get("[data-print]").onclick = () => window.print();
   get("[data-csv]").onclick = () => {
     const encode = (value: unknown) =>
@@ -354,7 +558,7 @@ if (load()) {
         "Resultado",
       ],
       ...profile(data)
-        .records.filter((x) => x.center === center)
+        .records.filter((x) => x.center === center && !x.deleted)
         .flatMap((x) =>
           x.snapshot
             ? x.snapshot.rows.map(([metric, value]) => [
@@ -376,7 +580,8 @@ if (load()) {
   };
   get("[data-compare]").onclick = () => {
     const records = profile(data).records.filter(
-      (r) => r.center === center && r.snapshot && selected.has(r.id),
+      (r) =>
+        r.center === center && !r.deleted && r.snapshot && selected.has(r.id),
     );
     const first = records[0]?.snapshot;
     if (
@@ -413,6 +618,7 @@ if (load()) {
   };
   window.addEventListener("storage", () => {
     selected.clear();
+    undo.length = redo.length = 0;
     load();
   });
 } else {

@@ -1,16 +1,8 @@
+import { getPrivacyPreference } from "../lib/privacy-preferences";
 import { addRecord, localDay, readWorkspace } from "../lib/workspace";
 const box = document.querySelector<HTMLElement>("[data-toolkit]");
 if (box) setup(box);
 function setup(box: HTMLElement) {
-  if (location.hash === "#incorporar" && window.self !== window.top) {
-    document
-      .querySelectorAll<HTMLElement>(
-        ".site-header,.site-footer,.breadcrumb,.cite,.related,.favorite-control,[data-simulation-history],.skip-link",
-      )
-      .forEach((el) => (el.style.display = "none"));
-    box.hidden = true;
-    return;
-  }
   const find = (s: string) => box.querySelector<HTMLElement>(s)!;
   const form = document.querySelector<HTMLFormElement>("main form")!;
   const result = document.querySelector<HTMLElement>(
@@ -230,26 +222,6 @@ function setup(box: HTMLElement) {
   });
   find("[data-print]").onclick = () => window.print();
   const clean = location.origin + location.pathname;
-  const embed = document.querySelector<HTMLTextAreaElement>("[data-embed]")!;
-  const iframe = document.createElement("iframe");
-  iframe.src = clean + "#incorporar";
-  iframe.title = title;
-  iframe.loading = "lazy";
-  iframe.setAttribute("credentialless", "");
-  iframe.referrerPolicy = "no-referrer";
-  iframe.style.cssText = "width:100%;height:760px;border:0";
-  embed.value = iframe.outerHTML;
-  document.querySelector<HTMLButtonElement>("[data-copy-embed]")!.onclick =
-    async () => {
-      const msg = embed.parentElement!.querySelector("[role=status]")!;
-      try {
-        await navigator.clipboard.writeText(embed.value);
-        msg.textContent = "Código copiado.";
-      } catch {
-        embed.select();
-        msg.textContent = "Copie a seleção.";
-      }
-    };
   find("[data-link]").onclick = async () => {
     if (
       !confirm(
@@ -357,6 +329,7 @@ function setup(box: HTMLElement) {
     render();
     if (auto.checked) save();
     try {
+      if (getPrivacyPreference() !== "optional") return;
       const old = get(recent);
       localStorage.setItem(
         recent,

@@ -1,0 +1,151 @@
+<details class="panel local-sheet">
+  <summary>Planilha local</summary>
+  <p>
+    Use números ou fórmulas como <code>=A1+B2</code>. Operações disponíveis:
+    soma, subtração, multiplicação e divisão.
+  </p>
+  <div class="sheet-scroll">
+    <table data-sheet>
+      <caption>Planilha do perfil ativo</caption>
+      <thead>
+        <tr>
+          <th scope="col">Linha</th>
+          {["A", "B", "C", "D"].map((col) => (
+            <th scope="col">{col}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: 12 }, (_, i) => (
+          <tr>
+            <th scope="row">{i + 1}</th>
+            {["A", "B", "C", "D"].map((col) => (
+              <td>
+                <input
+                  aria-label={col + (i + 1)}
+                  data-cell={col + (i + 1)}
+                  maxlength="50"
+                />
+                <output aria-label={"Resultado de " + col + (i + 1)}></output>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p role="status" data-sheet-status></p>
+  <button type="button" data-sheet-export>
+    Exportar CSV de resultados
+  </button>
+</details>
+<script>
+  import { sheetValue } from "../lib/sheet";
+  import { download, readWorkspace } from "../lib/workspace";
+  const sheet = document.querySelector("[data-sheet]")!;
+  const status = document.querySelector("[data-sheet-status]")!;
+  const inputs = Array.from(
+    sheet.querySelectorAll<HTMLInputElement>("[data-cell]"),
+  );
+  const key = () => "sep:sheet:v1:" + readWorkspace().active;
+  let cells: Record<string, string> = {};
+  let activeKey = "";
+  function refresh() {
+    for (const input of inputs) {
+      const output = input.parentElement!.querySelector("output")!;
+      try {
+        output.textContent = input.value.trim().startsWith("=")
+          ? sheetValue(cells, input.dataset.cell!).toLocaleString("pt-BR")
+          : "";
+      } catch (error) {
+        output.textContent = (error as Error).message;
+      }
+    }
+  }
+  function load() {
+    try {
+      activeKey = key();
+      cells = JSON.parse(localStorage.getItem(activeKey) ?? "{}");
+      for (const input of inputs)
+        input.value =
+          typeof cells?.[input.dataset.cell!] === "string"
+            ? cells[input.dataset.cell!]
+            : "";
+      refresh();
+    } catch {
+      status.textContent = "Não foi possível abrir a planilha do perfil.";
+    }
+  }
+  for (const input of inputs)
+    input.oninput = () => {
+      try {
+        if (key() !== activeKey) {
+          load();
+          return;
+        }
+        cells[input.dataset.cell!] = input.value;
+        localStorage.setItem(activeKey, JSON.stringify(cells));
+        refresh();
+        status.textContent = "Salvo neste navegador.";
+      } catch {
+        status.textContent = "Não foi possível salvar.";
+      }
+    };
+  document
+    .querySelector("[data-profile]")
+    ?.addEventListener("change", () => queueMicrotask(load));
+  window.addEventListener("storage", load);
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-sheet-export]",
+  )!;
+  button.onclick = () => {
+    const rows = Array.from({ length: 12 }, (_, i) =>
+      ["A", "B", "C", "D"]
+        .map((col) => {
+          try {
+            const cell = col + (i + 1);
+            return cells[cell]?.trim()
+              ? String(sheetValue(cells, cell)).replace(".", ",")
+              : "";
+          } catch {
+            return "Inválido";
+          }
+        })
+        .join(";"),
+    );
+    download(
+      "planilha.csv",
+      "A;B;C;D\r\n" + rows.join("\r\n"),
+      "text/csv;charset=utf-8",
+    );
+  };
+  load();
+</script>
+<style>
+  .local-sheet {
+    margin-block: 1rem;
+  }
+  .local-sheet summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sheet-scroll {
+    overflow: auto;
+  }
+  .sheet-scroll input {
+    width: 8rem;
+    min-height: var(--target);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    padding: 0.4rem;
+  }
+  .sheet-scroll output {
+    display: block;
+    font-size: 0.8rem;
+  }
+  .sheet-scroll th,
+  .sheet-scroll td {
+    padding: 0.25rem;
+  }
+</style>

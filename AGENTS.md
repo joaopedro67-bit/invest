@@ -24,6 +24,13 @@ O Simula e Poupa é uma plataforma brasileira de educação financeira. A memór
 - Evite recomendações personalizadas, promessas de lucro, avaliações falsas e publicação em massa sem revisão. Identifique demonstrações e premissas ilustrativas. Use fontes reais para dados do mundo real.
 - Use commits pequenos, descritivos e limitados à tarefa. Preserve as alterações de outras pessoas e relate o que de fato foi verificado.
 
+## Arquitetura local obrigatória
+
+- As atualizações devem funcionar em hospedagem estática, inclusive GitHub Pages em subdiretório. Priorize IndexedDB e LocalStorage para dados locais, Web Workers para processamento pesado e Service Worker para uso offline.
+- Não adicione APIs externas, servidores, bancos remotos, serviços pagos, franquias mensais, cadastro obrigatório ou dependências de serviços de IA. Bibliotecas necessárias devem ser abertas e servidas pelo próprio site.
+- Nunca envie dados financeiros, documentos ou resultados a terceiros em novas funcionalidades. Preserve integrações existentes conforme autorizadas, sem tornar o site dependente delas.
+- Use regras explícitas, matemática e estatística local. Identifique hipóteses, permita entrada manual de indicadores e preserve os fluxos quando fontes externas falharem.
+
 ## Encerramento de cada tarefa
 
 1. Execute as verificações pertinentes e registre o resultado real.
@@ -37,4 +44,7 @@ O Simula e Poupa é uma plataforma brasileira de educação financeira. A memór
 9. Indique a próxima etapa recomendada e aguarde autorização para começar outra etapa.
 
 ## Economia de contexto
+
 Execute npm run context no início. Use npm run context -- tema para consultar roadmap e decisões por assunto. Consulte históricos em docs/archive somente quando necessário. Mantenha STATUS e HANDOFF curtos, atualizando o estado vigente. Pesquise com rg antes de abrir arquivos extensos. Preserve as verificações necessárias.
+
+- Disponibilize as calculadoras como páginas do Simula e Poupa. Não restaure botões, códigos ou modos de incorporação em sites externos sem autorização.

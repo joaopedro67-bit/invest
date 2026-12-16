@@ -1,0 +1,206 @@
+---
+import Icon from "./Icon.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<section
+  class="privacy-notice"
+  aria-labelledby="privacy-title"
+  data-privacy-notice
+  hidden
+>
+  <div class="privacy-heading">
+    <Icon name="privacidade" tile />
+    <div>
+      <h2 id="privacy-title" tabindex="-1">
+        Sua privacidade
+      </h2>
+      <p>
+        Escolha se o site pode lembrar as ferramentas que você usou recentemente
+        neste navegador.
+      </p>
+    </div>
+  </div>
+  <details>
+    <summary>Entenda as opções</summary>
+    <dl>
+      <dt>Somente essenciais</dt>
+      <dd>
+        Guarda sua escolha e mantém os recursos que você aciona, como favoritos,
+        opções de leitura e registros do painel.
+      </dd>
+      <dt>Permitir recentes</dt>
+      <dd>
+        Também guarda os caminhos de até seis ferramentas usadas para a lista
+        “Usadas recentemente”.
+      </dd>
+    </dl>
+    <p>Esta escolha não ativa publicidade nem rastreamento externo.</p>
+    <a href={base + "privacidade/"}>Ler a Política de Privacidade</a>
+  </details>
+  <div class="privacy-actions">
+    <button type="button" data-privacy-choice="essential">
+      Somente essenciais
+    </button>
+    <button type="button" data-privacy-choice="optional">
+      Permitir recentes
+    </button>
+  </div>
+  <p class="privacy-error" role="status"></p>
+</section>
+<script>
+  import {
+    getPrivacyPreference,
+    savePrivacyPreference,
+    type PrivacyPreference,
+  } from "../lib/privacy-preferences";
+  const panel = document.querySelector<HTMLElement>("[data-privacy-notice]")!;
+  const trigger = document.querySelector<HTMLButtonElement>(
+    "[data-open-privacy]",
+  )!;
+  const status = panel.querySelector("[role=status]")!;
+  function open(moveFocus = false) {
+    panel.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    const choice = getPrivacyPreference();
+    for (const button of panel.querySelectorAll<HTMLButtonElement>(
+      "[data-privacy-choice]",
+    ))
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.privacyChoice === choice),
+      );
+    if (moveFocus) panel.querySelector("h2")!.focus();
+  }
+  function close() {
+    const focusWasInside = panel.contains(document.activeElement);
+    panel.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    if (focusWasInside) trigger.focus({ preventScroll: true });
+  }
+  trigger.hidden = false;
+  trigger.onclick = () => (panel.hidden ? open(true) : close());
+  for (const button of panel.querySelectorAll<HTMLButtonElement>(
+    "[data-privacy-choice]",
+  )) {
+    button.onclick = () => {
+      try {
+        savePrivacyPreference(
+          button.dataset.privacyChoice as PrivacyPreference,
+          import.meta.env.BASE_URL,
+        );
+        status.textContent = "";
+        close();
+      } catch {
+        status.textContent =
+          "O navegador não permitiu salvar esta escolha. Os recentes continuam desativados.";
+      }
+    };
+  }
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
+  });
+  if (!getPrivacyPreference()) open();
+</script>
+<style>
+  .privacy-notice {
+    position: fixed;
+    z-index: 12;
+    inset-inline-end: clamp(0.6rem, 2vw, 1.5rem);
+    inset-block-end: clamp(0.6rem, 2vw, 1.5rem);
+    width: min(30rem, calc(100% - 1.2rem));
+    max-height: calc(100dvh - 1.25rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(0.85rem, 2vw, 1.25rem);
+    border: 1px solid var(--control-border);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 0.7rem 2rem rgb(0 0 0 / 0.12);
+  }
+  .privacy-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.7rem;
+  }
+  .privacy-heading h2 {
+    font-size: 1.18rem;
+    margin: 0;
+  }
+  .privacy-heading p {
+    color: var(--ink-muted);
+    margin: 0.25rem 0 0.6rem;
+    line-height: 1.45;
+  }
+  .privacy-notice details {
+    font-size: 0.91rem;
+    margin-block: 0.3rem 0.7rem;
+  }
+  .privacy-notice summary {
+    cursor: pointer;
+    font-weight: 650;
+    color: var(--accent);
+    padding-block: 0.35rem;
+  }
+  .privacy-notice dl {
+    margin: 0.4rem 0;
+  }
+  .privacy-notice dt {
+    font-weight: 700;
+  }
+  .privacy-notice dd {
+    margin: 0 0 0.5rem;
+    color: var(--ink-muted);
+  }
+  .privacy-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .privacy-actions button {
+    padding: 0.45rem 0.6rem;
+    min-height: var(--target);
+    border: 1px solid var(--control-border);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .privacy-actions button:hover,
+  .privacy-actions button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .privacy-error:empty {
+    display: none;
+  }
+  .privacy-error {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 44rem) {
+    .privacy-notice {
+      inset-block-end: calc(3.8rem + env(safe-area-inset-bottom));
+      max-height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
+    }
+  }
+  @media (max-width: 24rem) {
+    .privacy-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .privacy-notice {
+      display: none;
+    }
+  }
+</style>

@@ -11,6 +11,8 @@ export type RecordItem = {
   date: string;
   value: number | null;
   snapshot?: Snapshot;
+  deleted?: boolean;
+  done?: boolean;
 };
 export type Workspace = {
   active: string;
@@ -26,6 +28,8 @@ const short = (x: unknown, max: number): x is string =>
 function validRecord(item: RecordItem) {
   if (
     !item ||
+    (item.deleted !== undefined && typeof item.deleted !== "boolean") ||
+    (item.done !== undefined && typeof item.done !== "boolean") ||
     !short(item.id, 100) ||
     !["simula", "poupa", "investe", "agro", "negocios", "economia"].includes(
       item.center,

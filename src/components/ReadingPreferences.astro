@@ -6,8 +6,8 @@
   <div class="controls">
     <strong>Opções de leitura</strong>
     <small>Ajustes salvos neste navegador</small>
-    <button type="button" data-reading="dark" aria-pressed="false">
-      Modo escuro
+    <button type="button" data-reading="light" aria-pressed="false">
+      Modo claro
     </button>
     <button type="button" data-reading="largeText" aria-pressed="false">
       Texto maior
@@ -44,7 +44,7 @@
     });
     const key = `simulaepoupa:leitura:${import.meta.env.BASE_URL}`;
     const settings = {
-      dark: false,
+      light: false,
       largeText: false,
       contrast: false,
       spacing: false,
@@ -53,7 +53,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null");
       settings.largeText = saved?.largeText === true;
-      settings.dark = saved?.dark === true;
+      settings.light = saved?.light === true;
       settings.contrast = saved?.contrast === true;
       settings.spacing = saved?.spacing === true;
       settings.links = saved?.links === true;
@@ -63,7 +63,7 @@
 
     const buttons = panel.querySelectorAll<HTMLButtonElement>("[data-reading]");
     function render() {
-      root.toggleAttribute("data-dark", settings.dark);
+      root.toggleAttribute("data-light", settings.light);
       root.toggleAttribute("data-spacing", settings.spacing);
       root.toggleAttribute("data-links", settings.links);
       root.toggleAttribute("data-large-text", settings.largeText);
@@ -77,8 +77,8 @@
       button.addEventListener("click", () => {
         const setting = button.dataset.reading as keyof typeof settings;
         settings[setting] = !settings[setting];
-        if (setting === "dark" && settings.dark) settings.contrast = false;
-        if (setting === "contrast" && settings.contrast) settings.dark = false;
+        if (setting === "light" && settings.light) settings.contrast = false;
+        if (setting === "contrast" && settings.contrast) settings.light = false;
         render();
         try {
           if (Object.values(settings).some(Boolean))
@@ -91,7 +91,7 @@
     }
     render();
     panel.querySelector(".reset")!.addEventListener("click", () => {
-      settings.dark =
+      settings.light =
         settings.largeText =
         settings.contrast =
         settings.spacing =

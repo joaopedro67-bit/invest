@@ -11,3 +11,17 @@ Histórico integral em [CHANGELOG](docs/archive/2026-12-15/CHANGELOG.md).
 Publicação do commit 4aacf73 confirmada no simulaepoupa.com. As páginas inicial, Objetivos, Indicadores e Painel retornaram HTTP 200 com a nova versão. O sitemap público contém 91 URLs. Verificação de produção com 73 testes aprovados.
 
 Prévia local: seis centrais com navegação, perfis de workspace, relatórios, importação de extratos em Poupa e comparação de até quatro resultados compatíveis. Catálogo preservado com 68 ferramentas. Calendário anterior mantém o armazenamento próprio. Chrome confirmou sensibilidade, envio, persistência, comparação entre dois resultados e largura móvel de 360 px. Publicação ainda depende de autorização.
+
+Publicação do commit 207c94b confirmada no domínio público. As seis centrais responderam com HTTP 200, a home lista 68 calculadoras e a página de preço de venda contém envio de resultados e análise de sensibilidade. A validação local passou com 75 testes.
+
+Prévia local: diagnóstico e evolução mensal, sazonalidade por mês em Agro e Negócios, projeções e simulação probabilística em Web Worker, assistente por regras, planilha simples, documentos em IndexedDB, tarefas com vencimentos, lixeira e desfazer/refazer na aba. Backups dos registros aceitam criptografia opcional. Planilhas e anexos ficam no navegador e não entram no backup das centrais.
+
+Prévia local com aviso de privacidade, escolha persistente e revogável para ferramentas recentes e acabamento visual na home e nas centrais. 79 testes, lint, tipos e build passaram. No Chrome móvel a opção essencial apagou a lista e a decisão persistiu após recarregar.
+
+A prévia usa fundo preto, texto branco e verde natural como paleta padrão. Modo claro permanece opcional no menu Leitura. Chrome móvel confirmou a paleta sem rolagem horizontal e a persistência do modo claro.
+
+Prévia local com marca v2 aprovada na opção 10, cabeçalho otimizado, favicons atualizados e transições breves nos menus, cartões, avisos e resultados. 79 testes, tipos, lint e build passaram. Chrome em 360 e 1280 px confirmou o carregamento da marca e a desativação das animações com movimento reduzido.
+
+Prévia com a marca v2 transparente no cabeçalho e entrada em sequência de cartões e painéis ao rolar. Painéis expansíveis abrem suavemente em navegadores compatíveis. Chrome validou a home e a central Simula, movimento reduzido e larguras de 360 e 1280 px. Build, lint, tipos e 79 testes passaram.
+
+Ajuste final autorizado para publicação. O cabeçalho usa a logo transparente com base reta nas letras i e l. Removida a interface de incorporação externa, preservados os links diretos e adicionada a proteção contra enquadramento de calculadoras na hospedagem Cloudflare.

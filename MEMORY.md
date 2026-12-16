@@ -26,3 +26,7 @@
 
 
 Histórico integral em [MEMORY](docs/archive/2026-12-15/MEMORY.md).
+
+- Em futuras atualizações, manter as restrições de arquitetura local obrigatória descritas em AGENTS.md.
+
+- Marca v2 aprovada para a prévia. Símbolo de anéis verdes e seta branca, escrita da opção 10, com Simula e em branco e Poupa em verde.

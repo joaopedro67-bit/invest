@@ -1,0 +1,163 @@
+<details class="panel projection">
+  <summary>Laboratório de projeções</summary>
+  <p>
+    Informe hipóteses mensais. Os cenários usam taxas fixas. A simulação
+    probabilística sorteia taxas independentes com distribuição triangular e
+    aplica o fluxo no fim de cada mês.
+  </p>
+  <form data-projection>
+    <label>
+      Saldo inicial (R$)
+      <input
+        name="initial"
+        type="number"
+        min="0"
+        max="1000000000"
+        step=".01"
+        required
+      />
+    </label>
+    <label>
+      Fluxo mensal (R$)
+      <input
+        name="monthly"
+        type="number"
+        min="-100000000"
+        max="100000000"
+        step=".01"
+        required
+      />
+    </label>
+    <label>
+      Meses
+      <input name="months" type="number" min="1" max="600" required />
+    </label>
+    <label>
+      Taxa mínima mensal (%)
+      <input name="low" type="number" min="-50" max="50" step="any" required />
+    </label>
+    <label>
+      Taxa mais provável mensal (%)
+      <input name="base" type="number" min="-50" max="50" step="any" required />
+    </label>
+    <label>
+      Taxa máxima mensal (%)
+      <input name="high" type="number" min="-50" max="50" step="any" required />
+    </label>
+    <button>Simular</button>
+  </form>
+  <p role="status" data-projection-status></p>
+  <div data-projection-output></div>
+</details>
+<script>
+  import type { Projection, project } from "../lib/local-analysis";
+  const form = document.querySelector<HTMLFormElement>("[data-projection]")!;
+  const status = document.querySelector("[data-projection-status]")!;
+  const output = document.querySelector("[data-projection-output]")!;
+  let worker: Worker | undefined;
+  const format = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    output.replaceChildren();
+    status.textContent = "Calculando 1.000 trajetórias…";
+    const fields = Object.fromEntries(
+      Array.from(new FormData(form), ([name, value]) => [name, Number(value)]),
+    ) as Projection;
+    try {
+      worker?.terminate();
+      worker = new Worker(
+        new URL("../scripts/projection-worker.ts", import.meta.url),
+        { type: "module" },
+      );
+      worker.onmessage = (
+        event: MessageEvent<{
+          report?: ReturnType<typeof project>;
+          error?: string;
+        }>,
+      ) => {
+        const { report, error } = event.data;
+        worker?.terminate();
+        if (!report) {
+          status.textContent = error ?? "Simulação indisponível.";
+          return;
+        }
+        const labels = [
+          "Taxa mínima",
+          "Taxa mais provável",
+          "Taxa máxima",
+          "Percentil 10",
+          "Mediana",
+          "Percentil 90",
+        ];
+        const numbers = [...report.scenarios, ...report.probability];
+        const scale = Math.max(1, ...numbers.map(Math.abs));
+        const list = document.createElement("dl");
+        for (const [i, value] of numbers.entries()) {
+          const label = document.createElement("dt"),
+            result = document.createElement("dd"),
+            bar = document.createElement("meter");
+          label.textContent = labels[i];
+          result.textContent = format.format(value) + " ";
+          bar.max = scale;
+          bar.value = Math.abs(value);
+          bar.setAttribute("aria-label", "Magnitude do saldo");
+          result.append(bar);
+          list.append(label, result);
+        }
+        output.append(list);
+        status.textContent =
+          "Saldo final negativo em " +
+          new Intl.NumberFormat("pt-BR", {
+            style: "percent",
+            maximumFractionDigits: 1,
+          }).format(report.negative) +
+          " das trajetórias simuladas.";
+      };
+      worker.onerror = () =>
+        (status.textContent = "Simulação indisponível neste navegador.");
+      worker.postMessage(fields);
+    } catch {
+      status.textContent = "Simulação indisponível neste navegador.";
+    }
+  };
+</script>
+<style>
+  .projection {
+    margin-block: 1rem;
+  }
+  .projection summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .projection form {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: end;
+    margin-block: 1rem;
+  }
+  .projection input {
+    display: block;
+    width: 100%;
+    min-height: var(--target);
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 0.4rem;
+    padding: 0.4rem;
+  }
+  .projection button {
+    min-height: var(--target);
+    font: inherit;
+  }
+  .projection :global(dd) {
+    margin: 0 0 0.5rem;
+  }
+  .projection :global(meter) {
+    max-width: 9rem;
+  }
+</style>

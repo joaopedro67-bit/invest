@@ -1,20 +1,20 @@
 :root {
-  color-scheme: light;
-  --ink: #152840;
-  --ink-muted: #466074;
-  --accent: #08786a;
-  --accent-hover: #066153;
-  --accent-soft: #eaf6f2;
-  --surface: #ffffff;
-  --surface-muted: #f4f7fa;
-  --border: #dbe4ed;
-  --control-border: #738396;
-  --focus: #152840;
-  --success: #146346;
-  --warning: #704813;
-  --warning-soft: #fff5df;
-  --error: #9a302a;
-  --error-soft: #fff0ee;
+  color-scheme: dark;
+  --ink: #fbfdfb;
+  --ink-muted: #bdccbf;
+  --accent: #84d884;
+  --accent-hover: #a7ed9d;
+  --accent-soft: #11261a;
+  --surface: #111812;
+  --surface-muted: #000000;
+  --border: #35483a;
+  --control-border: #728577;
+  --focus: #b9f4ac;
+  --success: #84d884;
+  --warning: #ffda92;
+  --warning-soft: #322717;
+  --error: #ffb4ab;
+  --error-soft: #391f20;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -45,27 +45,11 @@ body {
   margin: 0;
 }
 
-/* A faixa central segue a mesma largura do conteúdo. */
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
-  :root:not([data-high-contrast]) body {
-    --margin-width: max(var(--space-4), (100% - var(--content-width)) / 2);
-    --dots: radial-gradient(circle, #08786a30 1px, transparent 1.2px);
+  :root:not([data-high-contrast]):not([data-light]) body {
     background:
-      linear-gradient(
-        to right,
-        transparent,
-        var(--surface-muted) var(--margin-width),
-        var(--surface-muted) calc(100% - var(--margin-width)),
-        transparent
-      ),
-      url("./margens.svg") left top / 16rem 40rem repeat-y,
-      url("./margens.svg") right -10rem top 18rem / 16rem 40rem repeat-y,
-      var(--dots) center top / 1.125rem 1.125rem,
-      linear-gradient(
-        90deg,
-        var(--edge-left, #e2f3ef),
-        var(--edge-right, #edf4fa)
-      );
+      radial-gradient(ellipse at top left, #16311e 0, transparent 27rem),
+      radial-gradient(ellipse at top right, #102517 0, transparent 22rem), #000;
   }
 }
 
@@ -130,25 +114,23 @@ summary:focus-visible {
   font-size: 112.5%;
 }
 
-:root[data-dark] {
-  color-scheme: dark;
-  --ink: #edf5fa;
-  --ink-muted: #b7cad8;
-  --surface: #142637;
-  --surface-muted: #0c1926;
-  --accent: #5de0c6;
-  --accent-hover: #94f4dc;
-  --accent-soft: #183b3e;
-  --edge-left: #103236;
-  --edge-right: #142a40;
-  --border: #345066;
-  --control-border: #809bae;
-  --focus: #97fce5;
-  --success: #74e5ac;
-  --warning: #ffda92;
-  --warning-soft: #3b3020;
-  --error: #ffb4ab;
-  --error-soft: #411f27;
+:root[data-light] {
+  color-scheme: light;
+  --ink: #14251a;
+  --ink-muted: #45594b;
+  --accent: #246436;
+  --accent-hover: #174b28;
+  --accent-soft: #e8f5e9;
+  --surface: #ffffff;
+  --surface-muted: #f2f6f2;
+  --border: #cbd8cd;
+  --control-border: #687f6e;
+  --focus: #246436;
+  --success: #246436;
+  --warning: #704813;
+  --warning-soft: #fff5df;
+  --error: #9a302a;
+  --error-soft: #fff0ee;
 }
 
 :root[data-high-contrast] {
@@ -222,5 +204,178 @@ summary:focus-visible {
   }
   .panel {
     break-inside: avoid;
+  }
+}
+
+/* Short transitions follow explicit interactions and stay off in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-quick: 140ms;
+    --motion-open: 210ms;
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .page :where(h1, .center-demo) {
+    animation: sep-arrive var(--motion-open) var(--motion-ease) both;
+  }
+
+  .page :where(.center-demo) {
+    animation-delay: 40ms;
+  }
+
+  :where(
+    .central-nav[open] > nav,
+    [data-reading-preferences][open] > .controls,
+    [data-privacy-notice]:not([hidden]),
+    .center-demo details[open] > p,
+    .center-demo details[open] > a
+  ) {
+    animation: sep-open var(--motion-open) var(--motion-ease) both;
+  }
+
+  :where(
+    [data-portal-result],
+    [data-planning-result],
+    [data-compound-result],
+    [data-goal-result],
+    [data-calculation-result],
+    [data-conversion-result]
+  ):not([hidden]),
+  :where([data-projection-output], [data-comparison]) > :is(dl, table) {
+    animation: sep-open var(--motion-open) var(--motion-ease) both;
+  }
+
+  :where(
+    button,
+    .site-header a,
+    .central-nav a,
+    .central-mobile a,
+    .action,
+    .goal-card,
+    .quick-links a,
+    .central-links a,
+    .resources a,
+    .center-demo details
+  ) {
+    transition:
+      background-color var(--motion-quick) ease-out,
+      border-color var(--motion-quick) ease-out,
+      color var(--motion-quick) ease-out,
+      translate var(--motion-quick) var(--motion-ease);
+  }
+
+  :where(button:not(:disabled), a.action):active {
+    translate: 0 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(
+      .goal-card,
+      .quick-links a,
+      .central-links a,
+      .resources a,
+      .hero-actions .action
+    ):hover {
+      translate: 0 -2px;
+    }
+  }
+
+  @keyframes sep-arrive {
+    from {
+      opacity: 0.97;
+      translate: 0 4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sep-open {
+    from {
+      opacity: 0.8;
+      translate: 0 3px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal="waiting"]:not(:focus-within, :target, :has(:target)) {
+    opacity: 0.25;
+    translate: 0 18px;
+  }
+
+  [data-scroll-reveal="entering"]:not(:focus-within, :target, :has(:target)) {
+    animation: sep-scroll-in 430ms var(--motion-ease) var(--reveal-delay, 0ms)
+      both;
+  }
+
+  @keyframes sep-scroll-in {
+    from {
+      opacity: 0.25;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    html::after {
+      content: "";
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: sep-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes sep-scroll-progress {
+      from {
+        scale: 0 1;
+      }
+      to {
+        scale: 1 1;
+      }
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    :where(.center-demo details, .catalog-filters, .goal-index) {
+      interpolate-size: allow-keywords;
+    }
+
+    :where(
+      .center-demo details,
+      .catalog-filters,
+      .goal-index
+    )::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 280ms var(--motion-ease),
+        opacity 180ms ease-out,
+        content-visibility 280ms allow-discrete;
+    }
+
+    :where(
+        .center-demo details,
+        .catalog-filters,
+        .goal-index
+      )[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
   }
 }

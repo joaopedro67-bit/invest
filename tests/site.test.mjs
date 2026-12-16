@@ -462,3 +462,17 @@ test("busca e navegação incluem as novas ferramentas e excluem a Bolsa", async
     code: "ENOENT",
   });
 });
+
+test("calculadoras preservam o link e dispensam código de incorporação", async () => {
+  const html = await readFile(
+    new URL("ferramentas/juros-compostos/index.html", output),
+    "utf8",
+  );
+  assert.match(html, /data-link/);
+  assert.doesNotMatch(html, /data-(?:copy-)?embed|Incorporar esta calculadora/);
+  const headers = await readFile(new URL("_headers", output), "utf8");
+  assert.match(
+    headers,
+    /^\/ferramentas\/\*\r?\n {2}Content-Security-Policy: frame-ancestors 'none'/m,
+  );
+});

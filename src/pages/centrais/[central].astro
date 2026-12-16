@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import LocalAssistant from "../../components/LocalAssistant.astro";
+import LocalDocuments from "../../components/LocalDocuments.astro";
+import LocalSheet from "../../components/LocalSheet.astro";
+import ProjectionLab from "../../components/ProjectionLab.astro";
 import QuickCalculator from "../../components/QuickCalculator.astro";
 import Icon from "../../components/Icon.astro";
 import { centers } from "../../data/centers";
@@ -57,6 +61,23 @@ const related = category
             O backup inclui perfis e registros das centrais. Favoritos e
             calendário anterior têm controles próprios.
           </p>
+          <label>
+            Senha do backup criptografado
+            <input
+              data-backup-password
+              type="password"
+              minlength="12"
+              maxlength="128"
+              autocomplete="off"
+            />
+          </label>
+          <p>
+            A senha protege o arquivo exportado. Os registros usados pelas
+            centrais continuam no navegador.
+          </p>
+          <button type="button" data-encrypted-backup>
+            Exportar backup criptografado
+          </button>
           <button type="button" data-backup>
             Exportar JSON
           </button>
@@ -90,6 +111,7 @@ const related = category
             <label>
               Tipo
               <select name="kind">
+                {center.id === "simula" && <option>Tarefa</option>}
                 {center.types.map((type) => (
                   <option>{type}</option>
                 ))}
@@ -125,6 +147,17 @@ const related = category
         <section class="panel">
           <h2>Relatório</h2>
           <div data-summary></div>
+          {["poupa", "agro", "negocios"].includes(center.id) && (
+            <details class="analysis-report">
+              <summary>Diagnóstico e evolução mensal</summary>
+              <label>
+                Mês do diagnóstico <input type="month" data-analysis-month />
+              </label>
+              <p data-diagnosis role="status"></p>
+              <div data-trends></div>
+            </details>
+          )}
+          <p data-deadlines></p>
           <label>
             Filtrar registros{" "}
             <input type="search" data-filter placeholder="Descrição ou tipo" />
@@ -138,6 +171,18 @@ const related = category
           <button type="button" data-compare>
             Comparar selecionadas
           </button>
+          <div class="history-actions">
+            <button type="button" data-undo>
+              Desfazer
+            </button>
+            <button type="button" data-redo>
+              Refazer
+            </button>
+          </div>
+          <details>
+            <summary>Lixeira da central</summary>
+            <div data-trash></div>
+          </details>
           <div data-records></div>
           <div data-comparison></div>
         </section>
@@ -157,6 +202,14 @@ const related = category
       </ul>
     </nav>
   )}
+  {center.id === "simula" && (
+    <>
+      <ProjectionLab />
+      <LocalSheet />
+    </>
+  )}
+  <LocalAssistant />
+  {center.id === "poupa" && <LocalDocuments />}
   <QuickCalculator />
 </BaseLayout>
 <script>
@@ -164,6 +217,11 @@ const related = category
 </script>
 <style>
   .central-title {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+
     margin-block: 1.5rem;
   }
   .central-links,
@@ -172,6 +230,13 @@ const related = category
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: 1rem;
     margin-block: 1rem;
+  }
+  .central-title h1 {
+    margin: 0.35rem 0;
+  }
+  .central-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .central-links a {
     padding: 0.8rem;
@@ -221,7 +286,7 @@ const related = category
   @media print {
     form,
     button,
-    details,
+    details:not(.analysis-report),
     .central-links,
     [data-filter] {
       display: none;

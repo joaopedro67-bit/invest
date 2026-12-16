@@ -107,3 +107,15 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 Registrado na prévia local: limitar a primeira lista a oito ferramentas, manter filtros agrupados e representar os indicadores com ícones decorativos do site.
 
 Registrado na prévia: reutilizar rotas e cálculos existentes e isolar perfis novos no espaço local das centrais. Resultados entram após confirmação. Extratos de Poupa ficam no navegador, sem usar dados bancários da conta como identificadores.
+
+Registrado: preservar hospedagem estática e processamento local. Criptografia opcional cobre o arquivo de backup versionado; o armazenamento operacional permanece local em formato legível pelo aplicativo. Não houve inclusão de serviços externos.
+
+Registrado: preferências de privacidade controlam a lista opcional de ferramentas recentes mediante escolha local. Dados de funcionalidades acionadas pelo usuário continuam sob os controles próprios, sem configuração de anúncios.
+
+A prévia usa fundo preto, texto branco e verde natural como paleta padrão. Modo claro permanece opcional no menu Leitura. Chrome móvel confirmou a paleta sem rolagem horizontal e a persistência do modo claro.
+
+Registrado: aplicar a escrita da opção 10 ao símbolo de círculos verdes e seta branca. O movimento acompanha entradas e interações curtas e respeita prefers-reduced-motion.
+
+Registrado: aplicar entradas na rolagem uma vez por visita e manter o conteúdo acessível por foco, link direto ou movimento reduzido. Exportar a marca do cabeçalho com transparência sem alterar o original arquivado.
+
+Ajuste final autorizado para publicação. O cabeçalho usa a logo transparente com base reta nas letras i e l. Removida a interface de incorporação externa, preservados os links diretos e adicionada a proteção contra enquadramento de calculadoras na hospedagem Cloudflare.

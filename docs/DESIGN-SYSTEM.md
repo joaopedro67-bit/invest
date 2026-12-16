@@ -1,5 +1,7 @@
 # Identidade visual e design system
 
+A marca v2 na prévia usa anéis verdes com seta branca e a escrita da opção 10. O cabeçalho e os ícones usam os arquivos descritos em [Logo](../Logo/README.md). A identidade principal usa fundo preto, texto branco e detalhes em verde natural. A marca do cabeçalho tem fundo transparente. Menus e resultados usam transições curtas. Cartões e painéis abaixo da primeira tela aparecem ao entrar na área visível, uma vez por visita. O ajuste de movimento reduzido do dispositivo desativa esses efeitos. A documentação da etapa inicial abaixo preserva a referência histórica.
+
 **Marca v1 e direção visual aprovadas na etapa 2.1.** O [logotipo oficial](../Logo/investprofit-logo-v1.png) traz duas formas de página, um vinco em negativo e a palavra InvestProfit. O [inventário](../Logo/README.md) registra o original transparente e o prompt usado para criar a marca.
 
 ## Direção visual
