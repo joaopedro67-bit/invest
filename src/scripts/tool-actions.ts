@@ -1,3 +1,4 @@
+import { addRecord, localDay, readWorkspace } from "../lib/workspace";
 const box = document.querySelector<HTMLElement>("[data-toolkit]");
 if (box) setup(box);
 function setup(box: HTMLElement) {
@@ -16,7 +17,9 @@ function setup(box: HTMLElement) {
     "[data-portal-result],[data-planning-result],[data-compound-result],[data-goal-result],[data-calculation-result]",
   )!;
   const fields = Array.from(
-    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"),
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+      "input:not([data-remember-draft]),select",
+    ),
   );
   const auto = box.querySelector<HTMLInputElement>("[data-auto]")!;
   const status = find("[role=status]");
@@ -112,6 +115,32 @@ function setup(box: HTMLElement) {
     }
   }
   find("[data-snapshot]").onclick = save;
+  find("[data-send-to-center]").onclick = () => {
+    if (!rows.length || result.hidden) return;
+    const destination =
+      box.querySelector<HTMLSelectElement>("[data-destination]")!;
+    try {
+      const active = readWorkspace().active;
+      const name = destination.selectedOptions[0].text;
+      if (
+        !confirm(
+          "Salvar os resultados em " + name + " no perfil " + active + "?",
+        )
+      )
+        return;
+      addRecord({
+        center: destination.value,
+        kind: "Simulação",
+        name: title,
+        date: localDay(),
+        value: null,
+        snapshot: { title, path: location.pathname, rows },
+      });
+      status.textContent = "Resultado salvo em " + name + ".";
+    } catch {
+      status.textContent = "Não foi possível salvar o resultado na central.";
+    }
+  };
   find("[data-erase]").onclick = () => {
     try {
       localStorage.removeItem(key);

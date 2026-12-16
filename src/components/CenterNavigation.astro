@@ -1,0 +1,127 @@
+---
+import { centers } from "../data/centers";
+import Icon from "./Icon.astro";
+const { mobile = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+{!mobile && (
+  <details class="central-nav">
+    <summary>
+      <Icon name="categorias" /> Centrais
+    </summary>
+    <nav aria-label="Centrais da plataforma">
+      {centers.map((center) => {
+        const href = base + "centrais/" + center.id + "/";
+        return (
+          <a
+            href={href}
+            aria-current={Astro.url.pathname === href ? "page" : undefined}
+          >
+            <Icon name={center.icon} />
+            <span>{center.name}</span>
+          </a>
+        );
+      })}
+    </nav>
+  </details>
+)}
+{mobile && (
+  <nav class="central-mobile" aria-label="Centrais no celular">
+    {centers.map((center) => {
+      const href = base + "centrais/" + center.id + "/";
+      return (
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? "page" : undefined}
+        >
+          <Icon name={center.icon} />
+          <span>{center.name}</span>
+        </a>
+      );
+    })}
+  </nav>
+)}
+<style>
+  .central-nav {
+    position: relative;
+    margin: 0 auto;
+    width: min(calc(100% - 2rem), 72rem);
+    z-index: 3;
+  }
+  .central-nav summary {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    width: max-content;
+    cursor: pointer;
+    min-height: var(--target);
+    padding-inline: 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .central-nav nav {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 100%;
+    display: grid;
+    width: min(15rem, 100%);
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+  }
+  .central-nav a,
+  .central-mobile a {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.55rem;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: var(--target);
+  }
+  .central-nav a[aria-current],
+  .central-mobile a[aria-current] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+  .central-mobile {
+    display: none;
+  }
+  @media (max-width: 44rem) {
+    :global(body) {
+      padding-bottom: calc(3.8rem + env(safe-area-inset-bottom));
+    }
+    .central-nav {
+      display: none;
+    }
+    .central-mobile {
+      display: flex;
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 4;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      justify-content: safe center;
+      overflow-x: auto;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .central-mobile a {
+      flex: 1 0 auto;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.4rem 0.3rem;
+      font-size: 0.72rem;
+      gap: 0.15rem;
+    }
+  }
+  @media print {
+    .central-nav,
+    .central-mobile {
+      display: none;
+    }
+  }
+</style>

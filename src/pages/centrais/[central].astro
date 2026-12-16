@@ -1,0 +1,230 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuickCalculator from "../../components/QuickCalculator.astro";
+import Icon from "../../components/Icon.astro";
+import { centers } from "../../data/centers";
+import { portalLinks } from "../../lib/portal";
+export function getStaticPaths() {
+  return centers.map((center) => ({
+    params: { central: center.id },
+    props: { center },
+  }));
+}
+const { center } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const category = {
+  simula: "",
+  poupa: "Economia doméstica",
+  investe: "Investimentos",
+  agro: "Agropecuária",
+  negocios: "Empreendedorismo",
+  economia: "",
+}[center.id];
+const related = category
+  ? portalLinks.filter((x) => x.category === category).slice(0, 6)
+  : [];
+---
+
+<BaseLayout
+  title={center.name + " | Simula e Poupa"}
+  description={center.description}
+>
+  <header class="central-title">
+    <Icon name={center.icon} tile />
+    <h1>{center.name}</h1>
+    <p>{center.description}</p>
+  </header>
+  <nav aria-label="Atalhos da central" class="central-links">
+    {center.links.map(([label, path]) => (
+      <a href={base + path}>{label} →</a>
+    ))}
+  </nav>
+  <div data-workspace={center.id}>
+    <noscript>Ative JavaScript para organizar registros locais.</noscript>
+    <div data-controls hidden>
+      <section class="panel">
+        <h2>Perfil local</h2>
+        <p>Use nomes fictícios. Os dados deste espaço ficam neste navegador.</p>
+        <label>
+          Perfil <select data-profile></select>
+        </label>
+        <button type="button" data-create-profile>
+          Novo perfil
+        </button>
+        <details>
+          <summary>Backup e dados locais</summary>
+          <p>
+            O backup inclui perfis e registros das centrais. Favoritos e
+            calendário anterior têm controles próprios.
+          </p>
+          <button type="button" data-backup>
+            Exportar JSON
+          </button>
+          <label>
+            Restaurar backup{" "}
+            <input data-import type="file" accept=".json,application/json" />
+          </label>
+          <button type="button" data-clear>
+            Limpar registros do perfil
+          </button>
+        </details>
+      </section>
+      {center.id === "poupa" && (
+        <details class="panel">
+          <summary>Importar extrato no perfil local</summary>
+          <p>
+            OFX de uma conta em reais ou CSV separado por ponto e vírgula, com
+            cabeçalho <code>data;descricao;valor</code>. Use data AAAA-MM-DD e
+            valor negativo para despesas. O identificador bancário da conta fica
+            fora dos registros.
+          </p>
+          <label>
+            Extrato <input type="file" accept=".csv,.ofx" data-statement />
+          </label>
+        </details>
+      )}
+      <div class="central-grid">
+        <section class="panel">
+          <h2>Novo registro</h2>
+          <form data-record-form>
+            <label>
+              Tipo
+              <select name="kind">
+                {center.types.map((type) => (
+                  <option>{type}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Descrição
+              <input name="name" required maxlength="120" />
+            </label>
+            <label>
+              Data
+              <input
+                name="date"
+                type="date"
+                required
+                min="1900-01-01"
+                max="9999-12-31"
+              />
+            </label>
+            <label>
+              <span data-unit>Valor em reais, se aplicável</span>
+              <input
+                name="value"
+                type="number"
+                step="0.01"
+                min="0"
+                max="1000000000"
+              />
+            </label>
+            <button>Salvar registro</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Relatório</h2>
+          <div data-summary></div>
+          <label>
+            Filtrar registros{" "}
+            <input type="search" data-filter placeholder="Descrição ou tipo" />
+          </label>
+          <button type="button" data-csv>
+            Exportar CSV
+          </button>
+          <button type="button" data-print>
+            Imprimir ou salvar PDF
+          </button>
+          <button type="button" data-compare>
+            Comparar selecionadas
+          </button>
+          <div data-records></div>
+          <div data-comparison></div>
+        </section>
+      </div>
+      <p role="status" data-status></p>
+    </div>
+  </div>
+  {related.length > 0 && (
+    <nav aria-label="Ferramentas relacionadas" class="panel">
+      <h2>Ferramentas relacionadas</h2>
+      <ul>
+        {related.map((x) => (
+          <li>
+            <a href={base + x.path}>{x.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <QuickCalculator />
+</BaseLayout>
+<script>
+  import "../../scripts/workspace";
+</script>
+<style>
+  .central-title {
+    margin-block: 1.5rem;
+  }
+  .central-links,
+  .central-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .central-links a {
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+  }
+  label {
+    display: block;
+    margin-block: 0.55rem;
+  }
+  input,
+  select {
+    display: block;
+    max-width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    padding: 0.45rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.4rem;
+    min-height: var(--target);
+  }
+  button {
+    font: inherit;
+    min-height: var(--target);
+    padding: 0.45rem 0.65rem;
+    margin: 0.25rem;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 0.45rem;
+  }
+  [data-comparison] {
+    overflow: auto;
+  }
+  [data-records] :global(article) {
+    border-top: 1px solid var(--border);
+    padding-block: 0.6rem;
+  }
+  [data-comparison] :global(td),
+  [data-comparison] :global(th) {
+    min-width: 8rem;
+    padding: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  @media print {
+    form,
+    button,
+    details,
+    .central-links,
+    [data-filter] {
+      display: none;
+    }
+  }
+</style>

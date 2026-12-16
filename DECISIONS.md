@@ -105,3 +105,5 @@ Registre decisões em ordem cronológica, com estado, motivo e condição de rev
 15/12/2026 — Registrado a pedido do proprietário. Consolidar documentos de continuidade, preservar versões integrais no arquivo e adicionar comando de leitura compacta por tema.
 
 Registrado na prévia local: limitar a primeira lista a oito ferramentas, manter filtros agrupados e representar os indicadores com ícones decorativos do site.
+
+Registrado na prévia: reutilizar rotas e cálculos existentes e isolar perfis novos no espaço local das centrais. Resultados entram após confirmação. Extratos de Poupa ficam no navegador, sem usar dados bancários da conta como identificadores.

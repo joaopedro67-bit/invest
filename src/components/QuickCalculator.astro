@@ -1,0 +1,103 @@
+<details class="quick-calc">
+  <summary>Conta rápida</summary>
+  <form data-quick-calc>
+    <label>
+      Primeiro número <input name="first" type="number" step="any" required />
+    </label>
+    <label>
+      Operação{" "}
+      <select name="operation">
+        <option value="sum">Somar</option>
+        <option value="subtract">Subtrair</option>
+        <option value="multiply">Multiplicar</option>
+        <option value="divide">Dividir</option>
+      </select>
+    </label>
+    <label>
+      Segundo número <input name="second" type="number" step="any" required />
+    </label>
+    <button>Calcular</button>
+    <output aria-live="polite"></output>
+  </form>
+</details>
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-quick-calc]")!;
+  const output = form.querySelector("output")!;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const a = Number(fields.get("first")),
+      b = Number(fields.get("second"));
+    const operation = fields.get("operation");
+    if (operation === "divide" && b === 0) {
+      output.textContent = "Não é possível dividir por zero.";
+      return;
+    }
+    const result =
+      operation === "sum"
+        ? a + b
+        : operation === "subtract"
+          ? a - b
+          : operation === "multiply"
+            ? a * b
+            : a / b;
+    output.textContent = Number.isFinite(result)
+      ? result.toLocaleString("pt-BR", { maximumSignificantDigits: 12 })
+      : "Resultado fora do limite.";
+  });
+</script>
+<style>
+  .quick-calc {
+    position: fixed;
+    z-index: 5;
+    inset-inline-end: 0.8rem;
+    bottom: 0.85rem;
+    width: max-content;
+    max-width: calc(100vw - 1.6rem);
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--surface);
+  }
+  .quick-calc summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 0.55rem 0.75rem;
+    min-height: var(--target);
+  }
+  .quick-calc form {
+    padding: 0.7rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .quick-calc input,
+  .quick-calc select,
+  .quick-calc button {
+    display: block;
+    width: 100%;
+    min-height: var(--target);
+    max-width: 16rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    border: 1px solid var(--control-border);
+    border-radius: 0.4rem;
+    padding: 0.35rem;
+  }
+  .quick-calc output {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 44rem) {
+    .quick-calc {
+      bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+  }
+  @media print {
+    .quick-calc {
+      display: none;
+    }
+  }
+</style>

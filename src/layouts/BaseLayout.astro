@@ -1,6 +1,7 @@
 ---
 import ToolActions from "../components/ToolActions.astro";
 import Icon from "../components/Icon.astro";
+import CenterNavigation from "../components/CenterNavigation.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
@@ -124,6 +125,7 @@ const identity = Astro.url.pathname === base &&
       Pular para o conteúdo principal
     </a>
     <SiteHeader links={navigation} />
+    <CenterNavigation />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
@@ -212,6 +214,7 @@ const identity = Astro.url.pathname === base &&
         </nav>
       </div>
     </footer>
+    <CenterNavigation mobile />
   </body>
 </html>
 

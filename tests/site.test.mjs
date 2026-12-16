@@ -339,30 +339,25 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   );
 });
 
-test("a imagem principal tem versões WebP locais para diferentes larguras", async () => {
+test("a demonstração conecta as seis centrais a dashboards existentes no build", async () => {
   const html = await readFile(new URL("index.html", output), "utf8");
-  const image = html.match(
-    /<img\b[^>]*alt="Mulher anota despesas[^"]*"[^>]*>/,
-  )?.[0];
-  assert.ok(image);
-  assert.match(image, /fetchpriority="high"/);
-
-  const variants = image
-    .match(/srcset="([^"]+)"/)?.[1]
-    .split(",")
-    .map((option) => option.trim().split(" "));
-  assert.deepEqual(
-    variants?.map(([, size]) => size),
-    ["360w", "540w", "720w", "1080w"],
-  );
-  for (const [path] of variants) {
-    assert.ok(path.startsWith(`${base}_astro/`));
-    const content = await readFile(new URL(path.slice(base.length), output));
-    assert.equal(content.toString("ascii", 8, 12), "WEBP");
-    assert.ok(content.length < 150_000);
+  assert.match(html, /class="center-demo"/);
+  for (const name of [
+    "simula",
+    "poupa",
+    "investe",
+    "agro",
+    "negocios",
+    "economia",
+  ]) {
+    assert.ok(html.includes(`href="${base}centrais/${name}/"`));
+    const dashboard = await readFile(
+      new URL(`centrais/${name}/index.html`, output),
+      "utf8",
+    );
+    assert.ok(dashboard.includes(`data-workspace="${name}"`));
   }
 });
-
 test("a página 404 é gerada como arquivo estático e aponta para a inicial", async () => {
   const html = await readFile(new URL("404.html", output), "utf8");
 

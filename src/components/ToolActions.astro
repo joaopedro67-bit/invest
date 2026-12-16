@@ -1,4 +1,5 @@
 ---
+import { centers } from "../data/centers";
 import { help } from "../data/tool-help";
 import { newTools } from "../data/simulators";
 import { tools } from "../data/tools";
@@ -43,6 +44,17 @@ const related = catalog
   </p>
   <div data-export hidden>
     <div class="buttons">
+      <label>
+        Enviar resultado para{" "}
+        <select data-destination>
+          {centers.map((center) => (
+            <option value={center.id}>{center.name}</option>
+          ))}
+        </select>
+      </label>
+      <button type="button" data-send-to-center>
+        Salvar na central
+      </button>
       <button data-snapshot>Guardar cenário</button>
       <button data-compare>Comparar com a próxima conta</button>
       <button data-copy-values>Copiar resultados</button>

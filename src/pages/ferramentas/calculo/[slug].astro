@@ -202,12 +202,42 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
       ))}
     </fieldset>
     <p role="status" data-message></p>
+    <label>
+      <input type="checkbox" data-remember-draft /> Guardar rascunho neste
+      navegador
+    </label>
+    <p role="status" data-draft-message></p>
     <button type="submit">Calcular</button> <button type="reset">Limpar</button>
   </form>
   <section class="panel" data-portal-result hidden>
     <h2 tabindex="-1">Resultado estimado</h2>
     <dl></dl>
   </section>
+  <details class="panel sensitivity" data-sensitivity hidden>
+    <summary>Análise de sensibilidade</summary>
+    <p>
+      Varie um dado por vez. Os demais valores continuam iguais aos da última
+      simulação.
+    </p>
+    <label for="sensitivity-field">Dado a variar</label>
+    <select id="sensitivity-field">
+      {tool.fields.map(
+        (field, index) =>
+          !field.options && <option value={index}>{field.label}</option>,
+      )}
+    </select>
+    <label for="sensitivity-step">Quanto somar e subtrair</label>
+    <input
+      id="sensitivity-step"
+      type="number"
+      min="0.000001"
+      step="any"
+      value="1"
+    />
+    <label for="sensitivity-metric">Resultado a observar</label>
+    <select id="sensitivity-metric"></select>
+    <div data-sensitivity-report aria-live="polite"></div>
+  </details>
   <section class="guide">
     <h2>Como usar</h2>
     <p>
@@ -317,6 +347,16 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
   }
   .panel h2 {
     margin-top: 0;
+  }
+  .sensitivity label {
+    display: block;
+    margin-top: 0.5rem;
+  }
+  .sensitivity meter {
+    width: min(100%, 14rem);
+  }
+  .sensitivity summary {
+    cursor: pointer;
   }
   .guide {
     max-width: 75ch;

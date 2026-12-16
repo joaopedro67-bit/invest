@@ -1,14 +1,13 @@
 ---
 import { portalLinks, recentSlugs } from "../lib/portal";
 import Icon from "../components/Icon.astro";
-import { Image } from "astro:assets";
+import { centers } from "../data/centers";
 import ActionLink from "../components/ActionLink.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { tools } from "../data/tools";
 import { goals } from "../data/goals";
 import { newTools } from "../data/simulators";
-import heroImage from "../assets/planejando-financas.png";
 import {
   getCategoryListings,
   getEditorialPageEntries,
@@ -127,17 +126,21 @@ const goalsHref = `${base}objetivos/`;
       </div>
     </div>
     <div class="hero-media">
-      <Image
-        src={heroImage}
-        alt="Mulher anota despesas em um caderno, com uma calculadora sobre a mesa."
-        width={1080}
-        widths={[360, 540, 720, 1080]}
-        sizes="(min-width: 72rem) 36rem, (min-width: 46rem) 51vw, calc(100vw - 2rem)"
-        format="webp"
-        quality={75}
-        loading="eager"
-        fetchpriority="high"
-      />
+      <section class="center-demo" aria-label="Explore a plataforma">
+        <h2>Escolha uma central</h2>
+        {centers.map((center, index) => (
+          <details name="center-demo" open={index === 0}>
+            <summary>
+              <Icon name={center.icon} tile />
+              {center.name}
+            </summary>
+            <p>{center.description}</p>
+            <a href={base + "centrais/" + center.id + "/"}>
+              Abrir {center.name} →
+            </a>
+          </details>
+        ))}
+      </section>
     </div>
   </section>
 
@@ -419,6 +422,40 @@ const goalsHref = `${base}objetivos/`;
 </script>
 
 <style>
+  .center-demo {
+    padding: clamp(1rem, 3vw, 2rem);
+    display: grid;
+    gap: 0.45rem;
+  }
+  .center-demo h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.25rem;
+  }
+  .center-demo details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    padding: 0.25rem 0.7rem;
+  }
+  .center-demo summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--target);
+    font-weight: 700;
+  }
+  .center-demo [open] {
+    border-color: var(--accent);
+  }
+  .center-demo details p {
+    margin: 0.35rem 0;
+  }
+  .center-demo details a {
+    display: inline-block;
+    margin-block: 0.35rem 0.6rem;
+  }
+
   .catalog-filters {
     border: 1px solid var(--border);
     background: var(--surface);

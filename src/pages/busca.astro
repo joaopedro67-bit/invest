@@ -3,6 +3,7 @@ import Icon from "../components/Icon.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { goals } from "../data/goals";
+import { centers } from "../data/centers";
 import { tools } from "../data/tools";
 import { newTools } from "../data/simulators";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -38,6 +39,13 @@ type Result = SearchItem & {
 };
 
 const entries: Result[] = [
+  ...centers.map((center): Result => ({
+    title: "Central " + center.name,
+    description: center.description,
+    terms: center.types.join(" "),
+    kind: "ferramenta",
+    href: base + "centrais/" + center.id + "/",
+  })),
   ...goals.map((goal): Result => ({
     title: goal.title,
     description: goal.summary,
