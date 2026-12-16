@@ -1,4 +1,5 @@
 import { portalLinks } from "../src/lib/portal.ts";
+import { centers } from "../src/data/centers.ts";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
@@ -274,6 +275,9 @@ export async function GET() {
         "objetivos/",
         "indicadores/",
         "painel/",
+        "centrais/",
+        ...centers.map((center) => `centrais/${center.id}/`),
+        "modelos/",
         ...portalLinks.map((item) => item.path),
         "ferramentas/quitacao-de-dividas/",
         "ferramentas/custo-de-racao/",
@@ -307,12 +311,18 @@ export async function GET() {
     ),
   );
   assert.equal(new Set(canonicalUrls).size, canonicalUrls.length);
+  const titles = new Set();
+  const descriptions = new Set();
   assert.match(sitemap, /<lastmod>2020-01-02<\/lastmod>/);
   for (const location of canonicalUrls) {
     const url = new URL(location);
     const html = await readFile(
       join(dist, url.pathname.slice(base.length), "index.html"),
       "utf8",
+    );
+    titles.add(html.match(/<title>(.*?)<\/title>/)?.[1]);
+    descriptions.add(
+      html.match(/<meta name="description" content="(.*?)"/s)?.[1],
     );
     assert.ok(html.includes(`<link rel="canonical" href="${location}"`));
     assert.ok(html.includes(`<meta property="og:url" content="${location}"`));
@@ -321,6 +331,10 @@ export async function GET() {
       const link = new URL(href.replaceAll("&amp;", "&"), url);
       if (link.origin !== url.origin) continue;
       assert.ok(link.pathname.startsWith(base), href);
+      if (link.pathname.endsWith(".csv")) {
+        await readFile(join(dist, link.pathname.slice(base.length)));
+        continue;
+      }
       const target = await readFile(
         join(dist, link.pathname.slice(base.length), "index.html"),
         "utf8",
@@ -332,6 +346,8 @@ export async function GET() {
         );
     }
   }
+  assert.ok(!titles.has(undefined));
+  assert.ok(!descriptions.has(undefined));
   if (base === "/") {
     const robots = await readFile(join(dist, "robots.txt"), "utf8");
     assert.ok(

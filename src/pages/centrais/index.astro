@@ -3,11 +3,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import { centers } from "../../data/centers";
 const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <BaseLayout
-  title="Centrais | Simula e Poupa"
-  description="Explore todos os espaços do Simula e Poupa."
+  title="Finanças, investimentos, agro e ferramentas locais | Simula e Poupa"
+  description="Acesse espaços gratuitos para simulações financeiras, organização do orçamento, investimentos, produção rural, negócios e produtividade local."
+  {canonical}
 >
   <h1>Centrais</h1>
   <nav aria-label="Todas as centrais">

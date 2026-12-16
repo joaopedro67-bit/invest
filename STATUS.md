@@ -1,5 +1,7 @@
 # Estado do projeto
 
+16/12/2026 — Melhoria local de aquisição orgânica: 13 páginas das centrais + diretório e `/modelos/` indexáveis, sitemap/canonicals, metadados únicos, dois modelos CSV e exportação PNG local das simulações. `npm run verify`: 82 testes, lint, tipos e build aprovados. Build indexável de produção simulada: 106 URLs com títulos/descrições exclusivos e canonicals; `robots.txt` correto. Coleção de artigos ainda vazia. Nenhuma publicação nem inspeção atual do Search Console nesta tarefa.
+
 
 15/12/2026 — Lote local com 68 ferramentas, calendário recorrente, backup JSON do calendário, relatório de evolução e comparação mensal/anual, e Ctrl+K na busca. Build, tipos, lint e 73 testes passaram. Chrome confirmou recorrência de 31 de janeiro a 28 de fevereiro. Restam as centrais de gestão e demais itens do pedido de expansão.
 

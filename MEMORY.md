@@ -32,3 +32,5 @@ Histórico integral em [MEMORY](docs/archive/2026-12-15/MEMORY.md).
 - Marca v2 aprovada para a prévia. Símbolo de anéis verdes e seta branca, escrita da opção 10, com Simula e em branco e Poupa em verde.
 
 - Preferência visual: animações de entrada da Home e de revelação na rolagem devem ser perceptíveis e mais lentas, sem excesso e sempre respeitando movimento reduzido.
+
+- Materiais baixáveis de orçamento e ficha de treino ficam em `/modelos/` e usam CSVs em branco. Exportar imagem de simulações é feito localmente; não enviar os valores do usuário a terceiros.

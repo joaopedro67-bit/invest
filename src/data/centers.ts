@@ -19,6 +19,7 @@ export const centers = [
       ["Painel financeiro", "painel/"],
       ["Objetivos financeiros", "objetivos/"],
       ["Meta financeira", "ferramentas/meta-financeira/"],
+      ["Modelos gratuitos de orçamento", "modelos/"],
     ],
     types: ["Receita", "Despesa", "Meta", "Dívida"],
   },
@@ -91,7 +92,7 @@ export const centers = [
     name: "Fitness",
     icon: "historico",
     description: "Acompanhe treinos, descanso e hábitos no seu ritmo.",
-    links: [],
+    links: [["Modelo gratuito de ficha de treino", "modelos/"]],
     types: [
       "Série",
       "Ficha",

@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title="Planilhas gratuitas de orçamento e ficha de treino | Simula e Poupa"
+  description="Baixe modelos gratuitos de orçamento mensal e ficha de treino. Arquivos CSV simples para abrir em planilhas e preencher no seu dispositivo."
+  {canonical}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Modelos gratuitos" }]}
+  />
+  <h1>Modelos gratuitos para organizar e acompanhar</h1>
+  <p>
+    Arquivos CSV sem macros ou dados preenchidos. Baixe e adapte no seu
+    aplicativo de planilhas.
+  </p>
+  <section class="models" aria-label="Modelos para baixar">
+    <article class="panel">
+      <h2>Orçamento mensal</h2>
+      <p>
+        Modelo em branco para planejar receitas, despesas e saldo por mês. Os
+        valores são seus; o site não recebe os dados.
+      </p>
+      <a class="button" href={base + "modelos/orcamento-mensal.csv"} download>
+        Baixar modelo CSV
+      </a>
+      <p>
+        <a href={base + "centrais/poupa/"}>Abrir a central Poupa</a>
+      </p>
+    </article>
+    <article class="panel">
+      <h2>Ficha de treino</h2>
+      <p>
+        Registro em branco de data, exercício, séries, repetições, carga e
+        percepção de esforço. Não contém prescrição de treino.
+      </p>
+      <a class="button" href={base + "modelos/ficha-de-treino.csv"} download>
+        Baixar modelo CSV
+      </a>
+      <p>
+        <a href={base + "centrais/fitness/"}>Abrir a central Fitness</a>
+      </p>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .models {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  .panel {
+    padding: 1.25rem;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0.6rem 1rem;
+    color: #07100b;
+    background: var(--accent);
+    border-radius: 0.6rem;
+    font-weight: 700;
+  }
+</style>

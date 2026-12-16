@@ -221,6 +221,76 @@ function setup(box: HTMLElement) {
     graph.open = open;
   });
   find("[data-print]").onclick = () => window.print();
+  find("[data-image]").onclick = async () => {
+    if (!rows.length) return;
+    const canvas = document.createElement("canvas");
+    const scale = 2;
+    canvas.width = 1200 * scale;
+    canvas.height = (220 + rows.length * 72) * scale;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      status.textContent = "Não foi possível gerar a imagem neste navegador.";
+      return;
+    }
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#07100b";
+    ctx.fillRect(0, 0, 1200, canvas.height / scale);
+    ctx.fillStyle = "#102319";
+    ctx.fillRect(36, 36, 1128, canvas.height / scale - 72);
+    ctx.fillStyle = "#83d889";
+    ctx.font = "700 26px system-ui, sans-serif";
+    ctx.fillText("SIMULA E POUPA", 72, 96);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 38px system-ui, sans-serif";
+    ctx.fillText(title.slice(0, 46), 72, 158);
+    ctx.font = "500 23px system-ui, sans-serif";
+    rows.forEach(([label, value], index) => {
+      const y = 218 + index * 72;
+      ctx.fillStyle = "#d8e7dc";
+      ctx.fillText(label.slice(0, 48), 72, y);
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "right";
+      ctx.fillText(value.slice(0, 42), 1128, y);
+      ctx.textAlign = "left";
+      ctx.strokeStyle = "#31533b";
+      ctx.beginPath();
+      ctx.moveTo(72, y + 20);
+      ctx.lineTo(1128, y + 20);
+      ctx.stroke();
+    });
+    ctx.fillStyle = "#a9c5ae";
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.fillText(
+      "Estimativa educativa · confira premissas e fontes no site",
+      72,
+      canvas.height / scale - 70,
+    );
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/png"),
+    );
+    if (!blob) {
+      status.textContent = "Não foi possível gerar a imagem.";
+      return;
+    }
+    const file = new File([blob], "resultado-simula-e-poupa.png", {
+      type: "image/png",
+    });
+    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ title, files: [file] });
+        status.textContent = "Imagem compartilhada.";
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status.textContent = "Imagem baixada. Você pode anexá-la ao compartilhar.";
+  };
   const clean = location.origin + location.pathname;
   find("[data-link]").onclick = async () => {
     if (

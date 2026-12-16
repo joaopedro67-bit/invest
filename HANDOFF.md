@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+16/12/2026 — Prévia SEO local verificada. Foram adicionados metadados/canonicals e sitemap para todas as 13 centrais, diretório e modelos; CSVs em branco para orçamento e treino; download/compartilhamento PNG local nas calculadoras. Build indexável local: 106 URLs, títulos e descrições únicos, canonical em cada uma; robots referencia o sitemap. `npm run verify`: 82 testes aprovados, lint, tipos e build. Não publicar sem pedido expresso; Search Console/Google ainda não conferidos após estas alterações. Há aviso de build já existente porque a coleção de artigos está vazia.
+
 
 15/12/2026 — Lote local com 68 ferramentas, calendário recorrente, backup JSON do calendário, relatório de evolução e comparação mensal/anual, e Ctrl+K na busca. Build, tipos, lint e 73 testes passaram. Chrome confirmou recorrência de 31 de janeiro a 28 de fevereiro. Restam as centrais de gestão e demais itens do pedido de expansão.
 

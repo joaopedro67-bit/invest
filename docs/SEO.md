@@ -1,5 +1,7 @@
 # SEO técnico e editorial
 
+**Atualização local em 16/12/2026.** As 13 páginas das centrais e o diretório receberam canônicas e foram incluídos no conjunto indexável/sitemap; `/modelos/` também entrou no sitemap. Um build local indexável gerou 106 URLs únicas, cada uma com canonical própria, título e descrição exclusivos; `robots.txt` apontou para `https://simulaepoupa.com/sitemap.xml`. Isso confirma o artefato local, não rastreamento ou indexação pelo Google. A publicação e o envio no Search Console continuam dependendo de pedido expresso. Modelos CSV e exportação PNG são recursos estáticos/locais. A documentação oficial recomenda títulos úteis e descrições distintas, mas o Google pode escolher outro título ou snippet conforme a busca: [títulos de resultados](https://developers.google.com/search/docs/appearance/title-link) · [snippets](https://developers.google.com/search/docs/appearance/snippet) · [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
+
 **Estado em 13/12/2026.** Versão indexável publicada e propriedade do Search Console verificada na etapa 9.1. A leitura no relatório de sitemaps e a inclusão das páginas no índice ainda aguardam confirmação. [Roadmap](../ROADMAP.md).
 
 ## Auditoria da etapa 9.1

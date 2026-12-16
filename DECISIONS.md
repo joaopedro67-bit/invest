@@ -127,3 +127,9 @@ Prévia com entrada da Home em sequência, cartões das centrais que se encaixam
 16/12/2026 — Registrado: tornar mais perceptíveis e lentas as animações da Home e da rolagem, sem excesso e respeitando `prefers-reduced-motion`. A entrada da Home usa 1,35 s; a revelação ao rolar, 720 ms.
 
 16/12/2026 — Publicação aprovada e concluída pelo workflow do GitHub Pages, com indexação habilitada para preservar a configuração existente. Commit de código: `7d2c257`.
+# 2026-12-16
+
+| ID | Estado | Decisão ou questão | Justificativa ou condição |
+| --- | --- | --- | --- |
+| D-088 | Registrado | Incluir as 13 centrais e a página de modelos na lista indexável e no sitemap, com canonicals próprias e metadados de busca exclusivos. | Essas páginas têm conteúdo e funções distintas e foram verificadas no build. A inclusão técnica não garante rastreamento ou indexação. A publicação continua sob autorização expressa. |
+| D-089 | Registrado | Exportar o resumo da calculadora para PNG no navegador e oferecer compartilhamento nativo quando suportado, com download como fallback. | Reutiliza resultados já calculados, sem nova dependência nem envio de valores. PDF e link existentes permanecem disponíveis. |

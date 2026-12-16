@@ -1,10 +1,14 @@
 import { newTools } from "../data/simulators";
+import { centers } from "../data/centers";
 
 export const coreIndexablePaths = [
   "",
   "objetivos/",
   "indicadores/",
   "painel/",
+  "centrais/",
+  ...centers.map(({ id }) => `centrais/${id}/`),
+  "modelos/",
   "ferramentas/juros-compostos/",
   "ferramentas/meta-financeira/",
   ...newTools.map(({ path }) => path),
