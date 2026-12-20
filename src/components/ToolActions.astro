@@ -24,12 +24,52 @@ function category(item: (typeof catalog)[number]) {
     ? item.category
     : (legacy[item.id.slice(11)] ?? "Agropecuária");
 }
-const related = catalog
-  .filter(
-    (item) =>
-      current && item !== current && category(item) === category(current),
-  )
-  .slice(0, 3);
+const nextSteps: Record<string, string[]> = {
+  "tesouro-direto": [
+    "comparador-renda-fixa",
+    "cdb-lci-lca",
+    "inflacao-e-poder-de-compra",
+  ],
+  "reajuste-salarial": [
+    "salario-liquido",
+    "inflacao-e-poder-de-compra",
+    "orcamento-mensal",
+  ],
+  "lucro-bovinos": ["custo-arroba", "custo-de-racao", "perdas-na-criacao"],
+  "custo-arroba": ["lucro-bovinos", "criacao-e-engorda", "custo-de-racao"],
+  "producao-leiteira": ["custo-de-racao", "custo-silagem", "agua-animais"],
+  "custo-de-racao": [
+    "duracao-estoque-racao",
+    "producao-leiteira",
+    "custo-arroba",
+  ],
+  "plantio-hectare": ["diesel-rural", "maquinas-agricolas", "lucro-hectare"],
+  "diesel-rural": ["maquinas-agricolas", "plantio-hectare"],
+  "produtividade-graos": ["plantio-hectare", "lucro-hectare"],
+  consorcio: [
+    "financiamento-veiculos",
+    "financiamento-imobiliario",
+    "meta-financeira",
+  ],
+  "financiamento-veiculos": ["consorcio", "consumo-combustivel"],
+  "salario-liquido": ["horas-extras", "reajuste-salarial", "orcamento-mensal"],
+  "horas-extras": ["salario-liquido", "decimo-terceiro"],
+  "preco-venda": ["custo-producao-unitario", "margem-lucro", "mei"],
+  "margem-lucro": ["preco-venda", "custo-producao-unitario"],
+  "meta-financeira": [
+    "orcamento-mensal",
+    "juros-compostos",
+    "reserva-de-emergencia",
+  ],
+  "energia-solar": ["energia-eletrica", "meta-financeira"],
+};
+const preferred = (nextSteps[slug] ?? []).flatMap((id) =>
+  catalog.filter((item) => item.id === "ferramenta:" + id),
+);
+const sameCategory = catalog.filter(
+  (item) => current && item !== current && category(item) === category(current),
+);
+const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
 ---
 
 <section class="panel toolkit" data-toolkit hidden>

@@ -10,8 +10,28 @@ test("indicadores só aceitam datas válidas já iniciadas em Brasília", () => 
   assert.equal(observed("13/12/2026", now), true);
   assert.equal(observed("31/02/2026", now), false);
 });
-test("56 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
-  assert.equal(new Set(portal.map((t) => t.slug)).size, 56);
+test("estoque fracionado e orçamento inverso", () => {
+  assert.equal(
+    run("duracao-estoque-racao", 7.5, 50, 10, 2, 20)[
+      "Compra adicional (sacas)"
+    ],
+    1,
+  );
+  assert.equal(
+    run("duracao-estoque-racao", 0, 50, 10, 2, 5)["Compra adicional (sacas)"],
+    2,
+  );
+  assert.equal(
+    run("area-por-orcamento", 120000, 2000, 10000, 20)["Área estimada (m²)"],
+    45,
+  );
+  assert.equal(
+    run("area-por-orcamento", 500, 2000, 10000, 10)["Área estimada (m²)"],
+    0,
+  );
+});
+test("58 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
+  assert.equal(new Set(portal.map((t) => t.slug)).size, 58);
   for (const t of portal) {
     const args = t.fields.map((f) => f.example);
     assert.ok(Object.values(evaluate(t, args)).every(Number.isFinite));

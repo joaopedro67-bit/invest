@@ -263,7 +263,8 @@ test("a página inicial é gerada como HTML em português", async () => {
   assert.ok(html.includes(`<title>${title}</title>`));
   assert.ok(html.includes(`name="description" content="${description}"`));
   if (siteOrigin) {
-    for (const key of ["og:title", "og:site_name", "twitter:title"]) {
+    assert.ok(html.includes('"og:site_name" content="Simula e Poupa"'));
+    for (const key of ["og:title", "twitter:title"]) {
       assert.ok(html.includes(`"${key}" content="${title}"`));
     }
     for (const key of ["og:description", "twitter:description"]) {
@@ -306,7 +307,7 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   ];
 
   assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 5);
-  assert.equal(html.match(/data-group=/g)?.length, 68);
+  assert.equal(html.match(/data-group=/g)?.length, 70);
   assert.doesNotMatch(
     html,
     /Converter dólar e euro|O que você quer fazer agora/,
@@ -458,9 +459,12 @@ test("busca e navegação incluem as novas ferramentas e excluem a Bolsa", async
     for (const slug of ["quitacao-de-dividas", "custo-de-racao"])
       assert.ok(page.includes("ferramentas/" + slug + "/"), path);
   }
-  await assert.rejects(readFile(new URL("mercado/index.html", output)), {
-    code: "ENOENT",
-  });
+  const redirect = await readFile(
+    new URL("mercado/index.html", output),
+    "utf8",
+  );
+  assert.match(redirect, /http-equiv="refresh"/i);
+  assert.ok(redirect.includes(base + "centrais/economia/"));
 });
 
 test("calculadoras preservam o link e dispensam código de incorporação", async () => {

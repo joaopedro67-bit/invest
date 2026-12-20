@@ -1,5 +1,17 @@
 # Histórico de alterações
 
+20/12/2026 — Ajustes orientados pela exportação do Search Console em Tesouro, reajuste salarial, produtividade e bovinos. Regra de redirecionamento da antiga rota de mercado para Economia e atalhos na página 404.
+
+20/12/2026 — SEO 2. Exemplos contextualizados, títulos e respostas para agro, trabalho, consórcio e preço de venda. Recomendações por assunto, links das centrais e metadados WebApplication.
+
+20/12/2026 — Novas calculadoras de área por orçamento e duração do estoque de ração. Ajustados títulos, links, categorias, atribuição, identificação social e carregamento móvel da home.
+
+Criado anúncio vertical de planejamento financeiro com imagens geradas da personagem, voz brasileira sintética e capturas reais de Meta financeira e Juros compostos.
+
+Produzido o segundo vídeo da série TikTok, com demonstração da calculadora de custo da ração, voz brasileira e legendas.
+
+20/12/2026 — Produzido anúncio de 30 segundos com capturas da calculadora de meta financeira, narração brasileira gerada localmente, legendas animadas e trilha original. Renderizado com Remotion e codificado com FFmpeg.
+
 15/12/2026 — Memória consolidada e versões integrais arquivadas. Adicionado comando de contexto compacto.
 
 Histórico integral em [CHANGELOG](docs/archive/2026-12-15/CHANGELOG.md).
@@ -53,3 +65,7 @@ Publicação do commit `7d2c257` no GitHub Pages concluída com indexação mant
 - Criada página de modelos gratuitos com CSVs em branco para orçamento mensal e ficha de treino; links adicionados às centrais Poupa e Fitness.
 - Calculadoras ganharam opção local para baixar/compartilhar resultado como imagem PNG com identidade Simula e Poupa. PDF para impressão e compartilhamento por link continuam disponíveis.
 - Verificação: `npm run verify` aprovado (82 testes, lint, tipos e build). Build indexável local: 106 URLs, 106 títulos e descrições únicos, canônicas presentes, sem `noindex`; robots aponta para o sitemap. Não publicado.
+# 2026-12-20
+
+- Publicados o acabamento visual e os ajustes de busca em `dd772d6`.
+- Preparado rascunho do guia de custo de obra por metro quadrado.

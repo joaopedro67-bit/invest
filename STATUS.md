@@ -1,5 +1,19 @@
 # Estado do projeto
 
+20/12/2026 — CSV Web de 12 a 18/12, 795 impressões, 18 cliques, CTR 2,26%, posição aproximada 12,17. O filtro de 28 dias trouxe sete datas. Em 17 e 18/12 houve 553 impressões sem clique. Recorte distinto dos totais informados verbalmente.
+
+20/12/2026 — SEO 2 local. Proprietário informou 800 impressões, 18 cliques, CTR de 2,25% e posição 24, sem período especificado. Verificados 83 testes, 108 URLs com títulos e descrições únicos, canonical própria e um H1. JSON de 172 blocos estruturados analisado. Publicação pendente.
+
+20/12/2026 — Auditoria orgânica. Produção com 106 URLs no sitemap e HTTP 200 em todas via cliente com identificação de navegador. Robots respondeu 403 ao Python padrão e 200 ao curl e navegador. Prévia com 108 URLs, 70 ferramentas, 83 testes aprovados e verificação a 360 px. Publicação pendente.
+
+Anúncio de planejamento financeiro concluído. MP4 decodificado integralmente, com 1.800 quadros, 30 s, 1080 × 1920, 60 FPS e áudio estéreo.
+
+Vídeo 2 da série TikTok — Custo de ração de um lote. MP4 local verificado em 1080 × 1920, 60 FPS e 30 segundos.
+
+20/12/2026 — Vídeo vertical do Simula e Poupa entregue em `privado/Simula-e-Poupa-TikTok.mp4`. MP4 decodificado integralmente, com 1.800 quadros em 30 segundos, 1080 × 1920 e áudio estéreo.
+
+20/12/2026 — Commit `dd772d6` publicado pelo GitHub Pages, execução `50628719823`. Confirmados em produção a descrição da home, os metadados das quatro calculadoras prioritárias e as 106 URLs do sitemap. Verificação antes da publicação: 82 testes aprovados. Guia de custo de obra por metro quadrado criado em rascunho local para revisão editorial. Build do rascunho concluído.
+
 20/12/2026 — Lote autorizado para publicação com polimento visual, atalhos da home e ajustes de busca. Plantio por hectare e Consórcio receberam descrições específicas a partir das 62 impressões sem cliques de cada página no relatório de 12 a 18/12.
 
 20/12/2026 — Prévia local de CTR. Produção leiteira (85 impressões, 0 cliques, posição 7,5) e Custo de ração (82, 0, posição 8,0) receberam títulos e descrições mais específicos. Dados de 12 a 18/12. Build com 109 páginas e metadados conferidos no HTML. Medir por página e consulta após publicação autorizada, comparando janelas de duração igual e posição semelhante.

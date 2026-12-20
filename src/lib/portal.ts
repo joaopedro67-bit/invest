@@ -170,7 +170,7 @@ add(
   inv,
   "tesouro-direto",
   "Tesouro Direto",
-  "Projete um título prefixado sem cupons mantido até o vencimento.",
+  "Simule o Tesouro Prefixado sem cupons até o vencimento. Informe valor, taxa anual, prazo e custos para ver rendimento bruto, IR e saldo líquido.",
   [
     principal,
     pct("Taxa prefixada anual", 11, 1000),
@@ -479,7 +479,7 @@ add(
   job,
   "reajuste-salarial",
   "Reajuste salarial",
-  "Compare o aumento nominal do salário com a inflação do mesmo período.",
+  "Calcule o novo salário bruto após um reajuste percentual. Veja o aumento em reais e compare com a inflação acumulada no mesmo período.",
   [
     salary,
     pct("Reajuste", 6, 1000),
@@ -516,7 +516,7 @@ add(
   ag,
   "lucro-bovinos",
   "Lucro na criação de bovinos",
-  "Apure o resultado do lote vendido e o saldo por cabeça.",
+  "Informe a compra e a venda por cabeça e o custo total do lote. Veja quanto sobrou por boi depois dos gastos da criação.",
   [
     animals,
     money("Compra por cabeça", 2000),
@@ -604,7 +604,7 @@ add(
   ag,
   "produtividade-graos",
   "Produtividade de soja, milho e trigo",
-  "Converta a colheita líquida em quilos e sacas por hectare.",
+  "Calcule sacas por hectare de soja, milho ou trigo com o peso líquido da colheita, a área colhida e o peso de cada saca.",
   [
     option("Cultura", "Soja", "Milho", "Trigo"),
     area,
@@ -809,7 +809,7 @@ add(
   job,
   "horas-extras",
   "Horas extras",
-  "Estime a remuneração bruta das horas adicionais.",
+  "Calcule o valor da hora extra e o total bruto com salário, divisor e adicional de 50% ou 100%. Veja como informar horas e minutos.",
   [
     money("Salário base", 2200),
     positive("Divisor mensal em horas", 220),
@@ -999,7 +999,7 @@ add(
   "Construção civil",
   "custo-construcao",
   "Custo de construção",
-  "Projete um orçamento de obra por metro quadrado.",
+  "Informe a área, o custo por m² e as despesas extras para estimar o orçamento da construção com uma reserva para imprevistos.",
   [
     positive("Área (m²)", 80),
     money("Custo por m²", 2000, 0.01),
@@ -1037,7 +1037,7 @@ add(
   biz,
   "preco-venda",
   "Preço de venda",
-  "Calcule o preço necessário para atingir a margem desejada.",
+  "Descubra por quanto vender um produto para cobrir custos, taxas e tributos e atingir a margem desejada sobre a venda.",
   [
     money("Custo unitário com rateio", 60, 0.01),
     pct("Taxas e tributos sobre a venda", 10),
@@ -1193,6 +1193,55 @@ add(
     "Desconto efetivo (%)": a + b - (a * b) / 100,
   }),
 );
+add(
+  ag,
+  "duracao-estoque-racao",
+  "Quanto tempo dura a ração?",
+  "Descubra quantos dias o estoque alimenta o lote e quantas sacas comprar até a próxima entrega.",
+  [
+    field("Sacas disponíveis, inclusive frações", 7.5),
+    positive("Peso de cada saca (kg)", 50),
+    count("Animais", 10),
+    positive("Consumo por animal (kg/dia)", 2),
+    count("Dias até a entrega", 20),
+  ],
+  "Multiplique as sacas pelo peso e divida pelo consumo diário do lote. Para cobrir o prazo, desconte o estoque da demanda e arredonde a compra para sacas inteiras. Use o consumo observado e desconte perdas antes de informar o estoque.",
+  (bags, kg, animals, intake, days) => {
+    const daily = animals * intake;
+    const stock = bags * kg;
+    const missing = Math.max(0, daily * days - stock);
+    return {
+      "Estoque (kg)": stock,
+      "Autonomia (dias)": stock / daily,
+      "Falta até a entrega (kg)": missing,
+      "Compra adicional (sacas)": Math.ceil(missing / kg - 1e-12) || 0,
+    };
+  },
+);
+add(
+  "Construção civil",
+  "area-por-orcamento",
+  "Quantos m² posso construir?",
+  "Calcule a área que cabe no orçamento da obra depois de separar despesas fixas e uma reserva para imprevistos.",
+  [
+    money("Orçamento disponível", 150000),
+    money("Custo local por m²", 1891.63, 0.01),
+    money("Despesas fora do preço por m²", 10000),
+    pct("Contingência", 10),
+  ],
+  "Divida o orçamento por um mais a taxa de contingência em forma decimal. Desconte despesas extras e divida o restante pelo custo unitário. A reserva cobre também os extras. A área é uma estimativa antes das restrições do terreno e do projeto.",
+  (budget, price, extras, rate) => {
+    const subtotal = budget / (1 + rate / 100);
+    return {
+      "Área estimada (m²)": Math.max(0, subtotal - extras) / price,
+      "Reserva prevista": budget - subtotal,
+      "Falta para cobrir os extras com reserva": Math.max(
+        0,
+        extras * (1 + rate / 100) - budget,
+      ),
+    };
+  },
+);
 export const recentSlugs = new Set(tools.slice(startNew).map((t) => t.slug));
 export const portalLinks = portal.map(
   ({ title, description, slug, category }) => ({
@@ -1205,6 +1254,8 @@ export const portalLinks = portal.map(
 );
 export function display(label: string, value: number) {
   const unit = label.match(/\(([^)]+)\)$/)?.[1];
+  if (value === 1 && unit === "sacas") return "1 saca";
+  if (value === 1 && unit === "dias") return "1 dia";
   return unit
     ? value.toLocaleString("pt-BR", { maximumFractionDigits: 6 }) + " " + unit
     : value.toLocaleString("pt-BR", {

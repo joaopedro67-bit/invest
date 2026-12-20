@@ -1,4 +1,12 @@
 export const help: Record<string, [string, string, string?]> = {
+  "duracao-estoque-racao": [
+    "Uma fração de dia cobre a próxima alimentação?",
+    "Depende do tamanho da refeição. Com 375 kg disponíveis e consumo de 20 kg por dia, sobram 15 kg após 18 dias completos. Para chegar ao fim do dia 20 faltam 25 kg. Se a loja vende apenas sacas de 50 kg, compre uma e registre os 25 kg restantes no próximo inventário.",
+  ],
+  "area-por-orcamento": [
+    "Posso comparar duas propostas pelo preço por metro quadrado?",
+    "Confira se ambas incluem fundação, acabamento e mão de obra. Se uma proposta já inclui o projeto, retire esse item das despesas extras antes de comparar a área. Use preços da mesma região e do mesmo mês.",
+  ],
   "mudanca-cidade": [
     "Como interpretar a estimativa?",
     "Some os desembolsos únicos da mudança. Separe cauções recuperáveis dos gastos definitivos.",
@@ -122,7 +130,7 @@ export const help: Record<string, [string, string, string?]> = {
   "custo-de-racao": [
     "Qual ganho de peso devo usar?",
     "Informe o ganho médio por animal no período, sem incluir o peso inicial.",
-    "Dois animais a 3 kg diários durante dez dias consomem 60 kg.",
+    "Uma saca de 50 kg por R$ 100 custa R$ 2 por kg. Se dez animais consomem 2 kg cada por dia, o lote usa 600 kg em 30 dias. São 12 sacas, R$ 1.200 pelo lote ou R$ 120 por animal. Com ganho individual de 15 kg no período, a conversão é de 4 kg de ração por kg ganho. Use o consumo medido no seu lote.",
   ],
   "criacao-e-engorda": [
     "Sacos e quilos são equivalentes?",

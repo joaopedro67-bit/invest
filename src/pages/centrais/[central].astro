@@ -79,12 +79,13 @@ const [seoTitle, seoDescription] = centerSeo[center.id] ?? [
 ];
 const category = (
   {
-    simula: "",
+    simula: "Trabalho e salário",
     poupa: "Economia doméstica",
     investe: "Investimentos",
     agro: "Agropecuária",
     negocios: "Empreendedorismo",
     economia: "",
+    imoveis: "Construção civil",
   } as Partial<Record<string, string>>
 )[center.id];
 const related = category
@@ -263,7 +264,11 @@ const related = category
   </div>
   {related.length > 0 && (
     <nav aria-label="Ferramentas relacionadas" class="panel">
-      <h2>Ferramentas relacionadas</h2>
+      <h2>
+        {center.id === "simula"
+          ? "Calculadoras trabalhistas e de salário"
+          : "Calculadoras de " + category?.toLowerCase()}
+      </h2>
       <ul>
         {related.map((x) => (
           <li>

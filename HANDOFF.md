@@ -1,5 +1,19 @@
 # Contexto para a próxima sessão
 
+CSV recebido. As 50 consultas visíveis cobrem só 77 impressões e zero cliques. Acompanhar “calculadora reajuste salarial” (10,75) e “simulador tesouro direto” (13,14). Conferir após publicação o redirecionamento de /mercado/ e a consolidação de www no domínio principal, que depende da hospedagem. Comparar períodos equivalentes.
+
+SEO 2 — Solicitação de CSV do Search Console enviada. Cruzar consulta e URL quando disponíveis, priorizando posições 4 a 15 com impressões recorrentes. Separar marca e termos genéricos. Não atribuir cliques a indivíduos. Medir após publicação autorizada.
+
+20/12/2026 — Após publicação autorizada, inspecionar area-por-orcamento e duracao-estoque-racao no Search Console e verificar o relatório de robots. Comparar CTR por consulta em posições equivalentes após novo rastreamento. A concorrência e o efeito em campo ainda precisam de medição.
+
+Vídeo local em `privado/Simula-e-Poupa-Planejamento-30s.mp4`. A chamada “Link na bio!” pressupõe que o perfil tenha o endereço do site.
+
+O segundo vídeo da série está em `privado/Simula-e-Poupa-Agro-Racao.mp4`, pronto para o proprietário publicar.
+
+20/12/2026 — Anúncio para TikTok pronto para publicação pelo proprietário. Arquivo local em `privado/Simula-e-Poupa-TikTok.mp4`, fora do build do site.
+
+20/12/2026 — Lote de SEO e design publicado em `dd772d6`. Revisar o rascunho de custo de obra por metro quadrado antes de publicar. Comparar cliques e posição após o Google rastrear novamente as páginas atualizadas.
+
 20/12/2026 — Acompanhar impressões, CTR, cliques e posição nas páginas Produção leiteira, Custo de ração, Plantio por hectare e Consórcio após novo rastreamento.
 
 20/12/2026 — Prévia local de CTR. Produção leiteira (85 impressões, 0 cliques, posição 7,5) e Custo de ração (82, 0, posição 8,0) receberam títulos e descrições mais específicos. Dados de 12 a 18/12. Build com 109 páginas e metadados conferidos no HTML. Medir por página e consulta após publicação autorizada, comparando janelas de duração igual e posição semelhante.

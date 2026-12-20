@@ -62,7 +62,8 @@ const descriptions = {
     "Siga uma sequência de leituras e atividades para cada objetivo financeiro.",
   glossario:
     "Entenda os termos de finanças pessoais com definições e exemplos.",
-  categorias: "Encontre guias, trilhas e termos por assunto.",
+  categorias:
+    "Encontre guias, trilhas e termos por assunto. Para aplicar o que aprendeu, escolha uma calculadora e compare os resultados.",
 };
 ---
 
@@ -83,6 +84,19 @@ const descriptions = {
     </h1>
     <p>{descriptions[section.slug]}</p>
   </header>
+  {section.slug === "categorias" && (
+    <p>
+      Para organizar o mês, comece pelo{" "}
+      <a href={import.meta.env.BASE_URL + "ferramentas/orcamento-mensal/"}>
+        orçamento mensal
+      </a>
+      . Para planejar uma compra, veja{" "}
+      <a href={import.meta.env.BASE_URL + "ferramentas/meta-financeira/"}>
+        quanto guardar por mês
+      </a>
+      .
+    </p>
+  )}
   {hasPreview && (
     <Notice title="Prévia editorial" tone="warning">
       Esta prévia de desenvolvimento inclui entradas disponíveis para

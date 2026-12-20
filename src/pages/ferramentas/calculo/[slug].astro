@@ -14,10 +14,28 @@ export function getStaticPaths() {
   return portal.map(({ slug }) => ({ params: { slug } }));
 }
 const tool = portal.find((t) => t.slug === Astro.params.slug) as Tool;
-const searchTitle =
-  tool.slug === "producao-leiteira"
-    ? "Calculadora de produção leiteira: litros, receita e custo"
-    : "Calculadora de " + tool.title;
+const titles: Record<string, string> = {
+  "tesouro-direto": "Simulador de Tesouro Direto prefixado com IR",
+  "reajuste-salarial": "Calculadora de reajuste salarial e ganho real",
+  "produtividade-graos":
+    "Calculadora de sacas por hectare de soja, milho e trigo",
+  "lucro-bovinos": "Lucro por cabeça de gado e resultado do lote",
+  "producao-leiteira": "Calculadora de custo por litro de leite e receita",
+  "salario-liquido": "Salário líquido com INSS, IRRF e outros descontos",
+  "horas-extras": "Calculadora de horas extras de 50% e 100%",
+  "preco-venda": "Preço de venda com margem de lucro e taxas",
+  "plantio-hectare": "Calculadora de custo de plantio por hectare",
+  consorcio: "Simulador de consórcio com taxa de administração",
+  "custo-construcao": "Calculadora de custo de obra por m²",
+  "area-por-orcamento": "Quantos m² posso construir com meu orçamento?",
+  "duracao-estoque-racao": "Quanto tempo dura uma saca de ração no lote?",
+  "comparador-renda-fixa": "Comparador de renda fixa por rendimento líquido",
+  "custo-silagem": "Custo da silagem por tonelada após perdas",
+  "diesel-rural": "Consumo de diesel por hectare e custo do trabalho",
+  "custo-arroba": "Custo da arroba do boi pelo rendimento de carcaça",
+  "gasolina-etanol": "Gasolina ou etanol? Compare o custo por km",
+};
+const searchTitle = titles[tool.slug] ?? "Calculadora de " + tool.title;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const example = Object.entries(
@@ -27,6 +45,18 @@ const example = Object.entries(
   ),
 );
 const refs: Record<string, string[][]> = {
+  "plantio-hectare": [
+    [
+      "Conab · Custos de produção agropecuária",
+      "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/custos-de-producao",
+    ],
+  ],
+  "area-por-orcamento": [
+    [
+      "IBGE · SINAPI de dezembro de 2025",
+      "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45638-indice-nacional-da-construcao-civil-varia-0-51-em-dezembro",
+    ],
+  ],
   "seguro-desemprego": [
     [
       "MTE · Tabela 2026",
@@ -140,6 +170,49 @@ const sources =
             ]
           : []);
 const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
+const answers: Record<string, [string, string]> = {
+  "tesouro-direto": [
+    "Quanto rendem R$ 1.000 em um ano no simulador?",
+    "Com taxa hipotética de 10% ao ano, 365 dias e custos zerados, o ganho bruto é R$ 100. O simulador desconta R$ 17,50 de IR e mostra R$ 1.082,50 de saldo líquido. Para comparar com outro título, mantenha o prazo e informe os custos de cada opção. Uma venda antecipada depende do preço de mercado.",
+  ],
+  "reajuste-salarial": [
+    "Como calcular um reajuste de 6% sobre R$ 3.000?",
+    "Multiplique R$ 3.000 por 0,06. O aumento de R$ 180 leva o bruto a R$ 3.180. Com inflação de 4% no mesmo período, divida 1,06 por 1,04 e subtraia 1. O ganho real é de aproximadamente 1,92%. Para conferir o pagamento após descontos, use o novo bruto na calculadora de salário líquido.",
+  ],
+  "produtividade-graos": [
+    "Como converter 72 toneladas de soja em sacas por hectare?",
+    "Se o peso líquido é 72 toneladas, informe 72.000 kg. Com sacas de 60 kg, são 1.200 sacas. Dividindo por 20 hectares colhidos, a produtividade é de 60 sacas por hectare. Se houve perda de área, registre se a comparação usa hectares plantados ou colhidos.",
+  ],
+  "lucro-bovinos": [
+    "Quanto sobra por boi após descontar o custo do lote?",
+    "Em um lote de 20 animais comprados por R$ 2.000 e vendidos por R$ 3.100 cada, a diferença é R$ 22.000. Se o custeio do lote foi R$ 16.000, restam R$ 6.000, ou R$ 300 por cabeça. Inclua no custeio apenas os gastos que ainda não entraram no valor de compra.",
+  ],
+  "producao-leiteira": [
+    "Como calcular o custo de cada litro vendido?",
+    "Divida os gastos do período pelos litros comercializados. Se 10 vacas fornecem 12 litros vendáveis por dia durante 30 dias, são 3.600 litros. Com R$ 5.400 em gastos, cada litro custa R$ 1,50. Desconte da média diária o leite descartado ou consumido na propriedade.",
+  ],
+  "plantio-hectare": [
+    "Como dividir os gastos do talhão por hectare?",
+    "Em 20 hectares, R$ 5.000 de sementes, R$ 15.000 de adubo e R$ 3.000 de máquinas e trabalho somam R$ 23.000, ou R$ 1.150 por hectare. Se a máquina atende dois talhões, rateie o gasto pelas horas de uso. A conta cobre a implantação. A metodologia da Conab também considera outras etapas da produção.",
+  ],
+  consorcio: [
+    "Quanto fica uma carta de R$ 50 mil em 60 meses?",
+    "Com administração total de 15% e fundo de reserva de 2%, some R$ 7.500 e R$ 1.000 à carta. Dividindo R$ 58.500 por 60, a média é R$ 975 por mês, sem seguro ou reajuste. Se o seguro mensal for R$ 20, a média sobe para R$ 995.",
+  ],
+  "horas-extras": [
+    "Como calcular uma hora e meia com adicional de 50%?",
+    "Para salário de R$ 2.200 e divisor de 220, a hora normal vale R$ 10. Com 50% de adicional, informe 1,5 hora para obter R$ 22,50 brutos. Com adicional de 100%, o mesmo tempo vale R$ 30. Use o percentual e o divisor aplicáveis ao seu vínculo.",
+  ],
+  "salario-liquido": [
+    "Como conferir os descontos do contracheque?",
+    "Compare o bruto e os descontos do mesmo mês. Se o plano custa R$ 85 e o vale desconta R$ 60, lance R$ 145 em outros descontos. Confira INSS e IRRF separadamente para evitar contá-los duas vezes.",
+  ],
+  "preco-venda": [
+    "Por que somar 30% ao custo não dá margem de 30%?",
+    "Com custo de R$ 60 e venda por R$ 78, sobram R$ 18 antes das taxas, equivalentes a 23,08% da venda. Se as taxas consomem 10% e a margem desejada é 30%, sobram 60% para cobrir o custo. Divida R$ 60 por 0,60 para chegar a R$ 100.",
+  ],
+};
+const answer = answers[tool.slug];
 ---
 
 <BaseLayout
@@ -148,7 +221,14 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
   {canonical}
   schema={{
     "@type": "WebApplication",
-    name: tool.title,
+    name: titles[tool.slug] ?? tool.title,
+    inLanguage: "pt-BR",
+    publisher: {
+      "@type": "Organization",
+      name: "Simula e Poupa",
+      url: canonical && new URL(base, canonical).href,
+    },
+    offers: { "@type": "Offer", price: 0, priceCurrency: "BRL" },
     description: tool.description,
     url: canonical?.href,
     applicationCategory: ["Agropecuária", "Conversores"].includes(tool.category)
@@ -165,7 +245,7 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
       { label: tool.title },
     ]}
   />
-  <h1>{tool.title}</h1>
+  <h1>{titles[tool.slug] ?? tool.title}</h1>
   <p>{tool.description}</p>
   <FavoriteToggle id={"ferramenta:" + tool.slug} />
   <form class="panel" data-portal={tool.slug}>
@@ -243,6 +323,12 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
     <div data-sensitivity-report aria-live="polite"></div>
   </details>
   <section class="guide">
+    {answer && (
+      <>
+        <h2>{answer[0]}</h2>
+        <p>{answer[1]}</p>
+      </>
+    )}
     <h2>Como usar</h2>
     <p>
       Informe {fieldText}. Selecione Calcular e altere uma premissa por vez para
@@ -250,9 +336,52 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
     </p>
     <h2>Método e limites</h2>
     <p>{tool.method}</p>
+    {tool.slug === "area-por-orcamento" && (
+      <p>
+        O exemplo usa o custo médio nacional histórico do SINAPI de dezembro de
+        2025, R$ 1.891,63 por m². Substitua pela cotação local. Já sabe a área?{" "}
+        <a href={base + "ferramentas/calculo/custo-construcao/"}>
+          Calcule o orçamento da obra
+        </a>
+        .
+      </p>
+    )}
+    {tool.slug === "custo-construcao" && (
+      <p>
+        Tem um limite de gastos?{" "}
+        <a href={base + "ferramentas/calculo/area-por-orcamento/"}>
+          Veja quantos metros quadrados cabem no orçamento
+        </a>
+        .
+      </p>
+    )}
+    {tool.slug === "duracao-estoque-racao" && (
+      <p>
+        <a href={base + "ferramentas/custo-de-racao/"}>
+          Calcule o custo da ração por animal
+        </a>{" "}
+        para comparar a despesa com a compra de sacas inteiras.
+      </p>
+    )}
+    {tool.slug === "producao-leiteira" && (
+      <p>
+        <a href={base + "ferramentas/calculo/duracao-estoque-racao/"}>
+          Confira se a ração dura até a próxima entrega
+        </a>
+        .
+      </p>
+    )}
+    <p>
+      Equipe do Simula e Poupa · <a href={base + "sobre/"}>Conheça o projeto</a>
+    </p>
     <p>
       Atualização da ferramenta em{" "}
-      {recentSlugs.has(tool.slug) ? "15/12/2026" : "14/12/2026"}.{" "}
+      {["area-por-orcamento", "duracao-estoque-racao"].includes(tool.slug)
+        ? "20/12/2026"
+        : recentSlugs.has(tool.slug)
+          ? "15/12/2026"
+          : "14/12/2026"}
+      .{" "}
       {sources.length === 0 &&
         "Base de cálculo: dados informados e relações aritméticas descritas acima."}
     </p>

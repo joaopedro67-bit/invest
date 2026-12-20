@@ -125,6 +125,12 @@ const goalsHref = `${base}objetivos/`;
         </ActionLink>
       </div>
       <nav class="hero-shortcuts" aria-label="Atalhos de cálculo">
+        <a href={base + "ferramentas/calculo/area-por-orcamento/"}>
+          Planejar uma obra
+        </a>
+        <a href={base + "ferramentas/calculo/producao-leiteira/"}>
+          Calcular custo do leite
+        </a>
         <a href={base + "ferramentas/calculo/salario-liquido/"}>
           Calcular salário líquido
         </a>
@@ -805,6 +811,23 @@ const goalsHref = `${base}objetivos/`;
 
   .hero-media {
     min-inline-size: 0;
+  }
+  @media (max-width: 48rem) {
+    .hero-content {
+      gap: 0.75rem;
+    }
+    .hero-media {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 30rem;
+    }
+    .hero-shortcuts a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .hero[data-home-intro] .hero-content > * {
+      animation: none;
+    }
   }
 
   .goal-section {
