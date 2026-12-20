@@ -2,12 +2,12 @@
   color-scheme: dark;
   --ink: #fbfdfb;
   --ink-muted: #bdccbf;
-  --accent: #84d884;
-  --accent-hover: #a7ed9d;
-  --accent-soft: #11261a;
-  --surface: #111812;
-  --surface-muted: #000000;
-  --border: #35483a;
+  --accent: #99daa1;
+  --accent-hover: #b6e8bd;
+  --accent-soft: #22352b;
+  --surface: #202824;
+  --surface-muted: #151c18;
+  --border: #3c4941;
   --control-border: #728577;
   --focus: #b9f4ac;
   --success: #84d884;
@@ -26,7 +26,7 @@
   --size-heading: clamp(1.4rem, 2.8vw, 1.85rem);
   --size-title: clamp(2rem, 6vw, 3.75rem);
   --radius-interactive: 0.5rem;
-  --radius-panel: 0.875rem;
+  --radius-panel: 1rem;
   --target: 2.75rem;
   --content-width: 70rem;
   color: var(--ink);
@@ -48,8 +48,8 @@ body {
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
   :root:not([data-high-contrast]):not([data-light]) body {
     background:
-      radial-gradient(ellipse at top left, #16311e 0, transparent 27rem),
-      radial-gradient(ellipse at top right, #102517 0, transparent 22rem), #000;
+      radial-gradient(ellipse at top center, #24382d 0, transparent 38rem),
+      var(--surface-muted);
   }
 }
 

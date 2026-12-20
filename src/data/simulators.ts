@@ -5,7 +5,7 @@ export const simulators = {
   "quitacao-de-dividas": {
     title: "Calculadora de quitação de dívidas e amortização",
     description:
-      "Compare juros e prazos ao antecipar pagamentos com um valor extra mensal.",
+      "Simule a quitação da sua dívida e veja quanto pode economizar em juros e meses ao pagar um valor extra por mês.",
     fields: [
       {
         id: "debt",
@@ -42,7 +42,7 @@ export const simulators = {
   "custo-de-racao": {
     title: "Calculadora de custo de ração e conversão alimentar",
     description:
-      "Calcule o consumo do lote, o custo por animal e o gasto por quilo de peso ganho.",
+      "Informe o preço da ração por quilo ou por saca. Calcule o consumo do lote, o custo por animal e quanto gasta por quilo de peso ganho.",
     fields: [
       {
         id: "animals",

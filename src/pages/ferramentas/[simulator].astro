@@ -17,12 +17,16 @@ export const getStaticPaths = (() =>
 
 const { tool } = Astro.props;
 const slug = Astro.params.simulator;
+const searchTitle =
+  slug === "custo-de-racao"
+    ? "Calculadora de custo de ração por animal e por lote"
+    : tool.title;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <BaseLayout
-  title={`${tool.title} | Simula e Poupa`}
+  title={`${searchTitle} | Simula e Poupa`}
   description={tool.description}
   {canonical}
 >

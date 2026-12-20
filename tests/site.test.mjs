@@ -258,7 +258,7 @@ test("a página inicial é gerada como HTML em português", async () => {
   assert.match(html, /<html\b[^>]*\blang="pt-BR"/);
   const title = "Simuladores e calculadoras online gratuitas | Simula e Poupa";
   const description =
-    "Planeje suas finanças, simule investimentos, calcule salários, financiamentos e custos de produção rural. Tudo grátis e sem cadastro.";
+    "Calcule juros compostos com aportes mensais, estime seu salário líquido e simule a quitação de dívidas. Calculadoras gratuitas e sem cadastro.";
   assert.equal(html.match(/<title>/g)?.length, 1);
   assert.ok(html.includes(`<title>${title}</title>`));
   assert.ok(html.includes(`name="description" content="${description}"`));

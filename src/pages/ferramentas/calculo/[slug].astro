@@ -14,6 +14,10 @@ export function getStaticPaths() {
   return portal.map(({ slug }) => ({ params: { slug } }));
 }
 const tool = portal.find((t) => t.slug === Astro.params.slug) as Tool;
+const searchTitle =
+  tool.slug === "producao-leiteira"
+    ? "Calculadora de produção leiteira: litros, receita e custo"
+    : "Calculadora de " + tool.title;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const example = Object.entries(
@@ -139,7 +143,7 @@ const fieldText = tool.fields.map((f) => f.label.toLowerCase()).join(", ");
 ---
 
 <BaseLayout
-  title={"Calculadora de " + tool.title + " | Simula e Poupa"}
+  title={searchTitle + " | Simula e Poupa"}
   description={tool.description}
   {canonical}
   schema={{

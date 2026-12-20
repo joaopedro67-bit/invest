@@ -1,5 +1,17 @@
 # Contexto para a próxima sessão
 
+20/12/2026 — Acompanhar impressões, CTR, cliques e posição nas páginas Produção leiteira, Custo de ração, Plantio por hectare e Consórcio após novo rastreamento.
+
+20/12/2026 — Prévia local de CTR. Produção leiteira (85 impressões, 0 cliques, posição 7,5) e Custo de ração (82, 0, posição 8,0) receberam títulos e descrições mais específicos. Dados de 12 a 18/12. Build com 109 páginas e metadados conferidos no HTML. Medir por página e consulta após publicação autorizada, comparando janelas de duração igual e posição semelhante.
+
+17/12/2026 — Polimento local da home e da paleta global, com fundo grafite e verde mais suave. O build gerou 109 páginas. O Search Console confirmou por inspeção que as 16 URLs da lista de páginas rastreadas fora do índice já estavam indexadas. Aceitou um pedido novo para `/centrais/fitness/`. Busca e Favoritos permanecem excluídos de propósito. A prévia visual aguarda publicação autorizada.
+
+Lote local de descoberta das calculadoras prioritárias. Após publicação autorizada, comparar impressões por página no Search Console.
+
+16/12/2026 — Search Console registrou 13 cliques e 32 impressões na pesquisa Web de 12 a 14/12, com CTR de 40,6%, posição média 2,9 e 12 cliques na home. O relatório de indexação geral seguia em processamento. A home indexada já serve o favicon atual em PNG 96×96 no domínio público. O Google aceitou o pedido de novo rastreamento da home para reler o ícone. A exibição do ícone atualizado nos resultados segue pendente.
+
+16/12/2026 — Commit `b687716` publicado no GitHub Pages (execução `49760056446`). As 106 URLs do sitemap retornaram HTTP 200, com canonical própria e sem `noindex`. O Search Console processou o sitemap com 106 URLs, confirmou a home no índice e aceitou pedidos prioritários para `/centrais/` e `/modelos/`. O relatório geral segue em processamento.
+
 16/12/2026 — Prévia SEO local verificada. Foram adicionados metadados/canonicals e sitemap para todas as 13 centrais, diretório e modelos; CSVs em branco para orçamento e treino; download/compartilhamento PNG local nas calculadoras. Build indexável local: 106 URLs, títulos e descrições únicos, canonical em cada uma; robots referencia o sitemap. `npm run verify`: 82 testes aprovados, lint, tipos e build. Não publicar sem pedido expresso; Search Console/Google ainda não conferidos após estas alterações. Há aviso de build já existente porque a coleção de artigos está vazia.
 
 

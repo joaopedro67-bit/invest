@@ -228,7 +228,7 @@ add(
   job,
   "salario-liquido",
   "Salário líquido",
-  "Veja o valor do salário após INSS, IRRF e outros descontos.",
+  "Calcule o salário líquido a partir do bruto e veja as estimativas de INSS, IRRF e outros descontos na folha.",
   [salary, deps, money("Outros descontos após impostos", 100)],
   payrollMethod,
   (s, d, o) => {
@@ -552,7 +552,7 @@ add(
   ag,
   "producao-leiteira",
   "Produção leiteira",
-  "Projete o volume vendido e a margem do leite no período.",
+  "Calcule os litros de leite no período, a receita das vendas e o custo por litro. Informe o número de vacas, a produção diária e os gastos do lote.",
   [
     count("Vacas em lactação", 25),
     positive("Litros por vaca ao dia", 14),
@@ -590,7 +590,7 @@ add(
   ag,
   "plantio-hectare",
   "Custo de plantio por hectare",
-  "Distribua os gastos da implantação pela área plantada.",
+  "Some os gastos com sementes, adubo, máquinas e mão de obra. Veja o custo total do talhão e quanto o plantio custa por hectare.",
   [
     area,
     money("Sementes no talhão", 5000),
@@ -900,7 +900,7 @@ add(
   fin,
   "consorcio",
   "Consórcio",
-  "Compare o valor da carta com a soma das parcelas.",
+  "Simule a parcela média e o custo total do consórcio com taxa de administração, fundo de reserva e seguro. A estimativa não inclui reajustes.",
   [
     money("Carta de crédito", 50000, 0.01),
     count("Meses", 60, 600),

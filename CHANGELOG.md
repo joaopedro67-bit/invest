@@ -37,6 +37,18 @@ Prévia com entrada da Home em sequência, cartões das centrais que se encaixam
 Publicação do commit `7d2c257` no GitHub Pages concluída com indexação mantida. Home e diretório de 13 centrais verificados em HTTPS.
 # 2026-12-16
 
+- Refinadas as descrições de Plantio por hectare e Consórcio e atualizada a verificação da descrição da home.
+
+- 20/12/2026 — Prévia local de CTR. Produção leiteira (85 impressões, 0 cliques, posição 7,5) e Custo de ração (82, 0, posição 8,0) receberam títulos e descrições mais específicos. Dados de 12 a 18/12. Build com 109 páginas e metadados conferidos no HTML. Medir por página e consulta após publicação autorizada, comparando janelas de duração igual e posição semelhante.
+
+- 17/12/2026 — Polimento local da home e da paleta global, com fundo grafite e verde mais suave. O build gerou 109 páginas. O Search Console confirmou por inspeção que as 16 URLs da lista de páginas rastreadas fora do índice já estavam indexadas. Aceitou um pedido novo para `/centrais/fitness/`. Busca e Favoritos permanecem excluídos de propósito. A prévia visual aguarda publicação autorizada.
+
+- Adicionados atalhos na home e refinados metadados de juros compostos, salário líquido e quitação de dívidas.
+
+- Conferido o favicon atual em produção e solicitado novo rastreamento da home no Search Console.
+
+- 16/12/2026 — Commit `b687716` publicado no GitHub Pages (execução `49760056446`). As 106 URLs do sitemap retornaram HTTP 200, com canonical própria e sem `noindex`. O Search Console processou o sitemap com 106 URLs, confirmou a home no índice e aceitou pedidos prioritários para `/centrais/` e `/modelos/`. O relatório geral segue em processamento.
+
 - SEO orgânico local: incluídas as 13 centrais, seu diretório e a página de modelos no conjunto indexável e no sitemap; canonicals e metadados exclusivos para cada central.
 - Criada página de modelos gratuitos com CSVs em branco para orçamento mensal e ficha de treino; links adicionados às centrais Poupa e Fitness.
 - Calculadoras ganharam opção local para baixar/compartilhar resultado como imagem PNG com identidade Simula e Poupa. PDF para impressão e compartilhamento por link continuam disponíveis.

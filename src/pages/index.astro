@@ -101,7 +101,7 @@ const goalsHref = `${base}objetivos/`;
 
 <BaseLayout
   title="Simuladores e calculadoras online gratuitas | Simula e Poupa"
-  description="Planeje suas finanças, simule investimentos, calcule salários, financiamentos e custos de produção rural. Tudo grátis e sem cadastro."
+  description="Calcule juros compostos com aportes mensais, estime seu salário líquido e simule a quitação de dívidas. Calculadoras gratuitas e sem cadastro."
   {canonical}
 >
   <section class="hero" data-home-intro aria-labelledby="titulo-inicial">
@@ -124,11 +124,19 @@ const goalsHref = `${base}objetivos/`;
           Todas as calculadoras
         </ActionLink>
       </div>
+      <nav class="hero-shortcuts" aria-label="Atalhos de cálculo">
+        <a href={base + "ferramentas/calculo/salario-liquido/"}>
+          Calcular salário líquido
+        </a>
+        <a href={base + "ferramentas/quitacao-de-dividas/"}>
+          Simular quitação de dívidas
+        </a>
+      </nav>
     </div>
     <div class="hero-media">
       <section class="center-demo" aria-label="Explore a plataforma">
         <header class="demo-heading">
-          <h2>Escolha uma central</h2>
+          <h2>Explore as centrais</h2>
           <span class="intro-bars" aria-hidden="true">
             <i></i>
             <i></i>
@@ -622,7 +630,7 @@ const goalsHref = `${base}objetivos/`;
     font-size: 1.25rem;
   }
   .center-demo details {
-    background: var(--surface);
+    background: var(--surface-muted);
     border: 1px solid var(--border);
     border-radius: 0.65rem;
     padding: 0.25rem 0.7rem;
@@ -637,8 +645,7 @@ const goalsHref = `${base}objetivos/`;
   }
   .center-demo [open] {
     background: var(--accent-soft);
-
-    border-color: var(--accent);
+    border-color: var(--control-border);
   }
   .center-demo details p {
     margin: 0.35rem 0;
@@ -744,6 +751,16 @@ const goalsHref = `${base}objetivos/`;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  .hero-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .hero-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
   .catalog-links {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -758,14 +775,14 @@ const goalsHref = `${base}objetivos/`;
     display: grid;
     overflow: hidden;
     border-radius: 1.25rem;
-    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%);
   }
 
   .hero-content {
     display: grid;
     align-content: center;
     justify-items: start;
-    gap: clamp(var(--space-3), 2vw, var(--space-5));
     min-inline-size: 0;
     padding: clamp(1.25rem, 3vw, 2.5rem);
     gap: 1.15rem;
