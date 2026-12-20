@@ -1,6 +1,6 @@
 ---
-import { desafioFinanceiroUrl } from "../data/affiliate";
-const { quiz = false } = Astro.props;
+import { desafioFinanceiroUrl, secondKiwifyOfferUrl } from "../data/affiliate";
+const { quiz = false, showSecondOffer = false } = Astro.props;
 ---
 
 <aside aria-label="Publicidade do Desafio Controle Financeiro">
@@ -15,8 +15,18 @@ const { quiz = false } = Astro.props;
       : "Conhecer o Desafio Controle Financeiro na Kiwify"}{" "}
     (abre em nova aba)
   </a>
+  {showSecondOffer && (
+    <a
+      href={secondKiwifyOfferUrl}
+      target="_blank"
+      rel="noopener noreferrer sponsored nofollow"
+    >
+      Ver outra oferta no checkout da Kiwify (abre em nova aba)
+    </a>
+  )}
   <p>
-    O Simula e Poupa pode receber uma comissão se você comprar por este link.
+    O Simula e Poupa pode receber uma comissão se você comprar por{" "}
+    {showSecondOffer ? "um destes links." : "este link."}
   </p>
 </aside>
 

@@ -1,0 +1,117 @@
+---
+import { embedTools } from "../../data/embeds";
+import { portal } from "../../lib/portal";
+
+export function getStaticPaths() {
+  return embedTools.map(({ slug }) => ({
+    params: { slug },
+    props: { tool: portal.find((item) => item.slug === slug)! },
+  }));
+}
+const { tool } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{tool.title} | Simula e Poupa</title>
+    <link rel="stylesheet" href={base + "styles/base.css"} />
+  </head>
+  <body>
+    <main class="container">
+      <h1>{tool.title}</h1>
+      <p>{tool.description}</p>
+      <form data-embed={tool.slug}>
+        {tool.fields.map((field, index) => (
+          <label>
+            {field.label}
+            <input
+              name={String(index)}
+              inputmode={field.integer ? "numeric" : "decimal"}
+              placeholder={field.example.toLocaleString("pt-BR")}
+              maxlength="24"
+              required
+            />
+          </label>
+        ))}
+        <button type="submit">Calcular</button>
+      </form>
+      <noscript>Ative o JavaScript para calcular no navegador.</noscript>
+      <p role="status"></p>
+      <dl></dl>
+      <p>
+        <a
+          href={base + "ferramentas/calculo/" + tool.slug + "/"}
+          target="_blank"
+          rel="noopener"
+        >
+          Simula e Poupa · Metodologia e versão completa (nova aba)
+        </a>
+      </p>
+    </main>
+    <script>
+      import {
+        display,
+        evaluate,
+        parsePortalInput,
+        portal,
+      } from "../../lib/portal";
+      const form = document.querySelector<HTMLFormElement>("[data-embed]")!;
+      const result = document.querySelector("dl")!;
+      const status = document.querySelector<HTMLElement>("[role=status]")!;
+      const tool = portal.find((item) => item.slug === form.dataset.embed)!;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        result.replaceChildren();
+        const inputs = new FormData(form);
+        try {
+          const values = tool.fields.map((field, i) =>
+            parsePortalInput(String(inputs.get(String(i)) ?? ""), field),
+          );
+          for (const [key, value] of Object.entries(evaluate(tool, values))) {
+            const label = document.createElement("dt");
+            const amount = document.createElement("dd");
+            label.textContent = key;
+            amount.textContent = display(key, value);
+            result.append(label, amount);
+          }
+          status.textContent = "Resultado calculado.";
+        } catch (error) {
+          status.textContent =
+            error instanceof Error ? error.message : "Confira os valores.";
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: 42rem;
+    padding-block: 1rem;
+  }
+  h1 {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+  }
+  form {
+    display: grid;
+    gap: 0.65rem;
+  }
+  label {
+    display: grid;
+  }
+  input,
+  button {
+    min-height: 44px;
+    padding: 0.5rem;
+    font: inherit;
+  }
+  dd {
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+  }
+</style>

@@ -103,7 +103,14 @@ const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
       <button type="button" data-image>
         Baixar imagem do resultado
       </button>
+      <button type="button" data-share-image hidden>
+        Compartilhar imagem
+      </button>
       <button data-csv>Baixar CSV</button>
+      <label>
+        <input type="checkbox" data-share-values /> Incluir os resultados na
+        mensagem
+      </label>
       <button data-share>Compartilhar pelo WhatsApp</button>
     </div>
     <p class="meta">
@@ -125,13 +132,12 @@ const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
       </table>
     </div>
     <details data-chart>
-      <summary>Comparar valores em reais (barras em valor absoluto)</summary>
+      <summary>Gráfico de comparação por medida</summary>
+      <p class="meta">
+        As barras mostram o tamanho do valor. O sinal aparece junto ao número.
+      </p>
       <label>
-        Escala do gráfico{" "}
-        <select data-scale>
-          <option value="largest">Maior valor</option>
-          <option value="sum">Soma das barras</option>
-        </select>
+        Medida do gráfico <select data-chart-metric></select>
       </label>
       <div></div>
     </details>
@@ -165,6 +171,16 @@ const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
   {related.map((item) => (
     <a href={base + item.path}>{item.title}</a>
   ))}
+  {[
+    "producao-leiteira",
+    "custo-de-racao",
+    "plantio-hectare",
+    "reajuste-salarial",
+  ].includes(slug) && (
+    <a href={base + "modelos/"}>
+      Modelos gratuitos e calculadoras incorporáveis
+    </a>
+  )}
   <a href={base + "painel/"}>Meu painel financeiro</a>
   <a
     href={

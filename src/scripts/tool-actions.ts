@@ -18,6 +18,8 @@ function setup(box: HTMLElement) {
   const title = document.querySelector("h1")!.textContent.trim();
   const key = "sep:scenarios:" + location.pathname;
   const recent = "sep:recent:" + import.meta.env.BASE_URL;
+  const logo = new Image();
+  logo.src = import.meta.env.BASE_URL + "marca-v3/icone-192.png";
   type Row = [string, string];
   type Entry = { at: number; inputs: string[]; rows: Row[] };
   let rows: Row[] = [],
@@ -33,6 +35,7 @@ function setup(box: HTMLElement) {
     host.replaceChildren();
     if (!entries.length) host.textContent = "Sem cenários salvos.";
     for (const item of entries) {
+      const actions = document.createElement("div");
       const button = document.createElement("button");
       button.textContent =
         "Abrir " +
@@ -47,7 +50,37 @@ function setup(box: HTMLElement) {
         });
         form.requestSubmit();
       };
-      host.append(button);
+      const compare = document.createElement("button");
+      compare.textContent = "Comparar";
+      compare.setAttribute(
+        "aria-label",
+        "Comparar cenário de " + new Date(item.at).toLocaleString("pt-BR"),
+      );
+      compare.onclick = () => {
+        previous = item.rows;
+        render();
+        status.textContent = "Cenário salvo selecionado como referência.";
+      };
+      const remove = document.createElement("button");
+      remove.textContent = "Excluir";
+      remove.setAttribute(
+        "aria-label",
+        "Excluir cenário de " + new Date(item.at).toLocaleString("pt-BR"),
+      );
+      remove.onclick = () => {
+        try {
+          const next = entries.filter((entry) => entry !== item);
+          localStorage.setItem(key, JSON.stringify(next));
+          entries = next;
+          historyList();
+          host.querySelector("button")?.focus();
+          status.textContent = "Cenário excluído.";
+        } catch {
+          warn();
+        }
+      };
+      actions.append(button, compare, remove);
+      host.append(actions);
     }
   }
   try {
@@ -149,7 +182,6 @@ function setup(box: HTMLElement) {
     find("[data-previous]").hidden = !previous.length;
     const chart = find("[data-chart] div");
     chart.replaceChildren();
-    const amounts: [string, number, string][] = [];
     for (const [label, value] of rows) {
       const row = document.createElement("tr");
       const cells = [label, value];
@@ -161,37 +193,49 @@ function setup(box: HTMLElement) {
         row.append(td);
       }
       tbody.append(row);
-      for (const [index, amount] of cells.slice(1).entries()) {
-        if (/^-?R\$\s*[\d.,]+$/.test(amount)) {
-          const n = Number(
-            amount
-              .replace(/^-?R\$\s*/, "")
-              .replaceAll(".", "")
-              .replace(",", "."),
-          );
-          if (n > 0)
-            amounts.push([label + (index ? " · anterior" : ""), n, amount]);
-        }
-      }
     }
-    find("[data-chart]").hidden = amounts.length < 1;
-    const scale = box.querySelector<HTMLSelectElement>("[data-scale]")!;
-    scale.onchange = render;
-    const max =
-      scale.value === "sum"
-        ? amounts.reduce((sum, x) => sum + x[1], 0)
-        : Math.max(0, ...amounts.map((r) => r[1]));
-    for (const [label, n, value] of amounts) {
+    const metric = box.querySelector<HTMLSelectElement>("[data-chart-metric]")!;
+    const read = (value: string) => {
+      const match = value
+        .replaceAll("−", "-")
+        .match(/^(-?)\s*(?:R\$\s*)?([\d.,]+)/);
+      return match
+        ? Number(match[1] + match[2].replaceAll(".", "").replace(",", "."))
+        : NaN;
+    };
+    const selected = metric.value;
+    metric.replaceChildren(
+      ...rows
+        .filter(([, value]) => Number.isFinite(read(value)))
+        .map(([label]) => new Option(label, label)),
+    );
+    if ([...metric.options].some((option) => option.value === selected))
+      metric.value = selected;
+    metric.onchange = render;
+    const values = [
+      ["Atual", rows.find(([label]) => label === metric.value)?.[1] ?? ""],
+      [
+        "Referência",
+        previous.find(([label]) => label === metric.value)?.[1] ?? "",
+      ],
+    ].filter(([, value]) => Number.isFinite(read(value)));
+    find("[data-chart]").hidden = values.length === 0;
+    const max = Math.max(
+      1e-9,
+      ...values.map(([, value]) => Math.abs(read(value))),
+    );
+    for (const [label, value] of values) {
       const meter = document.createElement("meter");
       meter.max = max;
-      meter.value = n;
-      meter.setAttribute("aria-label", label);
+      meter.value = Math.abs(read(value));
+      meter.setAttribute("aria-label", label + " · magnitude");
       meter.setAttribute("aria-valuetext", value);
       chart.append(label + " · " + value, meter);
     }
   }
   find("[data-compare]").onclick = () => {
     previous = rows;
+    render();
     status.textContent =
       "Referência guardada. Altere os campos e calcule novamente.";
   };
@@ -221,7 +265,7 @@ function setup(box: HTMLElement) {
     graph.open = open;
   });
   find("[data-print]").onclick = () => window.print();
-  find("[data-image]").onclick = async () => {
+  async function exportImage(share: boolean) {
     if (!rows.length) return;
     const canvas = document.createElement("canvas");
     const scale = 2;
@@ -239,18 +283,19 @@ function setup(box: HTMLElement) {
     ctx.fillRect(36, 36, 1128, canvas.height / scale - 72);
     ctx.fillStyle = "#83d889";
     ctx.font = "700 26px system-ui, sans-serif";
-    ctx.fillText("SIMULA E POUPA", 72, 96);
+    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, 72, 62, 65, 65);
+    ctx.fillText("SIMULA E POUPA", logo.naturalWidth ? 153 : 72, 101);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 38px system-ui, sans-serif";
-    ctx.fillText(title.slice(0, 46), 72, 158);
+    ctx.fillText(title, 72, 158, 1056);
     ctx.font = "500 23px system-ui, sans-serif";
     rows.forEach(([label, value], index) => {
       const y = 218 + index * 72;
       ctx.fillStyle = "#d8e7dc";
-      ctx.fillText(label.slice(0, 48), 72, y);
+      ctx.fillText(label, 72, y, 660);
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "right";
-      ctx.fillText(value.slice(0, 42), 1128, y);
+      ctx.fillText(value, 1128, y, 365);
       ctx.textAlign = "left";
       ctx.strokeStyle = "#31533b";
       ctx.beginPath();
@@ -261,7 +306,7 @@ function setup(box: HTMLElement) {
     ctx.fillStyle = "#a9c5ae";
     ctx.font = "18px system-ui, sans-serif";
     ctx.fillText(
-      "Estimativa educativa · confira premissas e fontes no site",
+      "simulaepoupa.com · Estimativa educativa · confira as premissas",
       72,
       canvas.height / scale - 70,
     );
@@ -275,7 +320,7 @@ function setup(box: HTMLElement) {
     const file = new File([blob], "resultado-simula-e-poupa.png", {
       type: "image/png",
     });
-    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+    if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ title, files: [file] });
         status.textContent = "Imagem compartilhada.";
@@ -290,7 +335,13 @@ function setup(box: HTMLElement) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     status.textContent = "Imagem baixada. Você pode anexá-la ao compartilhar.";
-  };
+  }
+  find("[data-image]").onclick = () => void exportImage(false);
+  const shareImage = find("[data-share-image]");
+  shareImage.hidden = !navigator.canShare?.({
+    files: [new File([""], "resultado.png", { type: "image/png" })],
+  });
+  shareImage.onclick = () => void exportImage(true);
   const clean = location.origin + location.pathname;
   find("[data-link]").onclick = async () => {
     if (
@@ -349,9 +400,8 @@ function setup(box: HTMLElement) {
   }
 
   find("[data-share]").onclick = () => {
-    const message = confirm(
-      "Incluir valores no WhatsApp? Escolha Cancelar para compartilhar apenas o link.",
-    )
+    const message = box.querySelector<HTMLInputElement>("[data-share-values]")!
+      .checked
       ? text()
       : title;
     window.open(

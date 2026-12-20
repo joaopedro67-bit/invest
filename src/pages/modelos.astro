@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import { embedTools } from "../data/embeds";
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
@@ -45,7 +46,69 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
         <a href={base + "centrais/fitness/"}>Abrir a central Fitness</a>
       </p>
     </article>
+    <article class="panel">
+      <h2>Controle de custos do leite</h2>
+      <p>
+        Registre produção, venda, alimentação, energia e outros gastos para
+        apurar o custo por litro.
+      </p>
+      <a class="button" href={base + "modelos/custos-do-leite.csv"} download>
+        Baixar modelo CSV
+      </a>
+      <p>
+        <a href={base + "ferramentas/calculo/producao-leiteira/"}>
+          Calcular o custo por litro
+        </a>
+      </p>
+    </article>
+    <article class="panel">
+      <h2>Orçamento de plantio por talhão</h2>
+      <p>
+        Separe despesas de sementes, adubos, máquinas e mão de obra por área
+        plantada.
+      </p>
+      <a
+        class="button"
+        href={base + "modelos/orcamento-de-plantio.csv"}
+        download
+      >
+        Baixar modelo CSV
+      </a>
+      <p>
+        <a href={base + "ferramentas/calculo/plantio-hectare/"}>
+          Calcular o custo por hectare
+        </a>
+      </p>
+    </article>
   </section>
+  {canonical && (
+    <section aria-labelledby="incorporaveis">
+      <h2 id="incorporaveis">Calculadoras para seu site</h2>
+      <p>
+        Copie o HTML para adicionar a calculadora a um blog ou site. Os valores
+        são calculados no navegador.
+      </p>
+      {embedTools.map(({ slug, title }) => {
+        const url = new URL(base + "incorporar/" + slug + "/", canonical).href;
+        return (
+          <details>
+            <summary>{title}</summary>
+            <p>
+              <a href={url}>Abrir versão incorporável</a>
+            </p>
+            <label>
+              Código HTML
+              <textarea
+                readonly
+                rows="4"
+                style="width:100%"
+              >{`<iframe src="${url}" title="${title} · Simula e Poupa" width="100%" height="650" loading="lazy" style="border:0"></iframe>`}</textarea>
+            </label>
+          </details>
+        );
+      })}
+    </section>
+  )}
 </BaseLayout>
 
 <style>

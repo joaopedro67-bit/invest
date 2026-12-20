@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Adicionados embeds de produção leiteira, plantio por hectare e reajuste salarial, modelos agro e destaques na home. Aprimorados gráficos, histórico, imagens e envio pelo WhatsApp.
+
 Atualizados os ícones de navegador e instalação, imagem de compartilhamento, Twitter Cards e logotipo no JSON-LD usando a marca atual.
 
 Ativado e testado na Cloudflare o redirecionamento permanente de www.simulaepoupa.com para https://simulaepoupa.com com preservação de caminho e parâmetros.

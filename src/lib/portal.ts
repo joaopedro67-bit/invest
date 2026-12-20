@@ -37,6 +37,15 @@ const option = (label: string, ...options: string[]): Field => ({
 const pct = (label: string, x: number, max = 100, series?: number) =>
   field(label + " (%)", x, 0, max, false, series);
 const tools: Tool[] = [];
+export function parsePortalInput(raw: string, field: Field) {
+  const value = raw.trim();
+  if (
+    !/^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,6})?$/.test(value) ||
+    (field.label.endsWith("(R$)") && /,\d{3}/.test(value))
+  )
+    return NaN;
+  return Number(value.replaceAll(".", "").replace(",", "."));
+}
 function add(
   category: string,
   slug: string,

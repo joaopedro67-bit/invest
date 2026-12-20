@@ -4,6 +4,7 @@ import Icon from "../components/Icon.astro";
 import { centers, coreCenterIds } from "../data/centers";
 import ActionLink from "../components/ActionLink.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
+import DesafioFinanceiro from "../components/DesafioFinanceiro.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { tools } from "../data/tools";
 import { goals } from "../data/goals";
@@ -175,6 +176,22 @@ const goalsHref = `${base}objetivos/`;
         </div>
       </section>
     </div>
+  </section>
+  <DesafioFinanceiro showSecondOffer />
+  <section class="goal-section" aria-labelledby="agro-em-destaque">
+    <h2 id="agro-em-destaque">Calculadoras agro em destaque</h2>
+    <nav class="quick-links" aria-labelledby="agro-em-destaque">
+      <a href={base + "ferramentas/calculo/producao-leiteira/"}>
+        Custo por litro de leite
+      </a>
+      <a href={base + "ferramentas/custo-de-racao/"}>
+        Custo de ração por animal
+      </a>
+      <a href={base + "ferramentas/calculo/plantio-hectare/"}>
+        Custo de plantio por hectare
+      </a>
+      <a href={base + "modelos/"}>Baixar modelos agro gratuitos</a>
+    </nav>
   </section>
 
   <section
@@ -680,12 +697,14 @@ const goalsHref = `${base}objetivos/`;
     margin-inline-start: 0.4rem;
   }
   .quick-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.7rem;
     margin-block: 1rem;
   }
   .quick-links a {
+    flex: 1 1 15rem;
+    min-inline-size: 0;
     display: flex;
     gap: 0.7rem;
     align-items: center;

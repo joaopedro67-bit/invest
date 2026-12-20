@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Crescimento em prévia local. Três calculadoras incorporáveis, atalhos agro na home e dois modelos CSV. O histórico local permite comparar e excluir cenários individuais. Imagens usam a marca atual.
+
 Identidade externa v3 preparada com a marca oficial. Favicon estável, ícones do manifesto e Apple Touch, cartão social de 1200 × 630 e logotipo dos dados estruturados.
 
 Cloudflare — 301 de www para o domínio principal ativo e verificado em produção. Home, calculadora com parâmetros e categorias em HTTP chegaram ao destino HTTPS em um salto, com 200.

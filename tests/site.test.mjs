@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { desafioFinanceiroUrl } from "../src/data/affiliate.ts";
+import {
+  desafioFinanceiroUrl,
+  secondKiwifyOfferUrl,
+} from "../src/data/affiliate.ts";
 import { env } from "node:process";
 import { test } from "node:test";
 import { URL } from "node:url";
@@ -22,6 +25,7 @@ test("publicidade restrita ao controle financeiro e links externos protegidos", 
       "trilhas/primeiro-orcamento",
     ].map((path) => path + "/index.html"),
   );
+  allowed.add("index.html");
   for (const file of await readdir(output, { recursive: true })) {
     if (!file.endsWith(".html")) continue;
     const path = file.replaceAll("\\", "/");
@@ -33,6 +37,11 @@ test("publicidade restrita ao controle financeiro e links externos protegidos", 
       path,
     );
     if (expected) assert.match(html, /Publicidade · Link de afiliado/);
+    assert.equal(
+      html.split(secondKiwifyOfferUrl).length - 1,
+      path === "index.html" ? 1 : 0,
+      path,
+    );
     for (const [tag, href] of html.matchAll(
       /<a\b[^>]*href="(https?:\/\/[^"]+)"[^>]*>/g,
     )) {
@@ -40,7 +49,8 @@ test("publicidade restrita ao controle financeiro e links externos protegidos", 
         continue;
       assert.match(tag, /target="_blank"/, path + tag);
       assert.match(tag, /rel="noopener noreferrer/, path + tag);
-      if (href === desafioFinanceiroUrl) assert.match(tag, /sponsored/);
+      if ([desafioFinanceiroUrl, secondKiwifyOfferUrl].includes(href))
+        assert.match(tag, /sponsored/);
     }
   }
   assert.equal(allowed.size, 0);
@@ -482,6 +492,30 @@ test("calculadoras preservam o link e dispensam código de incorporação", asyn
     headers,
     /^\/ferramentas\/\*\r?\n {2}Content-Security-Policy: frame-ancestors 'none'/m,
   );
+});
+
+test("incorporações usam páginas isoladas e os modelos agro podem ser baixados", async () => {
+  for (const slug of [
+    "producao-leiteira",
+    "plantio-hectare",
+    "reajuste-salarial",
+  ]) {
+    const embed = await readFile(
+      new URL("incorporar/" + slug + "/index.html", output),
+      "utf8",
+    );
+    assert.match(embed, /name="robots" content="noindex"/);
+    assert.match(embed, /data-embed=/);
+    assert.doesNotMatch(embed, /data-toolkit|google-adsense-account/);
+    assert.ok(embed.includes(base + "ferramentas/calculo/" + slug + "/"));
+  }
+  for (const name of ["custos-do-leite", "orcamento-de-plantio"]) {
+    const csv = await readFile(
+      new URL("modelos/" + name + ".csv", output),
+      "utf8",
+    );
+    assert.ok(csv.trim().split(";").length >= 8);
+  }
 });
 
 test("o diretório reúne as sete novas centrais e cada uma abre no build", async () => {

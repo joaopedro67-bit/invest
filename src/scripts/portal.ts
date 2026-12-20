@@ -1,4 +1,10 @@
-import { portal, evaluate, display, type Field } from "../lib/portal";
+import {
+  portal,
+  evaluate,
+  display,
+  parsePortalInput,
+  type Field,
+} from "../lib/portal";
 import { getIndicator } from "../lib/series";
 const form = document.querySelector<HTMLFormElement>("[data-portal]")!;
 const tool = portal.find((t) => t.slug === form.dataset.portal)!;
@@ -109,19 +115,10 @@ if (window.self !== window.top) {
   form.addEventListener("reset", () => queueMicrotask(rememberDraft));
 }
 const monetary = (f: Field) => f.label.endsWith("(R$)");
-function parse(raw: string, f: Field) {
-  const v = raw.trim();
-  if (
-    !/^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,6})?$/.test(v) ||
-    (monetary(f) && /,\d{3}/.test(v))
-  )
-    return NaN;
-  return Number(v.replaceAll(".", "").replace(",", "."));
-}
 inputs.forEach((input, i) => {
   const f = tool.fields[i];
   input.addEventListener("blur", () => {
-    const n = parse(input.value, f);
+    const n = parsePortalInput(input.value, f);
     if (!f.options && Number.isFinite(n) && n >= f.min && n <= f.max)
       input.value = n.toLocaleString("pt-BR", {
         minimumFractionDigits: monetary(f) ? 2 : 0,
@@ -170,7 +167,7 @@ form.addEventListener("submit", (e) => {
   try {
     const values = inputs.map((el, i) => {
       const f = tool.fields[i],
-        x = parse(el.value, f);
+        x = parsePortalInput(el.value, f);
       if (
         !Number.isFinite(x) ||
         x < f.min ||

@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Os códigos de incorporação ficam em Modelos gratuitos. Páginas de incorporação usam cálculo local e `noindex`. Após publicação autorizada, verificar o iframe no domínio público e acompanhar uso e cliques nas ferramentas agro.
+
 A home indica `/favicon.png` como favicon estável. Imagem social e ícones de instalação usam `/marca-v3/`. As buscas e redes sociais atualizam seus próprios caches após nova leitura.
 
 Concluída a consolidação de www na Cloudflare. A regra preserva caminho e consulta. A antiga /mercado/ com www usa dois saltos até /centrais/economia/.
