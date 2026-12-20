@@ -415,11 +415,14 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
     assert.match(brand, /Simula e Poupa/);
 
     assert.equal(favicon, base + "favicon.png");
-    assert.ok(html.includes('href="' + base + 'apple-touch-icon.png"'));
+    assert.ok(html.includes('href="' + base + 'marca-v3/icone-180.png"'));
     assert.ok(html.includes('href="' + base + 'favicon.ico"'));
     if (page === "index.html" && indexable) {
       assert.match(html, /"@type":"WebSite","name":"Simula e Poupa"/);
-      const image = new URL(base + "simula-e-poupa.png", siteOrigin).href;
+      const image = new URL(
+        base + "marca-v3/compartilhar-1200x630.png",
+        siteOrigin,
+      ).href;
       assert.ok(html.includes('property="og:image" content="' + image + '"'));
       assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
     }

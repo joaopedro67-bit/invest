@@ -1,5 +1,9 @@
 # Estado do projeto
 
+Identidade externa v3 preparada com a marca oficial. Favicon estável, ícones do manifesto e Apple Touch, cartão social de 1200 × 630 e logotipo dos dados estruturados.
+
+Cloudflare — 301 de www para o domínio principal ativo e verificado em produção. Home, calculadora com parâmetros e categorias em HTTP chegaram ao destino HTTPS em um salto, com 200.
+
 20/12/2026 — Publicado 9de8a47 (Pages 50637417291). Verificados 108 destinos HTTP 200, canonical própria e indexação permitida, 70 ferramentas, 301 de /mercado/ para Economia. Corrigido o caminho do fallback HTML para subdiretórios, com 18 testes de site aprovados nesse modo.
 
 20/12/2026 — CSV Web de 12 a 18/12, 795 impressões, 18 cliques, CTR 2,26%, posição aproximada 12,17. O filtro de 28 dias trouxe sete datas. Em 17 e 18/12 houve 553 impressões sem clique. Recorte distinto dos totais informados verbalmente.

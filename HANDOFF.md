@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+A home indica `/favicon.png` como favicon estável. Imagem social e ícones de instalação usam `/marca-v3/`. As buscas e redes sociais atualizam seus próprios caches após nova leitura.
+
+Concluída a consolidação de www na Cloudflare. A regra preserva caminho e consulta. A antiga /mercado/ com www usa dois saltos até /centrais/economia/.
+
 Publicação SEO verificada. GET HTTP redireciona para HTTPS. O www serve 200 com canonical sem www. A consolidação por HTTP 301 depende de acesso à conta Cloudflare. Considerar que os dados locais de cada origem são independentes.
 
 CSV recebido. As 50 consultas visíveis cobrem só 77 impressões e zero cliques. Acompanhar “calculadora reajuste salarial” (10,75) e “simulador tesouro direto” (13,14). Conferir após publicação o redirecionamento de /mercado/ e a consolidação de www no domínio principal, que depende da hospedagem. Comparar períodos equivalentes.

@@ -28,19 +28,30 @@ const navigation = links ?? [
   { href: `${base}favoritos/`, label: "Favoritos" },
 ];
 const socialImage =
-  canonical && new URL(base + "simula-e-poupa.png", canonical).href;
+  canonical &&
+  new URL(base + "marca-v3/compartilhar-1200x630.png", canonical).href;
+const brandLogo =
+  canonical && new URL(base + "marca-v3/icone-512.png", canonical).href;
+const organization = {
+  "@type": "Organization",
+  name: "Simula e Poupa",
+  url: canonical && new URL(base, canonical).href,
+  logo: brandLogo,
+};
+const schemaWithBrand =
+  schema?.publisher &&
+  typeof schema.publisher === "object" &&
+  "name" in schema.publisher &&
+  schema.publisher.name === organization.name
+    ? { ...schema, publisher: { ...schema.publisher, ...organization } }
+    : schema;
 const identity = Astro.url.pathname === base &&
   canonical && {
     "@type": "WebSite",
     name: "Simula e Poupa",
     url: canonical.href,
     inLanguage: "pt-BR",
-    publisher: {
-      "@type": "Organization",
-      name: "Simula e Poupa",
-      url: canonical.href,
-      logo: socialImage,
-    },
+    publisher: organization,
   };
 ---
 
@@ -72,17 +83,23 @@ const identity = Astro.url.pathname === base &&
         <meta property="og:site_name" content="Simula e Poupa" />
         <meta property="og:image" content={socialImage} />
         <meta property="og:image:type" content="image/png" />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={socialImage} />
-        <meta name="twitter:image:alt" content="Símbolo do Simula e Poupa" />
-        <meta property="og:image:alt" content="Símbolo do Simula e Poupa" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
+        <meta
+          name="twitter:image:alt"
+          content="Logotipo do Simula e Poupa sobre fundo verde-escuro"
+        />
+        <meta
+          property="og:image:alt"
+          content="Logotipo do Simula e Poupa sobre fundo verde-escuro"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
       </>
     )}
-    {indexable && schema && <StructuredData data={schema} />}
+    {indexable && schemaWithBrand && <StructuredData data={schemaWithBrand} />}
     {indexable &&
       !schema &&
       Astro.url.pathname.startsWith(base + "ferramentas/") && (
@@ -108,13 +125,19 @@ const identity = Astro.url.pathname === base &&
     <link
       rel="icon"
       type="image/x-icon"
-      sizes="32x32"
+      sizes="16x16 32x32 48x48 96x96 192x192"
       href={base + "favicon.ico"}
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href={base + "favicon.svg?v=3"}
     />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href={base + "apple-touch-icon.png"}
+      href={base + "marca-v3/icone-180.png"}
     />
     <link rel="stylesheet" href={`${base}styles/base.css`} />
   </head>

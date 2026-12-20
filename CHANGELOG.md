@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+Atualizados os ícones de navegador e instalação, imagem de compartilhamento, Twitter Cards e logotipo no JSON-LD usando a marca atual.
+
+Ativado e testado na Cloudflare o redirecionamento permanente de www.simulaepoupa.com para https://simulaepoupa.com com preservação de caminho e parâmetros.
+
 20/12/2026 — Publicação do lote SEO e fallback estático de Mercado para Economia com suporte a subdiretórios.
 
 20/12/2026 — Ajustes orientados pela exportação do Search Console em Tesouro, reajuste salarial, produtividade e bovinos. Regra de redirecionamento da antiga rota de mercado para Economia e atalhos na página 404.
