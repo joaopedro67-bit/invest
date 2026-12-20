@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+20/12/2026 — Publicação do lote SEO e fallback estático de Mercado para Economia com suporte a subdiretórios.
+
 20/12/2026 — Ajustes orientados pela exportação do Search Console em Tesouro, reajuste salarial, produtividade e bovinos. Regra de redirecionamento da antiga rota de mercado para Economia e atalhos na página 404.
 
 20/12/2026 — SEO 2. Exemplos contextualizados, títulos e respostas para agro, trabalho, consórcio e preço de venda. Recomendações por assunto, links das centrais e metadados WebApplication.

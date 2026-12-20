@@ -20,7 +20,10 @@ export default defineConfig({
   site,
   base: env.PAGES_BASE_PATH || "/",
   trailingSlash: "always",
-  redirects: { "/mercado": "/centrais/economia/" },
+  redirects: {
+    "/mercado":
+      (env.PAGES_BASE_PATH || "").replace(/\/$/, "") + "/centrais/economia/",
+  },
   devToolbar: { enabled: false },
   vite: {
     define: {

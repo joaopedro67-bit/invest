@@ -1,5 +1,7 @@
 # Estado do projeto
 
+20/12/2026 — Publicado 9de8a47 (Pages 50637417291). Verificados 108 destinos HTTP 200, canonical própria e indexação permitida, 70 ferramentas, 301 de /mercado/ para Economia. Corrigido o caminho do fallback HTML para subdiretórios, com 18 testes de site aprovados nesse modo.
+
 20/12/2026 — CSV Web de 12 a 18/12, 795 impressões, 18 cliques, CTR 2,26%, posição aproximada 12,17. O filtro de 28 dias trouxe sete datas. Em 17 e 18/12 houve 553 impressões sem clique. Recorte distinto dos totais informados verbalmente.
 
 20/12/2026 — SEO 2 local. Proprietário informou 800 impressões, 18 cliques, CTR de 2,25% e posição 24, sem período especificado. Verificados 83 testes, 108 URLs com títulos e descrições únicos, canonical própria e um H1. JSON de 172 blocos estruturados analisado. Publicação pendente.

@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Publicação SEO verificada. GET HTTP redireciona para HTTPS. O www serve 200 com canonical sem www. A consolidação por HTTP 301 depende de acesso à conta Cloudflare. Considerar que os dados locais de cada origem são independentes.
+
 CSV recebido. As 50 consultas visíveis cobrem só 77 impressões e zero cliques. Acompanhar “calculadora reajuste salarial” (10,75) e “simulador tesouro direto” (13,14). Conferir após publicação o redirecionamento de /mercado/ e a consolidação de www no domínio principal, que depende da hospedagem. Comparar períodos equivalentes.
 
 SEO 2 — Solicitação de CSV do Search Console enviada. Cruzar consulta e URL quando disponíveis, priorizando posições 4 a 15 com impressões recorrentes. Separar marca e termos genéricos. Não atribuir cliques a indivíduos. Medir após publicação autorizada.
