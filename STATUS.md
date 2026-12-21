@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.
+
 Publicação da versão internacional autorizada pelo proprietário, com checkout USD pendente. QA final: 113 páginas EN, 63 calculadoras, 115 páginas brasileiras indexáveis, 94 pares hreflang, 226 URLs e 99 testes aprovados.
 
 QA em andamento: 113 páginas e 63 calculadoras em inglês validadas nas duas larguras, 99 testes automatizados, e os fluxos fundamentais das 13 centrais no Chrome. Pendência comercial externa: XLSX localizados e checkouts USD não fornecidos. Publicação condicionada ao checklist.

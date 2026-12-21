@@ -65,3 +65,7 @@ Foram exercitados também reabertura de link compartilhado, OFX em USD, backup s
 As planilhas XLSX privadas não foram encontradas nas pastas do projeto, Downloads e Documentos consultadas. A loja em inglês preserva demonstração CSV e catálogo com preços e checkouts indisponíveis. Os arquivos próprios localizados e checkouts reais não foram confirmados.
 
 O proprietário autorizou a publicação da edição internacional com compras em USD indisponíveis até receber os links e os arquivos. A pendência comercial permanece registrada separadamente. A verificação final do sitemap confirmou 226 URLs, 111 inglesas indexáveis, 94 pares recíprocos e nenhum arquivo comercial no artefato.
+
+## Publicação confirmada
+
+Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.

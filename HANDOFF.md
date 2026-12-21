@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.
+
 Publicação anglófona autorizada após QA completo dos fluxos amostrados e todas as rotas. A preparação comercial internacional depende de arquivos e URLs reais; acompanhar após publicação.
 
 Validação do Chrome em 360 e 1280 px passou para todas as 113 páginas e 63 ferramentas. Testes de exportação, transferência, registros, calendário, CSV, backup criptografado e documentos passaram. Retomar itens restantes do checklist e considerar a dependência comercial antes de publicar.

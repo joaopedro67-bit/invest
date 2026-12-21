@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+- Publicação internacional cea993d validada em produção, com 226 URLs HTTP 200 e acesso dos EUA e Alemanha.
+
 - Finalizada a auditoria de rotas e responsividade PT-BR/en-US, com 99 testes e validação de todos os destinos internos, canonicals e alternates. Checkout USD pendente conforme autorização.
 
 - QA de todas as páginas inglesas, cálculos padrão, controles especializados, exportação, transferência e 13 centrais. Incluídos campos separados de custo e duração em dias/meses no simulador agro.
