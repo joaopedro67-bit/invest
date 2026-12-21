@@ -2,7 +2,7 @@ export const products = [
   {
     slug: "producao-leiteira",
     name: "Gestão de produção leiteira",
-    price: 29.9,
+    price: 9.9,
     intro:
       "Acompanhe a receita do leite e identifique quanto custa cada litro vendido.",
     benefits: [
@@ -15,7 +15,7 @@ export const products = [
   {
     slug: "custos-por-hectare",
     name: "Gestão agrícola e custos por hectare",
-    price: 39.9,
+    price: 9.9,
     intro:
       "Organize os custos da safra e compare o gasto por hectare com a produtividade.",
     benefits: [
@@ -28,7 +28,7 @@ export const products = [
   {
     slug: "alimentacao-animal",
     name: "Controle de custos com alimentação animal",
-    price: 24.9,
+    price: 7.9,
     intro:
       "Saiba quanto custa alimentar o lote e compare o custo por animal e por quilo de ganho.",
     benefits: [
@@ -46,7 +46,7 @@ export const products = [
   {
     slug: "financeiro-pessoal",
     name: "Controle financeiro pessoal",
-    price: 14.9,
+    price: 4.9,
     intro: "Planeje o mês com um limite de despesas e uma meta de economia.",
     benefits: [
       "Registre renda principal, renda extra, despesas e dívidas por categoria.",
@@ -65,7 +65,7 @@ export const products = [
   {
     slug: "financeiro-empresarial",
     name: "Controle financeiro empresarial",
-    price: 29.9,
+    price: 9.9,
     intro: "Controle entradas, saídas e saldo acumulado de caixa da empresa.",
     benefits: [
       "Separe os movimentos operacionais de investimentos e financiamentos.",
@@ -79,21 +79,34 @@ export const products = [
 export const bundle = {
   slug: "pacote-completo",
   name: "Pacote das cinco planilhas",
-  price: 79.9,
+  price: 24.9,
   intro:
     "As cinco planilhas Excel para agro, finanças pessoais e gestão empresarial.",
   benefits: [
     "Inclui os cinco arquivos XLSX individuais.",
     "Use os painéis e lançamentos de cada área em arquivos separados.",
-    "Economize R$ 59,60 em relação aos preços individuais.",
   ],
   tools: [],
 } as const;
 export const storeItems = [...products, bundle];
 export type StoreItem = (typeof storeItems)[number];
+export const bundleSavings =
+  (products.reduce(
+    (total, product) => total + Math.round(product.price * 100),
+    0,
+  ) -
+    Math.round(bundle.price * 100)) /
+  100;
 
-// Adicione os destinos de checkout fornecidos pela plataforma de vendas.
-const checkoutUrls: Partial<Record<StoreItem["slug"], string>> = {};
+// Preencha cada chave com o link real de pagamento único da Kiwify.
+const checkoutUrls: Record<StoreItem["slug"], string> = {
+  "financeiro-pessoal": "",
+  "producao-leiteira": "",
+  "custos-por-hectare": "",
+  "alimentacao-animal": "",
+  "financeiro-empresarial": "",
+  "pacote-completo": "",
+};
 export function checkoutFor(slug: StoreItem["slug"]) {
   const value = checkoutUrls[slug];
   if (!value) return;
@@ -101,7 +114,8 @@ export function checkoutFor(slug: StoreItem["slug"]) {
     const url = new URL(value);
     if (
       url.protocol === "https:" &&
-      ["pay.kiwify.com.br", "pay.hotmart.com"].includes(url.hostname) &&
+      url.origin === "https://pay.kiwify.com.br" &&
+      /^\/[A-Za-z0-9]+\/?$/.test(url.pathname) &&
       !url.username &&
       !url.password
     )

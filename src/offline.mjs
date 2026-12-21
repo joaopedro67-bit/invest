@@ -7,8 +7,18 @@ export default {
   hooks: {
     "astro:build:done": async ({ dir }) => {
       const root = fileURLToPath(dir);
-      const paths = (await readdir(root, { recursive: true }))
-        .map((path) => path.replaceAll("\\", "/"))
+      const files = (await readdir(root, { recursive: true })).map((path) =>
+        path.replaceAll("\\", "/"),
+      );
+      const prohibited = files.filter((path) =>
+        /\.(?:xlsx|xlsm|xlsb|xls|ods|zip|7z|rar)$/i.test(path),
+      );
+      if (prohibited.length)
+        throw new Error(
+          "Arquivos de planilha ou pacotes no build público: " +
+            prohibited.join(", "),
+        );
+      const paths = files
         .filter((path) =>
           /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|app\.webmanifest|.*\.png|favicon\.ico)$/.test(
             path,

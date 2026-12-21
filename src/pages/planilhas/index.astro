@@ -2,7 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import SpreadsheetPurchase from "../../components/SpreadsheetPurchase.astro";
-import { bundle, products } from "../../data/spreadsheet-store";
+import {
+  bundle,
+  bundleSavings,
+  formatStorePrice,
+  products,
+} from "../../data/spreadsheet-store";
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,7 +28,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   <section class="panel bundle" aria-labelledby="pacote">
     <div>
       <h2 id="pacote">{bundle.name}</h2>
-      <p>{bundle.intro} Economize R$ 59,60 em relação à compra individual.</p>
+      <p>
+        {bundle.intro} Economize{" "}
+        <strong>{formatStorePrice(bundleSavings)}</strong> em relação à compra
+        individual.
+      </p>
       <a
         href={base + "planilhas/" + bundle.slug + "/"}
         data-store-action="produto"
@@ -34,6 +43,10 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     </div>
     <SpreadsheetPurchase item={bundle} />
   </section>
+  <p>
+    Pagamento único no checkout da Kiwify. Após a aprovação, o acesso aos
+    arquivos digitais será enviado por e-mail.
+  </p>
   <section class="products" aria-label="Catálogo de planilhas">
     {products.map((item) => (
       <article class="panel">

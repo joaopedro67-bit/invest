@@ -17,6 +17,14 @@ coverage/
 *.pfx
 *.p12
 /privado/
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.ods
+*.zip
+*.7z
+*.rar
 
 # Arquivos do sistema
 .DS_Store

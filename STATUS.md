@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Loja Kiwify com preços ajustados e pacote de R$ 24,90. Os arquivos comerciais ficam fora do repositório e o build bloqueia planilhas e arquivos compactados na saída pública. Seis checkouts pendentes.
+
 Loja de planilhas com seis ofertas, incluindo o pacote. Cinco XLSX privados com fórmulas recalculadas após reabertura e após edição de dados. As prévias públicas são imagens dos painéis fictícios. Os checkouts aguardam os links fornecidos pelo proprietário.
 
 Crescimento em prévia local. Três calculadoras incorporáveis, atalhos agro na home e dois modelos CSV. O histórico local permite comparar e excluir cenários individuais. Imagens usam a marca atual.

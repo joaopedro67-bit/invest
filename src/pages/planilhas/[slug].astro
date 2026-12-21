@@ -6,7 +6,9 @@ import {
   storeItems,
   products,
   bundle,
+  bundleSavings,
   checkoutFor,
+  formatStorePrice,
 } from "../../data/spreadsheet-store";
 import { newTools } from "../../data/simulators";
 import { tools } from "../../data/tools";
@@ -64,6 +66,16 @@ const schema = {
   <h1>{item.name}</h1>
   <p>{item.intro}</p>
   <SpreadsheetPurchase {item} />
+  {isBundle && (
+    <p>
+      Economize <strong>{formatStorePrice(bundleSavings)}</strong> em relação à
+      compra individual.
+    </p>
+  )}
+  <p>
+    Pagamento único na Kiwify. Após a aprovação, você receberá por e-mail o
+    acesso à Central de Planilhas para baixar o arquivo digital.
+  </p>
   <section aria-labelledby="beneficios">
     <h2 id="beneficios">O que você pode acompanhar</h2>
     <ul>

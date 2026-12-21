@@ -4,6 +4,11 @@ import {
   desafioFinanceiroUrl,
   secondKiwifyOfferUrl,
 } from "../src/data/affiliate.ts";
+import {
+  bundleSavings,
+  checkoutFor,
+  storeItems,
+} from "../src/data/spreadsheet-store.ts";
 import { env } from "node:process";
 import { test } from "node:test";
 import { URL } from "node:url";
@@ -496,13 +501,33 @@ test("calculadoras preservam o link e dispensam código de incorporação", asyn
 
 test("a loja publica prévias e mantém os arquivos comerciais fora do artefato", async () => {
   const files = await readdir(output, { recursive: true });
-  assert.ok(files.every((file) => !/\.(xlsx|zip)$/i.test(file)));
+  assert.ok(
+    files.every(
+      (file) => !/\.(xlsx|xlsm|xlsb|xls|ods|zip|7z|rar)$/i.test(file),
+    ),
+  );
   const catalog = await readFile(
     new URL("planilhas/index.html", output),
     "utf8",
   );
-  assert.equal((catalog.match(/Disponível em breve/g) ?? []).length, 6);
-  assert.doesNotMatch(catalog, /https:\/\/pay\.(kiwify\.com\.br|hotmart\.com)/);
+  const pending = storeItems.filter(({ slug }) => !checkoutFor(slug));
+  assert.equal(
+    (catalog.match(/Disponível em breve/g) ?? []).length,
+    pending.length,
+  );
+  assert.equal(
+    (catalog.match(/data-store-action="checkout"/g) ?? []).length,
+    storeItems.length - pending.length,
+  );
+  assert.equal(bundleSavings, 17.6);
+  for (const item of storeItems) {
+    const product = await readFile(
+      new URL(`planilhas/${item.slug}/index.html`, output),
+      "utf8",
+    );
+    if (indexable)
+      assert.ok(product.includes(`"price":"${item.price.toFixed(2)}"`));
+  }
   const sample = await readFile(
     new URL("planilhas-previas/producao-leiteira.png", output),
   );

@@ -17,8 +17,9 @@ const checkout = checkoutFor(item.slug);
       target="_blank"
       data-store-action="checkout"
       data-store-product={item.slug}
+      data-store-price={item.price}
     >
-      Comprar na plataforma de pagamento (nova aba)
+      Comprar na Kiwify (nova aba)
     </a>
   ) : (
     <span>Disponível em breve</span>

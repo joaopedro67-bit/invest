@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+O produtor responsável cadastra pagamento único e entrega digital na Central de Planilhas. Inserir somente os links reais de cada produto em `checkoutUrls` no catálogo. Os eventos locais de checkout incluem produto, valor e moeda.
+
 Cadastrar na plataforma de venda cinco produtos individuais e o pacote. Configurar os links reais em `src/data/spreadsheet-store.ts`. Os cliques disparam o evento local `simula:planilhas` com ação e produto. Conferir pagamento e entrega após configurar.
 
 Os códigos de incorporação ficam em Modelos gratuitos. Páginas de incorporação usam cálculo local e `noindex`. Após publicação autorizada, verificar o iframe no domínio público e acompanhar uso e cliques nas ferramentas agro.

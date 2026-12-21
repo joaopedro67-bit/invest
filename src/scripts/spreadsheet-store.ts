@@ -7,6 +7,9 @@ document.addEventListener("click", (event) => {
       detail: {
         action: link.dataset.storeAction,
         product: link.dataset.storeProduct,
+        ...(link.dataset.storePrice
+          ? { value: Number(link.dataset.storePrice), currency: "BRL" }
+          : {}),
       },
     }),
   );
