@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Home inclui destaque para as planilhas Excel com o preço atual do pacote, economia e acesso ao checkout.
+
 Os seis checkouts públicos da Kiwify estão configurados no catálogo. Arquivos de entrega permanecem privados.
 
 Checkouts da leiteira, do pacote completo e do financeiro empresarial configurados. Faltam financeiro pessoal, gestão agrícola e alimentação animal.

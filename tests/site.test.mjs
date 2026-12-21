@@ -410,7 +410,11 @@ test("a home entrega o widget sem cotação pré-preenchida e sem campos de envi
   assert.ok(form);
   assert.match(form, /<fieldset disabled/);
   assert.doesNotMatch(form, /\b(?:action|name)=/);
-  assert.doesNotMatch(html, /R\$\s*\d/);
+  const widget = html.match(
+    /<section\b[^>]*id="cotacoes"[^>]*>.*?<\/section>/s,
+  )?.[0];
+  assert.ok(widget);
+  assert.doesNotMatch(widget, /R\$\s*\d/);
 });
 
 test("a galeria fica fora do artefato público", async () => {

@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+A home reutiliza o botão de checkout do catálogo. Uma promoção cronometrada depende de vigência e preço promocional reais no checkout.
+
 Todas as ofertas têm checkout. Verificar os seis botões no site publicado e manter a validação de entrega separada da verificação pública do checkout.
 
 Conferir o deploy do financeiro empresarial. Integrar os checkouts de financeiro pessoal, gestão agrícola e alimentação animal quando recebidos.

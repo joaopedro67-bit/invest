@@ -6,6 +6,12 @@ import ActionLink from "../components/ActionLink.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import DesafioFinanceiro from "../components/DesafioFinanceiro.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SpreadsheetPurchase from "../components/SpreadsheetPurchase.astro";
+import {
+  bundle,
+  bundleSavings,
+  formatStorePrice,
+} from "../data/spreadsheet-store";
 import { tools } from "../data/tools";
 import { goals } from "../data/goals";
 import { newTools } from "../data/simulators";
@@ -126,6 +132,7 @@ const goalsHref = `${base}objetivos/`;
         </ActionLink>
       </div>
       <nav class="hero-shortcuts" aria-label="Atalhos de cálculo">
+        <a href="#planilhas-em-destaque">Comprar planilhas Excel</a>
         <a href={base + "ferramentas/calculo/area-por-orcamento/"}>
           Planejar uma obra
         </a>
@@ -177,6 +184,27 @@ const goalsHref = `${base}objetivos/`;
       </section>
     </div>
   </section>
+  <section
+    class="panel home-spreadsheets"
+    id="planilhas-em-destaque"
+    aria-labelledby="titulo-planilhas-em-destaque"
+  >
+    <div>
+      <h2 id="titulo-planilhas-em-destaque">
+        Planilhas Excel para agro e finanças
+      </h2>
+      <p>
+        Leve as cinco planilhas para controle financeiro, gestão leiteira,
+        custos agrícolas e alimentação animal. O pacote economiza{" "}
+        <strong>{formatStorePrice(bundleSavings)}</strong> em relação à compra
+        individual.
+      </p>
+    </div>
+    <div class="home-spreadsheets-actions">
+      <SpreadsheetPurchase item={bundle} />
+      <a href={base + "planilhas/"}>Ver todas as planilhas e prévias</a>
+    </div>
+  </section>
   <DesafioFinanceiro showSecondOffer />
   <section class="goal-section" aria-labelledby="agro-em-destaque">
     <h2 id="agro-em-destaque">Calculadoras agro em destaque</h2>
@@ -191,7 +219,6 @@ const goalsHref = `${base}objetivos/`;
         Custo de plantio por hectare
       </a>
       <a href={base + "modelos/"}>Baixar modelos agro gratuitos</a>
-      <a href={base + "planilhas/"}>Planilhas Excel para agro e finanças</a>
     </nav>
   </section>
 
@@ -349,6 +376,7 @@ const goalsHref = `${base}objetivos/`;
 </BaseLayout>
 
 <script>
+  import "../scripts/spreadsheet-store";
   import {
     getPrivacyPreference,
     privacyEvent,
@@ -499,6 +527,35 @@ const goalsHref = `${base}objetivos/`;
 </script>
 
 <style>
+  .home-spreadsheets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: var(--accent-soft);
+    border-inline-start: 0.25rem solid var(--accent);
+    scroll-margin-block-start: 5rem;
+  }
+
+  .home-spreadsheets p {
+    max-width: 58ch;
+    margin-block-end: 0;
+  }
+
+  .home-spreadsheets-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+
+  .home-spreadsheets-actions > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
   .demo-heading,
   .demo-actions {
     display: flex;

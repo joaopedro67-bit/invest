@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Adicionado destaque da loja de planilhas na home, com atalho no hero e checkout do pacote.
+
 Ativados os checkouts de alimentação animal, gestão agrícola e controle financeiro pessoal, completando as seis ofertas.
 
 Ativado o checkout Kiwify da planilha Controle financeiro empresarial.
