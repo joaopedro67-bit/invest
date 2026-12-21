@@ -1,4 +1,6 @@
 ---
+import { centerCopy } from "../data/center-copy.en";
+import { englishPath } from "../lib/locales";
 import { centers } from "../data/centers";
 import { help } from "../data/tool-help";
 import { priorityFaq } from "../data/tool-editorial";
@@ -7,8 +9,14 @@ import { newTools } from "../data/simulators";
 import { tools } from "../data/tools";
 import { products, formatStorePrice } from "../data/spreadsheet-store";
 const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
 const catalog = [...newTools, tools.compoundInterest, tools.savingsGoal];
-const current = catalog.find((item) => base + item.path === Astro.url.pathname);
+const current = catalog.find(
+  (item) =>
+    base + (english ? englishPath(item.path) : item.path) ===
+    Astro.url.pathname,
+);
 const slug = current?.id.split(":")[1] ?? "";
 const [question, answer, example] = help[slug] ?? [];
 const legacy: Record<string, string> = {
@@ -73,82 +81,115 @@ const preferred = (nextSteps[slug] ?? []).flatMap((id) =>
 const sameCategory = catalog.filter(
   (item) => current && item !== current && category(item) === category(current),
 );
-const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
+const related = [...new Set([...preferred, ...sameCategory])]
+  .filter((item) => !english || englishPath(item.path).startsWith("en/"))
+  .slice(0, 3);
 const spreadsheet = products.find((item) =>
   item.tools.some((toolSlug) => toolSlug === slug),
 );
 ---
 
 <section class="panel toolkit" data-toolkit hidden>
-  <h2>Cenários e exportação</h2>
+  <h2>{t("Cenários e exportação", "Scenarios and export")}</h2>
   <label>
-    <input type="checkbox" data-auto /> Salvar automaticamente as próximas
-    simulações neste navegador
+    <input type="checkbox" data-auto />{" "}
+    {t(
+      "Salvar automaticamente as próximas simulações neste navegador",
+      "Automatically save future scenarios in this browser",
+    )}
   </label>
   <p class="meta">
-    Até 10 cenários por ferramenta por 30 dias. Outras pessoas com acesso ao
-    navegador poderão vê-los.
+    {t(
+      "Até 10 cenários por ferramenta por 30 dias. Outras pessoas com acesso ao navegador poderão vê-los.",
+      "Up to 10 scenarios per tool for 30 days. Other people with access to this browser may see them.",
+    )}
   </p>
   <div data-export hidden>
     <div class="buttons">
       <label>
-        Enviar resultado para{" "}
+        {t("Enviar resultado para", "Send result to")}{" "}
         <select data-destination>
           {centers.map((center) => (
-            <option value={center.id}>{center.name}</option>
+            <option value={center.id}>
+              {english ? centerCopy[center.id][0] : center.name}
+            </option>
           ))}
         </select>
       </label>
       <button type="button" data-send-to-center>
-        Salvar na central
+        {t("Salvar na central", "Save to hub")}
       </button>
-      <button data-snapshot>Guardar cenário</button>
-      <button data-compare>Comparar com a próxima conta</button>
-      <button data-copy-values>Copiar resultados</button>
-      <button data-link>Copiar link com valores</button>
-      <button data-print>Imprimir / salvar PDF</button>
+      <button type="button" data-snapshot>
+        {t("Guardar cenário", "Save scenario")}
+      </button>
+      <button type="button" data-compare>
+        {t("Comparar com a próxima conta", "Compare with next calculation")}
+      </button>
+      <button type="button" data-copy-values>
+        {t("Copiar resultados", "Copy results")}
+      </button>
+      <button type="button" data-link>
+        {t("Copiar link com valores", "Copy link with inputs")}
+      </button>
+      <button type="button" data-print>
+        {t("Imprimir / salvar PDF", "Print or save PDF")}
+      </button>
       <button type="button" data-image>
-        Baixar imagem do resultado
+        {t("Baixar imagem do resultado", "Download result image")}
       </button>
       <button type="button" data-share-image hidden>
-        Compartilhar imagem
+        {t("Compartilhar imagem", "Share image")}
       </button>
-      <button data-csv>Baixar CSV</button>
+      <button type="button" data-csv>
+        {t("Baixar CSV", "Download CSV")}
+      </button>
       <label>
-        <input type="checkbox" data-share-values /> Incluir os resultados na
-        mensagem
+        <input type="checkbox" data-share-values />{" "}
+        {t(
+          "Incluir os resultados na mensagem",
+          "Include results in the message",
+        )}
       </label>
-      <button data-share>Compartilhar pelo WhatsApp</button>
+      <button type="button" data-share>
+        {t("Compartilhar pelo WhatsApp", "Share on WhatsApp")}
+      </button>
     </div>
     <p class="meta">
-      O link com valores inclui suas entradas. Compartilhe apenas dados que
-      possam ser vistos por outras pessoas. Ao compartilhar pelo WhatsApp, você
-      escolhe se inclui os resultados na mensagem.
+      {t(
+        "O link com valores inclui suas entradas. Compartilhe apenas dados que possam ser vistos por outras pessoas. Ao compartilhar pelo WhatsApp, você escolhe se inclui os resultados na mensagem.",
+        "A link with inputs includes the values you entered. Share only information others may see. You can choose whether to include results in the WhatsApp message.",
+      )}
     </p>
     <div class="scroll">
       <table>
-        <caption>Comparativo de resultados</caption>
+        <caption>{t("Comparativo de resultados", "Result comparison")}</caption>
         <thead>
           <tr>
-            <th>Medida</th>
-            <th>Atual</th>
-            <th data-previous>Anterior</th>
+            <th>{t("Medida", "Metric")}</th>
+            <th>{t("Atual", "Current")}</th>
+            <th data-previous>{t("Anterior", "Previous")}</th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
     <details data-chart>
-      <summary>Gráfico de comparação por medida</summary>
+      <summary>
+        {t("Gráfico de comparação por medida", "Comparison chart by metric")}
+      </summary>
       <p class="meta">
-        As barras mostram o tamanho do valor. O sinal aparece junto ao número.
+        {t(
+          "As barras mostram o tamanho do valor. O sinal aparece junto ao número.",
+          "Bars indicate the amount. The sign is shown next to each number.",
+        )}
       </p>
       <label>
-        Medida do gráfico <select data-chart-metric></select>
+        {t("Medida do gráfico", "Chart metric")}{" "}
+        <select data-chart-metric></select>
       </label>
       <div></div>
     </details>
-    {spreadsheet && (
+    {!english && spreadsheet && (
       <div class="spreadsheet-recommendation">
         <strong>Quer acompanhar esses números ao longo do ano?</strong>
         <a
@@ -164,12 +205,14 @@ const spreadsheet = products.find((item) =>
   </div>
   <p role="status"></p>
   <details>
-    <summary>Histórico de cenários</summary>
+    <summary>{t("Histórico de cenários", "Scenario history")}</summary>
     <div data-records></div>
-    <button data-erase>Apagar cenários desta ferramenta</button>
+    <button type="button" data-erase>
+      {t("Apagar cenários desta ferramenta", "Clear scenarios for this tool")}
+    </button>
   </details>
 </section>
-{example && (
+{!english && example && (
   <section>
     <h2>Exemplo prático</h2>
     <p>{example}</p>
@@ -180,7 +223,7 @@ const spreadsheet = products.find((item) =>
     </details>
   </section>
 )}
-{priorityFaq[slug] && (
+{!english && priorityFaq[slug] && (
   <section aria-label="Dúvidas sobre o cálculo">
     <h2>Dúvidas sobre o cálculo</h2>
     {priorityFaq[slug].map(([question, answer]) => (
@@ -191,40 +234,42 @@ const spreadsheet = products.find((item) =>
     ))}
   </section>
 )}
-{current && !("category" in current) && (
+{!english && current && !("category" in current) && (
   <p class="meta">
     Referência de cálculo · 14/12/2026 · Dados fornecidos pelo usuário. Consulte
     a metodologia e as premissas desta página.
   </p>
 )}
-<nav class="related" aria-label="Ferramentas relacionadas">
-  <h2>Continue simulando</h2>
-  {related.map((item) => (
-    <a href={base + item.path}>
-      {toolSeo[item.id.split(":")[1]]?.title ?? item.title}
+{!english && (
+  <nav class="related" aria-label="Ferramentas relacionadas">
+    <h2>Continue simulando</h2>
+    {related.map((item) => (
+      <a href={base + item.path}>
+        {toolSeo[item.id.split(":")[1]]?.title ?? item.title}
+      </a>
+    ))}
+    {[
+      "producao-leiteira",
+      "custo-de-racao",
+      "plantio-hectare",
+      "reajuste-salarial",
+    ].includes(slug) && (
+      <a href={base + "modelos/"}>
+        Modelos gratuitos e calculadoras incorporáveis
+      </a>
+    )}
+    <a href={base + "painel/"}>Meu painel financeiro</a>
+    <a
+      href={
+        "mailto:simulaepoupa@gmail.com?subject=" +
+        encodeURIComponent("Reportar erro · " + current?.title)
+      }
+    >
+      Reportar erro
     </a>
-  ))}
-  {[
-    "producao-leiteira",
-    "custo-de-racao",
-    "plantio-hectare",
-    "reajuste-salarial",
-  ].includes(slug) && (
-    <a href={base + "modelos/"}>
-      Modelos gratuitos e calculadoras incorporáveis
-    </a>
-  )}
-  <a href={base + "painel/"}>Meu painel financeiro</a>
-  <a
-    href={
-      "mailto:simulaepoupa@gmail.com?subject=" +
-      encodeURIComponent("Reportar erro · " + current?.title)
-    }
-  >
-    Reportar erro
-  </a>
-  <a href={base + "indicadores/"}>Indicadores econômicos</a>
-</nav>
+    <a href={base + "indicadores/"}>Indicadores econômicos</a>
+  </nav>
+)}
 <script>
   import "../scripts/tool-actions";
   import "../scripts/spreadsheet-store";

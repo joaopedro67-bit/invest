@@ -1,26 +1,35 @@
+---
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
 <details class="quick-calc">
-  <summary>Conta rápida</summary>
+  <summary>{t("Conta rápida", "Quick calculator")}</summary>
   <form data-quick-calc>
     <label>
-      Primeiro número <input name="first" type="number" step="any" required />
+      {t("Primeiro número", "First number")}{" "}
+      <input name="first" type="number" step="any" required />
     </label>
     <label>
-      Operação{" "}
+      {t("Operação", "Operation")}{" "}
       <select name="operation">
-        <option value="sum">Somar</option>
-        <option value="subtract">Subtrair</option>
-        <option value="multiply">Multiplicar</option>
-        <option value="divide">Dividir</option>
+        <option value="sum">{t("Somar", "Add")}</option>
+        <option value="subtract">{t("Subtrair", "Subtract")}</option>
+        <option value="multiply">{t("Multiplicar", "Multiply")}</option>
+        <option value="divide">{t("Dividir", "Divide")}</option>
       </select>
     </label>
     <label>
-      Segundo número <input name="second" type="number" step="any" required />
+      {t("Segundo número", "Second number")}{" "}
+      <input name="second" type="number" step="any" required />
     </label>
-    <button>Calcular</button>
+    <button>{t("Calcular", "Calculate")}</button>
     <output aria-live="polite"></output>
   </form>
 </details>
 <script>
+  const english = document.documentElement.lang === "en-US";
+  const t = (pt: string, en: string) => (english ? en : pt);
   const form = document.querySelector<HTMLFormElement>("[data-quick-calc]")!;
   const output = form.querySelector("output")!;
   form.addEventListener("submit", (event) => {
@@ -30,7 +39,10 @@
       b = Number(fields.get("second"));
     const operation = fields.get("operation");
     if (operation === "divide" && b === 0) {
-      output.textContent = "Não é possível dividir por zero.";
+      output.textContent = t(
+        "Não é possível dividir por zero.",
+        "Cannot divide by zero.",
+      );
       return;
     }
     const result =
@@ -42,8 +54,13 @@
             ? a * b
             : a / b;
     output.textContent = Number.isFinite(result)
-      ? result.toLocaleString("pt-BR", { maximumSignificantDigits: 12 })
-      : "Resultado fora do limite.";
+      ? result.toLocaleString(english ? "en-US" : "pt-BR", {
+          maximumSignificantDigits: 12,
+        })
+      : t(
+          "Resultado fora do limite.",
+          "Result is outside the supported range.",
+        );
   });
 </script>
 <style>

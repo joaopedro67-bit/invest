@@ -1,28 +1,35 @@
+---
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
 <details data-reading-preferences hidden>
-  <summary aria-label="Opções de leitura">
+  <summary aria-label={t("Opções de leitura", "Reading preferences")}>
     <strong aria-hidden="true">Aa</strong>
-    <span>Leitura</span>
+    <span>{t("Leitura", "Reading")}</span>
   </summary>
   <div class="controls">
-    <strong>Opções de leitura</strong>
-    <small>Ajustes salvos neste navegador</small>
+    <strong>{t("Opções de leitura", "Reading preferences")}</strong>
+    <small>
+      {t("Ajustes salvos neste navegador", "Preferences saved in this browser")}
+    </small>
     <button type="button" data-reading="light" aria-pressed="false">
-      Modo claro
+      {t("Modo claro", "Light mode")}
     </button>
     <button type="button" data-reading="largeText" aria-pressed="false">
-      Texto maior
+      {t("Texto maior", "Larger text")}
     </button>
     <button type="button" data-reading="contrast" aria-pressed="false">
-      Alto contraste
+      {t("Alto contraste", "High contrast")}
     </button>
     <button type="button" data-reading="spacing" aria-pressed="false">
-      Mais espaço entre linhas
+      {t("Mais espaço entre linhas", "More line spacing")}
     </button>
     <button type="button" data-reading="links" aria-pressed="false">
-      Sublinhar links
+      {t("Sublinhar links", "Underline links")}
     </button>
     <button type="button" class="reset">
-      Restaurar padrão
+      {t("Restaurar padrão", "Reset defaults")}
     </button>
   </div>
 </details>

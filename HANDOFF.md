@@ -1,5 +1,19 @@
 # Contexto para a próxima sessão
 
+Publicação anglófona autorizada após QA completo dos fluxos amostrados e todas as rotas. A preparação comercial internacional depende de arquivos e URLs reais; acompanhar após publicação.
+
+Validação do Chrome em 360 e 1280 px passou para todas as 113 páginas e 63 ferramentas. Testes de exportação, transferência, registros, calendário, CSV, backup criptografado e documentos passaram. Retomar itens restantes do checklist e considerar a dependência comercial antes de publicar.
+
+Retomar docs/I18N-PARITY.md no item de controles específicos das calculadoras e depois auditar fluxos avançados das centrais. Chaves USD separadas para calendário, workspace, planilhas locais e documentos.
+
+A loja inglesa usa os mesmos componentes da brasileira, com dados USD em spreadsheet-store.ts e checkout internacional vazio. Preencher somente links reais. A demonstração usa o CSV em inglês. Retomar tradução pelos fluxos das centrais e pelas calculadoras universais. Ver docs/I18N-PARITY.md.
+
+A prévia americana inclui as seis ferramentas pedidas (uma preexistente) e quatro adaptações de finanças pessoais. Continuar a tradução das centrais, agro, utilidades e conteúdo. Não avançar com preço de planilhas ou afiliados.
+
+A nova prévia local inclui /en/goals/, /en/hubs/, /en/favorites/ e /en/templates/ com componentes compartilhados. Continuar pelas centrais individuais e calculadoras ainda em português. Não tratar links para o original como tradução.
+
+A Home passou para src/components/HomePage.astro e é usada por / e /en/. Os links de ferramentas brasileiras ainda sem versão correspondente continuam abrindo o original em português. Preços brasileiros e afiliados ficam para etapa posterior.
+
 Internacionalização inicial pronta para revisão. Consulte docs/INTERNATIONALIZATION.md. Após a publicação autorizada, reenvie o sitemap e valide as páginas /en/ no Search Console. O restante do catálogo brasileiro ainda precisa de localização ou adaptação de mercado.
 
 Publicar e conferir o destaque da loja com cinco cards, acesso ao catálogo e botão de checkout do pacote.

@@ -1,5 +1,19 @@
 # Histórico de alterações
 
+- Finalizada a auditoria de rotas e responsividade PT-BR/en-US, com 99 testes e validação de todos os destinos internos, canonicals e alternates. Checkout USD pendente conforme autorização.
+
+- QA de todas as páginas inglesas, cálculos padrão, controles especializados, exportação, transferência e 13 centrais. Incluídos campos separados de custo e duração em dias/meses no simulador agro.
+
+- Localizadas rotas de ferramentas, simuladores agro, busca, guias, glossário, trilhas, indicadores, calendário e 13 centrais. Componente de exportação e cenários reutilizado. Acrescentadas ferramentas de remuneração e unidades americanas.
+
+- Compartilhados o catálogo e as páginas de planilhas, rodapé e preferências de privacidade. Incluídas oito ofertas USD e calculadora americana de quitação de cartão.
+
+- Acrescentadas cinco calculadoras do mercado americano e quatro traduções em USD com fórmulas compartilhadas. A hipoteca existente continua no mesmo URL.
+
+- Acrescentadas versões em inglês para Objetivos, Centrais, Favoritos e Modelos, com quatro CSVs gratuitos localizados e alternância recíproca de idioma.
+
+- Home e cabeçalho compartilhados entre português e inglês, com tradução dos controles principais e acesso às calculadoras do catálogo.
+
 Adicionada edição en-US estática com sete ferramentas financeiras, dois guias, páginas institucionais e alternância de idioma.
 
 Ampliado o destaque da loja de planilhas na home, com prévias, preços e atalho na primeira tela.

@@ -20,10 +20,20 @@ export type Workspace = {
   active: string;
   profiles: { name: string; records: RecordItem[] }[];
 };
-const key = "sep:workspace:v1";
+function workspaceKey() {
+  return typeof document !== "undefined" &&
+    document.documentElement.lang === "en-US"
+    ? "sep:workspace:v1:USD"
+    : "sep:workspace:v1";
+}
 const clean = (): Workspace => ({
-  active: "Pessoal",
-  profiles: [{ name: "Pessoal", records: [] }],
+  active: workspaceKey().endsWith(":USD") ? "Personal" : "Pessoal",
+  profiles: [
+    {
+      name: workspaceKey().endsWith(":USD") ? "Personal" : "Pessoal",
+      records: [],
+    },
+  ],
 });
 const short = (x: unknown, max: number): x is string =>
   typeof x === "string" && x.trim().length > 0 && x.length <= max;
@@ -57,7 +67,8 @@ function validRecord(item: RecordItem) {
     item.kind === "Simulação" &&
     short(title, 120) &&
     short(path, 240) &&
-    /^\/(?:[\w-]+\/)*ferramentas\/(?:[\w-]+\/)+$/.test(path) &&
+    (/^\/(?:[\w-]+\/)*ferramentas\/(?:[\w-]+\/)+$/.test(path) ||
+      /^\/(?:[\w-]+\/)*en\/[\w-]+-calculator\/$/.test(path)) &&
     Array.isArray(rows) &&
     rows.length > 0 &&
     rows.length <= 60 &&
@@ -91,11 +102,11 @@ export function validate(data: Workspace): Workspace {
   return data;
 }
 export function readWorkspace(): Workspace {
-  const raw = localStorage.getItem(key);
+  const raw = localStorage.getItem(workspaceKey());
   return raw ? validate(JSON.parse(raw)) : clean();
 }
 export function saveWorkspace(data: Workspace) {
-  localStorage.setItem(key, JSON.stringify(validate(data)));
+  localStorage.setItem(workspaceKey(), JSON.stringify(validate(data)));
 }
 export function profile(data: Workspace) {
   return data.profiles.find((p) => p.name === data.active)!;

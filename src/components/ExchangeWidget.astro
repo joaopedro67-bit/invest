@@ -7,6 +7,8 @@ import { tools } from "../data/tools";
 import { currencies, fetchClosingQuote } from "../lib/ptax";
 import archive from "../data/ptax-snapshot.json";
 
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
 const snapshot = { ...archive };
 if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   await Promise.allSettled(
@@ -28,11 +30,17 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   <header>
     <div>
       <h2 id="titulo-cotacoes">
-        <Icon name="cotacoes" tile /> Cotações e conversor de moedas
+        <Icon name="cotacoes" tile />{" "}
+        {t(
+          "Cotações e conversor de moedas",
+          "Exchange rates and currency converter",
+        )}
       </h2>
       <p class="description">
-        Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A
-        variação compara os dois fechamentos mais recentes disponíveis.
+        {t(
+          "Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação compara os dois fechamentos mais recentes disponíveis.",
+          "See the value of one U.S. dollar or euro in Brazilian reais at the PTAX selling rate. The change compares the two latest available closing rates.",
+        )}
       </p>
     </div>
     <FavoriteToggle id={tools.exchange.id} />
@@ -49,13 +57,13 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
         ))}
       </div>
       <p class="meta">
-        Fonte{" "}
+        {t("Fonte", "Source")}{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios"
         >
-          Banco Central do Brasil
+          {t("Banco Central do Brasil", "Central Bank of Brazil")}
         </a>
         ·{" "}
         <a
@@ -63,16 +71,21 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
           rel="noopener noreferrer"
           href="https://opendatacommons.org/licenses/odbl/1-0/"
         >
-          Licença ODbL 1.0
+          {t("Licença ODbL 1.0", "ODbL 1.0 license")}
         </a>
-        · Horário de Brasília
+        · {t("Horário de Brasília", "Brasília time")}
       </p>
       <button class="refresh" type="button" data-exchange-refresh disabled>
-        Atualizar cotações
+        {t("Atualizar cotações", "Refresh exchange rates")}
       </button>
       <p class="meta" data-exchange-status role="status"></p>
       <noscript>
-        <p>Ative o JavaScript para consultar as cotações e usar o conversor.</p>
+        <p>
+          {t(
+            "Ative o JavaScript para consultar as cotações e usar o conversor.",
+            "Enable JavaScript to see exchange rates and use the converter.",
+          )}
+        </p>
       </noscript>
     </div>
     <form
@@ -80,32 +93,43 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
       data-converter
       aria-labelledby="titulo-conversor"
     >
-      <h3 id="titulo-conversor">Conversor de moedas</h3>
+      <h3 id="titulo-conversor">
+        {t("Conversor de moedas", "Currency converter")}
+      </h3>
       <p class="meta" id="conversor-premissas">
-        Estimativa educacional com base no fechamento da PTAX. As taxas de
-        bancos e corretoras podem ser diferentes. A estimativa exclui impostos e
-        tarifas.
+        {t(
+          "Estimativa educacional com base no fechamento da PTAX. As taxas de bancos e corretoras podem ser diferentes. A estimativa exclui impostos e tarifas.",
+          "This educational estimate uses PTAX closing rates. Banks and brokers may apply different rates. Taxes and fees are excluded.",
+        )}
       </p>
       <fieldset disabled>
         <div class="conversion-fields">
           <div class="direction-field">
-            <label for="conversor-direcao">Converter</label>
+            <label for="conversor-direcao">{t("Converter", "Convert")}</label>
             <select id="conversor-direcao" autocomplete="off">
-              <option value="USD:BRL">Dólar para real</option>
-              <option value="BRL:USD">Real para dólar</option>
-              <option value="EUR:BRL">Euro para real</option>
-              <option value="BRL:EUR">Real para euro</option>
+              <option value="USD:BRL">
+                {t("Dólar para real", "U.S. dollars to Brazilian reais")}
+              </option>
+              <option value="BRL:USD">
+                {t("Real para dólar", "Brazilian reais to U.S. dollars")}
+              </option>
+              <option value="EUR:BRL">
+                {t("Euro para real", "Euros to Brazilian reais")}
+              </option>
+              <option value="BRL:EUR">
+                {t("Real para euro", "Brazilian reais to euros")}
+              </option>
             </select>
           </div>
           <MoneyField
             id="conversor-valor"
-            label="Valor em dólares"
-            unit="US$"
+            label={t("Valor em dólares", "Amount in U.S. dollars")}
+            unit={t("US$", "$")}
           />
         </div>
         <p class="conversion-error" id="conversor-erro" hidden></p>
         <button type="submit">
-          <Icon name="cotacoes" /> Converter valor
+          <Icon name="cotacoes" /> {t("Converter valor", "Convert amount")}
         </button>
       </fieldset>
       <output

@@ -1,0 +1,182 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import SpreadsheetPurchase from "../components/SpreadsheetPurchase.astro";
+import {
+  bundle,
+  bundleSavings,
+  formatStorePrice,
+  products,
+  usBundle,
+  usBundleSavings,
+  usStoreItems,
+} from "../data/spreadsheet-store";
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+const catalog = english
+  ? usStoreItems.filter(({ slug }) => slug !== usBundle.slug)
+  : products;
+const featured = english ? usBundle : bundle;
+const savings = english ? usBundleSavings : bundleSavings;
+const storePath = base + (english ? "en/spreadsheets/" : "planilhas/");
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title={t(
+    "Planilhas Excel de finanças e agro | Simula e Poupa",
+    "Excel Spreadsheets for Finance and Farming | Simula e Poupa",
+  )}
+  description={t(
+    "Conheça cinco planilhas Excel com dashboards para produção leiteira, custos por hectare, alimentação animal e controle financeiro pessoal ou empresarial.",
+    "Explore Excel dashboards for dairy production, crop expenses, livestock feed, budgeting, and business cash flow.",
+  )}
+  {canonical}
+>
+  <Breadcrumb
+    items={[
+      { label: t("Início", "Home"), href: base + (english ? "en/" : "") },
+      { label: t("Planilhas", "Spreadsheets") },
+    ]}
+  />
+  <h1>
+    {t(
+      "Planilhas Excel para agro e finanças",
+      "Excel spreadsheets for farming and finance",
+    )}
+  </h1>
+  <p>
+    {t(
+      "Confira os painéis, veja o que cada arquivo calcula e escolha a planilha que\n    se encaixa na sua rotina.",
+      "Browse the dashboards, see what each workbook calculates, and choose a spreadsheet that suits your work.",
+    )}
+  </p>
+  <section class="panel bundle" aria-labelledby="pacote">
+    <div>
+      <h2 id="pacote">{featured.name}</h2>
+      <p>
+        {featured.intro} {t("Economize", "Save")}{" "}
+        <strong>{formatStorePrice(savings, english)}</strong>{" "}
+        {t(
+          "em relação à compra individual.",
+          "compared with buying separately.",
+        )}
+      </p>
+      <a
+        href={storePath + featured.slug + "/"}
+        data-store-action="produto"
+        data-store-product={featured.slug}
+      >
+        {t("Ver o que vem no pacote", "See what is included")}
+      </a>
+    </div>
+    <SpreadsheetPurchase item={featured} />
+  </section>
+  <p>
+    {t(
+      "Pagamento único no checkout da Kiwify. Após a aprovação, o acesso aos arquivos digitais será enviado por e-mail.",
+      "Paid workbooks are priced in USD. Online checkout will be available once the USD offers are configured. The free download is available now.",
+    )}
+  </p>
+  <section
+    class="products"
+    aria-label={t("Catálogo de planilhas", "Spreadsheet catalog")}
+  >
+    {catalog.map((item) => (
+      <article class="panel">
+        {!("download" in item && item.download) && (
+          <a
+            class="preview"
+            href={storePath + item.slug + "/"}
+            data-store-action="produto"
+            data-store-product={item.slug}
+          >
+            <img
+              src={
+                base +
+                "planilhas-previas/" +
+                (("previews" in item ? item.previews?.[0] : undefined) ??
+                  item.slug) +
+                ".png"
+              }
+              alt={
+                t("Prévia do dashboard de ", "Dashboard preview for ") +
+                item.name
+              }
+              width="1192"
+              height="532"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        )}
+        <h2>{item.name}</h2>
+        <p>{item.intro}</p>
+        <SpreadsheetPurchase {item} />
+        <a
+          href={storePath + item.slug + "/"}
+          data-store-action="produto"
+          data-store-product={item.slug}
+        >
+          {t("Detalhes e prévia gratuita", "Details and free preview")}
+        </a>
+      </article>
+    ))}
+  </section>
+  <p>
+    {t(
+      "Para começar com um arquivo em branco, explore os",
+      "Explore our blank templates under",
+    )}{" "}
+    <a href={base + (english ? "en/templates/" : "modelos/")}>
+      {t("modelos CSV gratuitos", "free CSV templates")}
+    </a>
+    .
+  </p>
+</BaseLayout>
+<script>
+  import "../scripts/spreadsheet-store";
+</script>
+<style>
+  .bundle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  .bundle,
+  article {
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+  .bundle p {
+    max-width: 60ch;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: 1rem;
+  }
+  article {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+  article h2,
+  article p {
+    margin: 0;
+  }
+  .preview {
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    background: white;
+  }
+</style>

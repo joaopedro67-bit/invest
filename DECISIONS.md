@@ -1,5 +1,15 @@
 # Registro de decisões
 
+- O proprietário autorizou expressamente publicar a edição internacional com catálogo e demo disponíveis e compras USD indisponíveis, enquanto os artefatos e links internacionais aguardam fornecimento.
+
+- Aprovado pelo proprietário: checklist persistente em docs/I18N-PARITY.md e execução progressiva. Registros em USD isolados de BRL. Alternativas americanas para ferramentas brasileiras quando apropriado.
+
+- Aprovado em 21/12/2026: estrutura comercial equivalente em inglês e preços em USD. Na prévia, a planilha pessoal é básica, os outros quatro produtos individuais são premium e o pacote de três agrupa as planilhas agro. A venda exige checkout real e arquivos correspondentes fornecidos em separado.
+
+- Aprovado em 20/12/2026: publicar ferramentas dos EUA apenas sob /en/. Regras brasileiras permanecem na edição portuguesa. Traduções de ferramentas gerais devem reutilizar a matemática existente quando aplicável.
+
+- Aprovado pelo proprietário: português e inglês devem compartilhar interface e funcionalidades. Localizar texto, moeda e formatos quando aplicável. Adaptar ofertas, preços e afiliação em uma tarefa posterior.
+
 2026-12-21 — Edição en-US em /en/ com conteúdo estático e USD. Hreflang apenas entre equivalentes mantidos no registro de rotas; a escolha de idioma nunca redireciona automaticamente. Catálogo Kiwify e ofertas brasileiras permanecem no mercado original.
 
 2026-12-21 — Implementado localmente. Títulos e descrições específicos por ferramenta, com marca quando cabe no título de 62 caracteres; FAQ editorial visível, sem depender de resultado enriquecido; URLs e publicação condicionadas à autorização anterior.

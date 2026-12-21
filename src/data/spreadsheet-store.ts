@@ -89,7 +89,17 @@ export const bundle = {
   tools: [],
 } as const;
 export const storeItems = [...products, bundle];
-export type StoreItem = (typeof storeItems)[number];
+export type StoreItem = {
+  slug: string;
+  name: string;
+  price: number;
+  intro: string;
+  benefits: readonly string[];
+  tools: readonly string[];
+  previews?: readonly string[];
+  download?: string;
+};
+type BrazilianSlug = (typeof storeItems)[number]["slug"];
 export const bundleSavings =
   (products.reduce(
     (total, product) => total + Math.round(product.price * 100),
@@ -99,7 +109,7 @@ export const bundleSavings =
   100;
 
 // Preencha cada chave com o link real de pagamento único da Kiwify.
-const checkoutUrls: Record<StoreItem["slug"], string> = {
+const checkoutUrls: Record<BrazilianSlug, string> = {
   "financeiro-pessoal": "https://pay.kiwify.com.br/I9kDRmM",
   "producao-leiteira": "https://pay.kiwify.com.br/u9T0ILU",
   "custos-por-hectare": "https://pay.kiwify.com.br/X4h966V",
@@ -107,8 +117,18 @@ const checkoutUrls: Record<StoreItem["slug"], string> = {
   "financeiro-empresarial": "https://pay.kiwify.com.br/l6ji7xh",
   "pacote-completo": "https://pay.kiwify.com.br/tnVRVis",
 };
-export function checkoutFor(slug: StoreItem["slug"]) {
-  const value = checkoutUrls[slug];
+// Configure USD checkouts and affiliate offers only after the URLs are issued by the provider.
+export const usCommerce: {
+  checkouts: Readonly<Record<string, string>>;
+  affiliateOffers: readonly { label: string; url: string }[];
+  courses: readonly { title: string; url: string }[];
+} = { checkouts: {}, affiliateOffers: [], courses: [] };
+
+export function checkoutFor(slug: string, english = false) {
+  const urls: Readonly<Record<string, string>> = english
+    ? usCommerce.checkouts
+    : checkoutUrls;
+  const value = Object.hasOwn(urls, slug) ? urls[slug] : undefined;
   if (!value) return;
   try {
     const url = new URL(value);
@@ -124,7 +144,116 @@ export function checkoutFor(slug: StoreItem["slug"]) {
     return;
   }
 }
-export const formatStorePrice = (price: number) =>
-  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-    price,
-  );
+export const formatStorePrice = (price: number, english = false) =>
+  new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
+    style: "currency",
+    currency: english ? "USD" : "BRL",
+  }).format(price);
+
+const productCopy = [
+  [
+    "Dairy Production Tracker",
+    "Track milk revenue and the cost of each liter sold.",
+    [
+      "Log feed, animal health, labor, and energy costs.",
+      "Compare milk produced and sold, and calculate liters per cow per day.",
+      "Review the monthly trends and average cost per liter.",
+    ],
+  ],
+  [
+    "Crop Costs per Hectare",
+    "Track crop expenses and compare cost per hectare with yield.",
+    [
+      "Separate seed, fertilizer, equipment, labor, and other costs.",
+      "Track acreage and harvest volume to calculate yield.",
+      "Review revenue, net results, and cost per kilogram.",
+    ],
+  ],
+  [
+    "Livestock Feed Cost Tracker",
+    "Track feeding costs per animal and per kilogram of weight gained.",
+    [
+      "Log concentrates, forage, supplements, freight, and handling.",
+      "Track losses, usable feed, and feed conversion.",
+      "Compare daily costs per animal and cost of weight gain.",
+    ],
+  ],
+  [
+    "Personal Budget Spreadsheet",
+    "Plan monthly expenses and track progress toward a savings goal.",
+    [
+      "Track regular and extra income, expenses, and debt.",
+      "Compare monthly balances with your savings goal.",
+      "Review your saving rate and available cash over the year.",
+    ],
+  ],
+  [
+    "Business Cash Flow Tracker",
+    "Track cash coming in, cash going out, and your running business balance.",
+    [
+      "Separate operating, investing, and financing cash flows.",
+      "Track cash generation, net flow, and ending balance by month.",
+      "Set a minimum balance and flag months that fall below it.",
+    ],
+  ],
+] as const;
+
+export const usProducts: StoreItem[] = products.map((item, index) => {
+  const [name, intro, benefits] = productCopy[index];
+  return {
+    ...item,
+    name,
+    intro,
+    benefits,
+    price: item.slug === "financeiro-pessoal" ? 4.99 : 7.99,
+  };
+});
+
+export const usBundle: StoreItem = {
+  ...bundle,
+  name: "Complete Five-Spreadsheet Bundle",
+  price: 19.99,
+  intro:
+    "Five Excel workbooks for farming, personal budgets, and business cash flow.",
+  benefits: [
+    "Includes the five individual Excel workbooks.",
+    "Use separate dashboards and records for each area.",
+  ],
+  previews: usProducts.map(({ slug }) => slug),
+};
+
+export const usStoreItems: StoreItem[] = [
+  ...usProducts,
+  {
+    slug: "budget-demo",
+    name: "Free Monthly Budget Demo",
+    price: 0,
+    intro: "Try a blank monthly budget template in U.S. dollars.",
+    benefits: [
+      "Track income and expenses by category.",
+      "Open the CSV in Excel or another spreadsheet app.",
+    ],
+    tools: ["orcamento-mensal"],
+    previews: [],
+    download: "modelos/en/monthly-budget.csv",
+  },
+  {
+    slug: "farm-bundle",
+    name: "Three-Spreadsheet Farm Bundle",
+    price: 12.99,
+    intro:
+      "Combine dairy, crop, and feed cost tracking in three Excel workbooks.",
+    benefits: [
+      "Includes dairy production, crop costs, and livestock feed costs.",
+      "Keep separate records and dashboards for each area.",
+    ],
+    tools: ["producao-leiteira", "plantio-hectare", "custo-de-racao"],
+    previews: usProducts.slice(0, 3).map(({ slug }) => slug),
+  },
+  usBundle,
+];
+
+export const usBundleSavings =
+  (usProducts.reduce((total, item) => total + Math.round(item.price * 100), 0) -
+    Math.round(usBundle.price * 100)) /
+  100;

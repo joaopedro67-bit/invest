@@ -1,5 +1,11 @@
 # Memória oficial
 
+O checklist I18N-PARITY.md é o registro obrigatório da internacionalização, com conclusão condicionada a implementação e teste.
+
+A edição inglesa deve usar os mesmos componentes e fluxos da brasileira. Preços aprovados em USD: demo gratuita, individual básica 4,99, premium 7,99, pacote de três 12,99 e completo 19,99.
+
+A edição americana deve acompanhar o layout e as funcionalidades da brasileira. Localizar texto, moeda e formatos conforme o contexto. Preços de planilhas e afiliados serão tratados separadamente.
+
 As URLs brasileiras permanecem na raiz; a edição americana usa /en/ e USD. A preferência de idioma é local e não provoca redirecionamento automático.
 
 

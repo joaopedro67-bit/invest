@@ -1,0 +1,12 @@
+---
+import HubWorkspace from "../../../components/HubWorkspace.astro";
+import { centers } from "../../../data/centers";
+export function getStaticPaths() {
+  return centers.map((center) => ({
+    params: { central: center.id },
+    props: { center },
+  }));
+}
+---
+
+<HubWorkspace center={Astro.props.center} />

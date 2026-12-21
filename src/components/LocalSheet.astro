@@ -1,15 +1,26 @@
+---
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
 <details class="panel local-sheet">
-  <summary>Planilha local</summary>
+  <summary>{t("Planilha local", "Local spreadsheet")}</summary>
   <p>
-    Use números ou fórmulas como <code>=A1+B2</code>. Operações disponíveis:
-    soma, subtração, multiplicação e divisão.
+    {t("Use números ou fórmulas como", "Use numbers or formulas such as")}{" "}
+    <code>=A1+B2</code>.{" "}
+    {t(
+      "Operações disponíveis: soma, subtração, multiplicação e divisão.",
+      "Supported operations: addition, subtraction, multiplication, and division.",
+    )}
   </p>
   <div class="sheet-scroll">
     <table data-sheet>
-      <caption>Planilha do perfil ativo</caption>
+      <caption>
+        {t("Planilha do perfil ativo", "Active profile spreadsheet")}
+      </caption>
       <thead>
         <tr>
-          <th scope="col">Linha</th>
+          <th scope="col">{t("Linha", "Row")}</th>
           {["A", "B", "C", "D"].map((col) => (
             <th scope="col">{col}</th>
           ))}
@@ -26,7 +37,9 @@
                   data-cell={col + (i + 1)}
                   maxlength="50"
                 />
-                <output aria-label={"Resultado de " + col + (i + 1)}></output>
+                <output
+                  aria-label={t("Resultado de ", "Result for ") + col + (i + 1)}
+                ></output>
               </td>
             ))}
           </tr>
@@ -36,10 +49,12 @@
   </div>
   <p role="status" data-sheet-status></p>
   <button type="button" data-sheet-export>
-    Exportar CSV de resultados
+    {t("Exportar CSV de resultados", "Export results CSV")}
   </button>
 </details>
 <script>
+  const english = document.documentElement.lang === "en-US";
+  const t = (pt: string, en: string) => (english ? en : pt);
   import { sheetValue } from "../lib/sheet";
   import { download, readWorkspace } from "../lib/workspace";
   const sheet = document.querySelector("[data-sheet]")!;
@@ -47,7 +62,8 @@
   const inputs = Array.from(
     sheet.querySelectorAll<HTMLInputElement>("[data-cell]"),
   );
-  const key = () => "sep:sheet:v1:" + readWorkspace().active;
+  const key = () =>
+    (english ? "sep:sheet:v1:USD:" : "sep:sheet:v1:") + readWorkspace().active;
   let cells: Record<string, string> = {};
   let activeKey = "";
   function refresh() {
@@ -55,7 +71,9 @@
       const output = input.parentElement!.querySelector("output")!;
       try {
         output.textContent = input.value.trim().startsWith("=")
-          ? sheetValue(cells, input.dataset.cell!).toLocaleString("pt-BR")
+          ? sheetValue(cells, input.dataset.cell!).toLocaleString(
+              english ? "en-US" : "pt-BR",
+            )
           : "";
       } catch (error) {
         output.textContent = (error as Error).message;
@@ -73,7 +91,10 @@
             : "";
       refresh();
     } catch {
-      status.textContent = "Não foi possível abrir a planilha do perfil.";
+      status.textContent = t(
+        "Não foi possível abrir a planilha do perfil.",
+        "Unable to open the profile spreadsheet.",
+      );
     }
   }
   for (const input of inputs)
@@ -86,9 +107,12 @@
         cells[input.dataset.cell!] = input.value;
         localStorage.setItem(activeKey, JSON.stringify(cells));
         refresh();
-        status.textContent = "Salvo neste navegador.";
+        status.textContent = t(
+          "Salvo neste navegador.",
+          "Saved in this browser.",
+        );
       } catch {
-        status.textContent = "Não foi possível salvar.";
+        status.textContent = t("Não foi possível salvar.", "Unable to save.");
       }
     };
   document

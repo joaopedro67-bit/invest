@@ -56,26 +56,23 @@ export function planSpending(income: number, expenses: number, cut: number) {
   return { before, after: before + cut, yearly: cut * 12 };
 }
 
-export function planDebt({
-  debt,
-  rate,
-  payment,
-  term,
-  extra = 0,
-}: Record<string, number>) {
+export function planDebt(
+  { debt, rate, payment, term, extra = 0 }: Record<string, number>,
+  rateDivisor = 10000,
+) {
   // Valores monetários em centavos, taxa em centésimos de ponto percentual.
   if (
     ![debt, rate, extra].every(Number.isSafeInteger) ||
     debt < 1 ||
     debt > 1e11 ||
     rate < 0 ||
-    rate > 10000 ||
+    rate > rateDivisor ||
     extra < 0 ||
     extra > 1e11
   )
     throw new RangeError("Revise o saldo, a taxa e o valor extra.");
   const interest = (balance: number) =>
-    Math.floor((balance * rate + 5000) / 10000);
+    Math.floor((balance * rate + rateDivisor / 2) / rateDivisor);
   if (term !== undefined) {
     if (
       payment !== undefined ||

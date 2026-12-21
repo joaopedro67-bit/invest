@@ -1,0 +1,1585 @@
+---
+import { portalLinks, recentSlugs } from "../lib/portal";
+import Icon from "../components/Icon.astro";
+import { centerCopy } from "../data/center-copy.en";
+import { centers, coreCenterIds } from "../data/centers";
+import ActionLink from "../components/ActionLink.astro";
+import ExchangeWidget from "../components/ExchangeWidget.astro";
+import DesafioFinanceiro from "../components/DesafioFinanceiro.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SpreadsheetPurchase from "../components/SpreadsheetPurchase.astro";
+import {
+  bundle,
+  bundleSavings,
+  formatStorePrice,
+  products,
+  usProducts,
+  usBundle,
+  usBundleSavings,
+  usCommerce,
+} from "../data/spreadsheet-store";
+import { alternates, englishPath } from "../lib/locales";
+import { goalCopy } from "../data/goal-copy.en";
+import { usPages } from "../data/us-pages";
+import { usTools } from "../data/us-tools";
+import { tools } from "../data/tools";
+import { goals } from "../data/goals";
+import { newTools } from "../data/simulators";
+import {
+  getCategoryListings,
+  getEditorialPageEntries,
+} from "../lib/editorial-content";
+
+const { english = false } = Astro.props;
+const t = (pt: string, en: string) => (english ? en : pt);
+
+const featuredBundle = english ? usBundle : bundle;
+const featuredProducts = english ? usProducts : products;
+const featuredSavings = english ? usBundleSavings : bundleSavings;
+const storePath =
+  import.meta.env.BASE_URL + (english ? "en/spreadsheets/" : "planilhas/");
+
+const calculators = [
+  {
+    ...tools.compoundInterest,
+    description: "Compare o valor investido com os juros acumulados mês a mês.",
+  },
+  {
+    ...tools.savingsGoal,
+    description: "Descubra quanto guardar por mês para atingir sua meta.",
+  },
+  ...newTools.filter((tool) => tool.path.startsWith("ferramentas/")),
+];
+const groups = [
+  {
+    label: "Investimentos",
+    slugs: [
+      "juros-compostos",
+      "meta-financeira",
+      "reserva-de-emergencia",
+      "inflacao-e-poder-de-compra",
+    ],
+  },
+  {
+    label: "Finanças pessoais",
+    slugs: [
+      "orcamento-mensal",
+      "quitacao-de-dividas",
+      "parcela-ou-a-vista",
+      "corte-de-gastos",
+    ],
+  },
+  {
+    label: "Agropecuária",
+    slugs: ["custo-de-racao", "criacao-e-engorda", "perdas-na-criacao"],
+  },
+];
+groups.push({ label: "Conversores", slugs: ["conversor-de-unidades"] });
+for (const item of portalLinks) {
+  let group = groups.find((g) => g.label === item.category);
+  if (!group) {
+    group = { label: item.category, slugs: [] };
+    groups.push(group);
+  }
+  group.slugs.push(item.id.slice(11));
+}
+const badges: Record<string, string> = {
+  "juros-compostos": "Investimentos",
+  "meta-financeira": "Em destaque",
+  "reserva-de-emergencia": "Proteção financeira",
+  "inflacao-e-poder-de-compra": "Inflação",
+  "orcamento-mensal": "Planejamento",
+  "quitacao-de-dividas": "Amortização",
+  "parcela-ou-a-vista": "Comparação",
+  "corte-de-gastos": "Economia",
+  "custo-de-racao": "Alimentação",
+  "criacao-e-engorda": "Produção",
+  "perdas-na-criacao": "Perdas do lote",
+  "conversor-de-unidades": "Conversão",
+};
+const ordered = groups.flatMap(({ label, slugs }) =>
+  slugs.map((slug) => {
+    const tool = calculators.find((item) => item.id === "ferramenta:" + slug);
+    if (!tool) throw new Error("Ferramenta ausente: " + slug);
+    return {
+      ...tool,
+      group: label,
+      badge: badges[slug] ?? label,
+      featured: slug === "meta-financeira",
+    };
+  }),
+);
+if (new Set(ordered.map((tool) => tool.id)).size !== calculators.length)
+  throw new Error("Revise as categorias das calculadoras.");
+ordered.sort(
+  (a, b) =>
+    Number(b.featured) - Number(a.featured) ||
+    Number(Boolean(badges[b.id.slice(11)])) -
+      Number(Boolean(badges[a.id.slice(11)])),
+);
+const catalog = await getEditorialPageEntries();
+const hasCategories =
+  getCategoryListings(Object.values(catalog).flat()).length > 0;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL;
+const toolPath = (path: string) => (english ? englishPath(path) : path);
+const brazilOnly = new Set([
+  "cdb-lci-lca",
+  "poupanca",
+  "custo-arroba",
+  "hectares-alqueires",
+  "funcionario-clt",
+  "emprestimo-pessoal",
+  "juros-cartao",
+  "tesouro-direto",
+  "comparador-renda-fixa",
+  "consorcio",
+  "salario-liquido",
+  "inss",
+  "irpf",
+  "mei",
+  "seguro-desemprego",
+  "fgts",
+  "rescisao",
+  "decimo-terceiro",
+  "ferias",
+  "horas-extras",
+  "importacao",
+  "custo-funcionario-clt",
+]);
+const featuredCopy: Record<string, [string, string]> = {
+  "reserva-de-emergencia": [
+    "Emergency fund",
+    "Estimate your target, how much you still need, and how much to save each month.",
+  ],
+  "orcamento-mensal": [
+    "Monthly budget",
+    "Add fixed and variable expenses and see whether your savings goal fits your income.",
+  ],
+  "quitacao-de-dividas": [
+    "Debt payoff and extra payments",
+    "Compare interest and payoff dates with an extra monthly payment.",
+  ],
+  "parcela-ou-a-vista": [
+    "Installments vs. paying upfront",
+    "Compare the total installments with the upfront price.",
+  ],
+  "corte-de-gastos": [
+    "Spending cuts",
+    "See how much is left each month before and after reducing a recurring expense.",
+  ],
+  "custo-de-racao": [
+    "Feed cost and feed conversion",
+    "Calculate feed consumption, cost per animal, and cost per kilogram of weight gained.",
+  ],
+  "criacao-e-engorda": [
+    "Livestock production and finishing",
+    "Estimate production, feed consumption, costs, and the balance for a batch.",
+  ],
+  "perdas-na-criacao": [
+    "Livestock losses and mortality",
+    "Estimate surviving units and compare costs and balances with or without losses.",
+  ],
+  "conversor-de-unidades": [
+    "Unit and unit-cost converter",
+    "Convert feed bags, kilograms, arrobas, eggs, dozens, and cases.",
+  ],
+};
+const categoryNames: Record<string, string> = {
+  Investimentos: "Investing",
+  "Finanças pessoais": "Personal finance",
+  Agropecuária: "Farming and livestock",
+  Conversores: "Converters",
+  "Economia doméstica": "Household finances",
+  "Trabalho e salário": "Employment and pay",
+  Veículos: "Vehicles",
+  "Veículos e transporte": "Vehicles and transportation",
+  Financiamentos: "Loans and financing",
+  Energia: "Energy",
+  Empreendedorismo: "Business",
+  "Construção civil": "Construction",
+  Impostos: "Taxes",
+};
+const goalsHref = base + (english ? "en/goals/" : "objetivos/");
+---
+
+<BaseLayout
+  title={t(
+    "Simuladores e calculadoras online gratuitas | Simula e Poupa",
+    "Free Online Calculators and Simulators | Simula e Poupa",
+  )}
+  description={t(
+    "Calcule juros compostos com aportes mensais, estime seu salário líquido e simule a quitação de dívidas. Calculadoras gratuitas e sem cadastro.",
+    "Plan savings and investments, compare loans, and explore finance and farming tools. Free online calculators with no sign-up required.",
+  )}
+  {canonical}
+>
+  <section class="hero" data-home-intro aria-labelledby="titulo-inicial">
+    <div class="hero-content">
+      <h1 id="titulo-inicial">
+        {t(
+          "Simuladores e calculadoras online gratuitas",
+          "Free online calculators and simulators",
+        )}
+      </h1>
+      <p>
+        {t(
+          "Planeje suas finanças, simule investimentos, calcule salários,\n        financiamentos e custos de produção rural. Tudo grátis e sem cadastro.",
+          "Plan your finances, model investments, and estimate pay, loan payments, and farm production costs. Free and no sign-up required.",
+        )}
+      </p>
+      <ul class="benefits">
+        {(english
+          ? ["Free", "No sign-up", "Instant results"]
+          : ["Grátis", "Sem cadastro", "Resultado na hora"]
+        ).map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <div class="hero-actions">
+        <ActionLink
+          href={base + toolPath(tools.compoundInterest.path)}
+          icon="juros-compostos"
+        >
+          {t("Calcular juros compostos", "Calculate compound interest")}
+        </ActionLink>
+        <ActionLink href="#calculadoras" variant="secondary">
+          {t("Todas as calculadoras", "All calculators")}
+        </ActionLink>
+        <a class="hero-store-link" href="#planilhas-em-destaque">
+          <Icon name="calculadoras" />
+          {t("Planilhas Excel", "Excel spreadsheets")}
+          <span>
+            {t("A partir de", "Starting at")}{" "}
+            {formatStorePrice(
+              Math.min(...featuredProducts.map(({ price }) => price)),
+              english,
+            )}
+          </span>
+        </a>
+      </div>
+      <nav
+        class="hero-shortcuts"
+        aria-label={t("Atalhos de cálculo", "Calculator shortcuts")}
+      >
+        <a href={base + toolPath("ferramentas/calculo/area-por-orcamento/")}>
+          {t("Planejar uma obra", "Plan a construction project")}
+        </a>
+        <a href={base + toolPath("ferramentas/calculo/producao-leiteira/")}>
+          {t("Calcular custo do leite", "Calculate milk production costs")}
+        </a>
+        <a
+          href={
+            base +
+            (english
+              ? "en/take-home-pay-calculator/"
+              : "ferramentas/calculo/salario-liquido/")
+          }
+        >
+          {t("Calcular salário líquido", "Calculate take-home pay")}
+        </a>
+        <a
+          href={
+            base +
+            (english
+              ? "en/credit-card-payoff-calculator/"
+              : "ferramentas/quitacao-de-dividas/")
+          }
+        >
+          {t("Simular quitação de dívidas", "Model debt payoff")}
+        </a>
+      </nav>
+    </div>
+    <div class="hero-media">
+      <section
+        class="center-demo"
+        aria-label={t("Explore a plataforma", "Explore the platform")}
+      >
+        <header class="demo-heading">
+          <h2>{t("Explore as centrais", "Explore the hubs")}</h2>
+          <span class="intro-bars" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+        </header>
+        {centers
+          .filter((center) => coreCenterIds.has(center.id))
+          .map((center, index) => (
+            <details
+              name="center-demo"
+              open={index === 0}
+              style={`--tile-delay: ${170 + index * 65}ms`}
+            >
+              <summary>
+                <Icon name={center.icon} tile />
+                {english
+                  ? (centerCopy[center.id]?.[0] ?? center.name)
+                  : center.name}
+              </summary>
+              <p>
+                {english
+                  ? (centerCopy[center.id]?.[1] ?? center.description)
+                  : center.description}
+              </p>
+              <a
+                href={
+                  base + (english ? "en/hubs/" : "centrais/") + center.id + "/"
+                }
+              >
+                {english
+                  ? "Open " + (centerCopy[center.id]?.[0] ?? center.name)
+                  : "Abrir " + center.name}{" "}
+                →
+              </a>
+            </details>
+          ))}
+        <div class="demo-actions">
+          <a href={base + (english ? "en/hubs/" : "centrais/")}>
+            {t("Explorar todas as centrais →", "Explore all hubs →")}
+          </a>
+          <button type="button" data-replay-intro hidden>
+            <Icon name="historico" /> {t("Rever entrada", "Replay intro")}
+          </button>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section
+    class="panel home-spreadsheets"
+    id="planilhas-em-destaque"
+    aria-labelledby="titulo-planilhas-em-destaque"
+  >
+    <div class="spreadsheet-hero">
+      <div>
+        <h2 id="titulo-planilhas-em-destaque">
+          {t(
+            "Planilhas Excel para agro e finanças",
+            "Excel spreadsheets for farming and finances",
+          )}
+        </h2>
+        <p>
+          {t(
+            "Controle receitas, despesas e custos da produção com painéis, gráficos\n          e fórmulas automáticas em arquivos Excel editáveis.",
+            "Track income, expenses, and production costs with dashboards, charts, and automatic formulas in editable Excel files.",
+          )}
+        </p>
+        <a href={storePath} class="store-catalog-link">
+          {t("Explorar loja de planilhas →", "Browse the spreadsheet store →")}
+        </a>
+      </div>
+      <div class="spreadsheet-bundle">
+        <h3>{featuredBundle.name}</h3>
+        <p>
+          {t("Economize", "Save")}{" "}
+          <strong>{formatStorePrice(featuredSavings, english)}</strong>{" "}
+          {t(
+            "em relação à compra individual.",
+            "compared with buying separately.",
+          )}
+        </p>
+        <SpreadsheetPurchase
+          item={featuredBundle}
+          label={t("Comprar", "Buy")}
+        />
+        <small>
+          {t(
+            "Pagamento único · Entrega digital",
+            "One-time payment · Digital delivery",
+          )}
+        </small>
+        <a href={storePath + featuredBundle.slug + "/"}>
+          {t("Ver detalhes do pacote", "View bundle details")}
+        </a>
+      </div>
+    </div>
+    <nav
+      class="spreadsheet-previews"
+      aria-label={t("Planilhas individuais", "Individual spreadsheets")}
+    >
+      {featuredProducts.map((product) => (
+        <a
+          href={storePath + product.slug + "/"}
+          data-store-action="produto"
+          data-store-product={product.slug}
+        >
+          <img
+            src={base + "planilhas-previas/" + product.slug + ".png"}
+            alt=""
+            width="1192"
+            height="532"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{product.name}</span>
+          <strong>
+            {formatStorePrice(product.price, english)}{" "}
+            <span aria-hidden="true">→</span>
+          </strong>
+        </a>
+      ))}
+    </nav>
+  </section>
+  {!english && <DesafioFinanceiro showSecondOffer />}
+  {english && usCommerce.affiliateOffers.length > 0 && (
+    <aside class="panel" aria-label="Affiliate offers">
+      <p>
+        Advertising · Affiliate links. Simula e Poupa may receive a commission
+        from purchases.
+      </p>
+      <ul>
+        {usCommerce.affiliateOffers
+          .filter(({ url }) => url.startsWith("https://"))
+          .map(({ label, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="sponsored noopener noreferrer">
+                {label}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </aside>
+  )}
+  {english && usCommerce.courses.length > 0 && (
+    <section class="panel" aria-labelledby="courses">
+      <h2 id="courses">Courses</h2>
+      <ul>
+        {usCommerce.courses
+          .filter(({ url }) => url.startsWith("https://"))
+          .map(({ title, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {title}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  )}
+  <section class="goal-section" aria-labelledby="agro-em-destaque">
+    <h2 id="agro-em-destaque">
+      {t("Calculadoras agro em destaque", "Featured farming calculators")}
+    </h2>
+    <nav class="quick-links" aria-labelledby="agro-em-destaque">
+      <a href={base + toolPath("ferramentas/calculo/producao-leiteira/")}>
+        {t("Custo por litro de leite", "Cost per liter of milk")}
+      </a>
+      <a href={base + toolPath("ferramentas/custo-de-racao/")}>
+        {t("Custo de ração por animal", "Feed cost per animal")}
+      </a>
+      <a href={base + toolPath("ferramentas/calculo/plantio-hectare/")}>
+        {t("Custo de plantio por hectare", "Planting cost per hectare")}
+      </a>
+      <a href={base + toolPath("modelos/")}>
+        {t("Baixar modelos agro gratuitos", "Download free farming templates")}
+      </a>
+    </nav>
+  </section>
+
+  <section
+    id="calculadoras"
+    tabindex="-1"
+    class="goal-section"
+    aria-labelledby="titulo-ferramentas"
+  >
+    {english && <span id="calculators"></span>}
+    <h2 id="titulo-ferramentas">
+      {t("Qual cálculo você quer fazer?", "What would you like to calculate?")}
+    </h2>
+    <search hidden id="tool-search">
+      <label for="tool-query">
+        {t(
+          "Buscar calculadora ou simulador",
+          "Search calculators and simulators",
+        )}
+      </label>
+      <div>
+        <input
+          type="search"
+          id="tool-query"
+          placeholder={t(
+            "Ex.: juros, férias, diesel…",
+            "e.g. interest, savings, mortgage…",
+          )}
+          list="suggestions"
+          autocomplete="off"
+        />
+        <datalist id="suggestions">
+          {ordered.map((tool) => (
+            <option value={tool.title} />
+          ))}
+        </datalist>
+        <button type="button">{t("Limpar", "Clear")}</button>
+      </div>
+      <details class="catalog-filters">
+        <summary>
+          {t("Filtrar ferramentas", "Filter tools")}{" "}
+          <span data-filter-note></span>
+        </summary>
+        <div
+          class="filters"
+          role="group"
+          aria-label={t("Filtrar por categoria", "Filter by category")}
+        >
+          {["Todos", ...groups.slice(0, 4).map((group) => group.label)].map(
+            (label, index) => (
+              <button
+                type="button"
+                data-filter={index === 0 ? "" : label}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {english
+                  ? (categoryNames[label] ??
+                    (label === "Todos" ? "All" : label))
+                  : label}
+              </button>
+            ),
+          )}
+          <select
+            aria-label={t("Mais categorias", "More categories")}
+            data-more
+          >
+            <option value="">{t("Mais categorias", "More categories")}</option>
+            {groups.slice(4).map((g) => (
+              <option value={g.label}>
+                {english ? (categoryNames[g.label] ?? g.label) : g.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div class="filters extra">
+          <button type="button" data-view="new" aria-pressed="false">
+            {t("Novidades", "New tools")}
+          </button>
+          <button type="button" data-view="favorites" aria-pressed="false">
+            {t("Favoritos", "Favorites")}
+          </button>
+          <button type="button" data-view="recent" aria-pressed="false">
+            {t("Usadas recentemente", "Recently used")}
+          </button>
+        </div>
+      </details>
+      <p class="meta" role="status"></p>
+    </search>
+    <nav class="quick-links" aria-label={t("Acessos rápidos", "Quick links")}>
+      <a href={base + toolPath("painel/")}>
+        <Icon name="orcamento-mensal" tile />
+        <span>
+          <strong>
+            {t("Meu painel financeiro", "My financial dashboard")}
+          </strong>
+          <small>
+            {t("Organize contas e vencimentos", "Organize bills and due dates")}
+          </small>
+        </span>
+      </a>
+      <a href={goalsHref}>
+        <Icon name="objetivos" tile />
+        <span>
+          <strong>{t("Objetivos financeiros", "Financial goals")}</strong>
+          <small>
+            {t("Encontre por onde começar", "Find a starting point")}
+          </small>
+        </span>
+      </a>
+      <a href={base + toolPath("indicadores/")}>
+        <Icon name="selic" tile />
+        <span>
+          <strong>{t("Indicadores econômicos", "Economic indicators")}</strong>
+          <small>
+            {t(
+              "Consulte juros, inflação e câmbio",
+              "Check rates, inflation, and exchange rates",
+            )}
+          </small>
+        </span>
+      </a>
+    </nav>
+    <nav
+      class="catalog-links"
+      aria-label={t("Calculadoras e simuladores", "Calculators and simulators")}
+    >
+      {english &&
+        Object.entries(usTools)
+          .filter(([slug]) => !alternates("en/" + slug + "/"))
+          .map(([slug, tool]) => (
+            <a
+              class="goal-card"
+              href={base + "en/" + slug + "/"}
+              data-name={tool.title}
+              data-key={"ferramenta:" + slug}
+              data-new="yes"
+              data-group="Finanças pessoais"
+            >
+              <Icon name="calculadoras" tile />
+              <h3>{tool.title}</h3>
+              <p>{tool.description}</p>
+            </a>
+          ))}
+      {ordered
+        .filter((tool) => !english || !brazilOnly.has(tool.id.slice(11)))
+        .map((tool) => {
+          const path = toolPath(tool.path);
+          const usTool =
+            english && path.startsWith("en/")
+              ? usTools[path.split("/")[1]]
+              : undefined;
+          const copy = english ? featuredCopy[tool.id.slice(11)] : undefined;
+          const localized =
+            usTool ?? (copy && { title: copy[0], description: copy[1] });
+          return (
+            <a
+              class="goal-card"
+              href={base + toolPath(tool.path)}
+              data-name={tool.title}
+              data-key={tool.id}
+              data-new={recentSlugs.has(tool.id.slice(11)) ? "yes" : "no"}
+              data-group={tool.group}
+              hreflang={
+                english && !path.startsWith("en/") ? "pt-BR" : undefined
+              }
+              data-featured={tool.featured || undefined}
+            >
+              <Icon name={tool.path} tile />
+              <h3 lang={english && !localized ? "pt-BR" : undefined}>
+                {localized?.title ??
+                  tool.title
+                    .replace(/^(Calculadora|Simulador) de /, "")
+                    .replace(/^./, (v) => v.toUpperCase())}
+              </h3>
+
+              <p lang={english && !localized ? "pt-BR" : undefined}>
+                {localized?.description ?? tool.description}
+              </p>
+              {tool.featured && (
+                <span class="badge">
+                  <Icon name="favoritos" /> {english ? "Featured" : tool.badge}
+                </span>
+              )}
+            </a>
+          );
+        })}
+    </nav>
+    <button hidden id="expand" type="button">
+      {t("Mostrar todas as ferramentas", "Show all tools")}
+    </button>
+    <nav
+      class="shortcuts"
+      id="objetivos"
+      tabindex="-1"
+      aria-labelledby="titulo-objetivos"
+    >
+      <h3 id="titulo-objetivos">{t("Objetivos", "Goals")}</h3>
+      {goals.slice(0, 4).map((goal) => (
+        <a href={goalsHref + "#" + goal.id}>
+          <Icon name={goal.id} /> {english ? goalCopy[goal.id][0] : goal.title}
+        </a>
+      ))}
+    </nav>
+    <nav
+      class="resources"
+      aria-label={t("Explorar conteúdo", "Explore more resources")}
+      hidden={!hasCategories && !catalog.glossary.length}
+    >
+      {hasCategories && (
+        <a href={base + toolPath("categorias/")}>
+          <Icon name="categorias" tile />
+          <span>
+            {t("Categorias", "Categories")}
+            <small>{t("Explore por assunto", "Browse by topic")}</small>
+          </span>
+        </a>
+      )}
+      {catalog.glossary.length > 0 && (
+        <a href={base + toolPath("glossario/")}>
+          <Icon name="glossario" tile />
+          <span>
+            {t("Glossário", "Glossary")}
+            <small>
+              {t("Entenda os termos financeiros", "Understand financial terms")}
+            </small>
+          </span>
+        </a>
+      )}
+    </nav>
+  </section>
+  {english && (
+    <nav id="guides" class="resources" aria-label="Money guides">
+      {Object.entries(usPages)
+        .filter(([slug]) => slug.endsWith("-guide"))
+        .map(([slug, guide]) => (
+          <a href={base + "en/" + slug + "/"}>
+            <Icon name="glossario" tile />
+            {guide.title}
+          </a>
+        ))}
+    </nav>
+  )}
+  <ExchangeWidget />
+</BaseLayout>
+
+<script>
+  import "../scripts/spreadsheet-store";
+  import {
+    getPrivacyPreference,
+    privacyEvent,
+  } from "../lib/privacy-preferences";
+  import { createFavoriteStore, favoriteStorageKey } from "../lib/favorites";
+  const base = import.meta.env.BASE_URL;
+  const store = createFavoriteStore(
+    () => localStorage,
+    favoriteStorageKey(base),
+  );
+  const english = document.documentElement.lang === "en-US";
+  const expand = document.querySelector<HTMLButtonElement>("#expand")!;
+  const views = document.querySelectorAll<HTMLButtonElement>(
+    "#tool-search [data-view]",
+  );
+  let view = "",
+    expanded = false;
+  expand.addEventListener("click", () => {
+    expanded = !expanded;
+    filter();
+  });
+  for (const btn of views)
+    btn.addEventListener("click", () => {
+      view = btn.dataset.view === view ? "" : btn.dataset.view!;
+      expanded = false;
+      filter();
+    });
+  const search = document.querySelector<HTMLElement>("#tool-search")!;
+  const query = search.querySelector("input")!;
+  const status = search.querySelector("p")!;
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const cards = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(".catalog-links a"),
+    (card) => ({
+      card,
+      text: normalize(
+        [card.dataset.name, card.dataset.group, card.textContent].join(" "),
+      ),
+    }),
+  );
+  const buttons = search.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const more = search.querySelector<HTMLSelectElement>("[data-more]")!;
+  more.onchange = () => selectGroup(more.value);
+  let group = "";
+  function selectGroup(value: string) {
+    group = value;
+    more.value = Array.from(more.options).some((o) => o.value === value)
+      ? value
+      : "";
+    if (!value) view = "";
+    for (const button of buttons)
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === group),
+      );
+    filter();
+  }
+  for (const button of buttons)
+    button.addEventListener("click", () =>
+      selectGroup(button.dataset.filter ?? ""),
+    );
+  function filter() {
+    const words = normalize(query.value.trim()).split(/\s+/);
+    let count = 0;
+    const saved = store.read();
+    let recent: string[] = [];
+    try {
+      const v = JSON.parse(localStorage.getItem("sep:recent:" + base) || "[]");
+      if (getPrivacyPreference() === "optional" && Array.isArray(v)) recent = v;
+    } catch {
+      /* armazenamento opcional */
+    }
+    for (const btn of views)
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+    const compact = !group && !view && !query.value.trim();
+
+    for (const { card, text } of cards) {
+      card.hidden =
+        (group !== "" && card.dataset.group !== group) ||
+        !words.every((word) => text.includes(word));
+      if (
+        (view === "new" && card.dataset.new !== "yes") ||
+        (view === "favorites" &&
+          (saved.state !== "ready" ||
+            !saved.ids.includes(card.dataset.key!))) ||
+        (view === "recent" && !recent.includes(card.pathname))
+      )
+        card.hidden = true;
+      if (!card.hidden) {
+        count++;
+        if (compact && !expanded && count > 8) card.hidden = true;
+      }
+    }
+    expand.hidden = !compact || count <= 8;
+    expand.textContent = expanded
+      ? english
+        ? "Show less"
+        : "Mostrar menos"
+      : english
+        ? `Show all ${count} tools`
+        : "Ver todas as " + count + " ferramentas";
+    search.querySelector("[data-filter-note]")!.textContent = [
+      group
+        ? (Array.from(buttons)
+            .find((button) => button.dataset.filter === group)
+            ?.textContent?.trim() ??
+          more.selectedOptions[0]?.textContent?.trim() ??
+          group)
+        : "",
+      Array.from(views)
+        .find((btn) => btn.dataset.view === view)
+        ?.textContent?.trim(),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    status.textContent = english
+      ? compact && !expanded && count > 8
+        ? `8 of ${count} tools`
+        : count === 1
+          ? "1 tool"
+          : count
+            ? `${count} tools`
+            : "No tools found. Try another search or clear the filters."
+      : compact && !expanded && count > 8
+        ? "8 de " + count + " ferramentas"
+        : !count
+          ? "Nenhuma ferramenta encontrada. Tente outra palavra ou limpe os filtros."
+          : count === 1
+            ? "1 ferramenta"
+            : count + " ferramentas";
+  }
+  query.addEventListener("input", filter);
+  search.querySelector("button")!.addEventListener("click", () => {
+    query.value = "";
+    view = "";
+    expanded = false;
+    selectGroup("");
+    query.focus();
+  });
+  window.addEventListener("pageshow", filter);
+  window.addEventListener(privacyEvent, filter);
+  window.addEventListener("storage", filter);
+  if (english)
+    query.value = new URLSearchParams(location.search).get("q") ?? "";
+  search.hidden = false;
+  filter();
+
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const replay = hero?.querySelector<HTMLButtonElement>("[data-replay-intro]");
+  if (hero && replay) {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const applyPreference = () => {
+      replay.hidden = preference.matches;
+    };
+    applyPreference();
+    preference.addEventListener("change", applyPreference);
+    replay.addEventListener("click", () => {
+      if (preference.matches) return;
+      hero.removeAttribute("data-home-intro");
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!preference.matches) hero.setAttribute("data-home-intro", "");
+        }),
+      );
+    });
+  }
+</script>
+
+<style>
+  .hero-store-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--space-2) var(--space-4);
+    min-block-size: var(--target);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .hero-store-link:hover {
+    background: var(--accent-soft);
+  }
+
+  .hero-store-link span {
+    font-size: var(--size-small);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .home-spreadsheets {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--accent);
+    scroll-margin-block-start: 5rem;
+  }
+
+  .spreadsheet-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .spreadsheet-hero h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    margin-block-start: 0;
+    text-wrap: balance;
+  }
+
+  .spreadsheet-hero p {
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .store-catalog-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    margin-block-start: 0.7rem;
+    font-weight: 700;
+  }
+
+  .spreadsheet-bundle {
+    display: grid;
+    justify-items: start;
+    gap: 0.65rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+
+  .spreadsheet-bundle h3 {
+    margin: 0;
+  }
+
+  .spreadsheet-bundle small {
+    color: var(--ink-muted);
+  }
+
+  .spreadsheet-previews {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .spreadsheet-previews a {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .spreadsheet-previews a:hover {
+    border-color: var(--accent);
+  }
+
+  .spreadsheet-previews img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+    background: white;
+  }
+
+  .spreadsheet-previews strong {
+    display: flex;
+    justify-content: space-between;
+    color: var(--accent);
+  }
+
+  @media (max-width: 56rem) {
+    .spreadsheet-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .spreadsheet-previews {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    }
+  }
+  .demo-heading,
+  .demo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .demo-actions {
+    margin-block-start: 0.3rem;
+  }
+
+  .demo-actions button {
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.4rem;
+    min-block-size: var(--target);
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .demo-actions button:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .demo-actions button:hover {
+    color: var(--accent);
+  }
+
+  .intro-bars {
+    display: inline-flex;
+    align-items: end;
+    flex: none;
+    gap: 0.19rem;
+    height: 1.1rem;
+    color: var(--accent);
+  }
+
+  .intro-bars i {
+    display: block;
+    width: 0.24rem;
+    height: 0.42rem;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: bottom;
+  }
+
+  .intro-bars i:nth-child(2) {
+    height: 0.7rem;
+  }
+  .intro-bars i:nth-child(3) {
+    height: 1rem;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero[data-home-intro] .hero-content > :not(h1),
+    .hero[data-home-intro]
+      .center-demo
+      > :is(.demo-heading, details, .demo-actions) {
+      animation: home-assemble 1350ms cubic-bezier(0.19, 0.8, 0.3, 1)
+        var(--tile-delay, 0ms) both;
+    }
+
+    .hero[data-home-intro] .hero-content > p {
+      --tile-delay: 85ms;
+    }
+    .hero[data-home-intro] .benefits {
+      --tile-delay: 130ms;
+    }
+    .hero[data-home-intro] .hero-actions {
+      --tile-delay: 185ms;
+    }
+    .hero[data-home-intro] .center-demo {
+      animation: none;
+    }
+    .hero[data-home-intro] .demo-heading {
+      --tile-delay: 100ms;
+    }
+    .hero[data-home-intro] .demo-actions {
+      --tile-delay: 535ms;
+    }
+
+    .hero[data-home-intro] .center-demo > details {
+      --intro-x: 0.8rem;
+      --intro-y: 0.65rem;
+      --intro-angle: 1.4deg;
+    }
+    .hero[data-home-intro] .center-demo > details:nth-of-type(even) {
+      --intro-x: -0.65rem;
+      --intro-angle: -1.4deg;
+    }
+
+    .hero[data-home-intro] .intro-bars i {
+      animation: home-bars 1550ms ease-in-out both;
+      animation-delay: 520ms;
+    }
+    .hero[data-home-intro] .intro-bars i:nth-child(2) {
+      animation-delay: 620ms;
+    }
+    .hero[data-home-intro] .intro-bars i:nth-child(3) {
+      animation-delay: 720ms;
+    }
+
+    .hero[data-home-intro]
+      :is(.hero-actions, details, .demo-actions):focus-within {
+      animation: none;
+    }
+
+    @keyframes home-assemble {
+      0% {
+        opacity: 0.4;
+        translate: var(--intro-x, -0.45rem) var(--intro-y, 0.65rem);
+        rotate: var(--intro-angle, 0deg);
+      }
+      100% {
+        opacity: 1;
+        translate: 0 0;
+        rotate: 0deg;
+      }
+    }
+
+    @keyframes home-bars {
+      0%,
+      100% {
+        scale: 1 1;
+      }
+      26% {
+        scale: 1 0.48;
+      }
+      59% {
+        scale: 1 1.16;
+      }
+    }
+  }
+
+  .center-demo {
+    background: var(--surface);
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    margin: clamp(0.65rem, 2vw, 1.3rem);
+
+    padding: clamp(1rem, 3vw, 2rem);
+    display: grid;
+    gap: 0.45rem;
+  }
+  .center-demo h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.25rem;
+  }
+  .center-demo details {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    padding: 0.25rem 0.7rem;
+  }
+  .center-demo summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--target);
+    font-weight: 700;
+  }
+  .center-demo [open] {
+    background: var(--accent-soft);
+    border-color: var(--control-border);
+  }
+  .center-demo details p {
+    margin: 0.35rem 0;
+  }
+  .center-demo details a {
+    display: inline-block;
+    margin-block: 0.35rem 0.6rem;
+  }
+
+  .catalog-filters {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.8rem;
+  }
+  .catalog-filters summary {
+    cursor: pointer;
+    min-height: var(--target);
+    align-content: center;
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .catalog-filters summary span {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-inline-start: 0.4rem;
+  }
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-block: 1rem;
+  }
+  .quick-links a {
+    flex: 1 1 15rem;
+    min-inline-size: 0;
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .quick-links a:hover {
+    border-color: var(--accent);
+  }
+  .quick-links small {
+    display: block;
+    color: var(--ink-muted);
+  }
+
+  #expand {
+    color: var(--surface);
+    background: var(--accent);
+    border: none;
+    border-radius: 0.6rem;
+    min-height: var(--target);
+    padding: 0.6rem 1rem;
+    font: inherit;
+    cursor: pointer;
+  }
+  .extra a {
+    align-self: center;
+    font-weight: 650;
+  }
+  .goal-card[hidden] {
+    display: none;
+  }
+  search label {
+    font-weight: 650;
+  }
+  search div {
+    display: flex;
+    gap: 0.5rem;
+    margin-block: 0.5rem;
+  }
+  search input,
+  search button {
+    min-height: 3.25rem;
+    font: inherit;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-interactive);
+    padding: 0.6rem 0.85rem;
+  }
+  search input {
+    flex: 1;
+    min-width: 0;
+  }
+  search button {
+    color: var(--accent);
+    border-color: currentColor;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  search {
+    margin-bottom: 1rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .hero-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .hero-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+  .catalog-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-bottom: 1rem;
+  }
+
+  .hero-content > a {
+    font-weight: 650;
+  }
+  .hero {
+    display: grid;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%);
+  }
+
+  .hero-content {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-inline-size: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    gap: 1.15rem;
+  }
+
+  .hero h1 {
+    max-inline-size: 16ch;
+    margin: 0;
+    font-size: clamp(1.75rem, 4.1vw, 3.35rem);
+    font-weight: 780;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    max-inline-size: 37ch;
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: clamp(1rem, 1.55vw, 1.125rem);
+  }
+
+  .hero-media {
+    min-inline-size: 0;
+  }
+  @media (max-width: 48rem) {
+    .hero-content {
+      gap: 0.75rem;
+    }
+    .hero-media {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 30rem;
+    }
+    .hero-shortcuts a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .hero[data-home-intro] .hero-content > * {
+      animation: none;
+    }
+  }
+
+  .goal-section {
+    margin-block-start: clamp(var(--space-6), 4.5vw, var(--space-7));
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  .goal-section h2 {
+    margin-block-end: var(--space-4);
+  }
+
+  .goal-section,
+  .hero {
+    --secondary: color-mix(in srgb, var(--ink-muted) 55%, var(--ink));
+  }
+  .goal-section .meta,
+  .goal-section .goal-card p,
+  .hero .hero-content p {
+    color: var(--secondary);
+  }
+  .benefits,
+  .filters,
+  .shortcuts,
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .benefits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+  .benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .benefits li::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.34rem;
+    border: solid var(--accent);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translateY(-2px);
+  }
+  .filters {
+    gap: 0.5rem;
+    margin-block: 1rem 0.6rem;
+  }
+  .filters select {
+    max-width: 100%;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    border-radius: 2rem;
+    min-height: var(--target);
+  }
+  .filters button {
+    border-radius: 2rem;
+    min-height: var(--target);
+    font-size: 0.9rem;
+    border-color: var(--control-border);
+  }
+  .filters button:hover {
+    background: var(--accent-soft);
+  }
+  .filters button[aria-pressed="true"] {
+    color: var(--surface);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .shortcuts {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius-panel);
+    justify-content: space-between;
+  }
+  .shortcuts h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .shortcuts a,
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: var(--target);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .resources small {
+    display: block;
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .resources a {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    padding: 0.8rem;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .resources a:hover {
+    border-color: var(--accent);
+  }
+  .resources a::after {
+    content: "→";
+    margin-left: auto;
+    font-size: 1.2rem;
+  }
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: stretch;
+    margin-top: 0.85rem;
+  }
+  .goal-card .badge {
+    grid-column: 1/-1;
+    justify-self: start;
+    align-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 650;
+    padding: 0.2rem 0.65rem;
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+    border-radius: 2rem;
+  }
+  .goal-card[data-featured] .badge {
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .goal-card[data-featured] {
+    border-color: var(--accent);
+    box-shadow: inset 0 2px var(--accent);
+  }
+  @media (max-width: 38rem) {
+    .shortcuts {
+      display: grid;
+      gap: 0;
+    }
+    .filters button {
+      font-size: 0.82rem;
+      padding-inline: 0.65rem;
+    }
+    .benefits {
+      gap: 0.4rem 0.75rem;
+    }
+  }
+
+  .goal-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .goal-card h3 {
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+  .goal-card p {
+    margin: 0;
+    align-self: start;
+    grid-column: 1 / -1;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+  }
+
+  .goal-card:hover {
+    border-color: var(--accent);
+  }
+
+  .goal-card:hover h3 {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 46rem) {
+    .hero {
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 42rem) {
+    .catalog-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 69rem) {
+    .catalog-links {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .goal-card h3 {
+      font-size: 1.06rem;
+    }
+  }
+</style>

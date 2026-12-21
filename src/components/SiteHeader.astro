@@ -6,17 +6,23 @@ import ReadingPreferences from "./ReadingPreferences.astro";
 import LanguagePicker from "./LanguagePicker.astro";
 
 interface Props {
+  english?: boolean;
   links?: { href: string; label: string }[];
 }
 
-const { links = [] } = Astro.props;
+const { links = [], english = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
+const toolsHref = home + (english ? "en/" : "") + "#calculadoras";
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={home} aria-label="Simula e Poupa">
+    <a
+      class="brand"
+      href={home + (english ? "en/" : "")}
+      aria-label="Simula e Poupa"
+    >
       <Image
         src={wordmark}
         alt=""
@@ -28,23 +34,35 @@ const currentPath = Astro.url.pathname;
       />
     </a>
     {links.length > 0 && (
-      <nav aria-label="Navegação principal">
+      <nav aria-label={english ? "Main navigation" : "Navegação principal"}>
         <ul>
           {links.map(({ href, label }) => (
             <li>
               <a
                 href={href}
-                class:list={{ tools: href === home + "#calculadoras" }}
+                class:list={{ tools: href === toolsHref }}
                 aria-current={
                   href === currentPath
                     ? "page"
-                    : href === home + "#calculadoras" &&
+                    : href === toolsHref &&
                         currentPath.startsWith(home + "ferramentas/")
                       ? "location"
                       : undefined
                 }
               >
-                <Icon name={href} />
+                <Icon
+                  name={
+                    href === home + "en/"
+                      ? home
+                      : href === toolsHref
+                        ? home + "#calculadoras"
+                        : href === home + "en/goals/"
+                          ? "objetivos"
+                          : href === home + "en/favorites/"
+                            ? "favoritos"
+                            : href
+                  }
+                />
                 {label}
               </a>
             </li>
@@ -54,20 +72,23 @@ const currentPath = Astro.url.pathname;
     )}
     <form
       role="search"
-      aria-label="Busca geral"
-      action={home + "busca/"}
+      aria-label={english ? "Site search" : "Busca geral"}
+      action={home + (english ? "en/search/" : "busca/")}
       data-header-search
     >
       <input
         type="search"
         aria-keyshortcuts="Control+k Meta+k"
-        title="Buscar no site (Ctrl+K)"
-        aria-label="Buscar ferramentas e conteúdos"
-        placeholder="Buscar no site"
+        title={english ? "Search the site (Ctrl+K)" : "Buscar no site (Ctrl+K)"}
+        aria-label={
+          english ? "Search the site" : "Buscar ferramentas e conteúdos"
+        }
+        placeholder={english ? "Search the site" : "Buscar no site"}
+        name="q"
         maxlength="100"
         autocomplete="off"
       />
-      <button type="submit" aria-label="Pesquisar">
+      <button type="submit" aria-label={english ? "Search" : "Pesquisar"}>
         <Icon name="busca" />
       </button>
     </form>

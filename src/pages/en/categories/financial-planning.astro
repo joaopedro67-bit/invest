@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import { englishEditorial, usPages } from "../../../data/us-pages";
+const base = import.meta.env.BASE_URL + "en/";
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const description =
+  "Find guides, definitions, and learning steps for budgeting and emergency savings.";
+---
+
+<BaseLayout
+  title="Financial Planning | Simula e Poupa"
+  {description}
+  {canonical}
+>
+  <Breadcrumb
+    items={[
+      { label: "Home", href: base },
+      { label: "Topics", href: base + "categories/" },
+      { label: "Financial planning" },
+    ]}
+  />
+  <h1>Financial planning</h1>
+  <p>{description}</p>
+  {Object.entries(englishEditorial).map(([section, { title, suffix }]) => (
+    <section aria-labelledby={section}>
+      <h2 id={section}>{title}</h2>
+      <ul>
+        {Object.entries(usPages)
+          .filter(
+            ([slug]) =>
+              slug.endsWith(suffix) && slug !== "construction-cost-guide",
+          )
+          .map(([slug, page]) => (
+            <li>
+              <ArticleCard
+                href={base + slug + "/"}
+                title={page.title}
+                description={page.description}
+              />
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    padding: 0;
+    gap: var(--space-3);
+    list-style: none;
+  }
+</style>

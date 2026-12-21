@@ -1,7 +1,27 @@
 export const usPages: Record<
   string,
-  { title: string; description: string; sections: [string, string][] }
+  {
+    title: string;
+    description: string;
+    sections: [string, string][];
+    links?: [string, string][];
+  }
 > = {
+  copyright: {
+    title: "Copyright",
+    description:
+      "Read the Simula e Poupa guidelines for using and linking to original site material.",
+    sections: [
+      [
+        "Site material",
+        "© 2026 Simula e Poupa. Original text, visual materials, and spreadsheets are protected by copyright. Third-party material is subject to its respective license.",
+      ],
+      [
+        "Links and reuse",
+        "You may link to public pages. Contact the site about reproducing content or reusing original assets. Paid files are supplied under their applicable purchase terms.",
+      ],
+    ],
+  },
   about: {
     title: "About Simula e Poupa",
     description:
@@ -112,4 +132,155 @@ export const usPages: Record<
       ],
     ],
   },
+  "annual-expenses-guide": {
+    title: "How to Plan for Annual Expenses",
+    description:
+      "Build a bill calendar and calculate how much to set aside each month for annual expenses.",
+    sections: [
+      [
+        "Build a bill calendar",
+        "List irregular bills such as school supplies, insurance renewals, and applicable taxes. Record the estimated payment amount, due date, and existing savings. Update each estimate when you get the actual bill.",
+      ],
+      [
+        "Calculate how much to set aside",
+        "Subtract savings already set aside from the estimated bill and divide the remainder by the number of deposits you can make before it is due. Round up to the nearest cent. For a $735 renewal due in four months with $200 saved, set aside $133.75 each month. If only three deposits remain, set aside $178.34.",
+      ],
+      [
+        "Check the monthly budget",
+        "Add the set-asides for every upcoming bill and compare them with cash available after current expenses. When you pay a bill, reduce the reserved balance. Count the bill itself only once as spending.",
+      ],
+    ],
+    links: [
+      ["Open the bill calendar", "dashboard/"],
+      ["Calculate a savings goal", "savings-calculator/"],
+    ],
+  },
+  "construction-cost-guide": {
+    title: "How to Estimate Construction Cost per Square Meter",
+    description:
+      "Compare local construction quotes on the same scope, then estimate total project cost and contingency.",
+    sections: [
+      [
+        "Define the scope",
+        "Write down the area, finish level, and services included. Compare quotes covering the same work and confirm who supplies materials. Fees, demolition, permits, site access, and connections can be quoted separately.",
+      ],
+      [
+        "Calculate the total",
+        "Multiply the planned area by the local unit price, add separately quoted costs, then estimate a contingency for uncertainty. For example, 100 m² at $1,500 per m², $10,000 in extras, and a 10% contingency give a total of $176,000.",
+      ],
+      [
+        "Compare like for like",
+        "Use the same list of quantities, materials, and services for all contractors. Ask for the missing items before comparing totals. The calculator uses the local rates you enter.",
+      ],
+    ],
+    links: [
+      ["Estimate construction costs", "construction-cost-calculator/"],
+      [
+        "Estimate area from your budget",
+        "construction-area-budget-calculator/",
+      ],
+    ],
+  },
+  "first-budget-learning-path": {
+    title: "Build Your First Budget",
+    description:
+      "Follow a short learning path to build a budget, plan irregular costs, and review the first month.",
+    sections: [
+      [
+        "1. Record income and monthly expenses",
+        "Start with take-home income. List the payments due each month and compare the total with the income you can rely on.",
+      ],
+      [
+        "2. Plan for bills that arrive less often",
+        "Add renewals and annual charges to a calendar. Divide the amounts still needed by the number of deposits you can make before they are due.",
+      ],
+      [
+        "3. Review and adjust",
+        "Check expenses that are still estimates. Plan the next month using confirmed amounts and revise entries when actual figures arrive.",
+      ],
+    ],
+    links: [
+      ["Read the monthly budget guide", "monthly-budget-guide/"],
+      ["Plan for annual expenses", "annual-expenses-guide/"],
+      ["Open the financial dashboard", "dashboard/"],
+    ],
+  },
+  "budget-term": {
+    title: "Personal Budget",
+    description:
+      "A plan for tracking money coming in, money going out, and expected expenses over a defined period.",
+    sections: [
+      [
+        "Example",
+        "A monthly budget tracks take-home pay, bills, and planned savings. Use the plan to compare what you expected with what actually happened.",
+      ],
+    ],
+    links: [["Read the monthly budget guide", "monthly-budget-guide/"]],
+  },
+  "expense-term": {
+    title: "Expense",
+    description:
+      "Money spent on a purchase, bill, or other commitment. In a cash budget, record the expense when the money leaves.",
+    sections: [
+      [
+        "Example",
+        "If your $80 utility bill for May is paid in June, a cash budget for June records the $80 payment.",
+      ],
+    ],
+    links: [["Plan for annual expenses", "annual-expenses-guide/"]],
+  },
+  "income-term": {
+    title: "Income",
+    description:
+      "Money received during a period, such as take-home pay or payment for work.",
+    sections: [
+      [
+        "Example",
+        "A $2,500 paycheck and a $300 freelance payment give you $2,800 in cash income that month.",
+      ],
+    ],
+    links: [["Build your first budget", "first-budget-learning-path/"]],
+  },
+  "emergency-fund-term": {
+    title: "Emergency Fund",
+    description:
+      "Money set aside for urgent, unexpected costs or essential expenses during a loss of income.",
+    sections: [
+      [
+        "Example",
+        "An emergency fund can help cover an urgent car repair or essential bills while your income is interrupted.",
+      ],
+    ],
+    links: [["Read the emergency fund guide", "emergency-fund-guide/"]],
+  },
+  "budget-balance-term": {
+    title: "Budget Balance",
+    description: "The difference between income and expenses for a period.",
+    sections: [
+      [
+        "Example",
+        "With $2,800 in income and $2,500 in expenses, the balance is $300. When spending exceeds income, the balance is negative.",
+      ],
+    ],
+    links: [["Calculate a monthly budget", "monthly-budget-calculator/"]],
+  },
 };
+
+export const englishEditorial = {
+  guides: {
+    title: "Guides",
+    description:
+      "Practical explanations for financial planning and using the calculators.",
+    suffix: "-guide",
+  },
+  glossary: {
+    title: "Glossary",
+    description: "Plain-language financial definitions and practical examples.",
+    suffix: "-term",
+  },
+  "learning-paths": {
+    title: "Learning paths",
+    description: "Follow a sequence of readings and activities toward a goal.",
+    suffix: "-learning-path",
+  },
+} as const;

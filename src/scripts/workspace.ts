@@ -1,3 +1,4 @@
+import { recordKindEnglish, recordFieldEnglish } from "../data/record-copy.en";
 import { recordFields, recordMeasures } from "../data/record-fields";
 import { encryptBackup, decryptBackup } from "../lib/private-backup";
 import { cashReport, diagnosis, seasonal } from "../lib/local-analysis";
@@ -13,6 +14,8 @@ import {
   validate,
   type Workspace,
 } from "../lib/workspace";
+const english = document.documentElement.lang === "en-US";
+const t = (pt: string, en: string) => (english ? en : pt);
 const root = document.querySelector<HTMLElement>("[data-workspace]")!;
 const get = <T extends HTMLElement>(selector: string) =>
   root.querySelector<T>(selector)!;
@@ -45,8 +48,10 @@ function revise(from: Revision[], to: Revision[], reverse: boolean) {
     if (JSON.stringify(readWorkspace()) !== JSON.stringify(expected)) {
       undo.length = redo.length = 0;
       load();
-      status.textContent =
-        "Os dados mudaram em outra página. O histórico desta aba foi reiniciado.";
+      status.textContent = t(
+        "Os dados mudaram em outra página. O histórico desta aba foi reiniciado.",
+        "Data changed in another page. This tab\u2019s history was reset.",
+      );
       return;
     }
     const target = reverse ? item.before : item.after;
@@ -56,8 +61,8 @@ function revise(from: Revision[], to: Revision[], reverse: boolean) {
     selected.clear();
     load();
     status.textContent = reverse
-      ? "Última alteração desfeita."
-      : "Alteração refeita.";
+      ? t("Última alteração desfeita.", "Last change undone.")
+      : t("Alteração refeita.", "Change redone.");
   } catch {
     showError();
   }
@@ -74,21 +79,27 @@ function renderAnalysis(items: ReturnType<typeof profile>["records"]) {
   if (!analysisMonth) return;
   const report = cashReport(items),
     recent = report.slice(-12);
-  get("[data-diagnosis]").textContent = diagnosis(report, analysisMonth.value);
+  get("[data-diagnosis]").textContent = diagnosis(
+    report,
+    analysisMonth.value,
+    english,
+  );
   const host = get("[data-trends]");
   host.replaceChildren();
   const max = Math.max(1, ...recent.flatMap((x) => [x.income, x.expense]));
   for (const row of recent) {
     const section = document.createElement("p");
-    section.append(row.month + " · Saldo " + currency.format(row.balance));
+    section.append(
+      row.month + t(" · Saldo ", " · Balance ") + currency.format(row.balance),
+    );
     for (const [label, value] of [
-      ["Receitas", row.income],
-      ["Despesas", row.expense],
+      [t("Receitas", "Income"), row.income],
+      [t("Despesas", "Expenses"), row.expense],
     ] as const) {
       const meter = document.createElement("meter");
       meter.max = max;
       meter.value = value;
-      meter.setAttribute("aria-label", label + " em " + row.month);
+      meter.setAttribute("aria-label", label + t(" em ", " on ") + row.month);
       section.append(
         document.createElement("br"),
         label + " " + currency.format(value) + " ",
@@ -101,7 +112,10 @@ function renderAnalysis(items: ReturnType<typeof profile>["records"]) {
     const p = document.createElement("p");
     const summary = seasonal(report);
     p.textContent = summary.length
-      ? "Receita média por mês (ao menos dois anos registrados): " +
+      ? t(
+          "Receita média por mês (ao menos dois anos registrados): ",
+          "Average monthly income (at least two years of records): ",
+        ) +
         summary
           .map(
             (x) =>
@@ -113,15 +127,18 @@ function renderAnalysis(items: ReturnType<typeof profile>["records"]) {
               ")",
           )
           .join(" | ")
-      : "Para analisar sazonalidade, registre o mesmo mês em pelo menos dois anos.";
+      : t(
+          "Para analisar sazonalidade, registre o mesmo mês em pelo menos dois anos.",
+          "To analyze seasonality, record the same month in at least two years.",
+        );
     host.append(p);
   }
 }
 
 const selected = new Set<string>();
-const currency = new Intl.NumberFormat("pt-BR", {
+const currency = new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
   style: "currency",
-  currency: "BRL",
+  currency: english ? "USD" : "BRL",
 });
 const unitFor = (type: string) => type.match(/\((kg|cabeças|unidades)\)$/)?.[1];
 const moneyType = (type: string) =>
@@ -158,7 +175,7 @@ function drawFields(values: Record<string, string> = {}) {
     field.maxLength = 1600;
     field.name = "extra-" + key;
     field.value = values[key] ?? "";
-    label.append(title, field);
+    label.append(english ? (recordFieldEnglish[title] ?? title) : title, field);
     extra.append(label);
   }
 }
@@ -171,15 +188,19 @@ const updateUnit = () => {
 
   unit.textContent =
     unitFor(kind.value) ??
-    (moneyType(kind.value) ? "Valor em reais" : "Valor numérico, se aplicável");
+    (moneyType(kind.value)
+      ? t("Valor em reais", "Amount in dollars")
+      : t("Valor numérico, se aplicável", "Numeric value, if applicable"));
   amount.required =
     !structured && Boolean(unitFor(kind.value) || moneyType(kind.value));
 };
 kind.onchange = updateUnit;
 updateUnit();
 function showError() {
-  status.textContent =
-    "Não foi possível concluir. Confira os dados e o espaço disponível no navegador.";
+  status.textContent = t(
+    "Não foi possível concluir. Confira os dados e o espaço disponível no navegador.",
+    "Unable to complete the operation. Check the data and browser storage.",
+  );
 }
 function update(action: (fresh: Workspace) => void) {
   try {
@@ -190,7 +211,7 @@ function update(action: (fresh: Workspace) => void) {
     remember(before, fresh);
     data = fresh;
     render();
-    status.textContent = "Dados locais atualizados.";
+    status.textContent = t("Dados locais atualizados.", "Local data updated.");
     return true;
   } catch {
     showError();
@@ -215,7 +236,10 @@ function render() {
   const late = tasks.filter((i) => i.date < today).length;
   const soon = tasks.filter((i) => i.date >= today && i.date <= limit).length;
   get("[data-deadlines]").textContent = tasks.length
-    ? late + " vencidas · " + soon + " com vencimento nos próximos 7 dias"
+    ? late +
+      t(" vencidas · ", " overdue \u00b7 ") +
+      soon +
+      t(" com vencimento nos próximos 7 dias", " due in the next 7 days")
     : "";
   renderAnalysis(records);
   get<HTMLButtonElement>("[data-undo]").disabled = !undo.length;
@@ -225,7 +249,7 @@ function render() {
   for (const item of all.filter((i) => i.deleted)) {
     const restore = document.createElement("button");
     restore.type = "button";
-    restore.textContent = "Restaurar " + item.name;
+    restore.textContent = t("Restaurar ", "Restore ") + item.name;
     restore.onclick = () =>
       update((d) => {
         const r = profile(d).records.find((x) => x.id === item.id);
@@ -233,9 +257,15 @@ function render() {
       });
     const erase = document.createElement("button");
     erase.type = "button";
-    erase.textContent = "Excluir definitivamente";
+    erase.textContent = t("Excluir definitivamente", "Delete permanently");
     erase.onclick = () => {
-      if (confirm("Excluir definitivamente " + item.name + "?")) {
+      if (
+        confirm(
+          t("Excluir definitivamente ", "Delete permanently ") +
+            item.name +
+            "?",
+        )
+      ) {
         update((d) => {
           const p = profile(d);
           p.records = p.records.filter((r) => r.id !== item.id);
@@ -248,11 +278,15 @@ function render() {
     row.append(restore, erase);
     trash.append(row);
   }
-  if (!trash.children.length) trash.textContent = "Lixeira vazia.";
+  if (!trash.children.length)
+    trash.textContent = t("Lixeira vazia.", "Trash is empty.");
 
   const summary = get("[data-summary]");
   summary.textContent =
-    records.length + " registros no perfil " + data.active + ".";
+    records.length +
+    t(" registros no perfil ", " records in profile ") +
+    data.active +
+    ".";
   const incoming = records
     .filter((x) => ["Venda", "Receita rural", "Receita"].includes(x.kind))
     .reduce((sum, x) => sum + (x.value ?? 0), 0);
@@ -261,7 +295,9 @@ function render() {
     .reduce((sum, x) => sum + (x.value ?? 0), 0);
   if (center === "negocios" || center === "agro" || center === "poupa")
     summary.append(
-      " Saldo registrado: " + currency.format(incoming - outgoing) + ".",
+      t(" Saldo registrado: ", " Recorded balance: ") +
+        currency.format(incoming - outgoing) +
+        ".",
     );
   if (center === "investe") {
     const last = records
@@ -278,14 +314,19 @@ function render() {
       0,
     );
     summary.append(
-      " Aportes líquidos: " + currency.format(contributions) + ".",
+      t(" Aportes líquidos: ", " Net contributions: ") +
+        currency.format(contributions) +
+        ".",
     );
     if (last && last.value !== null)
       summary.append(
-        " Último patrimônio informado: " + currency.format(last.value) + ".",
+        t(" Último patrimônio informado: ", " Latest asset value recorded: ") +
+          currency.format(last.value) +
+          ".",
       );
   }
-  const query = filter.value.trim().toLocaleLowerCase("pt-BR");
+  const locale = english ? "en-US" : "pt-BR";
+  const query = filter.value.trim().toLocaleLowerCase(locale);
   const host = get("[data-records]");
   host.replaceChildren();
   get("[data-comparison]").replaceChildren();
@@ -293,7 +334,7 @@ function render() {
     lanes.map((lane) => {
       const section = document.createElement("section");
       const heading = document.createElement("h3");
-      heading.textContent = lane;
+      heading.textContent = english ? (recordKindEnglish[lane] ?? lane) : lane;
       section.append(heading);
       return [lane, section];
     }),
@@ -309,13 +350,13 @@ function render() {
     (
       x.name +
       " " +
-      x.kind +
+      (english ? (recordKindEnglish[x.kind] ?? x.kind) : x.kind) +
       " " +
       x.date +
       " " +
       Object.values(x.details ?? {}).join(" ")
     )
-      .toLocaleLowerCase("pt-BR")
+      .toLocaleLowerCase(locale)
       .includes(query),
   )) {
     const row = document.createElement("article");
@@ -327,18 +368,31 @@ function render() {
         ? ""
         : moneyType(item.kind)
           ? currency.format(item.value)
-          : item.value.toLocaleString("pt-BR") +
+          : item.value.toLocaleString(locale) +
             " " +
-            (unitFor(item.kind) ?? "");
-    paragraph.textContent = [item.date, item.kind, value]
+            (english
+              ? ((
+                  { cabeças: "head", unidades: "units" } as Record<
+                    string,
+                    string
+                  >
+                )[unitFor(item.kind) ?? ""] ??
+                unitFor(item.kind) ??
+                "")
+              : (unitFor(item.kind) ?? ""));
+    paragraph.textContent = [
+      item.date,
+      english ? (recordKindEnglish[item.kind] ?? item.kind) : item.kind,
+      value,
+    ]
       .filter(Boolean)
       .join(" · ");
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.textContent = "Mover para lixeira";
-    remove.setAttribute("aria-label", "Excluir " + item.name);
+    remove.textContent = t("Mover para lixeira", "Move to trash");
+    remove.setAttribute("aria-label", t("Excluir ", "Delete ") + item.name);
     remove.onclick = () => {
-      if (confirm("Excluir " + item.name + "?")) {
+      if (confirm(t("Excluir ", "Delete ") + item.name + "?")) {
         selected.delete(item.id);
         update((d) => {
           const p = profile(d);
@@ -352,7 +406,8 @@ function render() {
       const value = item.details?.[key];
       if (!value) continue;
       const line = document.createElement("p");
-      line.textContent = title + ": " + value;
+      line.textContent =
+        (english ? (recordFieldEnglish[title] ?? title) : title) + ": " + value;
       row.append(line);
     }
     for (const value of recordMeasures(item.kind, item.details)) {
@@ -362,13 +417,16 @@ function render() {
     }
     const editButton = document.createElement("button");
     editButton.type = "button";
-    editButton.textContent = "Editar";
+    editButton.textContent = t("Editar", "Edit");
     editButton.onclick = () => {
       const option = Array.from(kind.options).find(
         (x) => x.value === item.kind,
       );
       if (!option) {
-        status.textContent = "Este registro é editado na ferramenta de origem.";
+        status.textContent = t(
+          "Este registro é editado na ferramenta de origem.",
+          "Edit this record in the original tool.",
+        );
         return;
       }
       editing = item.id;
@@ -379,8 +437,10 @@ function render() {
       amount.value = item.value?.toString() ?? "";
       updateUnit();
       drawFields(item.details);
-      get<HTMLButtonElement>("[data-save-entry]").textContent =
-        "Salvar alteração";
+      get<HTMLButtonElement>("[data-save-entry]").textContent = t(
+        "Salvar alteração",
+        "Save changes",
+      );
       get<HTMLButtonElement>("[data-cancel-entry]").hidden = false;
       nameInput.focus();
     };
@@ -388,7 +448,7 @@ function render() {
     if (center === "documentos") {
       const print = document.createElement("button");
       print.type = "button";
-      print.textContent = "Imprimir documento";
+      print.textContent = t("Imprimir documento", "Print document");
       print.onclick = async () => {
         const area = get("[data-print-document]");
         const copy = row.cloneNode(true) as HTMLElement;
@@ -403,21 +463,26 @@ function render() {
             !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
             file.size > 2_000_000
           ) {
-            status.textContent =
-              "Use uma imagem PNG, JPEG ou WebP de até 2 MB.";
+            status.textContent = t(
+              "Use uma imagem PNG, JPEG ou WebP de até 2 MB.",
+              "Choose a PNG, JPEG or WebP image up to 2 MB.",
+            );
             return;
           }
           uri = URL.createObjectURL(file);
           const logo = document.createElement("img");
           logo.src = uri;
-          logo.alt = "Logotipo informado";
+          logo.alt = t("Logotipo informado", "Uploaded logo");
           logo.width = 120;
           try {
             await logo.decode();
             area.prepend(logo);
           } catch {
             URL.revokeObjectURL(uri);
-            status.textContent = "Não foi possível abrir a imagem.";
+            status.textContent = t(
+              "Não foi possível abrir a imagem.",
+              "Unable to open the image.",
+            );
             return;
           }
         }
@@ -438,9 +503,13 @@ function render() {
         : "A fazer";
     if (center === "produtividade" && item.kind === "Tarefa") {
       const label = document.createElement("label");
-      label.textContent = "Coluna ";
+      label.textContent = t("Coluna ", "Column ");
       const select = document.createElement("select");
-      select.append(...lanes.map((x) => new Option(x, x)));
+      select.append(
+        ...lanes.map(
+          (x) => new Option(english ? (recordKindEnglish[x] ?? x) : x, x),
+        ),
+      );
       select.value = lane;
       select.onchange = () =>
         update((d) => {
@@ -464,14 +533,14 @@ function render() {
           const task = profile(d).records.find((x) => x.id === item.id);
           if (task) task.done = check.checked;
         });
-      label.append(check, " Concluído");
+      label.append(check, t(" Concluído", " Done"));
       row.append(label);
     }
 
     if (item.snapshot) {
       const details = document.createElement("details");
       const heading = document.createElement("summary");
-      heading.textContent = "Ver resultado";
+      heading.textContent = t("Ver resultado", "View result");
       details.append(heading);
       const dl = document.createElement("dl");
       for (const [label, value] of item.snapshot.rows) {
@@ -492,10 +561,13 @@ function render() {
         else if (selected.size < 4) selected.add(item.id);
         else {
           check.checked = false;
-          status.textContent = "Selecione até quatro cenários.";
+          status.textContent = t(
+            "Selecione até quatro cenários.",
+            "Select up to four scenarios.",
+          );
         }
       };
-      label.append(check, " Comparar " + item.name);
+      label.append(check, t(" Comparar ", " Compare ") + item.name);
       row.append(label);
     }
     row.append(remove);
@@ -503,7 +575,11 @@ function render() {
       columns.get(lane)!.append(row);
     else host.append(row);
   }
-  if (!host.children.length) host.textContent = "Nenhum registro para exibir.";
+  if (!host.children.length)
+    host.textContent = t(
+      "Nenhum registro para exibir.",
+      "No records to display.",
+    );
 }
 function load() {
   try {
@@ -524,22 +600,30 @@ if (load()) {
       const file = statement.files?.[0];
       try {
         if (!file) return;
-        if (file.size > 2e6) throw Error("O arquivo excede 2 MB.");
+        if (file.size > 2e6)
+          throw Error(t("O arquivo excede 2 MB.", "The file exceeds 2 MB."));
         const format = file.name.toLowerCase().endsWith(".ofx")
           ? "ofx"
           : file.name.toLowerCase().endsWith(".csv")
             ? "csv"
             : null;
-        if (!format) throw Error("Escolha um arquivo CSV ou OFX.");
-        const entries = parseStatement(await file.text(), format);
+        if (!format)
+          throw Error(
+            t("Escolha um arquivo CSV ou OFX.", "Choose a CSV or OFX file."),
+          );
+        const entries = parseStatement(
+          await file.text(),
+          format,
+          english ? "USD" : "BRL",
+        );
         const target = readWorkspace().active;
         if (
           !confirm(
-            "Importar " +
+            t("Importar ", "Import ") +
               entries.length +
-              " movimentações para " +
+              t(" movimentações para ", " transactions into ") +
               target +
-              " neste navegador?",
+              t(" neste navegador?", " in this browser?"),
           )
         )
           return;
@@ -580,12 +664,16 @@ if (load()) {
         if (ok)
           status.textContent =
             imported +
-            " movimentações importadas. " +
+            t(" movimentações importadas. ", " transactions imported. ") +
             (entries.length - imported) +
-            " já constavam no perfil.";
+            t(" já constavam no perfil.", " were already in this profile.");
       } catch (err) {
         status.textContent =
-          err instanceof Error ? err.message : "Falha ao importar.";
+          err instanceof Error
+            ? english
+              ? "Unable to import. Check the file format, currency, and dates."
+              : err.message
+            : t("Falha ao importar.", "Import failed.");
       } finally {
         statement.value = "";
       }
@@ -598,10 +686,15 @@ if (load()) {
   };
   filter.oninput = render;
   get("[data-create-profile]").onclick = () => {
-    const name = prompt("Nome do novo perfil local")?.trim();
+    const name = prompt(
+      t("Nome do novo perfil local", "Name of the new local profile"),
+    )?.trim();
     if (!name) return;
     if (name.length > 40 || data.profiles.some((p) => p.name === name)) {
-      status.textContent = "Escolha um nome exclusivo com até 40 caracteres.";
+      status.textContent = t(
+        "Escolha um nome exclusivo com até 40 caracteres.",
+        "Choose a unique name of up to 40 characters.",
+      );
       return;
     }
     selected.clear();
@@ -615,7 +708,7 @@ if (load()) {
     form.reset();
     date.value = localDay();
     updateUnit();
-    get("[data-save-entry]").textContent = "Salvar registro";
+    get("[data-save-entry]").textContent = t("Salvar registro", "Save record");
     get("[data-cancel-entry]").hidden = true;
   };
   form.onsubmit = (event) => {
@@ -659,12 +752,15 @@ if (load()) {
         remember(before, readWorkspace());
       }
       editing = undefined;
-      get("[data-save-entry]").textContent = "Salvar registro";
+      get("[data-save-entry]").textContent = t(
+        "Salvar registro",
+        "Save record",
+      );
       get("[data-cancel-entry]").hidden = true;
       form.reset();
       date.value = localDay();
       updateUnit();
-      if (load()) status.textContent = "Registro salvo.";
+      if (load()) status.textContent = t("Registro salvo.", "Record saved.");
     } catch {
       showError();
     }
@@ -675,20 +771,32 @@ if (load()) {
     button.disabled = true;
     try {
       const encrypted = await encryptBackup(
-        JSON.stringify({ schema: 1, workspace: readWorkspace() }),
+        JSON.stringify({
+          schema: 1,
+          currency: english ? "USD" : "BRL",
+          workspace: readWorkspace(),
+        }),
         password.value,
       );
       download(
-        "centrais-protegidas.json",
+        t("centrais-protegidas.json", "encrypted-hubs-usd.json"),
         JSON.stringify(encrypted),
         "application/json",
       );
-      status.textContent = "Backup criptografado exportado.";
+      status.textContent = t(
+        "Backup criptografado exportado.",
+        "Encrypted backup exported.",
+      );
     } catch (error) {
       status.textContent =
         error instanceof Error
-          ? error.message
-          : "Não foi possível proteger o backup.";
+          ? english
+            ? "Unable to encrypt the backup. Check the password and browser support."
+            : error.message
+          : t(
+              "Não foi possível proteger o backup.",
+              "Unable to encrypt the backup.",
+            );
     } finally {
       password.value = "";
       button.disabled = false;
@@ -696,8 +804,16 @@ if (load()) {
   };
   get("[data-backup]").onclick = () =>
     download(
-      "centrais-simula-e-poupa.json",
-      JSON.stringify({ schema: 1, workspace: readWorkspace() }, null, 2),
+      t("centrais-simula-e-poupa.json", "simula-e-poupa-hubs-usd.json"),
+      JSON.stringify(
+        {
+          schema: 1,
+          currency: english ? "USD" : "BRL",
+          workspace: readWorkspace(),
+        },
+        null,
+        2,
+      ),
       "application/json",
     );
   get<HTMLInputElement>("[data-import]").onchange = async (event) => {
@@ -711,17 +827,25 @@ if (load()) {
         parsed = JSON.parse(await decryptBackup(parsed, password.value));
         password.value = "";
       }
-      if (parsed.schema !== 1) throw Error();
+      if (
+        parsed.schema !== 1 ||
+        (parsed.currency ?? "BRL") !== (english ? "USD" : "BRL")
+      )
+        throw Error();
       const restored = validate(parsed.workspace);
       if (
         confirm(
-          "Substituir todos os perfis e registros das centrais pelo backup?",
+          t(
+            "Substituir todos os perfis e registros das centrais pelo backup?",
+            "Replace all hub profiles and records with this backup?",
+          ),
         )
       ) {
         saveWorkspace(restored);
         undo.length = redo.length = 0;
         selected.clear();
-        if (load()) status.textContent = "Backup restaurado.";
+        if (load())
+          status.textContent = t("Backup restaurado.", "Backup restored.");
       }
     } catch {
       showError();
@@ -731,7 +855,14 @@ if (load()) {
     }
   };
   get("[data-clear]").onclick = () => {
-    if (confirm("Apagar todos os registros deste perfil nas centrais?")) {
+    if (
+      confirm(
+        t(
+          "Apagar todos os registros deste perfil nas centrais?",
+          "Delete all records for this profile across the hubs?",
+        ),
+      )
+    ) {
       selected.clear();
       update((d) => {
         profile(d).records = [];
@@ -759,12 +890,12 @@ if (load()) {
       '"';
     const rows = [
       [
-        "Data",
-        "Tipo",
-        "Descrição",
-        "Valor",
-        "Medida da simulação",
-        "Resultado",
+        t("Data", "Date"),
+        t("Tipo", "Type"),
+        t("Descrição", "Description"),
+        t("Valor", "Amount"),
+        t("Medida da simulação", "Simulation metric"),
+        t("Resultado", "Result"),
       ],
       ...profile(data)
         .records.filter((x) => x.center === center && !x.deleted)
@@ -772,7 +903,7 @@ if (load()) {
           x.snapshot
             ? x.snapshot.rows.map(([metric, value]) => [
                 x.date,
-                x.kind,
+                english ? (recordKindEnglish[x.kind] ?? x.kind) : x.kind,
                 x.name,
                 "",
                 metric,
@@ -781,14 +912,23 @@ if (load()) {
             : Object.entries(x.details ?? {}).length
               ? Object.entries(x.details ?? {}).map(([key, value]) => [
                   x.date,
-                  x.kind,
+                  english ? (recordKindEnglish[x.kind] ?? x.kind) : x.kind,
                   x.name,
                   x.value,
                   (recordFields[x.kind] ?? []).find((f) => f[0] === key)?.[1] ??
                     key,
                   value,
                 ])
-              : [[x.date, x.kind, x.name, x.value, "", ""]],
+              : [
+                  [
+                    x.date,
+                    english ? (recordKindEnglish[x.kind] ?? x.kind) : x.kind,
+                    x.name,
+                    x.value,
+                    "",
+                    "",
+                  ],
+                ],
         ),
     ];
     download(
@@ -814,7 +954,7 @@ if (load()) {
     }
     const table = document.createElement("table");
     const caption = table.createCaption();
-    caption.textContent = "Comparação de cenários";
+    caption.textContent = t("Comparação de cenários", "Scenario comparison");
     const header = table.createTHead().insertRow();
     for (const value of ["Medida", ...records.map((r) => r.name)]) {
       const th = document.createElement("th");
@@ -833,7 +973,7 @@ if (load()) {
         row.insertCell().textContent = r.snapshot!.rows[i][1];
     }
     get("[data-comparison]").replaceChildren(table);
-    status.textContent = "Comparação pronta.";
+    status.textContent = t("Comparação pronta.", "Comparison ready.");
   };
   window.addEventListener("storage", () => {
     selected.clear();

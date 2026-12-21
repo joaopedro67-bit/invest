@@ -17,7 +17,11 @@ function transaction(name: string, date: string, raw: string): Transaction {
     amount,
   };
 }
-export function parseStatement(text: string, format: "csv" | "ofx") {
+export function parseStatement(
+  text: string,
+  format: "csv" | "ofx",
+  currency: "BRL" | "USD" = "BRL",
+) {
   if (text.length > 2_000_000) throw Error("O arquivo excede o limite.");
   const entries: Transaction[] = [];
   if (format === "csv") {
@@ -25,8 +29,15 @@ export function parseStatement(text: string, format: "csv" | "ofx") {
       .replace(/^\uFEFF/, "")
       .trim()
       .split(/\r?\n/);
-    if (rows.shift()?.trim().toLowerCase() !== "data;descricao;valor")
-      throw Error("Use o cabeçalho data;descricao;valor.");
+    if (
+      rows.shift()?.trim().toLowerCase() !==
+      (currency === "USD" ? "date;description;amount" : "data;descricao;valor")
+    )
+      throw Error(
+        currency === "USD"
+          ? "Use the header date;description;amount."
+          : "Use o cabeçalho data;descricao;valor.",
+      );
     for (const row of rows) {
       const match =
         /^(\d{4}-\d{2}-\d{2});(?:"((?:[^"]|"")*)"|([^;]*));([+-]?\d+(?:[,.]\d{1,2})?)$/.exec(
@@ -47,8 +58,12 @@ export function parseStatement(text: string, format: "csv" | "ofx") {
       text.matchAll(/<CURDEF>([A-Z]{3})/gi),
       (match) => match[1].toUpperCase(),
     );
-    if (!currencies.length || currencies.some((value) => value !== "BRL"))
-      throw Error("Use um arquivo OFX identificado em reais (BRL).");
+    if (!currencies.length || currencies.some((value) => value !== currency))
+      throw Error(
+        currency === "USD"
+          ? "Use an OFX file marked USD."
+          : "Use um arquivo OFX identificado em reais (BRL).",
+      );
     const blocks = Array.from(
       text.matchAll(/<STMTTRN\s*>([\s\S]*?)<\/STMTTRN\s*>/gi),
     );

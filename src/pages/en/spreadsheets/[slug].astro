@@ -1,0 +1,12 @@
+---
+import SpreadsheetProduct from "../../../components/SpreadsheetProduct.astro";
+import { usStoreItems } from "../../../data/spreadsheet-store";
+export function getStaticPaths() {
+  return usStoreItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+---
+
+<SpreadsheetProduct item={Astro.props.item} />

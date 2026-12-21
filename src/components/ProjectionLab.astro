@@ -1,13 +1,19 @@
+---
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
 <details class="panel projection">
-  <summary>Laboratório de projeções</summary>
+  <summary>{t("Laboratório de projeções", "Projection lab")}</summary>
   <p>
-    Informe hipóteses mensais. Os cenários usam taxas fixas. A simulação
-    probabilística sorteia taxas independentes com distribuição triangular e
-    aplica o fluxo no fim de cada mês.
+    {t(
+      "Informe hipóteses mensais. Os cenários usam taxas fixas. A simulação probabilística sorteia taxas independentes com distribuição triangular e aplica o fluxo no fim de cada mês.",
+      "Enter monthly assumptions. Scenarios use fixed rates. The probabilistic simulation draws independent rates from a triangular distribution and applies cash flow at each month-end.",
+    )}
   </p>
   <form data-projection>
     <label>
-      Saldo inicial (R$)
+      {t("Saldo inicial (R$)", "Starting balance ($)")}
       <input
         name="initial"
         type="number"
@@ -18,7 +24,7 @@
       />
     </label>
     <label>
-      Fluxo mensal (R$)
+      {t("Fluxo mensal (R$)", "Monthly cash flow ($)")}
       <input
         name="monthly"
         type="number"
@@ -29,40 +35,45 @@
       />
     </label>
     <label>
-      Meses
+      {t("Meses", "Months")}
       <input name="months" type="number" min="1" max="600" required />
     </label>
     <label>
-      Taxa mínima mensal (%)
+      {t("Taxa mínima mensal (%)", "Minimum monthly rate (%)")}
       <input name="low" type="number" min="-50" max="50" step="any" required />
     </label>
     <label>
-      Taxa mais provável mensal (%)
+      {t("Taxa mais provável mensal (%)", "Most likely monthly rate (%)")}
       <input name="base" type="number" min="-50" max="50" step="any" required />
     </label>
     <label>
-      Taxa máxima mensal (%)
+      {t("Taxa máxima mensal (%)", "Maximum monthly rate (%)")}
       <input name="high" type="number" min="-50" max="50" step="any" required />
     </label>
-    <button>Simular</button>
+    <button>{t("Simular", "Simulate")}</button>
   </form>
   <p role="status" data-projection-status></p>
   <div data-projection-output></div>
 </details>
 <script>
+  const english = document.documentElement.lang === "en-US";
+  const t = (pt: string, en: string) => (english ? en : pt);
   import type { Projection, project } from "../lib/local-analysis";
   const form = document.querySelector<HTMLFormElement>("[data-projection]")!;
   const status = document.querySelector("[data-projection-status]")!;
   const output = document.querySelector("[data-projection-output]")!;
   let worker: Worker | undefined;
-  const format = new Intl.NumberFormat("pt-BR", {
+  const format = new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
     style: "currency",
-    currency: "BRL",
+    currency: english ? "USD" : "BRL",
   });
   form.onsubmit = (event) => {
     event.preventDefault();
     output.replaceChildren();
-    status.textContent = "Calculando 1.000 trajetórias…";
+    status.textContent = t(
+      "Calculando 1.000 trajetórias…",
+      "Calculating 1,000 paths…",
+    );
     const fields = Object.fromEntries(
       Array.from(new FormData(form), ([name, value]) => [name, Number(value)]),
     ) as Projection;
@@ -81,16 +92,17 @@
         const { report, error } = event.data;
         worker?.terminate();
         if (!report) {
-          status.textContent = error ?? "Simulação indisponível.";
+          status.textContent =
+            error ?? t("Simulação indisponível.", "Simulation unavailable.");
           return;
         }
         const labels = [
-          "Taxa mínima",
-          "Taxa mais provável",
-          "Taxa máxima",
-          "Percentil 10",
-          "Mediana",
-          "Percentil 90",
+          t("Taxa mínima", "Minimum rate"),
+          t("Taxa mais provável", "Most likely rate"),
+          t("Taxa máxima", "Maximum rate"),
+          t("Percentil 10", "10th percentile"),
+          t("Mediana", "Median"),
+          t("Percentil 90", "90th percentile"),
         ];
         const numbers = [...report.scenarios, ...report.probability];
         const scale = Math.max(1, ...numbers.map(Math.abs));
@@ -103,24 +115,33 @@
           result.textContent = format.format(value) + " ";
           bar.max = scale;
           bar.value = Math.abs(value);
-          bar.setAttribute("aria-label", "Magnitude do saldo");
+          bar.setAttribute(
+            "aria-label",
+            t("Magnitude do saldo", "Balance magnitude"),
+          );
           result.append(bar);
           list.append(label, result);
         }
         output.append(list);
         status.textContent =
-          "Saldo final negativo em " +
-          new Intl.NumberFormat("pt-BR", {
+          t("Saldo final negativo em ", "Negative final balance in ") +
+          new Intl.NumberFormat(english ? "en-US" : "pt-BR", {
             style: "percent",
             maximumFractionDigits: 1,
           }).format(report.negative) +
-          " das trajetórias simuladas.";
+          t(" das trajetórias simuladas.", " of simulated paths.");
       };
       worker.onerror = () =>
-        (status.textContent = "Simulação indisponível neste navegador.");
+        (status.textContent = t(
+          "Simulação indisponível neste navegador.",
+          "Simulation unavailable in this browser.",
+        ));
       worker.postMessage(fields);
     } catch {
-      status.textContent = "Simulação indisponível neste navegador.";
+      status.textContent = t(
+        "Simulação indisponível neste navegador.",
+        "Simulation unavailable in this browser.",
+      );
     }
   };
 </script>

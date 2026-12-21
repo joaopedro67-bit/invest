@@ -17,6 +17,8 @@ interface Props {
   currency?: "USD" | "EUR";
 }
 
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
 const { pair, quote, currency } = Astro.props;
 const reading = "amount" in quote ? quote : undefined;
 const change = quoteChange(reading?.change ?? null);
@@ -31,14 +33,14 @@ const change = quoteChange(reading?.change ?? null);
   </h3>
   <p class="meta" data-quote-status hidden={Boolean(reading)}>
     {quote.state === "loading"
-      ? "Consultando cotação…"
+      ? t("Consultando cotação…", "Checking rate…")
       : quote.state === "waiting"
-        ? "Aguardando consulta"
-        : "Cotação indisponível"}
+        ? t("Aguardando consulta", "Waiting to check rates")
+        : t("Cotação indisponível", "Rate unavailable")}
   </p>
   <div class="reading" data-quote-reading hidden={!reading}>
     <p class="stale" data-quote-stale hidden={quote.state !== "stale"}>
-      Cotação desatualizada
+      {t("Cotação desatualizada", "Outdated rate")}
     </p>
     <p class="amount numeric" data-quote-amount>
       {reading && formatExchangeRate(reading.amount)}
@@ -54,14 +56,14 @@ const change = quoteChange(reading?.change ?? null);
       {reading && change}
     </p>
     <p class="meta">
-      {reading?.source ?? "Fechamento PTAX de"}{" "}
+      {reading?.source ?? t("Fechamento PTAX de", "PTAX close on")}{" "}
       <time data-quote-observed datetime={reading?.timestamp.value}>
         {reading?.timestamp.label}
       </time>
     </p>
     {currency && (
       <p class="meta">
-        Consultado em <time data-quote-fetched />
+        {t("Consultado em", "Checked on")} <time data-quote-fetched />
       </p>
     )}
   </div>

@@ -6,18 +6,34 @@ import {
   type FavoriteWrite,
 } from "../lib/favorites";
 
+const english = document.documentElement.lang === "en-US";
+const t = (pt: string, en: string) => (english ? en : pt);
 const key = favoriteStorageKey(import.meta.env.BASE_URL);
 const store = createFavoriteStore(() => window.localStorage, key);
 const readMessage = {
-  unavailable: "O navegador bloqueou o armazenamento dos favoritos.",
-  invalid: "A lista de favoritos gravada neste navegador está ilegível.",
-  unsupported:
+  unavailable: t(
+    "O navegador bloqueou o armazenamento dos favoritos.",
+    "The browser blocked favorites storage.",
+  ),
+  invalid: t(
+    "A lista de favoritos gravada neste navegador está ilegível.",
+    "The favorites list stored in this browser could not be read.",
+  ),
+  unsupported: t(
     "A lista de favoritos usa uma versão incompatível com esta página.",
+    "The stored favorites list uses an unsupported version.",
+  ),
 };
 const writeMessage = {
   ...readMessage,
-  limit: `A lista chegou a ${favoriteLimit} favoritos. Remova um item antes de salvar outro.`,
-  write: "Não foi possível gravar a alteração neste navegador.",
+  limit: t(
+    `A lista chegou a ${favoriteLimit} favoritos. Remova um item antes de salvar outro.`,
+    `You reached the limit of ${favoriteLimit} favorites. Remove one before saving another.`,
+  ),
+  write: t(
+    "Não foi possível gravar a alteração neste navegador.",
+    "The change could not be saved in this browser.",
+  ),
 };
 const controls = [
   ...document.querySelectorAll<HTMLElement>("[data-favorite-control]"),
@@ -36,8 +52,8 @@ function refresh() {
   for (const { root, id, button, feedback } of controls) {
     const saved = snapshot.state === "ready" && snapshot.ids.includes(id);
     button.querySelector("span")!.textContent = saved
-      ? "Remover dos favoritos"
-      : "Salvar nos favoritos";
+      ? t("Remover dos favoritos", "Remove from favorites")
+      : t("Salvar nos favoritos", "Save to favorites");
     button.toggleAttribute("data-saved", saved);
     button.setAttribute("aria-disabled", String(snapshot.state !== "ready"));
     feedback.textContent =
@@ -82,7 +98,12 @@ for (const { id, button, feedback } of controls) {
     void commit(
       () => store.set(id, save),
       feedback,
-      save ? "Favorito salvo neste navegador." : "Favorito removido.",
+      save
+        ? t(
+            "Favorito salvo neste navegador.",
+            "Favorite saved in this browser.",
+          )
+        : t("Favorito removido.", "Favorite removed."),
     );
   });
 }
@@ -140,17 +161,17 @@ if (manager) {
       } else {
         link.hidden = true;
         missing.hidden = false;
-        missing.textContent = `Página indisponível · ${id.split(":")[1].replaceAll("-", " ")}`;
+        missing.textContent = `${t("Página indisponível", "Page unavailable")} · ${id.split(":")[1].replaceAll("-", " ")}`;
       }
       remove.setAttribute(
         "aria-label",
-        `Remover dos favoritos: ${page?.title ?? missing.textContent}`,
+        `${t("Remover dos favoritos", "Remove from favorites")}: ${page?.title ?? missing.textContent}`,
       );
       remove.addEventListener("click", () => {
         void commit(
           () => store.set(id, false),
           feedback,
-          "Favorito removido.",
+          t("Favorito removido.", "Favorite removed."),
           () => {
             const next = Math.min(index, list.children.length - 1);
             const neighbor = list.children[
@@ -182,8 +203,11 @@ if (manager) {
   };
 
   clear.addEventListener("click", () => {
-    void commit(store.clear, feedback, "Lista de favoritos limpa.", () =>
-      heading.focus(),
+    void commit(
+      store.clear,
+      feedback,
+      t("Lista de favoritos limpa.", "Favorites list cleared."),
+      () => heading.focus(),
     );
   });
 }

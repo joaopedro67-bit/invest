@@ -1,30 +1,53 @@
 ---
 const { id } = Astro.props;
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
 ---
 
 {id === "fitness" && (
   <>
     <section class="panel">
-      <h2>Treino e recuperação</h2>
+      <h2>{t("Treino e recuperação", "Training and recovery")}</h2>
       <p>
-        Registre o que foi feito e como se sentiu. A carga total soma séries,
-        repetições e carga externa. Os registros são descritivos.
+        {t(
+          "Registre o que foi feito e como se sentiu. A carga total soma séries, repetições e carga externa. Os registros são descritivos.",
+          "Record your activity and how you felt. Total load uses sets, repetitions, and external weight. These are descriptive records.",
+        )}
       </p>
       <details>
-        <summary>Biblioteca de movimentos e ficha editável</summary>
+        <summary>
+          {t(
+            "Biblioteca de movimentos e ficha editável",
+            "Movement library and editable workout log",
+          )}
+        </summary>
         <ul>
-          <li>Pernas · agachamento, avanço, elevação de panturrilha</li>
-          <li>Costas · remada e puxada</li>
-          <li>Peito · flexão e supino</li>
-          <li>Ombros · elevação lateral e desenvolvimento</li>
-          <li>Tronco · prancha e ponte</li>
+          <li>
+            {t(
+              "Pernas · agachamento, avanço, elevação de panturrilha",
+              "Legs · squats, lunges, calf raises",
+            )}
+          </li>
+          <li>{t("Costas · remada e puxada", "Back · rows and pulldowns")}</li>
+          <li>
+            {t("Peito · flexão e supino", "Chest · push-ups and bench press")}
+          </li>
+          <li>
+            {t(
+              "Ombros · elevação lateral e desenvolvimento",
+              "Shoulders · lateral raises and presses",
+            )}
+          </li>
+          <li>{t("Tronco · prancha e ponte", "Core · plank and bridge")}</li>
         </ul>
         <p>
-          No campo Ficha, monte sua própria lista na ordem em que pretende
-          registrar os exercícios.
+          {t(
+            "No campo Ficha, monte sua própria lista na ordem em que pretende registrar os exercícios.",
+            "Use the workout plan field to build your own exercise list in the order you want to log it.",
+          )}
         </p>
         <button type="button" data-plan>
-          Carregar ficha de registro
+          {t("Carregar ficha de registro", "Load workout template")}
         </button>
       </details>
       <div data-fitness-report aria-live="polite"></div>
@@ -34,11 +57,13 @@ const { id } = Astro.props;
 {["fitness", "produtividade"].includes(id) && (
   <section class="panel">
     <h2>
-      {id === "fitness" ? "Cronômetro de descanso" : "Temporizador de foco"}
+      {id === "fitness"
+        ? t("Cronômetro de descanso", "Rest timer")
+        : t("Temporizador de foco", "Focus timer")}
     </h2>
     <form data-center-timer>
       <label>
-        Duração em segundos{" "}
+        {t("Duração em segundos", "Duration in seconds")}{" "}
         <input
           name="seconds"
           type="number"
@@ -48,9 +73,9 @@ const { id } = Astro.props;
           value={id === "fitness" ? 60 : 1500}
         />
       </label>
-      <button>Iniciar</button>
+      <button>{t("Iniciar", "Start")}</button>
       <button type="button" data-stop>
-        Parar
+        {t("Parar", "Stop")}
       </button>
     </form>
     <output data-timer-clock>00:00</output>
@@ -59,43 +84,54 @@ const { id } = Astro.props;
 )}
 {id === "studio" && (
   <section class="panel">
-    <h2>Testar calculadora personalizada</h2>
+    <h2>{t("Testar calculadora personalizada", "Test custom calculator")}</h2>
     <p>
-      Use A1 e B1 para representar as entradas. Exemplo de estrutura:{" "}
-      <code>=A1*B1</code>. Salve o modelo em Novo registro.
+      {t(
+        "Use A1 e B1 para representar as entradas. Exemplo de estrutura:",
+        "Use A1 and B1 for the inputs. Example formula:",
+      )}{" "}
+      <code>=A1*B1</code>.{" "}
+      {t(
+        "Salve o modelo em Novo registro.",
+        "Save the template under New record.",
+      )}
     </p>
     <form data-studio-form>
       <label>
-        Usar modelo salvo{" "}
+        {t("Usar modelo salvo", "Use saved template")}{" "}
         <select data-studio-model>
-          <option value="">Preencher manualmente</option>
+          <option value="">
+            {t("Preencher manualmente", "Enter manually")}
+          </option>
         </select>
       </label>
       <label>
-        <span data-studio-left>Entrada A1</span>
+        <span data-studio-left>{t("Entrada A1", "Input A1")}</span>
         <input type="number" name="left" required step="any" />
       </label>
       <label>
-        <span data-studio-right>Entrada B1</span>
+        <span data-studio-right>{t("Entrada B1", "Input B1")}</span>
         <input type="number" name="right" required step="any" />
       </label>
       <label>
-        Fórmula{" "}
+        {t("Fórmula", "Formula")}{" "}
         <input name="formula" maxlength="50" required placeholder="=A1+B1" />
       </label>
-      <button>Calcular</button>
+      <button>{t("Calcular", "Calculate")}</button>
     </form>
     <button type="button" data-studio-export>
-      Exportar calculadora selecionada
+      {t("Exportar calculadora selecionada", "Export selected calculator")}
     </button>
     <label>
-      Importar calculadora JSON{" "}
+      {t("Importar calculadora JSON", "Import calculator JSON")}{" "}
       <input type="file" accept=".json,application/json" data-studio-import />
     </label>
     <p role="status" data-studio-result></p>
   </section>
 )}
 <script>
+  const english = document.documentElement.lang === "en-US";
+  const t = (pt: string, en: string) => (english ? en : pt);
   import { sheetValue } from "../lib/sheet";
   import {
     addRecord,
@@ -115,7 +151,7 @@ const { id } = Astro.props;
     };
     timer.querySelector<HTMLButtonElement>("[data-stop]")!.onclick = () => {
       stop();
-      status.textContent = "Temporizador parado.";
+      status.textContent = t("Temporizador parado.", "Timer stopped.");
     };
     timer.onsubmit = (e) => {
       e.preventDefault();
@@ -131,10 +167,10 @@ const { id } = Astro.props;
           String(remaining % 60).padStart(2, "0");
         if (!remaining) {
           stop();
-          status.textContent = "Tempo concluído.";
+          status.textContent = t("Tempo concluído.", "Time is up.");
         }
       };
-      status.textContent = "Temporizador iniciado.";
+      status.textContent = t("Temporizador iniciado.", "Timer started.");
       tick();
       interval = window.setInterval(tick, 250);
     };
@@ -148,10 +184,13 @@ const { id } = Astro.props;
       type.value = "Ficha";
       type.dispatchEvent(new Event("change"));
       const name = recordForm.elements.namedItem("name") as HTMLInputElement;
-      name.value = "Minha ficha";
+      name.value = t("Minha ficha", "My workout log");
       (
         recordForm.elements.namedItem("extra-plan") as HTMLTextAreaElement
-      ).value = "Exercício — séries — repetições — observações";
+      ).value = t(
+        "Exercício — séries — repetições — observações",
+        "Exercise — sets — reps — notes",
+      );
       name.focus();
     };
   const studio = document.querySelector<HTMLFormElement>("[data-studio-form]");
@@ -167,15 +206,18 @@ const { id } = Astro.props;
       (studio.elements.namedItem("formula") as HTMLInputElement).value =
         data.formula ?? "";
       document.querySelector("[data-studio-left]")!.textContent =
-        data.left || "Entrada A1";
+        data.left || t("Entrada A1", "Input A1");
       document.querySelector("[data-studio-right]")!.textContent =
-        data.right || "Entrada B1";
+        data.right || t("Entrada B1", "Input B1");
     };
     document.querySelector<HTMLButtonElement>("[data-studio-export]")!.onclick =
       () => {
         const item = models.find((x) => x.id === studioModels.value);
         if (!item?.details?.formula) {
-          status.textContent = "Escolha um modelo salvo.";
+          status.textContent = t(
+            "Escolha um modelo salvo.",
+            "Choose a saved template.",
+          );
           return;
         }
         download(
@@ -230,7 +272,10 @@ const { id } = Astro.props;
         });
         location.reload();
       } catch {
-        status.textContent = "Arquivo de calculadora inválido.";
+        status.textContent = t(
+          "Arquivo de calculadora inválido.",
+          "Invalid calculator file.",
+        );
       } finally {
         picker.value = "";
       }
@@ -251,7 +296,7 @@ const { id } = Astro.props;
             C1: String(fields.get("formula")),
           },
           "C1",
-        ).toLocaleString("pt-BR");
+        ).toLocaleString(english ? "en-US" : "pt-BR");
       } catch (error) {
         out.textContent = (error as Error).message;
       }
@@ -269,7 +314,7 @@ const { id } = Astro.props;
             r.center === "studio" && r.kind === "Calculadora personalizada",
         );
         studioModels.replaceChildren(
-          new Option("Preencher manualmente", ""),
+          new Option(t("Preencher manualmente", "Enter manually"), ""),
           ...models.map((r) => new Option(r.name, r.id)),
         );
         if (models.some((r) => r.id === previous))
@@ -302,14 +347,27 @@ const { id } = Astro.props;
       }
       report.replaceChildren();
       for (const [heading, data, unit] of [
-        ["Séries nesta semana", groups, "séries"],
-        ["Maiores cargas registradas por exercício", recordsByExercise, "kg"],
+        [
+          t("Séries nesta semana", "Sets this week"),
+          groups,
+          t("séries", "sets"),
+        ],
+        [
+          t(
+            "Maiores cargas registradas por exercício",
+            "Highest recorded weights by exercise",
+          ),
+          recordsByExercise,
+          "kg",
+        ],
       ] as const) {
         const title = document.createElement("h3");
         title.textContent = heading;
         report.append(title);
         if (!data.size) {
-          report.append("Sem registros para exibir.");
+          report.append(
+            t("Sem registros para exibir.", "No records to display."),
+          );
           continue;
         }
         for (const [label, value] of data) {
@@ -319,7 +377,12 @@ const { id } = Astro.props;
           bar.value = value;
           bar.setAttribute("aria-label", label);
           p.append(
-            label + " · " + value.toLocaleString("pt-BR") + " " + unit + " ",
+            label +
+              " · " +
+              value.toLocaleString(english ? "en-US" : "pt-BR") +
+              " " +
+              unit +
+              " ",
             bar,
           );
           report.append(p);

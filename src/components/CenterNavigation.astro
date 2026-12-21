@@ -1,56 +1,66 @@
 ---
 import { centers, coreCenterIds } from "../data/centers";
+import { centerCopy } from "../data/center-copy.en";
 import Icon from "./Icon.astro";
 const { mobile = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const directory = base + (english ? "en/hubs/" : "centrais/");
 ---
 
 {!mobile && (
   <details class="central-nav">
     <summary>
-      <Icon name="categorias" /> Centrais
+      <Icon name="categorias" /> {english ? "Hubs" : "Centrais"}
     </summary>
-    <nav aria-label="Centrais da plataforma">
+    <nav aria-label={english ? "Platform hubs" : "Centrais da plataforma"}>
       {centers
         .filter((center) => coreCenterIds.has(center.id))
         .map((center) => {
-          const href = base + "centrais/" + center.id + "/";
+          const href =
+            base + (english ? "en/hubs/" : "centrais/") + center.id + "/";
           return (
             <a
               href={href}
+              hreflang={english ? "en-US" : undefined}
               aria-current={Astro.url.pathname === href ? "page" : undefined}
             >
               <Icon name={center.icon} />
-              <span>{center.name}</span>
+              <span>{english ? centerCopy[center.id][0] : center.name}</span>
             </a>
           );
         })}
-      <a href={base + "centrais/"}>
+      <a href={directory}>
         <Icon name="categorias" />
-        <span>Todas</span>
+        <span>{english ? "All hubs" : "Todas"}</span>
       </a>
     </nav>
   </details>
 )}
 {mobile && (
-  <nav class="central-mobile" aria-label="Centrais no celular">
+  <nav
+    class="central-mobile"
+    aria-label={english ? "Mobile hub navigation" : "Centrais no celular"}
+  >
     {centers
       .filter((center) => coreCenterIds.has(center.id))
       .map((center) => {
-        const href = base + "centrais/" + center.id + "/";
+        const href =
+          base + (english ? "en/hubs/" : "centrais/") + center.id + "/";
         return (
           <a
             href={href}
+            hreflang={english ? "en-US" : undefined}
             aria-current={Astro.url.pathname === href ? "page" : undefined}
           >
             <Icon name={center.icon} />
-            <span>{center.name}</span>
+            <span>{english ? centerCopy[center.id][0] : center.name}</span>
           </a>
         );
       })}
-    <a href={base + "centrais/"}>
+    <a href={directory}>
       <Icon name="categorias" />
-      <span>Todas</span>
+      <span>{english ? "All hubs" : "Todas"}</span>
     </a>
   </nav>
 )}

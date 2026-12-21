@@ -1,6 +1,14 @@
 # Estado do projeto
 
-Edição americana inicial implementada localmente em /en/, com 14 páginas, sete calculadoras USD, seletor e SEO. Verificação: 89 testes, build indexável com 129 URLs, 22 testes de site em modo produção e Chrome em 360 e 1280 px. Publicação e paridade de conteúdo pendentes.
+Publicação da versão internacional autorizada pelo proprietário, com checkout USD pendente. QA final: 113 páginas EN, 63 calculadoras, 115 páginas brasileiras indexáveis, 94 pares hreflang, 226 URLs e 99 testes aprovados.
+
+QA em andamento: 113 páginas e 63 calculadoras em inglês validadas nas duas larguras, 99 testes automatizados, e os fluxos fundamentais das 13 centrais no Chrome. Pendência comercial externa: XLSX localizados e checkouts USD não fornecidos. Publicação condicionada ao checklist.
+
+Internacionalização em progresso conforme docs/I18N-PARITY.md. As 13 centrais, calendário, busca, conteúdo editorial, indicadores e ferramentas do catálogo possuem rotas em inglês. Prévia validada com 113 páginas inglesas e 63 calculadoras, sitemap de 226 URLs, 94 pares recíprocos e 97 testes. Controles adicionais de juros e metas passaram nos testes de fórmulas, totalizando 98 testes. A seleção de perfis animais está implementada. Pendências detalhadas no checklist. Alterações locais.
+
+Prévia de paridade de 21/12/2026: Home, cabeçalho, rodapé, privacidade e loja compartilhados; 38 páginas em inglês no build, 17 calculadoras e oito ofertas em USD. Checkouts internacionais ainda ausentes. Inventário e lacunas em [docs/I18N-PARITY.md](docs/I18N-PARITY.md). Alterações locais. Build indexável, lint, checagem de tipos e 93 testes passaram. Sitemap com 152 URLs e 23 pares recíprocos validados. Chrome em 360 e 1280 px confirmou Home, loja, produto e quitação de cartão sem transbordamento horizontal.
+
+A prévia local tem 27 páginas em inglês e 16 calculadoras em USD. Acrescenta 401(k), Roth IRA, empréstimo estudantil, refinanciamento e APY, preserva a hipoteca e traduz orçamento, reserva, parcelamento e corte de gastos com lógica comum. As centrais individuais, a loja e várias ferramentas ainda levam ao português. A edição pública continua no commit e559169 até novo deploy.
 
 Home com destaque ampliado das planilhas: cinco prévias reais, preços individuais, pacote e atalho no hero. Validado em 360 e 1280 px, 86 testes aprovados. Publicação autorizada.
 
@@ -103,3 +111,5 @@ Prévia de expansão: sete centrais novas no diretório, registros estruturados 
 Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
 
 16/12/2026 — Publicação do commit `7d2c257` concluída pelo GitHub Pages, mantendo a indexação. Home e `/centrais/` verificadas em HTTPS; o diretório mostra 13 centrais e a Home conserva as 68 ferramentas. Animação inicial ajustada para 1,35 s e revelações na rolagem para 720 ms. `npm run verify`: 82 testes aprovados, lint, tipos e build aprovados.
+
+Verificação final deste lote: 99 testes aprovados, incluindo teste persistente de todos os links HTML internos em inglês e build indexável. Nenhuma publicação realizada.

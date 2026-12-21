@@ -2,14 +2,15 @@
 import Icon from "../components/Icon.astro";
 interface Props {
   href: string;
+  icon?: string;
   variant?: "primary" | "secondary";
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, icon = href, variant = "primary" } = Astro.props;
 ---
 
 <a class:list={["action", variant]} {href}>
-  <Icon name={href} />
+  <Icon name={icon} />
   <slot />
 </a>
 

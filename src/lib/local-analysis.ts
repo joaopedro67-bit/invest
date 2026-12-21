@@ -52,16 +52,28 @@ export function seasonal(report: ReturnType<typeof cashReport>) {
 export function diagnosis(
   report: ReturnType<typeof cashReport>,
   month: string,
+  english = false,
 ) {
   const row = report.find((p) => p.month === month);
-  if (!row) return "Sem receitas ou despesas registradas para este mês.";
+  if (!row)
+    return english
+      ? "No income or expenses recorded for this month."
+      : "Sem receitas ou despesas registradas para este mês.";
   if (!row.income)
-    return "Há despesas registradas, mas nenhuma receita neste mês.";
+    return english
+      ? "Expenses are recorded, but no income this month."
+      : "Há despesas registradas, mas nenhuma receita neste mês.";
   if (row.balance < 0)
-    return "As despesas registradas superam as receitas neste mês.";
+    return english
+      ? "Recorded expenses exceed income this month."
+      : "As despesas registradas superam as receitas neste mês.";
   if (row.balance === 0)
-    return "As receitas e despesas registradas se equilibram neste mês.";
-  return "As receitas registradas superam as despesas neste mês.";
+    return english
+      ? "Recorded income and expenses balance this month."
+      : "As receitas e despesas registradas se equilibram neste mês.";
+  return english
+    ? "Recorded income exceeds expenses this month."
+    : "As receitas registradas superam as despesas neste mês.";
 }
 export type Projection = {
   initial: number;

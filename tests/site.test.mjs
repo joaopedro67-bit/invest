@@ -126,7 +126,7 @@ test("English routes keep U.S. metadata and reciprocal discovery links", async (
     /<title>Compound Interest Calculator \| Simula e Poupa<\/title>/,
   );
   assert.match(usa, /How it works/);
-  assert.doesNotMatch(usa, /hreflang=/);
+  assert.doesNotMatch(usa, /<link[^>]+hreflang=/);
   if (indexable) {
     const ptUrl = new URL(base + "ferramentas/juros-compostos/", siteOrigin)
       .href;
@@ -657,5 +657,65 @@ test("o diretório reúne as sete novas centrais e cada uma abre no build", asyn
       "utf8",
     );
     assert.ok(page.includes(`data-workspace="${id}"`));
+  }
+});
+
+test("the English spreadsheet store renders USD prices and no Brazilian checkouts", async () => {
+  const home = await readFile(new URL("en/index.html", output), "utf8");
+  const store = await readFile(
+    new URL("en/spreadsheets/index.html", output),
+    "utf8",
+  );
+  const free = await readFile(
+    new URL("en/spreadsheets/budget-demo/index.html", output),
+    "utf8",
+  );
+  assert.match(home, /Starting at[^<]*\$4\.99/);
+  for (const price of ["4.99", "7.99", "12.99", "19.99"]) {
+    assert.ok(store.includes("$" + price), price);
+  }
+  assert.ok(free.includes(base + "modelos/en/monthly-budget.csv"));
+  assert.doesNotMatch(home + store + free, /https:\/\/pay\.kiwify\.com\.br/);
+  const original = await readFile(
+    new URL("planilhas/index.html", output),
+    "utf8",
+  );
+  assert.ok(original.includes(checkoutFor("pacote-completo")));
+});
+
+test("the English dashboard keeps USD data and backup formats separate", async () => {
+  const dashboard = await readFile(
+    new URL("en/dashboard/index.html", output),
+    "utf8",
+  );
+  const original = await readFile(new URL("painel/index.html", output), "utf8");
+  assert.match(dashboard, /My financial dashboard/);
+  assert.match(dashboard, /Amount \(\$\)/);
+  assert.match(original, /Meu painel financeiro/);
+  assert.match(original, /Valor \(R\$\)/);
+  const home = await readFile(new URL("en/index.html", output), "utf8");
+  assert.ok(home.includes(base + "en/dashboard/"));
+  assert.ok(home.includes(base + "en/indicators/"));
+  assert.match(home, /Currency converter/);
+  assert.match(home, /U\.S\. dollars to Brazilian reais/);
+});
+
+test("all English hubs, calculators and content link within the localized site", async () => {
+  const files = await readdir(new URL("en/", output), { recursive: true });
+  const pages = files.filter((name) => name.endsWith("index.html"));
+  assert.ok(pages.length >= 113);
+  for (const page of pages) {
+    const path = page.replaceAll("\\", "/");
+    const html = await readFile(new URL("en/" + path, output), "utf8");
+    assert.match(html, /<html lang="en-US"/, path);
+    for (const [tag] of html.matchAll(/<a\b[^>]*>/g)) {
+      if (tag.includes("data-language=")) continue;
+      const href = tag.match(/\bhref="([^"]+)"/)?.[1];
+      if (!href || !href.startsWith(base) || href.startsWith("//")) continue;
+      const local = href.slice(base.length).split(/[?#]/)[0];
+      if (/\.[a-z]+$/i.test(local)) continue;
+      assert.ok(local.startsWith("en/"), path + " → " + href);
+      await readFile(new URL(local + "index.html", output));
+    }
   }
 });

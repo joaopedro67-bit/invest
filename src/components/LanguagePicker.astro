@@ -1,9 +1,14 @@
 ---
+import { publicEditorialPathExists } from "../lib/editorial-content";
 import { alternates } from "../lib/locales";
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.slice(base.length);
 const english = path.startsWith("en/");
-const pair = alternates(path);
+const candidate = alternates(path);
+const pair =
+  candidate && (!english || (await publicEditorialPathExists(candidate[0])))
+    ? candidate
+    : undefined;
 ---
 
 <div class="language-picker" data-language-picker>

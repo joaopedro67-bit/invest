@@ -10,28 +10,59 @@ import {
   type QuoteReading,
 } from "../lib/ptax";
 
-const timestamp = new Intl.DateTimeFormat("pt-BR", {
+const english = document.documentElement.lang === "en-US";
+const t = (pt: string, en: string) => (english ? en : pt);
+const locale = english ? "en-US" : "pt-BR";
+const rateFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 4,
+  maximumFractionDigits: 4,
+});
+const percentFormat = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  signDisplay: "exceptZero",
+});
+
+const timestamp = new Intl.DateTimeFormat(locale, {
   timeZone: "America/Sao_Paulo",
   dateStyle: "short",
   timeStyle: "short",
 });
 
 const money = {
-  BRL: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }),
-  USD: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }),
-  EUR: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "EUR" }),
+  BRL: new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" }),
+  USD: new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }),
+  EUR: new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }),
 };
 
 const directions = {
   "USD:BRL": {
     pair: "USD",
     toBRL: true,
-    unit: "US$",
-    label: "Valor em dólares",
+    unit: t("US$", "$"),
+    label: t("Valor em dólares", "Amount in U.S. dollars"),
   },
-  "BRL:USD": { pair: "USD", toBRL: false, unit: "R$", label: "Valor em reais" },
-  "EUR:BRL": { pair: "EUR", toBRL: true, unit: "€", label: "Valor em euros" },
-  "BRL:EUR": { pair: "EUR", toBRL: false, unit: "R$", label: "Valor em reais" },
+  "BRL:USD": {
+    pair: "USD",
+    toBRL: false,
+    unit: "R$",
+    label: t("Valor em reais", "Amount in Brazilian reais"),
+  },
+  "EUR:BRL": {
+    pair: "EUR",
+    toBRL: true,
+    unit: "€",
+    label: t("Valor em euros", "Amount in euros"),
+  },
+  "BRL:EUR": {
+    pair: "EUR",
+    toBRL: false,
+    unit: "R$",
+    label: t("Valor em reais", "Amount in Brazilian reais"),
+  },
 } as const;
 
 function readCache(key: string): QuoteReading | undefined {
@@ -99,7 +130,10 @@ function mount(section: HTMLElement) {
     submit.disabled = !available;
     clearConversion();
     if (!available && !fieldset.disabled) {
-      result.value = "A conversão está indisponível para esse par.";
+      result.value = t(
+        "A conversão está indisponível para esse par.",
+        "Conversion is unavailable for this currency pair.",
+      );
     }
   }
 
@@ -110,7 +144,9 @@ function mount(section: HTMLElement) {
     )!;
     card.querySelector<HTMLElement>("[data-quote-reading]")!.hidden = !reading;
     message.hidden = Boolean(reading);
-    message.textContent = reading ? "" : "Cotação indisponível";
+    message.textContent = reading
+      ? ""
+      : t("Cotação indisponível", "Rate unavailable");
     if (!reading) {
       readings.delete(currency);
       return;
@@ -118,14 +154,18 @@ function mount(section: HTMLElement) {
     readings.set(currency, reading);
     const { quote, stale } = reading;
     card.querySelector<HTMLElement>("[data-quote-stale]")!.hidden = !stale;
-    card.querySelector("[data-quote-amount]")!.textContent = formatExchangeRate(
-      quote.rate,
-    );
+    card.querySelector("[data-quote-amount]")!.textContent = english
+      ? rateFormat.format(quote.rate)
+      : formatExchangeRate(quote.rate);
     const change = card.querySelector("[data-quote-change]")!;
-    const label = quoteChange(quote.change);
+    const label = !english
+      ? quoteChange(quote.change)
+      : quote.change === null
+        ? "Change unavailable"
+        : `${quote.change > 0 ? "Up" : quote.change < 0 ? "Down" : "Unchanged"} · ${percentFormat.format(quote.change)}`;
     change.textContent = label;
-    change.classList.toggle("up", label.startsWith("Alta"));
-    change.classList.toggle("down", label.startsWith("Queda"));
+    change.classList.toggle("up", quote.change !== null && quote.change > 0);
+    change.classList.toggle("down", quote.change !== null && quote.change < 0);
     showTime(card.querySelector("[data-quote-observed]")!, quote.observedAt);
     showTime(card.querySelector("[data-quote-fetched]")!, quote.fetchedAt);
   }
@@ -160,7 +200,7 @@ function mount(section: HTMLElement) {
     } else {
       section.querySelector(
         `[data-quote="${currency}"] [data-quote-status]`,
-      )!.textContent = "Consultando cotação…";
+      )!.textContent = t("Consultando cotação…", "Checking rate…");
     }
     try {
       const quote = await fetchClosingQuote(currency);
@@ -184,21 +224,39 @@ function mount(section: HTMLElement) {
     started = true;
     loading = true;
     refresh.setAttribute("aria-disabled", "true");
-    status.textContent = "Consultando o Banco Central…";
+    status.textContent = t(
+      "Consultando o Banco Central…",
+      "Checking rates from the Central Bank of Brazil…",
+    );
     await Promise.all(currencies.map((currency) => loadQuote(currency, force)));
     refresh.removeAttribute("aria-disabled");
     loading = false;
     lastCheck = Date.now();
     const available = [...readings.values()];
     status.textContent = !available.length
-      ? "Cotações indisponíveis. Tente atualizar novamente."
+      ? t(
+          "Cotações indisponíveis. Tente atualizar novamente.",
+          "No rates are available. Try refreshing.",
+        )
       : available.some((reading) => reading.stale)
-        ? "Há cotações desatualizadas. Confira as datas dos boletins."
+        ? t(
+            "Há cotações desatualizadas. Confira as datas dos boletins.",
+            "Some rates are outdated. Check their closing dates.",
+          )
         : available.length < currencies.length
-          ? "Uma das cotações está indisponível."
+          ? t(
+              "Uma das cotações está indisponível.",
+              "One currency rate is unavailable.",
+            )
           : unconfirmed.size
-            ? "Último fechamento salvo. Não foi possível confirmar se há novo boletim."
-            : "Cotações PTAX disponíveis.";
+            ? t(
+                "Último fechamento salvo. Não foi possível confirmar se há novo boletim.",
+                "Showing the saved closing rate. A new release could not be confirmed.",
+              )
+            : t(
+                "Cotações PTAX disponíveis.",
+                "PTAX closing rates are available.",
+              );
     const recalculate = Boolean(result.value && input.value);
     fieldset.disabled = !available.length;
     syncConverter();
@@ -217,13 +275,18 @@ function mount(section: HTMLElement) {
     clearConversion();
     const reading = selectedReading();
     if (!reading) {
-      result.value =
-        "Cotação indisponível. Atualize as cotações e tente de novo.";
+      result.value = t(
+        "Cotação indisponível. Atualize as cotações e tente de novo.",
+        "Rate unavailable. Refresh the rates and try again.",
+      );
       return;
     }
-    const amount = parseAmount(input.value);
+    const amount = parseAmount(input.value, english);
     if (amount === undefined) {
-      error.textContent = "Digite um valor a partir de zero, como 1.234,56.";
+      error.textContent = t(
+        "Digite um valor a partir de zero, como 1.234,56.",
+        "Enter an amount of zero or more, such as 1,234.56.",
+      );
       error.hidden = false;
       input.setAttribute("aria-invalid", "true");
       input.setAttribute("aria-describedby", error.id);
@@ -235,8 +298,11 @@ function mount(section: HTMLElement) {
     if (!Number.isFinite(converted)) return;
     const value = money[toBRL ? "BRL" : pair].format(converted);
     result.value = reading.stale
-      ? `Aproximadamente ${value} com cotação desatualizada`
-      : `Aproximadamente ${value}`;
+      ? t(
+          `Aproximadamente ${value} com cotação desatualizada`,
+          `About ${value} at an outdated rate`,
+        )
+      : t(`Aproximadamente ${value}`, `About ${value}`);
   });
 
   function checkVisible() {

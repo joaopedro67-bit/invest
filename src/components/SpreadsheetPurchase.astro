@@ -4,29 +4,40 @@ import {
   formatStorePrice,
   type StoreItem,
 } from "../data/spreadsheet-store";
-const { item, label = "Comprar na Kiwify (nova aba)" } = Astro.props as {
+const { item, label } = Astro.props as {
   item: StoreItem;
   label?: string;
 };
-const checkout = checkoutFor(item.slug);
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const checkout = checkoutFor(item.slug, english);
+const buy = english
+  ? "Buy on Kiwify (opens in a new tab)"
+  : "Comprar na Kiwify (abre em nova aba)";
 ---
 
 <div class="purchase">
-  <strong>{formatStorePrice(item.price)}</strong>
-  {checkout ? (
+  <strong>
+    {item.download ? "Free" : formatStorePrice(item.price, english)}
+  </strong>
+  {item.download ? (
+    <a href={base + item.download} download>
+      Download free CSV
+    </a>
+  ) : checkout ? (
     <a
       href={checkout}
       rel="noopener noreferrer"
       target="_blank"
-      aria-label="Comprar na Kiwify (abre em nova aba)"
+      aria-label={buy}
       data-store-action="checkout"
       data-store-product={item.slug}
       data-store-price={item.price}
     >
-      {label}
+      {label ?? (english ? buy : "Comprar na Kiwify (nova aba)")}
     </a>
   ) : (
-    <span>Disponível em breve</span>
+    <span>{english ? "Checkout coming soon" : "Disponível em breve"}</span>
   )}
 </div>
 <style>

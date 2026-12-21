@@ -1,0 +1,259 @@
+---
+import { englishPath } from "../lib/locales";
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ExchangeWidget from "../components/ExchangeWidget.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { series } from "../lib/series";
+const icons: Record<number, string> = {
+  432: "selic",
+  4389: "cdi",
+  433: "ipca",
+  188: "inpc",
+  189: "igpm",
+  27575: "commodities",
+};
+const toolLinks: Record<number, [string, string]> = {
+  432: ["ferramentas/calculo/poupanca/", "Simular rendimento da poupança"],
+  4389: ["ferramentas/calculo/cdb-lci-lca/", "Simular renda fixa"],
+  433: [
+    "ferramentas/planejamento/inflacao-e-poder-de-compra/",
+    "Simular perda do poder de compra",
+  ],
+  188: ["ferramentas/orcamento-mensal/", "Rever o orçamento mensal"],
+  189: ["ferramentas/calculo/aluguel-ou-compra/", "Comparar aluguel e compra"],
+  27575: [
+    "ferramentas/calculo/custo-producao-unitario/",
+    "Estimar custo por unidade",
+  ],
+};
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+const localizedSeries: Record<number, [string, string, string, string]> = {
+  432: [
+    "Selic target",
+    "% per year",
+    "en/compound-interest-calculator/",
+    "Model compound interest",
+  ],
+  4389: [
+    "Annualized CDI",
+    "% per year",
+    "en/investment-calculator/",
+    "Compare investment scenarios",
+  ],
+  433: [
+    "IPCA consumer price index",
+    "% per month",
+    englishPath(toolLinks[433][0]),
+    "Model purchasing power",
+  ],
+  188: [
+    "INPC consumer price index",
+    "% per month",
+    englishPath(toolLinks[188][0]),
+    "Review your monthly budget",
+  ],
+  189: [
+    "IGP-M general price index",
+    "% per month",
+    englishPath(toolLinks[189][0]),
+    "Compare renting and buying",
+  ],
+  27575: [
+    "IC-Br agriculture commodity index",
+    "index points",
+    englishPath(toolLinks[27575][0]),
+    "Estimate costs per unit",
+  ],
+};
+const link = (path: string) => base + (english ? englishPath(path) : path);
+---
+
+<BaseLayout
+  title={t(
+    "Indicadores econômicos do Brasil | Simula e Poupa",
+    "Brazilian Economic Indicators | Simula e Poupa",
+  )}
+  description={t(
+    "Consulte Selic, CDI, inflação, salário mínimo, câmbio e índice de commodities agropecuárias com fontes e datas.",
+    "Check Brazilian interest rates, inflation, minimum wage, exchange rates, and agricultural commodity indicators with sources and dates.",
+  )}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <Breadcrumb
+    items={[
+      { label: t("Início", "Home"), href: base + (english ? "en/" : "") },
+      { label: t("Indicadores", "Indicators") },
+    ]}
+  />
+  <h1>{t("Indicadores econômicos", "Brazilian economic indicators")}</h1>
+  <p>
+    {t(
+      "Última observação de cada série do Banco Central. As séries mensais usam a data de referência do mês. Consultas ficam em cache por uma hora.",
+      "These are the latest readings published by the Central Bank of Brazil. Monthly series display their reference month. Lookups are cached for one hour.",
+    )}
+  </p>
+  <div class="cards">
+    {series.map(([id, label, unit]) => (
+      <article class="panel">
+        <h2>
+          <Icon name={icons[id]} tile />
+          {english ? localizedSeries[id][0] : label}
+        </h2>
+        <p
+          data-series={id}
+          data-unit={english ? localizedSeries[id][1] : unit}
+          role="status"
+        >
+          {t(
+            "Consulte a fonte se o valor não carregar.",
+            "Check the source if the value does not load.",
+          )}
+        </p>
+        <a
+          href={
+            "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=" +
+            id
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BCB · SGS {id}
+        </a>
+        <a
+          class="use-indicator"
+          href={base + (english ? localizedSeries[id][2] : toolLinks[id][0])}
+        >
+          {english ? localizedSeries[id][3] : toolLinks[id][1]} →
+        </a>
+      </article>
+    ))}
+    <article class="panel">
+      <h2>
+        <Icon name="orcamento-mensal" tile />
+        {t("Salário mínimo nacional", "Brazilian federal minimum wage")}
+      </h2>
+      <p>
+        {t(
+          "R$ 1.621,00 por mês em 2026. Vigência desde 01/01/2026.",
+          "R$1,621.00 per month in 2026, effective January 1, 2026.",
+        )}
+      </p>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm"
+      >
+        {t("Decreto 12.797/2025", "Brazilian Decree 12,797/2025")}
+      </a>
+      {!english && (
+        <a
+          class="use-indicator"
+          href={base + "ferramentas/calculo/salario-liquido/"}
+        >
+          Simular salário líquido →
+        </a>
+      )}
+    </article>
+    <article class="panel">
+      <h2>
+        <Icon name="precos-agricolas" tile />
+        {t("Preços agrícolas", "Brazilian agricultural prices")}
+      </h2>
+      <p>
+        {t(
+          "O IC-Br é um índice agregado. Para preços por produto, região e unidade, consulte o painel oficial.",
+          "IC-Br is an aggregate index. For prices by product, region, and unit, consult the official dashboard.",
+        )}
+      </p>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://consultaprecosdemercado.conab.gov.br/"
+      >
+        {t("Preços da Conab", "Conab price dashboard")}
+      </a>
+      <a
+        class="use-indicator"
+        href={link("ferramentas/calculo/lucro-hectare/")}
+      >
+        {t("Estimar lucro por hectare →", "Estimate profit per hectare →")}
+      </a>
+    </article>
+  </div>
+  <section class="panel">
+    <h2>
+      {t("Como interpretar os indicadores", "How to interpret the indicators")}
+    </h2>
+    <p>
+      {t(
+        "A meta Selic é anual. O IPCA mostra a variação dos preços em um mês. Para comparar períodos, acumule os fatores mensais em vez de somar percentuais. Os dados publicados descrevem o passado.",
+        "The Selic target is annual. IPCA measures a month’s price change. To compare periods, compound the monthly factors. Published observations describe past conditions.",
+      )}
+    </p>
+    <a href={link("ferramentas/planejamento/inflacao-e-poder-de-compra/")}>
+      {t("Simular poder de compra", "Model purchasing power")}
+    </a>{" "}
+    ·{" "}
+    <a href={link("ferramentas/juros-compostos/")}>
+      {t("Simular juros", "Model compound interest")}
+    </a>
+  </section>
+  <ExchangeWidget />
+</BaseLayout>
+<script>
+  import { getIndicator } from "../lib/series";
+  const locale = document.documentElement.lang === "en-US" ? "en-US" : "pt-BR";
+  const english = locale === "en-US";
+  document
+    .querySelectorAll<HTMLElement>("[data-series]")
+    .forEach(async (el) => {
+      el.textContent = english ? "Checking…" : "Consultando…";
+      const data = await getIndicator(Number(el.dataset.series));
+      el.textContent = data
+        ? (data.offline
+            ? english
+              ? "Lookup unavailable. Last saved reading · "
+              : "Consulta indisponível. Último registro salvo · "
+            : "") +
+          data.value.toLocaleString(locale, { maximumFractionDigits: 5 }) +
+          " " +
+          el.dataset.unit +
+          " · " +
+          (english
+            ? data.date.replace(/^(\d{2})\/(\d{2})\/(\d{4})$/, "$2/$1/$3")
+            : data.date) +
+          (english ? " · Checked on " : " · Consulta em ") +
+          new Date(data.checked).toLocaleString(locale)
+        : english
+          ? "Currently unavailable."
+          : "Indisponível no momento.";
+    });
+</script>
+<style>
+  .use-indicator {
+    display: block;
+    margin-block-start: 0.7rem;
+    font-weight: 650;
+  }
+  .cards h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .cards h2 :global(svg) {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  .cards h2 {
+    font-size: 1.25rem;
+  }
+</style>

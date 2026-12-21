@@ -1,5 +1,12 @@
 ---
+import { animalProfiles } from "../../data/planning-tools";
+import Icon from "../../components/Icon.astro";
+import FavoriteToggle from "../../components/FavoriteToggle.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ToolActions from "../../components/ToolActions.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { usProducts } from "../../data/spreadsheet-store";
+import { alternates } from "../../lib/locales";
 import { usTools } from "../../data/us-tools";
 import { usPages } from "../../data/us-pages";
 
@@ -15,6 +22,30 @@ const page = usPages[slug];
 const { title, description } = tool ?? page;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const relatedSlug = alternates("en/" + slug + "/")?.[0]
+  .split("/")
+  .filter(Boolean)
+  .at(-1);
+const spreadsheet =
+  tool &&
+  usProducts.find((item) =>
+    item.tools.some(
+      (key) =>
+        key === relatedSlug ||
+        (slug === "credit-card-payoff-calculator" &&
+          key === "quitacao-de-dividas"),
+    ),
+  );
+const isGuide = slug.endsWith("-guide");
+const isTerm = slug.endsWith("-term");
+const isPath = slug.endsWith("-learning-path");
+const section = isGuide
+  ? ["Guides", "guides"]
+  : isTerm
+    ? ["Glossary", "glossary"]
+    : isPath
+      ? ["Learning paths", "learning-paths"]
+      : undefined;
 const schema = tool
   ? {
       "@type": "WebApplication",
@@ -27,7 +58,26 @@ const schema = tool
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
     }
-  : undefined;
+  : isGuide
+    ? {
+        "@type": "Article",
+        headline: title,
+        description,
+        url: canonical?.href,
+        inLanguage: "en-US",
+        publisher: { "@type": "Organization", name: "Simula e Poupa" },
+      }
+    : isTerm
+      ? {
+          "@type": "DefinedTerm",
+          name: title,
+          description,
+          url: canonical?.href,
+          inLanguage: "en-US",
+          inDefinedTermSet:
+            canonical && new URL(base + "en/glossary/", canonical).href,
+        }
+      : undefined;
 ---
 
 <BaseLayout
@@ -36,11 +86,18 @@ const schema = tool
   {canonical}
   {schema}
 >
-  <p>
-    <a href={base + "en/"}>U.S. edition</a>
-  </p>
+  <Breadcrumb
+    items={[
+      { label: "Home", href: base + "en/" },
+      ...(section
+        ? [{ label: section[0], href: base + "en/" + section[1] + "/" }]
+        : []),
+      { label: title },
+    ]}
+  />
   <h1>{title}</h1>
   <p>{description}</p>
+  {tool && <FavoriteToggle id={`ferramenta:${relatedSlug ?? slug}`} />}
   {tool ? (
     <>
       <form class="panel us-tool" data-us-tool={slug} aria-labelledby="inputs">
@@ -50,29 +107,100 @@ const schema = tool
         </noscript>
         <fieldset disabled>
           <legend>Example values are editable</legend>
-          {tool.fields.map(([label, value, min, max, step = "1"], index) => (
-            <label for={`us-input-${index}`}>
-              {label}
+          {slug === "livestock-production-calculator" && (
+            <div class="animal-presets">
+              <label for="animal-preset">Animal and production type</label>
+              <select id="animal-preset" data-animal-preset>
+                <option value="custom">Custom assumptions</option>
+                <option value="cattle">Cattle (finishing)</option>
+                <option value="broiler">Broiler chickens</option>
+                <option value="layer">Laying hens</option>
+                <option value="pig">Finishing pigs</option>
+              </select>
+              <label for="animal-name">Custom animal name (optional)</label>
               <input
-                id={`us-input-${index}`}
-                type="number"
-                inputmode={step === "1" ? "numeric" : "decimal"}
-                required
-                {value}
-                {min}
-                {max}
-                {step}
+                id="animal-name"
+                type="text"
+                maxlength="60"
+                placeholder="e.g. goats"
               />
-            </label>
-          ))}
-          <button type="submit">Calculate</button>
+              <p>
+                Presets are published reference examples. Edit the assumptions
+                for your own batch.
+              </p>
+              <ul hidden data-preset-sources>
+                {Object.entries(animalProfiles).map(
+                  ([id, profile]) =>
+                    "url" in profile && (
+                      <li data-preset-source={id} hidden>
+                        <a
+                          href={profile.url}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {id === "cattle"
+                            ? "Senar — Beef cattle feedlot management and feeding (Portuguese), p. 25"
+                            : id === "layer"
+                              ? "Hy-Line Brown — Performance standards for conventional systems"
+                              : id === "pig"
+                                ? "Leal et al. — Finishing pig performance (Portuguese), Table 2"
+                                : profile.source}
+                        </a>
+                      </li>
+                    ),
+                )}
+              </ul>
+            </div>
+          )}
+          {tool.fields.map(
+            ([label, value, min, max, step = "1", options], index) => (
+              <label for={`us-input-${index}`}>
+                {label}
+                {options ? (
+                  <select id={`us-input-${index}`} data-us-input>
+                    {options.map((option, optionValue) => (
+                      <option
+                        value={optionValue}
+                        selected={optionValue === value}
+                      >
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    data-us-input
+                    id={`us-input-${index}`}
+                    type="number"
+                    inputmode={step === "1" ? "numeric" : "decimal"}
+                    required
+                    {value}
+                    {min}
+                    {max}
+                    {step}
+                  />
+                )}
+              </label>
+            ),
+          )}
+          <div class="tool-buttons">
+            <button type="submit">Calculate</button>
+            <button type="reset" class="secondary">
+              Reset
+            </button>
+          </div>
         </fieldset>
         <p role="status" data-error></p>
         <section aria-labelledby="results" data-results hidden>
           <h2 id="results">Estimated results</h2>
           <dl aria-live="polite"></dl>
+          <button type="button" class="secondary" data-copy-results>
+            <Icon name="copiar" /> Copy results
+          </button>
+          <p role="status" data-copy-status></p>
         </section>
       </form>
+      <ToolActions />
       <section class="guide">
         <h2>How it works</h2>
         <p>{tool.method}</p>
@@ -84,6 +212,28 @@ const schema = tool
           Use these estimates for education and planning. Check the terms of
           actual products before making a financial decision.
         </p>
+        {tool.source && (
+          <p>
+            <a href={tool.source[1]} target="_blank" rel="noopener noreferrer">
+              {tool.source[0]}
+            </a>
+          </p>
+        )}
+        {slug === "mortgage-refinance-calculator" && (
+          <p>
+            When the simple break-even is absent, the monthly savings do not
+            recover closing costs during the time both loans would still have
+            payments.
+          </p>
+        )}
+        {spreadsheet && (
+          <aside class="panel">
+            <h2>Related spreadsheet</h2>
+            <a href={base + "en/spreadsheets/" + spreadsheet.slug + "/"}>
+              {spreadsheet.name}
+            </a>
+          </aside>
+        )}
         <a href={base + "en/#calculators"}>Explore more calculators</a>
       </section>
     </>
@@ -95,6 +245,17 @@ const schema = tool
           <p>{paragraph}</p>
         </section>
       ))}
+      {page.links?.length && (
+        <nav aria-label="Related resources">
+          <ul>
+            {page.links.map(([label, href]) => (
+              <li>
+                <a href={base + "en/" + href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {slug === "contact" ? (
         <p>
           <a href="mailto:simulaepoupa@gmail.com">simulaepoupa@gmail.com</a>
@@ -110,28 +271,136 @@ const schema = tool
   import { calculateUs } from "../../lib/us-calculations";
   const form = document.querySelector<HTMLFormElement>("[data-us-tool]");
   if (form) {
-    const fields = [...form.querySelectorAll<HTMLInputElement>("input")];
+    const fields = [
+      ...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "[data-us-input]",
+      ),
+    ];
     const results = form.querySelector<HTMLElement>("[data-results]")!;
     const list = results.querySelector("dl")!;
     const error = form.querySelector<HTMLElement>("[data-error]")!;
+    const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
     const currency = new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
     });
     form.querySelector("fieldset")!.disabled = false;
+    const preset = form.querySelector<HTMLSelectElement>(
+      "[data-animal-preset]",
+    );
+    if (preset) {
+      const presets: Record<
+        string,
+        {
+          days: number;
+          initial: number;
+          gain: number;
+          feed: number;
+          sale: number;
+        }
+      > = {
+        cattle: { days: 100, initial: 360, gain: 1.4, feed: 8.92, sale: 0 },
+        broiler: {
+          days: 42,
+          initial: 0.042,
+          gain: 0.077048,
+          feed: 0.121429,
+          sale: 0,
+        },
+        layer: { days: 30, initial: 0, gain: 0.95, feed: 0.11, sale: 2 },
+        pig: { days: 28, initial: 84.15, gain: 0.87, feed: 2.79, sale: 0 },
+      };
+      preset.addEventListener("change", () => {
+        const selection = presets[preset.value];
+        const sources = form.querySelector<HTMLElement>(
+          "[data-preset-sources]",
+        )!;
+        sources.hidden = !selection;
+        for (const item of sources.querySelectorAll<HTMLElement>(
+          "[data-preset-source]",
+        ))
+          item.hidden = item.dataset.presetSource !== preset.value;
+        if (!selection) return;
+        for (const [index, value] of [
+          [1, selection.days],
+          [2, selection.initial],
+          [3, selection.gain],
+          [4, selection.feed],
+          [5, 0],
+          [11, selection.sale],
+          [13, 0],
+        ])
+          fields[index].value = String(value);
+      });
+    }
+    const copy = form.querySelector<HTMLButtonElement>("[data-copy-results]")!;
+    const copyStatus = form.querySelector<HTMLElement>("[data-copy-status]")!;
+    copy.addEventListener("click", async () => {
+      const lines = [...list.querySelectorAll("dt")].map(
+        (term) =>
+          `${term.textContent}: ${term.nextElementSibling?.textContent}`,
+      );
+      try {
+        await navigator.clipboard.writeText(
+          [document.querySelector("h1")?.textContent, ...lines].join("\n"),
+        );
+        copyStatus.textContent = "Results copied.";
+      } catch {
+        copyStatus.textContent =
+          "Copy is unavailable. Select and copy the results above.";
+      }
+    });
+    function clearResults() {
+      results.hidden = true;
+      list.replaceChildren();
+      error.textContent = "";
+      copyStatus.textContent = "";
+    }
+    form.addEventListener("reset", () => {
+      clearResults();
+      if (preset) {
+        const sources = form.querySelector<HTMLElement>(
+          "[data-preset-sources]",
+        )!;
+        sources.hidden = true;
+        for (const item of sources.querySelectorAll<HTMLElement>(
+          "[data-preset-source]",
+        ))
+          item.hidden = true;
+      }
+    });
+    form.addEventListener("input", clearResults);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       try {
         const values = calculateUs(
           form.dataset.usTool!,
-          fields.map((field) => field.valueAsNumber),
+          fields.map((field) =>
+            field instanceof HTMLInputElement
+              ? field.valueAsNumber
+              : Number(field.value),
+          ),
         );
         list.replaceChildren();
-        for (const [label, value] of values) {
+        for (const [label, value, unit] of values) {
           const term = document.createElement("dt");
           term.textContent = label;
           const detail = document.createElement("dd");
-          detail.textContent = currency.format(value);
+          detail.textContent =
+            unit === "percent"
+              ? new Intl.NumberFormat("en-US", {
+                  style: "percent",
+                  maximumFractionDigits: 4,
+                }).format(value / 100)
+              : unit === "months"
+                ? new Intl.NumberFormat("en-US", {
+                    style: "unit",
+                    unit: "month",
+                    unitDisplay: "long",
+                  }).format(value)
+                : unit === "number"
+                  ? number.format(value)
+                  : currency.format(value);
           list.append(term, detail);
         }
         error.textContent = "";
@@ -169,6 +438,7 @@ const schema = tool
     align-content: start;
   }
   input,
+  select,
   button {
     font: inherit;
     border-radius: 0.5rem;
@@ -176,7 +446,8 @@ const schema = tool
     padding: 0.5rem 0.75rem;
     min-height: var(--target);
   }
-  input {
+  input,
+  select {
     width: 100%;
     min-width: 0;
     background: var(--surface);
@@ -188,6 +459,19 @@ const schema = tool
     color: var(--surface);
     background: var(--accent);
     font-weight: 700;
+  }
+  .animal-presets {
+    grid-column: 1 / -1;
+  }
+  .tool-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .secondary {
+    color: var(--accent);
+    background: var(--surface);
   }
   dd {
     margin: 0 0 0.75rem;

@@ -8,10 +8,8 @@ import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
 import { toolSeo } from "../data/tool-seo";
+import { publicEditorialPathExists } from "../lib/editorial-content";
 import { alternates } from "../lib/locales";
-import LanguagePicker from "../components/LanguagePicker.astro";
-import { Image } from "astro:assets";
-import wordmark from "../assets/simula-e-poupa-cabecalho.png";
 
 interface Props {
   title: string;
@@ -26,7 +24,11 @@ const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.slice(base.length);
 const english = path.startsWith("en/");
 const locale = english ? "en-US" : "pt-BR";
-const pair = alternates(path);
+const candidate = alternates(path);
+const pair =
+  candidate && (!english || (await publicEditorialPathExists(candidate[0])))
+    ? candidate
+    : undefined;
 const toolMetadata = Astro.url.pathname.startsWith(base + "ferramentas/")
   ? toolSeo[Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""]
   : undefined;
@@ -40,12 +42,21 @@ const description = toolMetadata?.description ?? Astro.props.description;
 const indexable = indexablePage(canonical);
 const publisher =
   path === "" || path === "en/" ? adsensePublisher(Astro.site) : undefined;
-const navigation = links ?? [
-  { href: base, label: "Início" },
-  { href: base + "#calculadoras", label: "Calculadoras" },
-  { href: `${base}objetivos/`, label: "Objetivos" },
-  { href: `${base}favoritos/`, label: "Favoritos" },
-];
+const navigation =
+  links ??
+  (english
+    ? [
+        { href: base + "en/", label: "Home" },
+        { href: base + "en/#calculadoras", label: "Calculators" },
+        { href: base + "en/goals/", label: "Goals" },
+        { href: base + "en/favorites/", label: "Favorites" },
+      ]
+    : [
+        { href: base, label: "Início" },
+        { href: base + "#calculadoras", label: "Calculadoras" },
+        { href: `${base}objetivos/`, label: "Objetivos" },
+        { href: `${base}favoritos/`, label: "Favoritos" },
+      ]);
 const socialImage =
   canonical &&
   new URL(base + "marca-v3/compartilhar-1200x630.png", canonical).href;
@@ -208,31 +219,8 @@ const identity = (path === "" || path === "en/") &&
     <a href="#conteudo" class="skip-link">
       {english ? "Skip to main content" : "Pular para o conteúdo principal"}
     </a>
-    {english ? (
-      <header class="site-header">
-        <div class="container localized-header">
-          <a href={base + "en/"} aria-label="Simula e Poupa home">
-            <Image
-              src={wordmark}
-              alt=""
-              width={480}
-              height={72}
-              format="webp"
-            />
-          </a>
-          <nav aria-label="Main navigation">
-            <a href={base + "en/#calculators"}>Calculators</a>
-            <a href={base + "en/#guides"}>Guides</a>
-          </nav>
-          <LanguagePicker />
-        </div>
-      </header>
-    ) : (
-      <>
-        <SiteHeader links={navigation} />
-        <CenterNavigation />
-      </>
-    )}
+    <SiteHeader links={navigation} {english} />
+    <CenterNavigation />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
@@ -284,112 +272,68 @@ const identity = (path === "" || path === "en/") &&
         }
       });
     </script>
-    {english ? (
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <p>© 2026 Simula e Poupa</p>
-          <p>Educational tools and estimates.</p>
-          <nav aria-label="Site information">
-            <ul>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>© 2026 Simula e Poupa</strong>
+        </p>
+        <p>
+          {english
+            ? "Educational information and estimates, without investment recommendations or guaranteed returns."
+            : "Conteúdo educativo e informativo, sem recomendação de investimento ou promessa de ganho."}
+        </p>
+        <nav
+          aria-label={
+            english ? "Site information" : "Informações institucionais"
+          }
+        >
+          <ul>
+            {[
+              ["sobre", "about", "Sobre", "About"],
+              ["contato", "contact", "Contato", "Contact"],
+              [
+                "privacidade",
+                "privacy",
+                "Política de Privacidade",
+                "Privacy Policy",
+              ],
+              ["termos-de-uso", "terms", "Termos de Uso", "Terms of Use"],
+              [
+                "direitos-autorais",
+                "copyright",
+                "Direitos Autorais",
+                "Copyright",
+              ],
+            ].map(([pt, en, ptLabel, enLabel]) => (
               <li>
-                <a href={base + "en/about/"}>About</a>
+                <a href={base + (english ? "en/" + en : pt) + "/"}>
+                  <Icon name={pt} /> {english ? enLabel : ptLabel}
+                </a>
               </li>
-              <li>
-                <a href={base + "en/contact/"}>Contact</a>
-              </li>
-              <li>
-                <a href={base + "en/privacy/"}>Privacy</a>
-              </li>
-              <li>
-                <a href={base + "en/terms/"}>Terms</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </footer>
-    ) : (
-      <>
-        <footer class="site-footer">
-          <div class="container footer-inner">
-            <p>
-              <strong>© 2026 Simula e Poupa</strong>
-            </p>
-            <p>
-              Conteúdo educativo e informativo, sem recomendação de investimento
-              ou promessa de ganho.
-            </p>
-            <nav aria-label="Informações institucionais">
-              <ul>
-                <li>
-                  <a href={`${base}sobre/`}>
-                    <Icon name="sobre" /> Sobre
-                  </a>
-                </li>
-                <li>
-                  <a href={`${base}contato/`}>
-                    <Icon name="contato" /> Contato
-                  </a>
-                </li>
-                <li>
-                  <a href={`${base}privacidade/`}>
-                    <Icon name="privacidade" /> Política de Privacidade
-                  </a>
-                </li>
-                <li>
-                  <a href={`${base}termos-de-uso/`}>
-                    <Icon name="termos-de-uso" /> Termos de Uso
-                  </a>
-                </li>
-                <li>
-                  <a href={`${base}direitos-autorais/`}>
-                    <Icon name="direitos-autorais" /> Direitos Autorais
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    data-open-privacy
-                    aria-expanded="false"
-                    hidden
-                  >
-                    <Icon name="privacidade" /> Preferências de privacidade
-                  </button>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </footer>
-        <PrivacyNotice />
-        <CenterNavigation mobile />
-      </>
-    )}
+            ))}
+            <li>
+              <button
+                type="button"
+                data-open-privacy
+                aria-expanded="false"
+                hidden
+              >
+                <Icon name="privacidade" />{" "}
+                {english
+                  ? "Privacy preferences"
+                  : "Preferências de privacidade"}
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <PrivacyNotice />
+    <CenterNavigation mobile />
   </body>
 </html>
 
 <style>
-  .localized-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    padding-block: 0.625rem;
-  }
-  .localized-header img {
-    display: block;
-    width: min(13rem, 100%);
-    height: auto;
-  }
-  .localized-header nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .localized-header nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target);
-  }
   .cite {
     margin-top: var(--space-5);
   }

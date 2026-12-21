@@ -1,6 +1,8 @@
 ---
 import Icon from "./Icon.astro";
 const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
 ---
 
 <section
@@ -13,37 +15,50 @@ const base = import.meta.env.BASE_URL;
     <Icon name="privacidade" tile />
     <div>
       <h2 id="privacy-title" tabindex="-1">
-        Sua privacidade
+        {t("Sua privacidade", "Your privacy")}
       </h2>
       <p>
-        Escolha se o site pode lembrar as ferramentas que você usou recentemente
-        neste navegador.
+        {t(
+          "Escolha se o site pode lembrar as ferramentas que você usou recentemente neste navegador.",
+          "Choose whether the site can remember the tools you recently opened in this browser.",
+        )}
       </p>
     </div>
   </div>
   <details>
-    <summary>Entenda as opções</summary>
+    <summary>{t("Entenda as opções", "Learn about the options")}</summary>
     <dl>
-      <dt>Somente essenciais</dt>
+      <dt>{t("Somente essenciais", "Essential only")}</dt>
       <dd>
-        Guarda sua escolha e mantém os recursos que você aciona, como favoritos,
-        opções de leitura e registros do painel.
+        {t(
+          "Guarda sua escolha e mantém os recursos que você aciona, como favoritos, opções de leitura e registros do painel.",
+          "Saves your preference and keeps features you use, such as favorites, reading preferences, and dashboard records.",
+        )}
       </dd>
-      <dt>Permitir recentes</dt>
+      <dt>{t("Permitir recentes", "Allow recent tools")}</dt>
       <dd>
-        Também guarda os caminhos de até seis ferramentas usadas para a lista
-        “Usadas recentemente”.
+        {t(
+          "Também guarda os caminhos de até seis ferramentas usadas para a lista “Usadas recentemente”.",
+          "Also saves up to six tool URLs for the recently used list.",
+        )}
       </dd>
     </dl>
-    <p>Esta escolha não ativa publicidade nem rastreamento externo.</p>
-    <a href={base + "privacidade/"}>Ler a Política de Privacidade</a>
+    <p>
+      {t(
+        "Esta escolha não ativa publicidade nem rastreamento externo.",
+        "This choice does not enable advertising or external tracking.",
+      )}
+    </p>
+    <a href={base + (english ? "en/privacy/" : "privacidade/")}>
+      {t("Ler a Política de Privacidade", "Read the Privacy Policy")}
+    </a>
   </details>
   <div class="privacy-actions">
     <button type="button" data-privacy-choice="essential">
-      Somente essenciais
+      {t("Somente essenciais", "Essential only")}
     </button>
     <button type="button" data-privacy-choice="optional">
-      Permitir recentes
+      {t("Permitir recentes", "Allow recent tools")}
     </button>
   </div>
   <p class="privacy-error" role="status"></p>
@@ -93,7 +108,9 @@ const base = import.meta.env.BASE_URL;
         close();
       } catch {
         status.textContent =
-          "O navegador não permitiu salvar esta escolha. Os recentes continuam desativados.";
+          document.documentElement.lang === "en-US"
+            ? "This browser could not save your choice. Recent tools remain disabled."
+            : "O navegador não permitiu salvar esta escolha. Os recentes continuam desativados.";
       }
     };
   }

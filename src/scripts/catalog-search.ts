@@ -1,5 +1,6 @@
 import { createSearchIndex, searchCatalog } from "../lib/catalog-search";
 
+const english = document.documentElement.lang === "en-US";
 const page = document.querySelector("[data-catalog-search]");
 
 if (page) {
@@ -41,7 +42,13 @@ if (page) {
     for (const { card } of matches) results.append(card);
 
     const count = matches.length;
-    const message = count === 1 ? "1 resultado" : `${count} resultados`;
+    const message = english
+      ? count === 1
+        ? "1 result"
+        : `${count} results`
+      : count === 1
+        ? "1 resultado"
+        : `${count} resultados`;
     if (status.textContent !== message) status.textContent = message;
     empty.hidden = count > 0;
     clear.disabled = !(

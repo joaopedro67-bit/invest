@@ -1,24 +1,43 @@
 ---
+import { usTools } from "../data/us-tools";
+import { centerCopy } from "../data/center-copy.en";
 import { portalLinks } from "../lib/portal";
 import { centers } from "../data/centers";
 const base = import.meta.env.BASE_URL;
-const tools = [
-  ...centers.flatMap((c) =>
-    c.links.map(([title, path]) => ({ title, path, terms: c.description })),
-  ),
-  ...portalLinks.map((t) => ({
-    title: t.title,
-    path: t.path,
-    terms: t.category + " " + t.description,
-  })),
-];
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+const tools = english
+  ? [
+      ...Object.entries(usTools).map(([slug, tool]) => ({
+        title: tool.title,
+        path: "en/" + slug + "/",
+        terms: tool.description,
+      })),
+      ...centers.map(({ id }) => ({
+        title: centerCopy[id][0],
+        path: "en/hubs/" + id + "/",
+        terms: centerCopy[id][1],
+      })),
+    ]
+  : [
+      ...centers.flatMap((c) =>
+        c.links.map(([title, path]) => ({ title, path, terms: c.description })),
+      ),
+      ...portalLinks.map((t) => ({
+        title: t.title,
+        path: t.path,
+        terms: t.category + " " + t.description,
+      })),
+    ];
 ---
 
 <details class="panel assistant">
-  <summary>Assistente local</summary>
+  <summary>{t("Assistente local", "Local assistant")}</summary>
   <p>
-    Consulte o saldo, procure um registro do perfil ou encontre uma ferramenta.
-    Exemplos: “saldo”, “registro aluguel”, “energia solar”.
+    {t(
+      "Consulte o saldo, procure um registro do perfil ou encontre uma ferramenta. Exemplos: “saldo”, “registro aluguel”, “energia solar”.",
+      "Check a balance, find a profile record, or find a calculator. Examples: “balance”, “record rent”, “solar energy”.",
+    )}
   </p>
   <form
     data-local-assistant
@@ -26,16 +45,17 @@ const tools = [
     data-tools={JSON.stringify(tools)}
   >
     <label>
-      Consulta{" "}
+      {t("Consulta", "Query")}{" "}
       <input name="query" maxlength="100" required autocomplete="off" />
     </label>
-    <button>Consultar</button>
+    <button>{t("Consultar", "Search")}</button>
   </form>
   <div data-assistant-result aria-live="polite"></div>
 </details>
 <script>
   import { readWorkspace, profile, localDay } from "../lib/workspace";
   import { cashReport, diagnosis } from "../lib/local-analysis";
+  const english = document.documentElement.lang === "en-US";
   const form = document.querySelector<HTMLFormElement>(
       "[data-local-assistant]",
     )!,
@@ -53,25 +73,29 @@ const tools = [
     try {
       const query = normalize(String(new FormData(form).get("query"))),
         records = profile(readWorkspace()).records.filter((r) => !r.deleted);
-      if (/^(saldo|diagnostico|orcamento)( mensal)?$/.test(query)) {
+      if (
+        /^(saldo|diagnostico|orcamento|balance|budget)( mensal| monthly)?$/.test(
+          query,
+        )
+      ) {
         const month = localDay().slice(0, 7),
           data = cashReport(records.filter((x) => x.center === "poupa")),
           row = data.find((x) => x.month === month);
         result.textContent =
-          diagnosis(data, month) +
+          diagnosis(data, month, english) +
           (row
-            ? " Saldo registrado: " +
-              row.balance.toLocaleString("pt-BR", {
+            ? (english ? " Recorded balance: " : " Saldo registrado: ") +
+              row.balance.toLocaleString(english ? "en-US" : "pt-BR", {
                 style: "currency",
-                currency: "BRL",
+                currency: english ? "USD" : "BRL",
               }) +
               "."
             : "");
         return;
       }
       const lists = document.createElement("ul");
-      if (/^registros?\s/.test(query)) {
-        const term = query.replace(/^registros?\s+/, "");
+      if (/^(?:registros?|records?)\s/.test(query)) {
+        const term = query.replace(/^(?:registros?|records?)\s+/, "");
         for (const r of records
           .filter((r) => normalize(r.name + " " + r.kind).includes(term))
           .slice(0, 8)) {
@@ -117,9 +141,14 @@ const tools = [
         }
       }
       if (lists.children.length) result.append(lists);
-      else result.textContent = "Nenhum resultado. Tente termos mais curtos.";
+      else
+        result.textContent = english
+          ? "No results. Try a shorter query."
+          : "Nenhum resultado. Tente termos mais curtos.";
     } catch {
-      result.textContent = "Não foi possível ler os dados locais.";
+      result.textContent = english
+        ? "Unable to read local data."
+        : "Não foi possível ler os dados locais.";
     }
   };
 </script>

@@ -1,0 +1,523 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LocalAssistant from "../components/LocalAssistant.astro";
+import LocalDocuments from "../components/LocalDocuments.astro";
+import LocalSheet from "../components/LocalSheet.astro";
+import ProjectionLab from "../components/ProjectionLab.astro";
+import QuickCalculator from "../components/QuickCalculator.astro";
+import Icon from "../components/Icon.astro";
+import CenterExtras from "../components/CenterExtras.astro";
+import { recordFields } from "../data/record-fields";
+import { recordKindEnglish } from "../data/record-copy.en";
+import { centerCopy } from "../data/center-copy.en";
+import { englishPath } from "../lib/locales";
+import { usTools } from "../data/us-tools";
+import { centers } from "../data/centers";
+import { portalLinks } from "../lib/portal";
+const { center } = Astro.props as { center: (typeof centers)[number] };
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const centerSeo: Record<string, [string, string]> = {
+  simula: [
+    "Calculadoras financeiras online e simuladores | Simula e Poupa",
+    "Use calculadoras financeiras gratuitas para comparar cenários, testar hipóteses e entender resultados no próprio navegador.",
+  ],
+  poupa: [
+    "Orçamento pessoal, despesas e metas financeiras | Simula e Poupa",
+    "Organize orçamento, receitas, despesas, dívidas e metas financeiras em um espaço local, sem cadastro obrigatório.",
+  ],
+  investe: [
+    "Simuladores de investimentos e patrimônio | Simula e Poupa",
+    "Registre cenários de aportes e patrimônio e consulte simuladores educativos de investimentos com dados mantidos no navegador.",
+  ],
+  agro: [
+    "Gestão rural de rebanho, safras e custos | Simula e Poupa",
+    "Organize registros de produção rural, rebanhos, safras, insumos e custos em um espaço local para sua propriedade.",
+  ],
+  negocios: [
+    "Gestão de vendas, produtos e custos de negócios | Simula e Poupa",
+    "Acompanhe produtos, vendas, estoque e caixa e acesse ferramentas educativas de custos e formação de preços.",
+  ],
+  economia: [
+    "Indicadores econômicos e conversor de moedas | Simula e Poupa",
+    "Consulte indicadores econômicos e cotações disponíveis e organize observações com fontes e datas de referência.",
+  ],
+  fitness: [
+    "Diário de treino, fichas e evolução na academia | Simula e Poupa",
+    "Registre fichas, séries, cargas, atividades e descanso para acompanhar sua própria evolução de treino.",
+  ],
+  casa: [
+    "Organização da casa, compras e manutenção | Simula e Poupa",
+    "Registre listas de compras, estoque doméstico, consumo e manutenção residencial em um espaço local.",
+  ],
+  veiculos: [
+    "Controle de veículos, abastecimentos e revisões | Simula e Poupa",
+    "Organize abastecimentos, despesas, viagens e manutenções da sua garagem com registros neste navegador.",
+  ],
+  imoveis: [
+    "Gestão de imóveis, aluguéis e despesas | Simula e Poupa",
+    "Acompanhe propriedades, contratos, recebimentos, despesas e manutenção imobiliária em registros locais.",
+  ],
+  studio: [
+    "Criar calculadoras e planilhas personalizadas | Simula e Poupa",
+    "Monte cálculos e planilhas locais com fórmulas editáveis e modelos para organizar seus próprios dados.",
+  ],
+  produtividade: [
+    "Tarefas, projetos e planejamento semanal | Simula e Poupa",
+    "Organize tarefas, projetos, hábitos, horas e atividades em um espaço de produtividade local.",
+  ],
+  documentos: [
+    "Modelos de documentos, recibos e relatórios | Simula e Poupa",
+    "Prepare recibos, orçamentos, ordens de serviço, inventários e relatórios para impressão ou salvamento em PDF.",
+  ],
+};
+const [seoTitle, seoDescription] = centerSeo[center.id] ?? [
+  center.name + " | Simula e Poupa",
+  center.description,
+];
+const category = (
+  {
+    simula: "Trabalho e salário",
+    poupa: "Economia doméstica",
+    investe: "Investimentos",
+    agro: "Agropecuária",
+    negocios: "Empreendedorismo",
+    economia: "",
+    imoveis: "Construção civil",
+  } as Partial<Record<string, string>>
+)[center.id];
+const centerLinkLabel = (label: string) =>
+  (
+    ({
+      "Catálogo de calculadoras": "Calculator catalog",
+      "Painel financeiro": "Financial dashboard",
+      "Objetivos financeiros": "Financial goals",
+      "Modelos gratuitos de orçamento": "Free budget templates",
+      "Indicadores econômicos": "Economic indicators",
+      "Cotações e conversor": "Exchange rates and converter",
+      "Modelo gratuito de ficha de treino": "Free workout template",
+      "Laboratório de projeções": "Projection lab",
+      "Calendário de contas": "Bill calendar",
+      "Calendário financeiro": "Financial calendar",
+    }) as Record<string, string>
+  )[label] ?? label;
+const related = category
+  ? portalLinks
+      .filter(
+        (x) =>
+          x.category === category &&
+          (!english || englishPath(x.path).startsWith("en/")),
+      )
+      .slice(0, 6)
+  : [];
+---
+
+<BaseLayout
+  title={english ? centerCopy[center.id][0] + " | Simula e Poupa" : seoTitle}
+  description={english ? centerCopy[center.id][1] : seoDescription}
+  {canonical}
+>
+  <header class="central-title">
+    <Icon name={center.icon} tile />
+    <h1>{english ? centerCopy[center.id][0] : center.name}</h1>
+    <p>{english ? centerCopy[center.id][1] : center.description}</p>
+  </header>
+  <nav
+    aria-label={t("Atalhos da central", "Hub shortcuts")}
+    class="central-links"
+  >
+    {center.links
+      .filter(
+        ([, path]) =>
+          !english ||
+          path.startsWith("#") ||
+          englishPath(path).startsWith("en/"),
+      )
+      .map(([label, path]) => (
+        <a
+          href={
+            base +
+            (english
+              ? path.startsWith("#")
+                ? "en/" + path
+                : englishPath(path)
+              : path)
+          }
+        >
+          {english
+            ? (usTools[englishPath(path).split("/")[1]]?.title ??
+              centerLinkLabel(label))
+            : label}{" "}
+          →
+        </a>
+      ))}
+  </nav>
+  <div
+    data-workspace={center.id}
+    data-record-schema={JSON.stringify(
+      Object.fromEntries(
+        center.types.map((kind) => [kind, recordFields[kind] ?? []]),
+      ),
+    )}
+  >
+    <noscript>
+      {t(
+        "Ative JavaScript para organizar registros locais.",
+        "Enable JavaScript to manage local records.",
+      )}
+    </noscript>
+    <div data-controls hidden>
+      <section class="panel">
+        <h2>{t("Perfil local", "Local profile")}</h2>
+        <p>
+          {t(
+            "Use nomes fictícios. Os dados deste espaço ficam neste navegador.",
+            "Use fictional names. This workspace is stored on this browser.",
+          )}
+        </p>
+        <label>
+          {t("Perfil", "Profile")} <select data-profile></select>
+        </label>
+        <button type="button" data-create-profile>
+          {t("Novo perfil", "New profile")}
+        </button>
+        <details>
+          <summary>
+            {t("Backup e dados locais", "Backups and local data")}
+          </summary>
+          <p>
+            {t(
+              "O backup inclui perfis e registros das centrais. Favoritos e calendário anterior têm controles próprios.",
+              "The backup includes profiles and hub records. Favorites and the bill calendar have separate controls.",
+            )}
+          </p>
+          <label>
+            {t("Senha do backup criptografado", "Encrypted backup password")}
+            <input
+              data-backup-password
+              type="password"
+              minlength="12"
+              maxlength="128"
+              autocomplete="off"
+            />
+          </label>
+          <p>
+            {t(
+              "A senha protege o arquivo exportado. Os registros usados pelas centrais continuam no navegador.",
+              "The password protects the exported file. Records remain in this browser.",
+            )}
+          </p>
+          <button type="button" data-encrypted-backup>
+            {t("Exportar backup criptografado", "Export encrypted backup")}
+          </button>
+          <button type="button" data-backup>
+            {t("Exportar JSON", "Export JSON")}
+          </button>
+          <label>
+            {t("Restaurar backup", "Restore backup")}{" "}
+            <input data-import type="file" accept=".json,application/json" />
+          </label>
+          <button type="button" data-clear>
+            {t("Limpar registros do perfil", "Clear profile records")}
+          </button>
+        </details>
+      </section>
+      {center.id === "poupa" && (
+        <details class="panel">
+          <summary>
+            {t(
+              "Importar extrato no perfil local",
+              "Import statement into the local profile",
+            )}
+          </summary>
+          <p>
+            {english ? (
+              "Use a USD OFX account or semicolon-separated CSV with header date;description;amount. Dates are YYYY-MM-DD, expenses negative. Account identifiers are excluded."
+            ) : (
+              <>
+                OFX de uma conta em reais ou CSV separado por ponto e vírgula,
+                com cabeçalho <code>data;descricao;valor</code>. Use data
+                AAAA-MM-DD e valor negativo para despesas. O identificador
+                bancário da conta fica fora dos registros.
+              </>
+            )}
+          </p>
+          <label>
+            {t("Extrato", "Statement")}{" "}
+            <input type="file" accept=".csv,.ofx" data-statement />
+          </label>
+        </details>
+      )}
+      <div class="central-grid">
+        <section class="panel">
+          <h2>{t("Novo registro", "New record")}</h2>
+          <form data-record-form>
+            <label>
+              {t("Tipo", "Type")}
+              <select name="kind">
+                {center.id === "simula" && (
+                  <option value="Tarefa">{t("Tarefa", "Task")}</option>
+                )}
+                {center.types.map((type) => (
+                  <option value={type}>
+                    {english ? (recordKindEnglish[type] ?? type) : type}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("Descrição", "Description")}
+              <input name="name" required maxlength="120" />
+            </label>
+            <label>
+              {t("Data", "Date")}
+              <input
+                name="date"
+                type="date"
+                required
+                min="1900-01-01"
+                max="9999-12-31"
+              />
+            </label>
+            <label>
+              <span data-unit>
+                {t(
+                  "Valor em reais, se aplicável",
+                  "Amount in dollars, if applicable",
+                )}
+              </span>
+              <input
+                name="value"
+                type="number"
+                step="0.01"
+                min="0"
+                max="1000000000"
+              />
+            </label>
+            <div data-extra-fields></div>
+            <button data-save-entry>
+              {t("Salvar registro", "Save record")}
+            </button>
+            <button type="button" data-cancel-entry hidden>
+              {t("Cancelar edição", "Cancel editing")}
+            </button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>{t("Relatório", "Report")}</h2>
+          <div data-summary></div>
+          {["poupa", "agro", "negocios"].includes(center.id) && (
+            <details class="analysis-report">
+              <summary>
+                {t(
+                  "Diagnóstico e evolução mensal",
+                  "Monthly analysis and trends",
+                )}
+              </summary>
+              <label>
+                {t("Mês do diagnóstico", "Analysis month")}{" "}
+                <input type="month" data-analysis-month />
+              </label>
+              <p data-diagnosis role="status"></p>
+              <div data-trends></div>
+            </details>
+          )}
+          <p data-deadlines></p>
+          <label>
+            {t("Filtrar registros", "Filter records")}{" "}
+            <input
+              type="search"
+              data-filter
+              placeholder={t("Descrição ou tipo", "Description or type")}
+            />
+          </label>
+          <button type="button" data-csv>
+            {t("Exportar CSV", "Export CSV")}
+          </button>
+          <button type="button" data-print>
+            {t("Imprimir ou salvar PDF", "Print or save as PDF")}
+          </button>
+          <button type="button" data-compare>
+            {t("Comparar selecionadas", "Compare selected")}
+          </button>
+          <div class="history-actions">
+            <button type="button" data-undo>
+              {t("Desfazer", "Undo")}
+            </button>
+            <button type="button" data-redo>
+              {t("Refazer", "Redo")}
+            </button>
+          </div>
+          <details>
+            <summary>{t("Lixeira da central", "Hub trash")}</summary>
+            <div data-trash></div>
+          </details>
+          <div data-records></div>
+          <div data-comparison></div>
+        </section>
+      </div>
+      <p role="status" data-status></p>
+    </div>
+  </div>
+  {related.length > 0 && (
+    <nav
+      aria-label={t("Ferramentas relacionadas", "Related tools")}
+      class="panel"
+    >
+      <h2>
+        {english
+          ? "Related calculators"
+          : center.id === "simula"
+            ? "Calculadoras trabalhistas e de salário"
+            : "Calculadoras de " + category?.toLowerCase()}
+      </h2>
+      <ul>
+        {related.map((x) => (
+          <li>
+            <a href={base + (english ? englishPath(x.path) : x.path)}>
+              {english
+                ? (usTools[englishPath(x.path).split("/")[1]]?.title ?? x.title)
+                : x.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  {center.id === "simula" && (
+    <>
+      <ProjectionLab />
+      <LocalSheet />
+    </>
+  )}
+  <LocalAssistant />
+  {center.id === "poupa" && <LocalDocuments />}
+  {center.id === "studio" && <LocalSheet />}
+  <CenterExtras id={center.id} />
+  {center.id === "documentos" && (
+    <label>
+      {t("Logo para impressão (opcional)", "Logo for printing (optional)")}{" "}
+      <input
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        data-print-logo
+      />
+    </label>
+  )}
+  <section data-print-document hidden></section>
+  <QuickCalculator />
+</BaseLayout>
+<script>
+  import "../scripts/workspace";
+</script>
+<style>
+  [data-extra-fields] textarea {
+    display: block;
+    width: 100%;
+    min-height: 5rem;
+    padding: 0.45rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 0.4rem;
+  }
+  :global(.record-board) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.7rem;
+  }
+  :global(.record-board section) {
+    background: var(--surface-muted);
+    padding: 0.5rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+  }
+  @media print {
+    :global(body.single-document) :global(main > :not([data-print-document])) {
+      display: none !important;
+    }
+    [data-print-document] {
+      white-space: pre-wrap;
+    }
+  }
+
+  .central-title {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+
+    margin-block: 1.5rem;
+  }
+  .central-links,
+  .central-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .central-title h1 {
+    margin: 0.35rem 0;
+  }
+  .central-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .central-links a {
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+  }
+  label {
+    display: block;
+    margin-block: 0.55rem;
+  }
+  input,
+  select {
+    display: block;
+    max-width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    padding: 0.45rem;
+    border: 1px solid var(--control-border);
+    border-radius: 0.4rem;
+    min-height: var(--target);
+  }
+  button {
+    font: inherit;
+    min-height: var(--target);
+    padding: 0.45rem 0.65rem;
+    margin: 0.25rem;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: 0.45rem;
+  }
+  [data-comparison] {
+    overflow: auto;
+  }
+  [data-records] :global(article) {
+    border-top: 1px solid var(--border);
+    padding-block: 0.6rem;
+  }
+  [data-comparison] :global(td),
+  [data-comparison] :global(th) {
+    min-width: 8rem;
+    padding: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  @media print {
+    form,
+    button,
+    details:not(.analysis-report),
+    .central-links,
+    [data-filter] {
+      display: none;
+    }
+  }
+</style>

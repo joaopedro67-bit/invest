@@ -1,0 +1,252 @@
+---
+import ActionLink from "../components/ActionLink.astro";
+import Icon from "../components/Icon.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { alternates, englishPath } from "../lib/locales";
+import { usPages } from "../data/us-pages";
+import { usTools } from "../data/us-tools";
+import { tools } from "../data/tools";
+import { newTools } from "../data/simulators";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  editorialHref,
+  getEditorialPageEntries,
+} from "../lib/editorial-content";
+
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const editorial = await getEditorialPageEntries();
+const catalog = [
+  ...(english
+    ? Object.entries(usTools)
+        .filter(([slug]) => !alternates("en/" + slug + "/"))
+        .map(([slug, tool]) => ({
+          id: "ferramenta:" + slug,
+          title: tool.title,
+          href: base + "en/" + slug + "/",
+        }))
+    : []),
+  ...[...Object.values(tools), ...newTools].map(({ id, title, path }) => {
+    const localizedPath = english
+      ? id === tools.exchange.id
+        ? "en/#cotacoes"
+        : englishPath(path)
+      : undefined;
+    return {
+      id,
+      title:
+        (localizedPath && usTools[localizedPath.split("/")[1]]?.title) || title,
+      href: base + (localizedPath ?? path),
+    };
+  }),
+  ...Object.values(editorial)
+    .flat()
+    .map((entry) => {
+      const original = editorialHref(entry);
+      const localized = english
+        ? englishPath(original.slice(base.length))
+        : undefined;
+      return {
+        id: `conteudo:${entry.id}`,
+        title:
+          (localized && usPages[localized.split("/")[1]]?.title) ||
+          entry.data.title,
+        href: localized ? base + localized : original,
+      };
+    }),
+].filter((entry) => !english || entry.href.startsWith(base + "en/"));
+---
+
+<BaseLayout
+  title={t("Favoritos | Simula e Poupa", "Favorites | Simula e Poupa")}
+  description={t(
+    "Consulte e gerencie os seus favoritos neste navegador.",
+    "View and manage your favorites in this browser.",
+  )}
+  {canonical}
+>
+  <Breadcrumb
+    items={[
+      { label: t("Início", "Home"), href: base + (english ? "en/" : "") },
+      { label: t("Favoritos", "Favorites") },
+    ]}
+  />
+  <section data-favorite-manager aria-labelledby="titulo-favoritos">
+    <header>
+      <h1 id="titulo-favoritos" tabindex="-1">
+        {t("Favoritos", "Favorites")}
+      </h1>
+      <p>
+        {t(
+          "Seus favoritos ficam neste navegador. Outras pessoas que usam o mesmo\n        perfil podem ver a lista.",
+          "Your favorites are saved in this browser. Other people using the same browser profile can see the list.",
+        )}
+      </p>
+    </header>
+    <noscript>
+      <p>
+        {t(
+          "Ative o JavaScript para acessar seus favoritos no navegador.",
+          "Enable JavaScript to access your favorites in this browser.",
+        )}
+      </p>
+    </noscript>
+    <div data-favorites-content hidden>
+      <p class="meta" data-favorite-status role="status"></p>
+      <div class="empty panel" data-favorite-empty hidden>
+        <div class="star">
+          <Icon name="favoritos" />
+        </div>
+        <h2>{t("Sua lista está vazia", "Your list is empty")}</h2>
+        <p>
+          {t(
+            "Abra uma calculadora ou um guia e escolha",
+            "Open a calculator or guide and select",
+          )}{" "}
+          <strong>{t("Salvar nos favoritos", "Save to favorites")}</strong>{" "}
+          {t("para encontrar tudo aqui.", "to find it here later.")}
+        </p>
+        <div class="actions">
+          <ActionLink
+            href={base + (english ? "en/#calculadoras" : "#calculadoras")}
+          >
+            {t("Ver calculadoras", "Browse calculators")}
+          </ActionLink>
+          <ActionLink
+            href={base + (english ? "en/search/" : "busca/")}
+            variant="secondary"
+          >
+            {t("Explorar conteúdos", "Explore guides")}
+          </ActionLink>
+        </div>
+      </div>
+      <ul class="favorites" data-favorite-list hidden></ul>
+      <button type="button" class="clear" data-favorite-clear hidden>
+        {t("Remover todos os favoritos", "Remove all favorites")}
+      </button>
+      <p class="meta" data-favorite-feedback role="status"></p>
+    </div>
+    <template data-favorite-catalog>
+      {catalog.map(({ id, href, title }) => (
+        <a data-favorite-id={id} {href}>
+          {title}
+        </a>
+      ))}
+    </template>
+    <template data-favorite-row>
+      <li class="panel row">
+        <a>
+          <Icon name="favoritos" tile />
+          <span></span>
+        </a>
+        <span data-favorite-missing hidden></span>
+        <button type="button" data-favorite-remove>
+          {t("Remover", "Remove")}
+        </button>
+      </li>
+    </template>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/favorites";
+</script>
+
+<style>
+  [hidden] {
+    display: none;
+  }
+
+  .empty {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .star {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.9rem;
+  }
+  .empty p {
+    max-width: 46ch;
+    margin: 0.7rem auto 1.4rem;
+    color: var(--ink-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+  .row a:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1 1 15rem;
+  }
+  section {
+    margin-inline: auto;
+    max-inline-size: 48rem;
+  }
+
+  header p {
+    color: var(--ink-muted);
+  }
+
+  .favorites {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .favorites[hidden] {
+    display: none;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .row a {
+    font-weight: 650;
+  }
+
+  button {
+    min-block-size: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-interactive);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent-soft);
+  }
+
+  button:focus-visible,
+  h1:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  p:empty {
+    margin: 0;
+  }
+</style>

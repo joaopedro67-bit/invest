@@ -7,6 +7,8 @@ interface Props {
   items: { label: string; href?: string }[];
 }
 
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
 const { items } = Astro.props;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const schema = canonical &&
@@ -21,13 +23,16 @@ const schema = canonical &&
   };
 ---
 
-<nav aria-label="Caminho da página" class="breadcrumb">
+<nav
+  aria-label={english ? "Breadcrumb" : "Caminho da página"}
+  class="breadcrumb"
+>
   <ol>
     {items.map(({ label, href }) =>
       href ? (
         <li>
           <a {href}>
-            {href === import.meta.env.BASE_URL && <Icon name="inicio" />}
+            {href === (english ? base + "en/" : base) && <Icon name="inicio" />}
             {label}
           </a>
         </li>

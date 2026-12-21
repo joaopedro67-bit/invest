@@ -284,3 +284,26 @@ export function getEditorialPageEntries() {
       data.status === "aprovado",
   );
 }
+
+export async function publicEditorialPathExists(
+  path: string,
+): Promise<boolean> {
+  const section = path.split("/")[0];
+  if (
+    section !== "categorias" &&
+    !Object.values(editorialSections).some(({ slug }) => slug === section)
+  )
+    return true;
+  const pages = await getPublicEditorialEntries();
+  const entries = Object.values(pages).flat();
+  if (section === "categorias") {
+    const categories = getCategoryListings(entries);
+    return path === "categorias/"
+      ? categories.length > 0
+      : categories.some(({ id }) => `categorias/${id}/` === path);
+  }
+  return entries.some((entry) => {
+    const slug = editorialSections[entry.data.kind].slug;
+    return path === `${slug}/` || path === `${slug}/${entry.data.slug}/`;
+  });
+}

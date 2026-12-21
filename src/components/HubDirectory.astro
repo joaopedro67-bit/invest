@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { centers } from "../data/centers";
+import { centerCopy } from "../data/center-copy.en";
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title={
+    english
+      ? "Finance, Investing, Farming and More | Simula e Poupa"
+      : "Finanças, investimentos, agro e ferramentas locais | Simula e Poupa"
+  }
+  description={
+    english
+      ? "Browse free hubs for financial simulations, budgeting, investments, farming, business, and personal productivity."
+      : "Acesse espaços gratuitos para simulações financeiras, organização do orçamento, investimentos, produção rural, negócios e produtividade local."
+  }
+  {canonical}
+>
+  <h1>{english ? "Hubs" : "Centrais"}</h1>
+  <nav aria-label={english ? "All hubs" : "Todas as centrais"}>
+    <ul class="central-links">
+      {centers.map((center) => (
+        <li>
+          <a
+            class="panel"
+            hreflang={english ? "en-US" : undefined}
+            href={base + (english ? "en/hubs/" : "centrais/") + center.id + "/"}
+          >
+            <Icon name={center.icon} tile />
+            <strong>{english ? centerCopy[center.id][0] : center.name}</strong>
+            <span>
+              {english ? centerCopy[center.id][1] : center.description}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</BaseLayout>
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  a {
+    display: grid;
+    gap: 0.5rem;
+    text-decoration: none;
+    height: 100%;
+  }
+  a:hover {
+    border-color: var(--accent);
+  }
+  a span {
+    color: var(--ink-muted);
+  }
+</style>

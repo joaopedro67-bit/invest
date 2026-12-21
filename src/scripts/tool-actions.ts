@@ -1,12 +1,14 @@
 import { getPrivacyPreference } from "../lib/privacy-preferences";
 import { addRecord, localDay, readWorkspace } from "../lib/workspace";
+const english = document.documentElement.lang === "en-US";
+const t = (pt: string, en: string) => (english ? en : pt);
 const box = document.querySelector<HTMLElement>("[data-toolkit]");
 if (box) setup(box);
 function setup(box: HTMLElement) {
   const find = (s: string) => box.querySelector<HTMLElement>(s)!;
   const form = document.querySelector<HTMLFormElement>("main form")!;
   const result = document.querySelector<HTMLElement>(
-    "[data-portal-result],[data-planning-result],[data-compound-result],[data-goal-result],[data-calculation-result]",
+    "[data-portal-result],[data-planning-result],[data-compound-result],[data-goal-result],[data-calculation-result],[data-results]",
   )!;
   const fields = Array.from(
     form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
@@ -26,19 +28,22 @@ function setup(box: HTMLElement) {
     entries: Entry[] = [];
   const get = (k: string) => JSON.parse(localStorage.getItem(k) || "[]");
   function warn() {
-    status.textContent =
-      "Armazenamento local indisponível. Os cálculos continuam funcionando.";
+    status.textContent = t(
+      "Armazenamento local indisponível. Os cálculos continuam funcionando.",
+      "Local storage unavailable. Calculations still work.",
+    );
   }
   function historyList() {
     const host = find("[data-records]");
     host.replaceChildren();
-    if (!entries.length) host.textContent = "Sem cenários salvos.";
+    if (!entries.length)
+      host.textContent = t("Sem cenários salvos.", "No saved scenarios.");
     for (const item of entries) {
       const actions = document.createElement("div");
       const button = document.createElement("button");
       button.textContent =
-        "Abrir " +
-        new Date(item.at).toLocaleString("pt-BR") +
+        t("Abrir ", "Open ") +
+        new Date(item.at).toLocaleString(english ? "en-US" : "pt-BR") +
         " · " +
         item.rows[0][1];
       button.onclick = () => {
@@ -50,21 +55,26 @@ function setup(box: HTMLElement) {
         form.requestSubmit();
       };
       const compare = document.createElement("button");
-      compare.textContent = "Comparar";
+      compare.textContent = t("Comparar", "Compare");
       compare.setAttribute(
         "aria-label",
-        "Comparar cenário de " + new Date(item.at).toLocaleString("pt-BR"),
+        t("Comparar cenário de ", "Compare scenario from ") +
+          new Date(item.at).toLocaleString(english ? "en-US" : "pt-BR"),
       );
       compare.onclick = () => {
         previous = item.rows;
         render();
-        status.textContent = "Cenário salvo selecionado como referência.";
+        status.textContent = t(
+          "Cenário salvo selecionado como referência.",
+          "Saved scenario selected as reference.",
+        );
       };
       const remove = document.createElement("button");
-      remove.textContent = "Excluir";
+      remove.textContent = t("Excluir", "Delete");
       remove.setAttribute(
         "aria-label",
-        "Excluir cenário de " + new Date(item.at).toLocaleString("pt-BR"),
+        t("Excluir cenário de ", "Delete scenario from ") +
+          new Date(item.at).toLocaleString(english ? "en-US" : "pt-BR"),
       );
       remove.onclick = () => {
         try {
@@ -73,7 +83,7 @@ function setup(box: HTMLElement) {
           entries = next;
           historyList();
           host.querySelector("button")?.focus();
-          status.textContent = "Cenário excluído.";
+          status.textContent = t("Cenário excluído.", "Scenario deleted.");
         } catch {
           warn();
         }
@@ -133,7 +143,10 @@ function setup(box: HTMLElement) {
       localStorage.setItem(key, JSON.stringify(next));
       entries = next;
       historyList();
-      status.textContent = "Cenário salvo neste navegador.";
+      status.textContent = t(
+        "Cenário salvo neste navegador.",
+        "Scenario saved in this browser.",
+      );
     } catch {
       warn();
     }
@@ -148,7 +161,11 @@ function setup(box: HTMLElement) {
       const name = destination.selectedOptions[0].text;
       if (
         !confirm(
-          "Salvar os resultados em " + name + " no perfil " + active + "?",
+          t("Salvar os resultados em ", "Save results to ") +
+            name +
+            t(" no perfil ", " in profile ") +
+            active +
+            "?",
         )
       )
         return;
@@ -160,9 +177,13 @@ function setup(box: HTMLElement) {
         value: null,
         snapshot: { title, path: location.pathname, rows },
       });
-      status.textContent = "Resultado salvo em " + name + ".";
+      status.textContent =
+        t("Resultado salvo em ", "Result saved to ") + name + ".";
     } catch {
-      status.textContent = "Não foi possível salvar o resultado na central.";
+      status.textContent = t(
+        "Não foi possível salvar o resultado na central.",
+        "Unable to save the result to the hub.",
+      );
     }
   };
   find("[data-erase]").onclick = () => {
@@ -170,7 +191,10 @@ function setup(box: HTMLElement) {
       localStorage.removeItem(key);
       entries = [];
       historyList();
-      status.textContent = "Histórico de cenários apagado.";
+      status.textContent = t(
+        "Histórico de cenários apagado.",
+        "Scenario history cleared.",
+      );
     } catch {
       warn();
     }
@@ -195,6 +219,12 @@ function setup(box: HTMLElement) {
     }
     const metric = box.querySelector<HTMLSelectElement>("[data-chart-metric]")!;
     const read = (value: string) => {
+      if (english) {
+        const match = value
+          .replaceAll("−", "-")
+          .match(/^(-?)\s*\$?\s*([\d,.]+)/);
+        return match ? Number(match[1] + match[2].replaceAll(",", "")) : NaN;
+      }
       const match = value
         .replaceAll("−", "-")
         .match(/^(-?)\s*(?:R\$\s*)?([\d.,]+)/);
@@ -212,9 +242,12 @@ function setup(box: HTMLElement) {
       metric.value = selected;
     metric.onchange = render;
     const values = [
-      ["Atual", rows.find(([label]) => label === metric.value)?.[1] ?? ""],
       [
-        "Referência",
+        t("Atual", "Current"),
+        rows.find(([label]) => label === metric.value)?.[1] ?? "",
+      ],
+      [
+        t("Referência", "Reference"),
         previous.find(([label]) => label === metric.value)?.[1] ?? "",
       ],
     ].filter(([, value]) => Number.isFinite(read(value)));
@@ -235,20 +268,25 @@ function setup(box: HTMLElement) {
   find("[data-compare]").onclick = () => {
     previous = rows;
     render();
-    status.textContent =
-      "Referência guardada. Altere os campos e calcule novamente.";
+    status.textContent = t(
+      "Referência guardada. Altere os campos e calcule novamente.",
+      "Reference saved. Change the inputs and calculate again.",
+    );
   };
   const text = () =>
     title +
     "\n" +
     rows.map((row) => row.join(": ")).join("\n") +
-    "\nEstimativa educativa.";
+    t("\nEstimativa educativa.", "\nEducational estimate.");
   find("[data-copy-values]").onclick = async () => {
     try {
       await navigator.clipboard.writeText(text());
-      status.textContent = "Resultados copiados.";
+      status.textContent = t("Resultados copiados.", "Results copied.");
     } catch {
-      status.textContent = "Selecione a tabela e copie manualmente.";
+      status.textContent = t(
+        "Selecione a tabela e copie manualmente.",
+        "Select the table and copy manually.",
+      );
     }
   };
   if (result.querySelector("[data-copy]"))
@@ -276,7 +314,10 @@ function setup(box: HTMLElement) {
     canvas.height = (220 + rows.length * 72) * scale;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      status.textContent = "Não foi possível gerar a imagem neste navegador.";
+      status.textContent = t(
+        "Não foi possível gerar a imagem neste navegador.",
+        "Unable to produce an image in this browser.",
+      );
       return;
     }
     ctx.scale(scale, scale);
@@ -309,7 +350,10 @@ function setup(box: HTMLElement) {
     ctx.fillStyle = "#a9c5ae";
     ctx.font = "18px system-ui, sans-serif";
     ctx.fillText(
-      "simulaepoupa.com · Estimativa educativa · confira as premissas",
+      t(
+        "simulaepoupa.com · Estimativa educativa · confira as premissas",
+        "simulaepoupa.com · Educational estimate · check assumptions",
+      ),
       72,
       canvas.height / scale - 70,
     );
@@ -317,7 +361,10 @@ function setup(box: HTMLElement) {
       canvas.toBlob(resolve, "image/png"),
     );
     if (!blob) {
-      status.textContent = "Não foi possível gerar a imagem.";
+      status.textContent = t(
+        "Não foi possível gerar a imagem.",
+        "Unable to produce image.",
+      );
       return;
     }
     const file = new File([blob], "resultado-simula-e-poupa.png", {
@@ -326,7 +373,7 @@ function setup(box: HTMLElement) {
     if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
       try {
         await navigator.share({ title, files: [file] });
-        status.textContent = "Imagem compartilhada.";
+        status.textContent = t("Imagem compartilhada.", "Image shared.");
         return;
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
@@ -337,7 +384,10 @@ function setup(box: HTMLElement) {
     link.download = file.name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    status.textContent = "Imagem baixada. Você pode anexá-la ao compartilhar.";
+    status.textContent = t(
+      "Imagem baixada. Você pode anexá-la ao compartilhar.",
+      "Image downloaded. Attach it when sharing.",
+    );
   }
   find("[data-image]").onclick = () => void exportImage(false);
   const shareImage = find("[data-share-image]");
@@ -349,7 +399,10 @@ function setup(box: HTMLElement) {
   find("[data-link]").onclick = async () => {
     if (
       !confirm(
-        "Qualquer pessoa com o link verá os valores preenchidos. Copiar mesmo assim?",
+        t(
+          "Qualquer pessoa com o link verá os valores preenchidos. Copiar mesmo assim?",
+          "Anyone with the link can see the input values. Copy the link?",
+        ),
       )
     )
       return;
@@ -359,9 +412,15 @@ function setup(box: HTMLElement) {
           "#simular=" +
           encodeURIComponent(JSON.stringify(fields.map((f) => f.value))),
       );
-      status.textContent = "Link da simulação copiado.";
+      status.textContent = t(
+        "Link da simulação copiado.",
+        "Simulation link copied.",
+      );
     } catch {
-      status.textContent = "Não foi possível copiar o link.";
+      status.textContent = t(
+        "Não foi possível copiar o link.",
+        "Unable to copy the link.",
+      );
     }
   };
   if (location.hash.startsWith("#simular=")) {
@@ -395,7 +454,10 @@ function setup(box: HTMLElement) {
           });
           form.requestSubmit();
         } catch {
-          status.textContent = "Link de simulação inválido ou incompatível.";
+          status.textContent = t(
+            "Link de simulação inválido ou incompatível.",
+            "Invalid or incompatible simulation link.",
+          );
         }
       },
       { once: true },
@@ -418,7 +480,11 @@ function setup(box: HTMLElement) {
   };
   find("[data-csv]").onclick = () => {
     const csv = [
-      ["Medida", "Atual", ...(previous.length ? ["Anterior"] : [])],
+      [
+        t("Medida", "Metric"),
+        t("Atual", "Current"),
+        ...(previous.length ? [t("Anterior", "Previous")] : []),
+      ],
       ...Array.from(box.querySelectorAll("tbody tr"), (tr) =>
         Array.from(tr.children, (cell) => cell.textContent),
       ),
@@ -514,7 +580,8 @@ function setup(box: HTMLElement) {
         });
     });
   }
-  result.after(box);
+  if (english) form.after(box);
+  else result.after(box);
   box.hidden = false;
   sync();
 }

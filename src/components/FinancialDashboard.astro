@@ -1,0 +1,569 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+const base = import.meta.env.BASE_URL;
+const english = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
+<BaseLayout
+  title={t(
+    "Painel financeiro e calendário de contas | Simula e Poupa",
+    "Financial Dashboard and Bill Calendar | Simula e Poupa",
+  )}
+  description={t(
+    "Organize vencimentos, acompanhe receitas e despesas e confira seu saldo mensal neste navegador.",
+    "Organize due dates, track income and expenses, and check monthly balances in this browser.",
+  )}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <Breadcrumb
+    items={[
+      { label: t("Início", "Home"), href: base + (english ? "en/" : "") },
+      { label: t("Painel financeiro", "Financial dashboard") },
+    ]}
+  />
+  <h1>{t("Meu painel financeiro", "My financial dashboard")}</h1>
+  <p>
+    {t(
+      "Os lançamentos ficam neste navegador até você excluí-los. Quem usar este perfil poderá vê-los. Evite informações sensíveis.",
+      "Entries stay in this browser until you delete them. Anyone using this browser profile can see them. Leave out sensitive information. The USD calendar is stored separately from the Brazilian calendar.",
+    )}
+  </p>
+  <noscript>
+    {t(
+      "Ative o JavaScript para organizar suas contas.",
+      "Enable JavaScript to organize your bills.",
+    )}
+  </noscript>
+  <div class="layout">
+    <section class="panel">
+      <h2>{t("Novo lançamento", "New entry")}</h2>
+      <form id="entry">
+        <label>
+          {t("Descrição", "Description")}
+          <input
+            required
+            maxlength="60"
+            placeholder={t("Ex.: Aluguel", "e.g., Rent")}
+            id="memo"
+            autocomplete="off"
+          />
+        </label>
+        <label>
+          {t("Tipo", "Type")}
+          <select id="kind">
+            <option value="out">{t("Despesa", "Expense")}</option>
+            <option value="in">{t("Receita", "Income")}</option>
+          </select>
+        </label>
+        <label>
+          {t("Valor (R$)", "Amount ($)")}
+          <input
+            required
+            maxlength="12"
+            inputmode="decimal"
+            placeholder={t("Ex.: 850,00", "e.g., 850.00")}
+            id="amount"
+          />
+        </label>
+        <label>
+          {t("Vencimento", "Due date")}
+          <input
+            required
+            type="date"
+            id="due"
+            min="1900-01-01"
+            max="9999-12-31"
+          />
+        </label>
+        <label>
+          {t("Ocorrências mensais", "Monthly occurrences")}
+          <input
+            type="number"
+            id="repeat"
+            min="1"
+            max="120"
+            value="1"
+            required
+          />
+        </label>
+        <button disabled id="add">
+          {t("Adicionar ao calendário", "Add to calendar")}
+        </button>
+      </form>
+      <p role="status" id="notice"></p>
+    </section>
+    <section class="panel">
+      <h2>{t("Calendário de contas", "Bill calendar")}</h2>
+      <label>
+        {t("Mês de referência", "Reference month")}
+        <input
+          type="month"
+          id="month"
+          placeholder={t("AAAA-MM", "YYYY-MM")}
+          min="1900-01"
+          max="9999-12"
+        />
+      </label>
+      <div id="summary" aria-live="polite"></div>
+      <ul id="agenda"></ul>
+      <details>
+        <summary>{t("Dados do calendário", "Calendar data")}</summary>
+        <button id="backup">{t("Exportar JSON", "Export JSON")}</button>
+        <label>
+          {t(
+            "Restaurar calendário de arquivo JSON",
+            "Restore calendar from JSON",
+          )}
+          <input type="file" accept=".json" id="restore" />
+        </label>
+        <button id="erase">{t("Apagar calendário", "Delete calendar")}</button>
+      </details>
+      <details class="report">
+        <summary>
+          {t("Relatório e evolução financeira", "Financial report and trends")}
+        </summary>
+        <label>
+          {t("Período de comparação", "Comparison period")}
+          <select id="comparison">
+            <option value="month">{t("Mês anterior", "Previous month")}</option>
+            <option value="year">
+              {t("Mesmo mês do ano anterior", "Same month last year")}
+            </option>
+          </select>
+        </label>
+        <p id="trend"></p>
+        <table>
+          <caption>
+            {t(
+              "Saldos previstos nos últimos seis meses",
+              "Projected balances over the last six months",
+            )}
+          </caption>
+          <thead>
+            <tr>
+              <th>{t("Mês", "Month")}</th>
+              <th>{t("Saldo", "Balance")}</th>
+              <th>{t("Magnitude", "Magnitude")}</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+        <button type="button" id="print-report">
+          {t("Imprimir / salvar PDF", "Print or save as PDF")}
+        </button>
+      </details>
+      <a href={base + (english ? "en/#calculadoras" : "#calculadoras")}>
+        {t("Explorar calculadoras", "Explore calculators")}
+      </a>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  type Item = { memo: string; due: string; cents: number; done: boolean };
+  const english = document.documentElement.lang === "en-US";
+  const t = (pt: string, en: string) => (english ? en : pt);
+  const key = english ? "sep:agenda:v1:USD" : "sep:agenda:v1";
+  const schema = english ? "agenda-v1-usd" : "agenda-v1";
+  const input = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const form = document.querySelector<HTMLFormElement>("#entry")!;
+  const msg = document.getElementById("notice")!;
+  const month = input("month"),
+    due = input("due");
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+  due.value = today;
+  month.value = today.slice(0, 7);
+  const money = (n: number) =>
+    (n / 100).toLocaleString(english ? "en-US" : "pt-BR", {
+      style: "currency",
+      currency: english ? "USD" : "BRL",
+    });
+  let items: Item[] = [];
+  function render() {
+    const list = document.getElementById("agenda")!;
+    list.replaceChildren();
+    const totals = new Map<string, number>();
+    for (const item of items) {
+      const period = item.due.slice(0, 7);
+      totals.set(period, (totals.get(period) ?? 0) + item.cents);
+    }
+    const [year, number] = month.value.split("-").map(Number);
+    const period = (offset: number) => {
+      const d = new Date(Date.UTC(year, number - 1 + offset, 1));
+      return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 7) : "";
+    };
+    const previous = period(input("comparison").value === "year" ? -12 : -1);
+    const current = totals.get(month.value) ?? 0;
+    document.getElementById("trend")!.textContent = totals.has(previous)
+      ? t(
+          "Diferença do saldo previsto em relação a ",
+          "Projected balance change from ",
+        ) +
+        previous +
+        ": " +
+        money(current - totals.get(previous)!)
+      : t(
+          "Sem lançamentos no período de comparação.",
+          "No entries in the comparison period.",
+        );
+    const history = document.getElementById("history")!;
+    history.replaceChildren();
+    const periods = Array.from({ length: 6 }, (_, i) => period(i - 5));
+    const scale = Math.max(
+      1,
+      ...periods.map((p) => Math.abs(totals.get(p) ?? 0)),
+    );
+    for (const p of periods) {
+      const row = document.createElement("tr");
+      for (const value of [
+        p,
+        totals.has(p)
+          ? money(totals.get(p)!)
+          : t("Sem registros", "No entries"),
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      const cell = document.createElement("td"),
+        bar = document.createElement("meter");
+      bar.max = scale;
+      bar.value = Math.abs(totals.get(p) ?? 0);
+      bar.setAttribute(
+        "aria-label",
+        t("Magnitude do saldo em ", "Balance magnitude in ") + p,
+      );
+      cell.append(bar);
+      row.append(cell);
+      history.append(row);
+    }
+    const selected = items
+      .filter((x) => x.due.slice(0, 7) === month.value)
+      .sort((a, b) => a.due.localeCompare(b.due));
+    let income = 0,
+      expenses = 0,
+      settled = 0;
+    for (const item of selected) {
+      if (item.cents > 0) income += item.cents;
+      else expenses -= item.cents;
+      if (item.done) settled += item.cents;
+      const row = document.createElement("li"),
+        label = document.createElement("label"),
+        check = document.createElement("input"),
+        remove = document.createElement("button");
+      check.type = "checkbox";
+      check.checked = item.done;
+      check.onchange = () =>
+        save(
+          items.map((x) => (x === item ? { ...x, done: !x.done } : x)),
+          item,
+        );
+      const state = item.done
+        ? item.cents > 0
+          ? t("Recebido", "Received")
+          : t("Pago", "Paid")
+        : item.due < today
+          ? t("Em atraso", "Overdue")
+          : item.due === today
+            ? t("Hoje", "Today")
+            : t("Pendente", "Pending");
+      label.append(
+        check,
+        item.due.slice(-2) +
+          " · " +
+          item.memo +
+          " · " +
+          money(item.cents) +
+          " · " +
+          state,
+      );
+      remove.textContent = t("Excluir", "Delete");
+      remove.setAttribute("aria-label", t("Excluir ", "Delete ") + item.memo);
+      remove.onclick = () => {
+        if (confirm(t("Excluir este lançamento?", "Delete this entry?")))
+          save(items.filter((x) => x !== item));
+      };
+      row.append(label, remove);
+      list.append(row);
+    }
+    if (!selected.length)
+      list.textContent = t(
+        "Nenhum lançamento neste mês.",
+        "No entries this month.",
+      );
+    const summary = document.getElementById("summary")!;
+    summary.replaceChildren();
+    for (const [name, n] of Object.entries({
+      [t("Receitas", "Income")]: income,
+      [t("Despesas", "Expenses")]: expenses,
+      [t("Saldo previsto", "Projected balance")]: income - expenses,
+      [t("Saldo realizado", "Settled balance")]: settled,
+    })) {
+      const p = document.createElement("p");
+      p.textContent = name + " · " + money(n);
+      summary.append(p);
+    }
+  }
+  function save(next: Item[], focus?: Item) {
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      msg.textContent = t(
+        "Não foi possível salvar neste navegador.",
+        "Unable to save in this browser.",
+      );
+      render();
+      return false;
+    }
+    const position = focus
+      ? Array.from(document.querySelectorAll("#agenda input")).indexOf(
+          document.activeElement!,
+        )
+      : -1;
+    items = next;
+    msg.textContent = t("Calendário atualizado.", "Calendar updated.");
+    render();
+    if (focus)
+      document
+        .querySelectorAll<HTMLInputElement>("#agenda input")
+        [position]?.focus();
+    return true;
+  }
+  input("comparison").onchange = render;
+  input("print-report").onclick = () => window.print();
+  input("backup").onclick = () => {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ schema, items })], {
+        type: "application/json",
+      }),
+    );
+    a.href = url;
+    a.download = t("calendario.json", "calendar-usd.json");
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  input("erase").onclick = () => {
+    if (
+      confirm(
+        t(
+          "Apagar todos os lançamentos do calendário?",
+          "Delete all calendar entries?",
+        ),
+      )
+    )
+      save([]);
+  };
+  input("restore").onchange = async () => {
+    const picker = input("restore"),
+      file = picker.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 5000000) throw Error();
+      const data = JSON.parse(await file.text());
+      if (
+        data.schema !== schema ||
+        !Array.isArray(data.items) ||
+        !data.items.every(
+          (x: Item) =>
+            x &&
+            typeof x.memo === "string" &&
+            x.memo.trim().length > 0 &&
+            x.memo.length <= 60 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(x.due) &&
+            new Date(x.due).toISOString().slice(0, 10) === x.due &&
+            Number.isSafeInteger(x.cents) &&
+            Math.abs(x.cents) <= 99999999999 &&
+            typeof x.done === "boolean",
+        )
+      )
+        throw Error();
+      if (
+        confirm(
+          t(
+            "Substituir o calendário pelos lançamentos do arquivo?",
+            "Replace the calendar with the entries in this file?",
+          ),
+        )
+      )
+        save(data.items);
+    } catch {
+      msg.textContent = t(
+        "Arquivo de calendário inválido.",
+        "Invalid calendar file or different currency.",
+      );
+    } finally {
+      picker.value = "";
+    }
+  };
+  month.onchange = () => {
+    render();
+    if (month.validity.valid && month.value) due.value = month.value + "-01";
+  };
+  try {
+    const data = JSON.parse(localStorage.getItem(key) ?? "[]");
+    if (
+      !Array.isArray(data) ||
+      !data.every(
+        (x) =>
+          x &&
+          typeof x.memo === "string" &&
+          typeof x.due === "string" &&
+          Number.isSafeInteger(x.cents) &&
+          typeof x.done === "boolean",
+      )
+    )
+      throw Error();
+    items = data;
+    input("add").disabled = false;
+    render();
+  } catch {
+    msg.textContent = t(
+      "Agenda indisponível. Verifique o armazenamento local.",
+      "The calendar could not load. Check local storage access.",
+    );
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const raw = input("amount").value.trim(),
+      memo = input("memo").value.trim();
+    const cents = Math.round(Number(raw.replace(",", ".")) * 100);
+    if (
+      !memo ||
+      !(english ? /^\d{1,9}(\.\d{1,2})?$/ : /^\d{1,9}([,.]\d{1,2})?$/).test(
+        raw,
+      ) ||
+      cents <= 0
+    ) {
+      msg.textContent = t(
+        "Informe uma descrição e um valor positivo sem separador de milhares.",
+        "Enter a description and a positive amount without thousands separators.",
+      );
+      return;
+    }
+    if (
+      Number(due.value.slice(0, 4)) * 12 +
+        Number(due.value.slice(5, 7)) +
+        Number(input("repeat").value) -
+        1 >
+      9999 * 12 + 12
+    ) {
+      msg.textContent = t(
+        "Prazo fora do calendário.",
+        "The date is outside the supported calendar range.",
+      );
+      return;
+    }
+    month.value = due.value.slice(0, 7);
+    if (
+      save([
+        ...items,
+        ...Array.from({ length: Number(input("repeat").value) }, (_, i) => {
+          const [y, m, d] = due.value.split("-").map(Number);
+          const last = new Date(Date.UTC(y, m + i, 0)).getUTCDate();
+          const day = new Date(Date.UTC(y, m - 1 + i, Math.min(d, last)));
+          return {
+            memo,
+            due: day.toISOString().slice(0, 10),
+            cents: input("kind").value === "out" ? -cents : cents,
+            done: false,
+          };
+        }),
+      ])
+    ) {
+      input("memo").value = input("amount").value = "";
+      input("memo").focus();
+    }
+  };
+</script>
+<style>
+  .report {
+    margin-block: 1rem;
+  }
+  .report table {
+    width: 100%;
+    text-align: left;
+    margin-block: 1rem;
+  }
+  .report :global(meter) {
+    max-width: 4rem;
+    width: 100%;
+  }
+  @media print {
+    .layout {
+      display: block;
+    }
+    .layout section:first-child,
+    .report label,
+    .report button {
+      display: none;
+    }
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    align-items: start;
+  }
+  form,
+  label {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  form {
+    margin-top: 1rem;
+  }
+  input,
+  select,
+  button,
+  .layout :global(li button) {
+    min-width: 0;
+    min-height: var(--target);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    border: 1px solid var(--control-border);
+    border-radius: 0.65rem;
+    padding: 0.5rem;
+  }
+  button {
+    color: var(--surface);
+    background: var(--accent);
+    font-weight: bold;
+  }
+  #summary {
+    padding: 0.8rem;
+    background: var(--accent-soft);
+    border-radius: 0.7rem;
+    margin-block: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  ul {
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  ul :global(li),
+  ul :global(label) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  ul :global(li) {
+    justify-content: space-between;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  ul :global(input) {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+    accent-color: var(--accent);
+  }
+</style>
