@@ -499,7 +499,22 @@ test("a galeria fica fora do artefato público", async () => {
 });
 
 test("as páginas apontam para versões locais e otimizadas da marca", async () => {
-  for (const page of ["index.html", "objetivos/index.html", "404.html"]) {
+  const manifest = JSON.parse(
+    await readFile(new URL("app.webmanifest", output), "utf8"),
+  );
+  for (const { src, sizes } of manifest.icons) {
+    const icon = await readFile(new URL(src, output));
+    assert.equal(sizes, `${icon.readUInt32BE(16)}x${icon.readUInt32BE(20)}`);
+  }
+  const appleIcon = await readFile(new URL("apple-touch-icon.png", output));
+  assert.equal(appleIcon.readUInt32BE(16), 180);
+  assert.equal(appleIcon.readUInt32BE(20), 180);
+  for (const page of [
+    "index.html",
+    "en/index.html",
+    "objetivos/index.html",
+    "404.html",
+  ]) {
     const html = await readFile(new URL(page, output), "utf8");
     const favicon = html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
     const brand = html.match(/<a\b[^>]*class="brand"[\s\S]*?<\/a>/)?.[0] ?? "";
@@ -508,9 +523,9 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
     assert.match(brand, /Simula e Poupa/);
 
     assert.equal(favicon, base + "favicon.png");
-    assert.ok(html.includes('href="' + base + 'marca-v3/icone-180.png"'));
-    assert.ok(html.includes('href="' + base + 'favicon.ico"'));
-    if (page === "index.html" && indexable) {
+    assert.equal([...html.matchAll(/<link rel="icon"(?=\s|>)/g)].length, 1);
+    assert.ok(html.includes('href="' + base + 'apple-touch-icon.png"'));
+    if (["index.html", "en/index.html"].includes(page) && indexable) {
       assert.match(html, /"@type":"WebSite","name":"Simula e Poupa"/);
       const image = new URL(
         base + "marca-v3/compartilhar-1200x630.png",
