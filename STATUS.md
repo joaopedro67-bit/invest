@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Checkouts da leiteira, do pacote completo e do financeiro empresarial configurados. Faltam financeiro pessoal, gestão agrícola e alimentação animal.
+
 Checkouts da planilha leiteira e do pacote completo configurados. Quatro checkouts individuais pendentes.
 
 Checkout da Gestão de produção leiteira configurado. As outras cinco ofertas aguardam links públicos.

@@ -104,7 +104,7 @@ const checkoutUrls: Record<StoreItem["slug"], string> = {
   "producao-leiteira": "https://pay.kiwify.com.br/u9T0ILU",
   "custos-por-hectare": "",
   "alimentacao-animal": "",
-  "financeiro-empresarial": "",
+  "financeiro-empresarial": "https://pay.kiwify.com.br/l6ji7xh",
   "pacote-completo": "https://pay.kiwify.com.br/tnVRVis",
 };
 export function checkoutFor(slug: StoreItem["slug"]) {

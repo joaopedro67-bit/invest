@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Conferir o deploy do financeiro empresarial. Integrar os checkouts de financeiro pessoal, gestão agrícola e alimentação animal quando recebidos.
+
 Validar o deploy do pacote completo e integrar os quatro checkouts individuais restantes quando forem fornecidos.
 
 O link público da leiteira está no catálogo. Conferir a publicação e integrar os outros cinco links quando forem fornecidos.

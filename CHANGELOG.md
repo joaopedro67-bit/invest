@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Ativado o checkout Kiwify da planilha Controle financeiro empresarial.
+
 Ativado o checkout da Kiwify para o pacote das cinco planilhas.
 
 Ativado o checkout Kiwify da planilha Gestão de produção leiteira.
