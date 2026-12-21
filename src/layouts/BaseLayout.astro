@@ -7,6 +7,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
+import { toolSeo } from "../data/tool-seo";
 
 interface Props {
   title: string;
@@ -16,8 +17,18 @@ interface Props {
   schema?: Record<string, unknown>;
 }
 
-const { title, canonical, description, links, schema } = Astro.props;
+const { canonical, links, schema } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const toolMetadata = Astro.url.pathname.startsWith(base + "ferramentas/")
+  ? toolSeo[Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""]
+  : undefined;
+const brandedTitle = toolMetadata && toolMetadata.title + " | Simula e Poupa";
+const title = toolMetadata
+  ? brandedTitle && brandedTitle.length <= 62
+    ? brandedTitle
+    : toolMetadata.title
+  : Astro.props.title;
+const description = toolMetadata?.description ?? Astro.props.description;
 const indexable = indexablePage(canonical);
 const publisher =
   Astro.url.pathname === base ? adsensePublisher(Astro.site) : undefined;
@@ -45,6 +56,25 @@ const schemaWithBrand =
   schema.publisher.name === organization.name
     ? { ...schema, publisher: { ...schema.publisher, ...organization } }
     : schema;
+const applicationSchema = toolMetadata && {
+  ...schemaWithBrand,
+  "@type": "WebApplication",
+  name:
+    ([
+      base + "ferramentas/meta-financeira/",
+      base + "ferramentas/juros-compostos/",
+    ].includes(Astro.url.pathname)
+      ? schema?.name
+      : toolMetadata.title) ?? toolMetadata.title,
+  description,
+  url: canonical?.href,
+  applicationCategory: schema?.applicationCategory ?? "UtilitiesApplication",
+  operatingSystem: "Web",
+  inLanguage: "pt-BR",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "BRL" },
+  publisher: organization,
+};
 const identity = Astro.url.pathname === base &&
   canonical && {
     "@type": "WebSite",
@@ -99,9 +129,12 @@ const identity = Astro.url.pathname === base &&
         <meta property="og:image:height" content="630" />
       </>
     )}
-    {indexable && schemaWithBrand && <StructuredData data={schemaWithBrand} />}
+    {indexable && (applicationSchema || schemaWithBrand) && (
+      <StructuredData data={applicationSchema || schemaWithBrand!} />
+    )}
     {indexable &&
       !schema &&
+      !applicationSchema &&
       Astro.url.pathname.startsWith(base + "ferramentas/") && (
         <StructuredData
           data={{

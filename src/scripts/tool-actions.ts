@@ -19,7 +19,6 @@ function setup(box: HTMLElement) {
   const key = "sep:scenarios:" + location.pathname;
   const recent = "sep:recent:" + import.meta.env.BASE_URL;
   const logo = new Image();
-  logo.src = import.meta.env.BASE_URL + "marca-v3/icone-192.png";
   type Row = [string, string];
   type Entry = { at: number; inputs: string[]; rows: Row[] };
   let rows: Row[] = [],
@@ -267,6 +266,10 @@ function setup(box: HTMLElement) {
   find("[data-print]").onclick = () => window.print();
   async function exportImage(share: boolean) {
     if (!rows.length) return;
+    if (!logo.src) {
+      logo.src = import.meta.env.BASE_URL + "marca-v3/icone-192.png";
+    }
+    if (!logo.complete) await logo.decode().catch(() => undefined);
     const canvas = document.createElement("canvas");
     const scale = 2;
     canvas.width = 1200 * scale;

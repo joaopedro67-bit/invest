@@ -8,6 +8,7 @@ import MoneyField from "../../components/MoneyField.astro";
 import Notice from "../../components/Notice.astro";
 import { simulators } from "../../data/simulators";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { toolSeo } from "../../data/tool-seo";
 
 export const getStaticPaths = (() =>
   Object.entries(simulators).map(([slug, tool]) => ({
@@ -35,7 +36,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   />
   <header>
     <h1>
-      <Icon tile /> {tool.title}
+      <Icon tile /> {toolSeo[slug]?.title ?? tool.title}
     </h1>
     <p>{tool.description}</p>
     <FavoriteToggle id={`ferramenta:${slug}`} />

@@ -10,11 +10,47 @@ import {
   storeItems,
 } from "../src/data/spreadsheet-store.ts";
 import { env } from "node:process";
+import { toolSeo } from "../src/data/tool-seo.ts";
 import { test } from "node:test";
 import { URL } from "node:url";
 
 const output = new URL("../dist/", import.meta.url);
 const base = (env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
+
+test("cada ferramenta tem metadados exclusivos no HTML estático", async () => {
+  const catalog = await readFile(new URL("index.html", output), "utf8");
+  const paths = new Set(
+    Array.from(
+      catalog.matchAll(/href="([^"]*ferramentas\/[^"#?]+\/)"/g),
+      (match) => match[1],
+    ),
+  );
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const href of paths) {
+    const slug = href.split("/").filter(Boolean).at(-1);
+    const metadata = toolSeo[slug];
+    assert.ok(metadata, href);
+    const html = await readFile(
+      new URL(href.slice(base.length) + "index.html", output),
+      "utf8",
+    );
+    const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+    assert.ok(title?.startsWith(metadata.title), href);
+    assert.ok(title.length <= 62, href);
+    assert.ok(
+      html.includes(
+        'name="description" content="' + metadata.description + '"',
+      ),
+      href,
+    );
+    assert.ok(!titles.has(title), href);
+    assert.ok(!descriptions.has(metadata.description), href);
+    titles.add(title);
+    descriptions.add(metadata.description);
+  }
+  assert.equal(paths.size, Object.keys(toolSeo).length);
+});
 
 test("publicidade restrita ao controle financeiro e links externos protegidos", async () => {
   const allowed = new Set(

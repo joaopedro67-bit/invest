@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+Otimizados títulos e descrições das 70 ferramentas, FAQ das nove prioridades, fontes de arroba e inflação, links internos, dados estruturados e carregamento inicial.
+
+Criado vídeo vertical de 20 segundos com capturas reais, narração brasileira e trilha instrumental original.
+
 Simplificado para “Comprar” o botão de compra do pacote na home.
 
 Adicionado destaque da loja de planilhas na home, com atalho no hero e checkout do pacote.

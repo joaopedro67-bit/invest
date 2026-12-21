@@ -10,6 +10,7 @@ import {
   type PlanningSlug,
 } from "../../../data/planning-tools";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { toolSeo } from "../../../data/tool-seo";
 
 export const getStaticPaths = (() =>
   Object.keys(planningTools).map((slug) => ({
@@ -33,7 +34,7 @@ const initialGroups = slug === "criacao-e-engorda" ? ["weight"] : ["mass"];
   />
   <header>
     <h1>
-      <Icon tile /> {tool.title}
+      <Icon tile /> {toolSeo[slug]?.title ?? tool.title}
     </h1>
     <p>{tool.description}</p>
     <FavoriteToggle id={`ferramenta:${slug}`} />

@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+SEO/CTR: 86 testes aprovados, build indexável validado, nove ferramentas prioritárias verificadas a 360 px. Comparar consultas, páginas e CTR no Search Console após publicar. A última tentativa de indexar a loja atingiu a cota diária.
+
+O vídeo simula-e-poupa-tiktok.mp4 está nos arquivos de entrega da sessão. A produção do site não foi alterada.
+
 Publicação do texto do botão autorizada. Conferir o botão em produção e a indexação da loja de planilhas.
 
 A home reutiliza o botão de checkout do catálogo. Uma promoção cronometrada depende de vigência e preço promocional reais no checkout.

@@ -1,5 +1,6 @@
 ---
 import { help } from "../../../data/tool-help";
+import { toolSeo } from "../../../data/tool-seo";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import FavoriteToggle from "../../../components/FavoriteToggle.astro";
@@ -45,6 +46,22 @@ const example = Object.entries(
   ),
 );
 const refs: Record<string, string[][]> = {
+  "custo-arroba": [
+    [
+      "Embrapa · Rendimento de carcaça",
+      "https://cloud.cnpgc.embrapa.br/sac/2012/07/19/449-qual-e-a-forma-correta-de-calcular-o-rendimento-de-carcaca/",
+    ],
+    [
+      "Embrapa · Quilogramas e arrobas",
+      "https://cloud.cnpgc.embrapa.br/sac/2012/07/19/454-quais-sao-as-diferencas-entre-peso-expresso-em-quilogramas-e-peso-em-arrobas/",
+    ],
+  ],
+  "reajuste-salarial": [
+    [
+      "IBGE · Índice Nacional de Preços ao Consumidor Amplo (IPCA)",
+      "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256",
+    ],
+  ],
   "plantio-hectare": [
     [
       "Conab · Custos de produção agropecuária",
@@ -245,7 +262,7 @@ const answer = answers[tool.slug];
       { label: tool.title },
     ]}
   />
-  <h1>{titles[tool.slug] ?? tool.title}</h1>
+  <h1>{toolSeo[tool.slug]?.title ?? titles[tool.slug] ?? tool.title}</h1>
   <p>{tool.description}</p>
   <FavoriteToggle id={"ferramenta:" + tool.slug} />
   <form class="panel" data-portal={tool.slug}>

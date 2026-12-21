@@ -1,0 +1,353 @@
+// Metadados editoriais de cada ferramenta, separados dos títulos de navegação.
+export const toolSeo: Record<string, { title: string; description: string }> = {
+  "agua-animais": {
+    title: "Consumo de água dos animais por dia",
+    description:
+      "Estime a demanda de água do rebanho por dia e por período. Informe número de animais e consumo por cabeça.",
+  },
+  "area-por-orcamento": {
+    title: "Quantos m² posso construir com meu orçamento?",
+    description:
+      "Descubra quantos metros quadrados cabem no orçamento da obra, descontando despesas adicionais.",
+  },
+  "arrendamento-rural": {
+    title: "Calculadora de arrendamento rural por safra",
+    description:
+      "Simule o custo do arrendamento rural em sacas e reais para comparar o desembolso ao longo das safras.",
+  },
+  aposentadoria: {
+    title: "Simulador de aposentadoria complementar",
+    description:
+      "Estime o capital para uma renda complementar na aposentadoria usando hipóteses de retorno real.",
+  },
+  "cdb-lci-lca": {
+    title: "Simulador de CDB, LCI e LCA",
+    description:
+      "Estime quanto uma aplicação em CDB, LCI ou LCA pode render até o vencimento, com as condições informadas.",
+  },
+  "comparador-renda-fixa": {
+    title: "Comparador de renda fixa líquida",
+    description:
+      "Compare duas aplicações de renda fixa no mesmo prazo e veja a diferença de saldo líquido após impostos.",
+  },
+  "consumo-combustivel": {
+    title: "Calculadora de consumo de combustível",
+    description:
+      "Estime os litros para um trajeto e o gasto por quilômetro usando distância, rendimento em km/L e preço do combustível.",
+  },
+  "custo-arroba": {
+    title: "Calculadora de custo da arroba do boi",
+    description:
+      "Calcule o custo por arroba de carcaça usando peso vivo, rendimento e gastos acumulados. Simule gratuitamente com os dados do lote.",
+  },
+  "aluguel-ou-compra": {
+    title: "Simulador de aluguel ou compra de imóvel",
+    description:
+      "Compare desembolsos de aluguel e compra de imóvel no mesmo horizonte com os valores da sua simulação.",
+  },
+  assinaturas: {
+    title: "Calculadora de gastos com assinaturas",
+    description:
+      "Some assinaturas mensais e anuais. Veja o gasto total em um ano e quanto economizaria ao reduzir despesas recorrentes.",
+  },
+  consorcio: {
+    title: "Simulador de consórcio: parcela e custo total",
+    description:
+      "Calcule a parcela média do consórcio com carta de crédito, prazo, taxa de administração, reserva e seguro. Simulação gratuita, sem reajustes.",
+  },
+  "custo-silagem": {
+    title: "Calculadora de custo da silagem por tonelada",
+    description:
+      "Estime o custo da tonelada de silagem aproveitável após perdas, usando o custo total e a produção informada.",
+  },
+  "custo-producao-unitario": {
+    title: "Calculadora de custo de produção unitário",
+    description:
+      "Descubra o custo por unidade vendável de um lote, considerando gastos de produção e unidades descartadas.",
+  },
+  "custo-construcao": {
+    title: "Calculadora de custo de construção por m²",
+    description:
+      "Estime o orçamento da construção usando área, custo por metro quadrado e despesas adicionais da obra.",
+  },
+  "descontos-progressivos": {
+    title: "Calculadora de descontos sucessivos",
+    description:
+      "Calcule o preço final após descontos progressivos e veja a redução efetiva em relação ao valor original.",
+  },
+  "decimo-terceiro": {
+    title: "Calculadora de décimo terceiro salário",
+    description:
+      "Estime o décimo terceiro proporcional aos meses trabalhados e considere adiantamentos e descontos informados.",
+  },
+  "depreciacao-linear": {
+    title: "Calculadora de depreciação linear",
+    description:
+      "Estime a depreciação de um bem pela vida útil, valor de aquisição e valor residual em uma simulação gerencial.",
+  },
+  "divisao-despesas": {
+    title: "Calculadora para dividir despesas",
+    description:
+      "Divida uma despesa entre várias pessoas e descubra a parcela de cada uma, com ajuste dos centavos restantes.",
+  },
+  "custo-viagem": {
+    title: "Calculadora de custo de viagem",
+    description:
+      "Planeje os gastos de uma viagem e calcule o custo estimado por pessoa com os valores do grupo.",
+  },
+  "diesel-rural": {
+    title: "Calculadora de diesel por hectare",
+    description:
+      "Estime o consumo e o custo de diesel por hectare a partir das horas de operação e dos dados da máquina.",
+  },
+  "descontos-porcentagens": {
+    title: "Calculadora de porcentagem e desconto",
+    description:
+      "Descubra quanto vale uma porcentagem e calcule o preço com desconto ou acréscimo gratuitamente.",
+  },
+  "duracao-estoque-racao": {
+    title: "Calculadora de duração do estoque de ração",
+    description:
+      "Descubra quantos dias uma quantidade de ração dura no lote e calcule a necessidade para o próximo abastecimento.",
+  },
+  "emprestimo-pessoal": {
+    title: "Simulador de empréstimo pessoal",
+    description:
+      "Estime a prestação e o custo total de um empréstimo pessoal pela taxa, prazo e despesas informadas.",
+  },
+  "energia-eletrica": {
+    title: "Calculadora de consumo de energia elétrica",
+    description:
+      "Estime o consumo em kWh e o gasto de um aparelho elétrico conforme potência, horas de uso e tarifa.",
+  },
+  "equilibrio-rural": {
+    title: "Calculadora de ponto de equilíbrio rural",
+    description:
+      "Estime o volume mínimo de vendas para cobrir os custos da produção rural usando preço e despesas.",
+  },
+  "energia-solar": {
+    title: "Simulador de energia solar e retorno",
+    description:
+      "Estime a economia na conta de luz e o prazo simples de recuperação do investimento em energia solar.",
+  },
+  ferias: {
+    title: "Calculadora de férias e adicional de 1/3",
+    description:
+      "Simule a remuneração dos dias de férias e o adicional constitucional com as informações do seu salário.",
+  },
+  "financiamento-veiculos": {
+    title: "Simulador de financiamento de veículos",
+    description:
+      "Calcule o valor financiado, a prestação estimada e o total de juros para comprar um veículo.",
+  },
+  "financiamento-imobiliario": {
+    title: "Simulador de financiamento imobiliário",
+    description:
+      "Estime os pagamentos de um financiamento imobiliário usando preço, entrada, taxa e prazo da simulação.",
+  },
+  "funcionario-clt": {
+    title: "Calculadora de custo de funcionário CLT",
+    description:
+      "Estime o custo de um funcionário para a empresa a partir do salário, encargos e provisões informados.",
+  },
+  fgts: {
+    title: "Calculadora de depósito do FGTS",
+    description:
+      "Estime os depósitos do FGTS a partir das bases salariais e do período informado.",
+  },
+  "hectares-alqueires": {
+    title: "Conversor de hectares, alqueires e m²",
+    description:
+      "Converta medidas de área rural entre hectares, alqueires e metros quadrados usando a definição de alqueire escolhida.",
+  },
+  "gasolina-etanol": {
+    title: "Gasolina ou etanol? Calculadora de custo por km",
+    description:
+      "Compare preços e consumo do veículo para estimar qual combustível custa menos por quilômetro.",
+  },
+  "horas-extras": {
+    title: "Calculadora de horas extras de 50% e 100%",
+    description:
+      "Calcule o valor bruto de horas extras com salário, divisor, quantidade de horas e adicional aplicável.",
+  },
+  importacao: {
+    title: "Calculadora de impostos de importação",
+    description:
+      "Estime o custo de uma encomenda importada conforme mercadoria, frete, seguro e hipóteses tributárias.",
+  },
+  "independencia-financeira": {
+    title: "Simulador de independência financeira",
+    description:
+      "Estime o patrimônio necessário para uma retirada mensal hipotética usando as premissas da simulação.",
+  },
+  "juros-cartao": {
+    title: "Calculadora de juros do cartão de crédito",
+    description:
+      "Estime encargos sobre o saldo do cartão com a taxa e as condições informadas. Confira o custo antes de comparar alternativas.",
+  },
+  irpf: {
+    title: "Simulador de IRPF anual",
+    description:
+      "Estime o imposto de renda anual no cenário informado e consulte as premissas do cálculo.",
+  },
+  "lotacao-pastagem": {
+    title: "Calculadora de lotação de pastagem em UA/ha",
+    description:
+      "Calcule cabeças por hectare e unidades animais por hectare usando área, número de animais e peso médio.",
+  },
+  "lucro-hectare": {
+    title: "Calculadora de lucro por hectare",
+    description:
+      "Compare receita e custos agrícolas para descobrir o resultado estimado de cada hectare da safra.",
+  },
+  "lucro-bovinos": {
+    title: "Calculadora de lucro na criação de bovinos",
+    description:
+      "Simule gratuitamente o lucro por boi e por lote. Informe compra, venda por cabeça e gastos da criação para estimar o resultado.",
+  },
+  "maquinas-agricolas": {
+    title: "Calculadora de custo de máquinas agrícolas",
+    description:
+      "Estime o custo da operação de máquinas agrícolas a partir do tempo de uso e das despesas informadas.",
+  },
+  "margem-lucro": {
+    title: "Calculadora de margem de lucro",
+    description:
+      "Calcule quanto sobra da receita após descontar os custos e veja a margem de lucro em percentual.",
+  },
+  mei: {
+    title: "Calculadora de DAS do MEI",
+    description:
+      "Consulte o valor mensal estimado do DAS conforme a atividade do MEI e a referência utilizada pela ferramenta.",
+  },
+  "mudanca-cidade": {
+    title: "Calculadora de custo de mudança de cidade",
+    description:
+      "Some frete, instalação, moradia temporária e reserva para imprevistos para estimar o desembolso de uma mudança.",
+  },
+  "plantio-hectare": {
+    title: "Calculadora de custo de plantio por hectare",
+    description:
+      "Some sementes, adubos, máquinas e mão de obra para descobrir quanto custa plantar cada hectare. Ferramenta gratuita para o orçamento rural.",
+  },
+  "producao-leiteira": {
+    title: "Calculadora de produção leiteira e custo por litro",
+    description:
+      "Calcule grátis o volume de leite, receita, custo por litro e resultado do lote usando vacas em lactação, produção diária e gastos.",
+  },
+  "produtividade-graos": {
+    title: "Calculadora de sacas por hectare",
+    description:
+      "Calcule a produtividade de soja, milho ou trigo em sacas por hectare usando a colheita líquida, área e peso da saca.",
+  },
+  poupanca: {
+    title: "Simulador de rendimento da poupança",
+    description:
+      "Estime o saldo da poupança com valor depositado, Selic, TR e prazo em meses, considerando aniversários completos.",
+  },
+  "preco-venda": {
+    title: "Calculadora de preço de venda com margem",
+    description:
+      "Calcule o preço de venda necessário para cobrir o custo, as taxas e a margem de lucro desejada.",
+  },
+  "reajuste-salarial": {
+    title: "Calculadora de reajuste salarial",
+    description:
+      "Calcule o novo salário bruto, o aumento em reais e o ganho real frente à inflação. Simule seu reajuste percentual gratuitamente.",
+  },
+  rescisao: {
+    title: "Calculadora de rescisão trabalhista",
+    description:
+      "Estime as verbas rescisórias usando o salário e as informações do vínculo, com as limitações explicadas na ferramenta.",
+  },
+  "retorno-empresarial": {
+    title: "Calculadora de retorno do investimento (ROI)",
+    description:
+      "Calcule o retorno estimado do capital investido a partir do lucro do período e do investimento realizado.",
+  },
+  "sac-price": {
+    title: "Simulador SAC e Price: compare parcelas",
+    description:
+      "Compare prestações e juros estimados pelos sistemas SAC e Price usando o mesmo valor, taxa e prazo.",
+  },
+  "seguro-desemprego": {
+    title: "Calculadora de seguro-desemprego",
+    description:
+      "Estime o valor da parcela do seguro-desemprego com os salários informados e a tabela indicada na metodologia.",
+  },
+  "tesouro-direto": {
+    title: "Simulador de Tesouro Direto Prefixado",
+    description:
+      "Calcule o rendimento bruto, imposto de renda e saldo líquido do Tesouro Prefixado no vencimento. Simule taxas e prazos gratuitamente.",
+  },
+  "salario-liquido": {
+    title: "Calculadora de salário líquido (INSS e IRRF)",
+    description:
+      "Estime o salário líquido após INSS, IRRF e outros descontos. Confira as premissas e o valor que pode chegar à conta.",
+  },
+  "transporte-producao": {
+    title: "Calculadora de custo de transporte da produção",
+    description:
+      "Estime o custo de transportar sua produção e distribua o gasto pela quantidade transportada.",
+  },
+  "corte-de-gastos": {
+    title: "Calculadora de economia com corte de gastos",
+    description:
+      "Veja quanto economizaria reduzindo uma despesa mensal e compare a projeção de economia ao longo de um ano.",
+  },
+  "custo-de-racao": {
+    title: "Calculadora de custo de ração por animal e lote",
+    description:
+      "Calcule grátis o consumo em kg e sacas, custo por animal e por lote, além do custo por quilo de ganho e da conversão alimentar.",
+  },
+  "juros-compostos": {
+    title: "Calculadora de juros compostos com aportes",
+    description:
+      "Simule juros compostos com valor inicial, aportes mensais e taxa de retorno. Veja capital investido, juros e saldo estimado.",
+  },
+  "meta-financeira": {
+    title: "Calculadora de meta financeira mensal",
+    description:
+      "Descubra quanto guardar por mês ou por quanto tempo poupar para atingir um objetivo financeiro. Simulação gratuita sem rendimentos.",
+  },
+  "orcamento-mensal": {
+    title: "Calculadora de orçamento mensal pessoal",
+    description:
+      "Some despesas fixas e variáveis, compare com a renda e veja quanto sobra após a meta de economia mensal.",
+  },
+  "parcela-ou-a-vista": {
+    title: "Calculadora de compra à vista ou parcelada",
+    description:
+      "Compare o preço à vista com o total parcelado e veja a diferença em reais e percentual antes de decidir.",
+  },
+  "conversor-de-unidades": {
+    title: "Conversor de sacas, kg, arrobas e dúzias",
+    description:
+      "Converta unidades usadas no campo e compare custos por quilo, saca, arroba, dúzia e caixa com os valores informados.",
+  },
+  "inflacao-e-poder-de-compra": {
+    title: "Calculadora de inflação e poder de compra",
+    description:
+      "Estime a perda de poder de compra e o rendimento necessário para acompanhar a inflação em um período.",
+  },
+  "reserva-de-emergencia": {
+    title: "Calculadora de reserva de emergência",
+    description:
+      "Estime o valor de uma reserva de emergência usando despesas essenciais, meses de cobertura e o saldo já guardado.",
+  },
+  "perdas-na-criacao": {
+    title: "Simulador de perdas e mortalidade animal",
+    description:
+      "Estime unidades restantes e impacto das perdas no custo unitário e no saldo de um lote.",
+  },
+  "quitacao-de-dividas": {
+    title: "Calculadora de quitação de dívidas e amortização",
+    description:
+      "Simule pagamentos extras para quitar uma dívida e compare prazo e juros com o cenário sem amortização adicional.",
+  },
+  "criacao-e-engorda": {
+    title: "Simulador de criação e engorda de animais",
+    description:
+      "Estime peso final, consumo de ração, custos e saldo de bovinos e outros animais usando as premissas do seu lote. Simule gratuitamente.",
+  },
+};

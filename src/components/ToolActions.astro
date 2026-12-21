@@ -1,6 +1,8 @@
 ---
 import { centers } from "../data/centers";
 import { help } from "../data/tool-help";
+import { priorityFaq } from "../data/tool-editorial";
+import { toolSeo } from "../data/tool-seo";
 import { newTools } from "../data/simulators";
 import { tools } from "../data/tools";
 import { products, formatStorePrice } from "../data/spreadsheet-store";
@@ -44,6 +46,7 @@ const nextSteps: Record<string, string[]> = {
     "producao-leiteira",
     "custo-arroba",
   ],
+  "criacao-e-engorda": ["lucro-bovinos", "custo-arroba", "custo-de-racao"],
   "plantio-hectare": ["diesel-rural", "maquinas-agricolas", "lucro-hectare"],
   "diesel-rural": ["maquinas-agricolas", "plantio-hectare"],
   "produtividade-graos": ["plantio-hectare", "lucro-hectare"],
@@ -177,6 +180,17 @@ const spreadsheet = products.find((item) =>
     </details>
   </section>
 )}
+{priorityFaq[slug] && (
+  <section aria-label="Dúvidas sobre o cálculo">
+    <h2>Dúvidas sobre o cálculo</h2>
+    {priorityFaq[slug].map(([question, answer]) => (
+      <>
+        <h3>{question}</h3>
+        <p>{answer}</p>
+      </>
+    ))}
+  </section>
+)}
 {current && !("category" in current) && (
   <p class="meta">
     Referência de cálculo · 14/12/2026 · Dados fornecidos pelo usuário. Consulte
@@ -186,7 +200,9 @@ const spreadsheet = products.find((item) =>
 <nav class="related" aria-label="Ferramentas relacionadas">
   <h2>Continue simulando</h2>
   {related.map((item) => (
-    <a href={base + item.path}>{item.title}</a>
+    <a href={base + item.path}>
+      {toolSeo[item.id.split(":")[1]]?.title ?? item.title}
+    </a>
   ))}
   {[
     "producao-leiteira",

@@ -1,5 +1,9 @@
 # Estado do projeto
 
+Auditoria SEO/CTR local em 70 ferramentas: metadados exclusivos, FAQ de nove prioridades, melhorias de links e visibilidade inicial. Produção auditada: 115 URLs HTTP 200; build indexável com 115 URLs, sem duplicação de título/descrição nem páginas órfãs. Publicação pendente.
+
+Vídeo promocional de R$ 10 por dia renderizado fora do projeto web. MP4 verificado em 20 s, 1080 × 1920, 30 fps e áudio estéreo.
+
 O botão do pacote na home exibe somente “Comprar”, com publicação autorizada.
 
 Home inclui destaque para as planilhas Excel com o preço atual do pacote, economia e acesso ao checkout.

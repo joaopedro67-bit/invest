@@ -215,7 +215,7 @@ summary:focus-visible {
     --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   }
 
-  .page :where(h1, .center-demo) {
+  .page :where(.center-demo) {
     animation: sep-arrive var(--motion-open) var(--motion-ease) both;
   }
 
