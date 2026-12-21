@@ -1,5 +1,7 @@
 # Estado do projeto
 
+O botão do pacote na home exibe somente “Comprar”, com publicação autorizada.
+
 Home inclui destaque para as planilhas Excel com o preço atual do pacote, economia e acesso ao checkout.
 
 Os seis checkouts públicos da Kiwify estão configurados no catálogo. Arquivos de entrega permanecem privados.
@@ -10,7 +12,7 @@ Checkouts da planilha leiteira e do pacote completo configurados. Quatro checkou
 
 Checkout da Gestão de produção leiteira configurado. As outras cinco ofertas aguardam links públicos.
 
-Controle financeiro pessoal ajustado para R$ 5,00 na versão local. Os seis checkouts ainda aguardam cadastro pelo titular na Kiwify.
+Controle financeiro pessoal ajustado para R$ 5,00 na home, com publicação autorizada. Os seis checkouts ainda aguardam cadastro pelo titular na Kiwify.
 
 Loja Kiwify com preços ajustados e pacote de R$ 24,90. Os arquivos comerciais ficam fora do repositório e o build bloqueia planilhas e arquivos compactados na saída pública. Seis checkouts pendentes.
 

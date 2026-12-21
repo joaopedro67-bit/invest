@@ -4,7 +4,10 @@ import {
   formatStorePrice,
   type StoreItem,
 } from "../data/spreadsheet-store";
-const { item } = Astro.props as { item: StoreItem };
+const { item, label = "Comprar na Kiwify (nova aba)" } = Astro.props as {
+  item: StoreItem;
+  label?: string;
+};
 const checkout = checkoutFor(item.slug);
 ---
 
@@ -15,11 +18,12 @@ const checkout = checkoutFor(item.slug);
       href={checkout}
       rel="noopener noreferrer"
       target="_blank"
+      aria-label="Comprar na Kiwify (abre em nova aba)"
       data-store-action="checkout"
       data-store-product={item.slug}
       data-store-price={item.price}
     >
-      Comprar na Kiwify (nova aba)
+      {label}
     </a>
   ) : (
     <span>Disponível em breve</span>

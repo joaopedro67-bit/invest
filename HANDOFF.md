@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Publicação do texto do botão autorizada. Conferir o botão em produção e a indexação da loja de planilhas.
+
 A home reutiliza o botão de checkout do catálogo. Uma promoção cronometrada depende de vigência e preço promocional reais no checkout.
 
 Todas as ofertas têm checkout. Verificar os seis botões no site publicado e manter a validação de entrega separada da verificação pública do checkout.
