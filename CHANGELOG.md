@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Adicionada edição en-US estática com sete ferramentas financeiras, dois guias, páginas institucionais e alternância de idioma.
+
 Ampliado o destaque da loja de planilhas na home, com prévias, preços e atalho na primeira tela.
 
 Publicada a otimização SEO/CTR das 70 ferramentas e reenviado o sitemap no Search Console.

@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { usTools } from "../../data/us-tools";
+import { usPages } from "../../data/us-pages";
+
+export function getStaticPaths() {
+  return [...Object.keys(usTools), ...Object.keys(usPages)].map((page) => ({
+    params: { page },
+  }));
+}
+
+const slug = Astro.params.page!;
+const tool = usTools[slug];
+const page = usPages[slug];
+const { title, description } = tool ?? page;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const schema = tool
+  ? {
+      "@type": "WebApplication",
+      name: title,
+      description,
+      url: canonical?.href,
+      inLanguage: "en-US",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={title + " | Simula e Poupa"}
+  {description}
+  {canonical}
+  {schema}
+>
+  <p>
+    <a href={base + "en/"}>U.S. edition</a>
+  </p>
+  <h1>{title}</h1>
+  <p>{description}</p>
+  {tool ? (
+    <>
+      <form class="panel us-tool" data-us-tool={slug} aria-labelledby="inputs">
+        <h2 id="inputs">Scenario inputs</h2>
+        <noscript>
+          <p>Enable JavaScript to run the calculation in your browser.</p>
+        </noscript>
+        <fieldset disabled>
+          <legend>Example values are editable</legend>
+          {tool.fields.map(([label, value, min, max, step = "1"], index) => (
+            <label for={`us-input-${index}`}>
+              {label}
+              <input
+                id={`us-input-${index}`}
+                type="number"
+                inputmode={step === "1" ? "numeric" : "decimal"}
+                required
+                {value}
+                {min}
+                {max}
+                {step}
+              />
+            </label>
+          ))}
+          <button type="submit">Calculate</button>
+        </fieldset>
+        <p role="status" data-error></p>
+        <section aria-labelledby="results" data-results hidden>
+          <h2 id="results">Estimated results</h2>
+          <dl aria-live="polite"></dl>
+        </section>
+      </form>
+      <section class="guide">
+        <h2>How it works</h2>
+        <p>{tool.method}</p>
+        <h2>Example</h2>
+        <p>{tool.example}</p>
+        <h2>{tool.question}</h2>
+        <p>{tool.answer}</p>
+        <p>
+          Use these estimates for education and planning. Check the terms of
+          actual products before making a financial decision.
+        </p>
+        <a href={base + "en/#calculators"}>Explore more calculators</a>
+      </section>
+    </>
+  ) : (
+    <article class="guide">
+      {page.sections.map(([heading, paragraph]) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{paragraph}</p>
+        </section>
+      ))}
+      {slug === "contact" ? (
+        <p>
+          <a href="mailto:simulaepoupa@gmail.com">simulaepoupa@gmail.com</a>
+        </p>
+      ) : (
+        <a href={base + "en/contact/"}>Contact the site</a>
+      )}
+    </article>
+  )}
+</BaseLayout>
+
+<script>
+  import { calculateUs } from "../../lib/us-calculations";
+  const form = document.querySelector<HTMLFormElement>("[data-us-tool]");
+  if (form) {
+    const fields = [...form.querySelectorAll<HTMLInputElement>("input")];
+    const results = form.querySelector<HTMLElement>("[data-results]")!;
+    const list = results.querySelector("dl")!;
+    const error = form.querySelector<HTMLElement>("[data-error]")!;
+    const currency = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    });
+    form.querySelector("fieldset")!.disabled = false;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        const values = calculateUs(
+          form.dataset.usTool!,
+          fields.map((field) => field.valueAsNumber),
+        );
+        list.replaceChildren();
+        for (const [label, value] of values) {
+          const term = document.createElement("dt");
+          term.textContent = label;
+          const detail = document.createElement("dd");
+          detail.textContent = currency.format(value);
+          list.append(term, detail);
+        }
+        error.textContent = "";
+        results.hidden = false;
+      } catch (problem) {
+        results.hidden = true;
+        error.textContent =
+          problem instanceof RangeError
+            ? problem.message
+            : "Review the inputs and try again.";
+      }
+    });
+  }
+</script>
+<style>
+  .us-tool {
+    max-width: 48rem;
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    margin-bottom: 0.9rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  input,
+  button {
+    font: inherit;
+    border-radius: 0.5rem;
+    border: 1px solid var(--control-border);
+    padding: 0.5rem 0.75rem;
+    min-height: var(--target);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--surface);
+    background: var(--accent);
+    font-weight: 700;
+  }
+  dd {
+    margin: 0 0 0.75rem;
+    font-weight: 750;
+  }
+  .guide {
+    max-width: 68ch;
+  }
+</style>

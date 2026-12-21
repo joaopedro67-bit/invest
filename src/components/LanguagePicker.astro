@@ -1,0 +1,103 @@
+---
+import { alternates } from "../lib/locales";
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.slice(base.length);
+const english = path.startsWith("en/");
+const pair = alternates(path);
+---
+
+<div class="language-picker" data-language-picker>
+  <nav aria-label={english ? "Language" : "Idioma"}>
+    <a
+      href={base + (pair?.[0] ?? "")}
+      lang="pt-BR"
+      data-language="pt-BR"
+      aria-current={!english ? "true" : undefined}
+    >
+      Português
+    </a>
+    <a
+      href={base + (pair?.[1] ?? "en/")}
+      lang="en-US"
+      data-language="en-US"
+      aria-current={english ? "true" : undefined}
+    >
+      English
+    </a>
+  </nav>
+  {!english && (
+    <div lang="en-US" data-language-suggestion hidden>
+      <a href={base + (pair?.[1] ?? "en/")} data-language="en-US">
+        Browse in U.S. English
+      </a>
+      <button
+        type="button"
+        data-language-dismiss
+        aria-label="Dismiss language suggestion"
+      >
+        ×
+      </button>
+    </div>
+  )}
+</div>
+<script>
+  const key = "sep:preferred-language";
+  for (const picker of document.querySelectorAll("[data-language-picker]")) {
+    const suggestion = picker.querySelector<HTMLElement>(
+      "[data-language-suggestion]",
+    );
+    try {
+      const preference = localStorage.getItem(key);
+      if (
+        suggestion &&
+        (preference === "en-US" ||
+          (!preference &&
+            /^en(?:-|$)/i.test(navigator.languages?.[0] ?? navigator.language)))
+      ) {
+        suggestion.hidden = false;
+      }
+    } catch {
+      /* Language links still work when storage is unavailable. */
+    }
+
+    picker.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const language =
+        event.target.closest<HTMLElement>("[data-language]")?.dataset.language;
+      const dismiss = event.target.closest("[data-language-dismiss]");
+      if (!language && !dismiss) return;
+      try {
+        localStorage.setItem(key, language ?? "pt-BR");
+      } catch {
+        /* Optional preference. */
+      }
+      if (suggestion) suggestion.hidden = true;
+    });
+  }
+</script>
+<style>
+  .language-picker nav,
+  [data-language-suggestion]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .language-picker a,
+  .language-picker button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+  }
+  .language-picker [aria-current] {
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+  .language-picker button {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+</style>

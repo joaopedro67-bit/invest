@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Edição americana inicial implementada localmente em /en/, com 14 páginas, sete calculadoras USD, seletor e SEO. Verificação: 89 testes, build indexável com 129 URLs, 22 testes de site em modo produção e Chrome em 360 e 1280 px. Publicação e paridade de conteúdo pendentes.
+
 Home com destaque ampliado das planilhas: cinco prévias reais, preços individuais, pacote e atalho no hero. Validado em 360 e 1280 px, 86 testes aprovados. Publicação autorizada.
 
 SEO/CTR publicado no commit 5f3ce21. Produção confirma 70 de 70 ferramentas com novos metadados e sitemap com 115 URLs, incluindo sete páginas de planilhas. Search Console confirma a loja indexada e acatou o reenvio do sitemap; pedido individual de nova indexação bloqueado pela cota diária.

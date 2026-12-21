@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Internacionalização inicial pronta para revisão. Consulte docs/INTERNATIONALIZATION.md. Após a publicação autorizada, reenvie o sitemap e valide as páginas /en/ no Search Console. O restante do catálogo brasileiro ainda precisa de localização ou adaptação de mercado.
+
 Publicar e conferir o destaque da loja com cinco cards, acesso ao catálogo e botão de checkout do pacote.
 
 Publicação SEO validada. Após renovar a cota do Search Console, solicitar rastreamento individual das nove ferramentas prioritárias e das páginas de produtos ainda sem indexação confirmada. A página /planilhas/ já está no Google.

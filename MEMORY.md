@@ -1,5 +1,7 @@
 # Memória oficial
 
+As URLs brasileiras permanecem na raiz; a edição americana usa /en/ e USD. A preferência de idioma é local e não provoca redirecionamento automático.
+
 
 ## Diretrizes do proprietário
 

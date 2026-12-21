@@ -1,5 +1,6 @@
 import { portalLinks } from "../src/lib/portal.ts";
 import { centers } from "../src/data/centers.ts";
+import { englishPaths } from "../src/lib/locales.ts";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
@@ -271,6 +272,7 @@ export async function GET() {
     new Set(canonicalUrls),
     new Set(
       [
+        ...englishPaths,
         "",
         "objetivos/",
         "indicadores/",

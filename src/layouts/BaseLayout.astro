@@ -8,6 +8,10 @@ import StructuredData from "../components/StructuredData.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
 import { toolSeo } from "../data/tool-seo";
+import { alternates } from "../lib/locales";
+import LanguagePicker from "../components/LanguagePicker.astro";
+import { Image } from "astro:assets";
+import wordmark from "../assets/simula-e-poupa-cabecalho.png";
 
 interface Props {
   title: string;
@@ -19,6 +23,10 @@ interface Props {
 
 const { canonical, links, schema } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.slice(base.length);
+const english = path.startsWith("en/");
+const locale = english ? "en-US" : "pt-BR";
+const pair = alternates(path);
 const toolMetadata = Astro.url.pathname.startsWith(base + "ferramentas/")
   ? toolSeo[Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""]
   : undefined;
@@ -31,7 +39,7 @@ const title = toolMetadata
 const description = toolMetadata?.description ?? Astro.props.description;
 const indexable = indexablePage(canonical);
 const publisher =
-  Astro.url.pathname === base ? adsensePublisher(Astro.site) : undefined;
+  path === "" || path === "en/" ? adsensePublisher(Astro.site) : undefined;
 const navigation = links ?? [
   { href: base, label: "Início" },
   { href: base + "#calculadoras", label: "Calculadoras" },
@@ -75,18 +83,18 @@ const applicationSchema = toolMetadata && {
   offers: { "@type": "Offer", price: 0, priceCurrency: "BRL" },
   publisher: organization,
 };
-const identity = Astro.url.pathname === base &&
+const identity = (path === "" || path === "en/") &&
   canonical && {
     "@type": "WebSite",
     name: "Simula e Poupa",
     url: canonical.href,
-    inLanguage: "pt-BR",
+    inLanguage: locale,
     publisher: organization,
   };
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -100,6 +108,20 @@ const identity = Astro.url.pathname === base &&
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
+    {canonical &&
+      indexable &&
+      pair &&
+      [
+        ["pt-BR", pair[0]],
+        ["en-US", pair[1]],
+        ["x-default", pair[0]],
+      ].map(([language, target]) => (
+        <link
+          rel="alternate"
+          hreflang={language}
+          href={new URL(base + target, canonical).href}
+        />
+      ))}
     {canonical && description && socialImage && (
       <>
         <meta property="og:title" content={title} />
@@ -109,7 +131,7 @@ const identity = Astro.url.pathname === base &&
           property="og:type"
           content={schema?.["@type"] === "Article" ? "article" : "website"}
         />
-        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:locale" content={locale.replace("-", "_")} />
         <meta property="og:site_name" content="Simula e Poupa" />
         <meta property="og:image" content={socialImage} />
         <meta property="og:image:type" content="image/png" />
@@ -119,11 +141,19 @@ const identity = Astro.url.pathname === base &&
         <meta name="twitter:image" content={socialImage} />
         <meta
           name="twitter:image:alt"
-          content="Logotipo do Simula e Poupa sobre fundo verde-escuro"
+          content={
+            english
+              ? "Simula e Poupa logo on a dark green background"
+              : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
+          }
         />
         <meta
           property="og:image:alt"
-          content="Logotipo do Simula e Poupa sobre fundo verde-escuro"
+          content={
+            english
+              ? "Simula e Poupa logo on a dark green background"
+              : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
+          }
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -176,10 +206,33 @@ const identity = Astro.url.pathname === base &&
   </head>
   <body>
     <a href="#conteudo" class="skip-link">
-      Pular para o conteúdo principal
+      {english ? "Skip to main content" : "Pular para o conteúdo principal"}
     </a>
-    <SiteHeader links={navigation} />
-    <CenterNavigation />
+    {english ? (
+      <header class="site-header">
+        <div class="container localized-header">
+          <a href={base + "en/"} aria-label="Simula e Poupa home">
+            <Image
+              src={wordmark}
+              alt=""
+              width={480}
+              height={72}
+              format="webp"
+            />
+          </a>
+          <nav aria-label="Main navigation">
+            <a href={base + "en/#calculators"}>Calculators</a>
+            <a href={base + "en/#guides"}>Guides</a>
+          </nav>
+          <LanguagePicker />
+        </div>
+      </header>
+    ) : (
+      <>
+        <SiteHeader links={navigation} />
+        <CenterNavigation />
+      </>
+    )}
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
@@ -231,62 +284,112 @@ const identity = Astro.url.pathname === base &&
         }
       });
     </script>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>
-          <strong>© 2026 Simula e Poupa</strong>
-        </p>
-        <p>
-          Conteúdo educativo e informativo, sem recomendação de investimento ou
-          promessa de ganho.
-        </p>
-        <nav aria-label="Informações institucionais">
-          <ul>
-            <li>
-              <a href={`${base}sobre/`}>
-                <Icon name="sobre" /> Sobre
-              </a>
-            </li>
-            <li>
-              <a href={`${base}contato/`}>
-                <Icon name="contato" /> Contato
-              </a>
-            </li>
-            <li>
-              <a href={`${base}privacidade/`}>
-                <Icon name="privacidade" /> Política de Privacidade
-              </a>
-            </li>
-            <li>
-              <a href={`${base}termos-de-uso/`}>
-                <Icon name="termos-de-uso" /> Termos de Uso
-              </a>
-            </li>
-            <li>
-              <a href={`${base}direitos-autorais/`}>
-                <Icon name="direitos-autorais" /> Direitos Autorais
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                data-open-privacy
-                aria-expanded="false"
-                hidden
-              >
-                <Icon name="privacidade" /> Preferências de privacidade
-              </button>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </footer>
-    <PrivacyNotice />
-    <CenterNavigation mobile />
+    {english ? (
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>© 2026 Simula e Poupa</p>
+          <p>Educational tools and estimates.</p>
+          <nav aria-label="Site information">
+            <ul>
+              <li>
+                <a href={base + "en/about/"}>About</a>
+              </li>
+              <li>
+                <a href={base + "en/contact/"}>Contact</a>
+              </li>
+              <li>
+                <a href={base + "en/privacy/"}>Privacy</a>
+              </li>
+              <li>
+                <a href={base + "en/terms/"}>Terms</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
+    ) : (
+      <>
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <p>
+              <strong>© 2026 Simula e Poupa</strong>
+            </p>
+            <p>
+              Conteúdo educativo e informativo, sem recomendação de investimento
+              ou promessa de ganho.
+            </p>
+            <nav aria-label="Informações institucionais">
+              <ul>
+                <li>
+                  <a href={`${base}sobre/`}>
+                    <Icon name="sobre" /> Sobre
+                  </a>
+                </li>
+                <li>
+                  <a href={`${base}contato/`}>
+                    <Icon name="contato" /> Contato
+                  </a>
+                </li>
+                <li>
+                  <a href={`${base}privacidade/`}>
+                    <Icon name="privacidade" /> Política de Privacidade
+                  </a>
+                </li>
+                <li>
+                  <a href={`${base}termos-de-uso/`}>
+                    <Icon name="termos-de-uso" /> Termos de Uso
+                  </a>
+                </li>
+                <li>
+                  <a href={`${base}direitos-autorais/`}>
+                    <Icon name="direitos-autorais" /> Direitos Autorais
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    data-open-privacy
+                    aria-expanded="false"
+                    hidden
+                  >
+                    <Icon name="privacidade" /> Preferências de privacidade
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </footer>
+        <PrivacyNotice />
+        <CenterNavigation mobile />
+      </>
+    )}
   </body>
 </html>
 
 <style>
+  .localized-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+  }
+  .localized-header img {
+    display: block;
+    width: min(13rem, 100%);
+    height: auto;
+  }
+  .localized-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .localized-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
   .cite {
     margin-top: var(--space-5);
   }

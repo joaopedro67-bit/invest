@@ -106,6 +106,44 @@ const indexable =
   (env.PAGES_INDEXABLE ?? (productionWorker ? "true" : "false")) === "true" &&
   siteOrigin?.startsWith("https://");
 
+test("English routes keep U.S. metadata and reciprocal discovery links", async () => {
+  const pt = await readFile(
+    new URL("ferramentas/juros-compostos/index.html", output),
+    "utf8",
+  );
+  const en = await readFile(
+    new URL("en/compound-interest-calculator/index.html", output),
+    "utf8",
+  );
+  const usa = await readFile(
+    new URL("en/mortgage-calculator/index.html", output),
+    "utf8",
+  );
+  assert.match(pt, /<html lang="pt-BR"/);
+  assert.match(en, /<html lang="en-US"/);
+  assert.match(
+    en,
+    /<title>Compound Interest Calculator \| Simula e Poupa<\/title>/,
+  );
+  assert.match(usa, /How it works/);
+  assert.doesNotMatch(usa, /hreflang=/);
+  if (indexable) {
+    const ptUrl = new URL(base + "ferramentas/juros-compostos/", siteOrigin)
+      .href;
+    const enUrl = new URL(base + "en/compound-interest-calculator/", siteOrigin)
+      .href;
+    for (const html of [pt, en]) {
+      assert.ok(html.includes(`hreflang="pt-BR" href="${ptUrl}"`));
+      assert.ok(html.includes(`hreflang="en-US" href="${enUrl}"`));
+      assert.ok(html.includes(`hreflang="x-default" href="${ptUrl}"`));
+    }
+    assert.ok(en.includes(`rel="canonical" href="${enUrl}"`));
+    assert.match(en, /"priceCurrency":"USD"/);
+    const sitemap = await readFile(new URL("sitemap.xml", output), "utf8");
+    assert.ok(sitemap.includes(`<loc>${enUrl}</loc>`));
+  }
+});
+
 test("a verificação do AdSense usa somente a raiz indexável e não carrega anúncios", async () => {
   const home = await readFile(new URL("index.html", output), "utf8");
   const privacy = await readFile(

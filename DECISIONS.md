@@ -1,5 +1,7 @@
 # Registro de decisões
 
+2026-12-21 — Edição en-US em /en/ com conteúdo estático e USD. Hreflang apenas entre equivalentes mantidos no registro de rotas; a escolha de idioma nunca redireciona automaticamente. Catálogo Kiwify e ofertas brasileiras permanecem no mercado original.
+
 2026-12-21 — Implementado localmente. Títulos e descrições específicos por ferramenta, com marca quando cabe no título de 62 caracteres; FAQ editorial visível, sem depender de resultado enriquecido; URLs e publicação condicionadas à autorização anterior.
 
 15/12/2026 — Implementado localmente a pedido do proprietário. Reutilizar portal e impressão do navegador. Aposentadoria modela renda complementar, IRPF usa ajuste simplificado de 2026. Compartilhar entradas somente com confirmação, via fragmento. Agenda em armazenamento local para dispensar cadastro.

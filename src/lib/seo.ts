@@ -1,8 +1,10 @@
 import { newTools } from "../data/simulators";
 import { centers } from "../data/centers";
 import { storeItems } from "../data/spreadsheet-store";
+import { englishPaths } from "./locales";
 
 export const coreIndexablePaths = [
+  ...englishPaths,
   "",
   "objetivos/",
   "indicadores/",
