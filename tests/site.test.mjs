@@ -519,7 +519,7 @@ test("a loja publica prévias e mantém os arquivos comerciais fora do artefato"
     (catalog.match(/data-store-action="checkout"/g) ?? []).length,
     storeItems.length - pending.length,
   );
-  assert.equal(bundleSavings, 17.6);
+  assert.equal(bundleSavings, 17.7);
   for (const item of storeItems) {
     const product = await readFile(
       new URL(`planilhas/${item.slug}/index.html`, output),

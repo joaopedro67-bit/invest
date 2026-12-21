@@ -133,3 +133,5 @@ Prévia com entrada da Home em sequência, cartões das centrais que se encaixam
 | --- | --- | --- | --- |
 | D-088 | Registrado | Incluir as 13 centrais e a página de modelos na lista indexável e no sitemap, com canonicals próprias e metadados de busca exclusivos. | Essas páginas têm conteúdo e funções distintas e foram verificadas no build. A inclusão técnica não garante rastreamento ou indexação. A publicação continua sob autorização expressa. |
 | D-089 | Registrado | Exportar o resumo da calculadora para PNG no navegador e oferecer compartilhamento nativo quando suportado, com download como fallback. | Reutiliza resultados já calculados, sem nova dependência nem envio de valores. PDF e link existentes permanecem disponíveis. |
+
+2026-12-20 — Aprovado pelo proprietário. Controle financeiro pessoal passa a R$ 5,00 para atender ao preço mínimo da Kiwify.

@@ -46,7 +46,7 @@ export const products = [
   {
     slug: "financeiro-pessoal",
     name: "Controle financeiro pessoal",
-    price: 4.9,
+    price: 5,
     intro: "Planeje o mês com um limite de despesas e uma meta de economia.",
     benefits: [
       "Registre renda principal, renda extra, despesas e dívidas por categoria.",
@@ -101,7 +101,7 @@ export const bundleSavings =
 // Preencha cada chave com o link real de pagamento único da Kiwify.
 const checkoutUrls: Record<StoreItem["slug"], string> = {
   "financeiro-pessoal": "",
-  "producao-leiteira": "",
+  "producao-leiteira": "https://pay.kiwify.com.br/u9T0ILU",
   "custos-por-hectare": "",
   "alimentacao-animal": "",
   "financeiro-empresarial": "",

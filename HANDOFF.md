@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+O link público da leiteira está no catálogo. Conferir a publicação e integrar os outros cinco links quando forem fornecidos.
+
+O guia privado de cadastro usa R$ 5,00 para Controle financeiro pessoal. Ao receber links públicos do titular, associe cada um ao produto correto e verifique preço e destino antes de publicar.
+
 O produtor responsável cadastra pagamento único e entrega digital na Central de Planilhas. Inserir somente os links reais de cada produto em `checkoutUrls` no catálogo. Os eventos locais de checkout incluem produto, valor e moeda.
 
 Cadastrar na plataforma de venda cinco produtos individuais e o pacote. Configurar os links reais em `src/data/spreadsheet-store.ts`. Os cliques disparam o evento local `simula:planilhas` com ação e produto. Conferir pagamento e entrega após configurar.

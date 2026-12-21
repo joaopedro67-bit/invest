@@ -1,5 +1,9 @@
 # Estado do projeto
 
+Checkout da Gestão de produção leiteira configurado. As outras cinco ofertas aguardam links públicos.
+
+Controle financeiro pessoal ajustado para R$ 5,00 na versão local. Os seis checkouts ainda aguardam cadastro pelo titular na Kiwify.
+
 Loja Kiwify com preços ajustados e pacote de R$ 24,90. Os arquivos comerciais ficam fora do repositório e o build bloqueia planilhas e arquivos compactados na saída pública. Seis checkouts pendentes.
 
 Loja de planilhas com seis ofertas, incluindo o pacote. Cinco XLSX privados com fórmulas recalculadas após reabertura e após edição de dados. As prévias públicas são imagens dos painéis fictícios. Os checkouts aguardam os links fornecidos pelo proprietário.

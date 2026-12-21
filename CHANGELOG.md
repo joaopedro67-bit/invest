@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+Ativado o checkout Kiwify da planilha Gestão de produção leiteira.
+
+Ajustado o preço local de Controle financeiro pessoal para R$ 5,00, conforme o mínimo da Kiwify.
+
 Atualizados preços e economia do pacote. Checkout restrito à Kiwify e build protegido contra publicação dos arquivos comerciais.
 
 Adicionadas a loja de planilhas Excel, páginas de produto, pacote e recomendações após o cálculo. Os XLSX são entregues separadamente e somente as imagens de demonstração entram no site.
