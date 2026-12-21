@@ -100,10 +100,10 @@ export const bundleSavings =
 
 // Preencha cada chave com o link real de pagamento único da Kiwify.
 const checkoutUrls: Record<StoreItem["slug"], string> = {
-  "financeiro-pessoal": "",
+  "financeiro-pessoal": "https://pay.kiwify.com.br/I9kDRmM",
   "producao-leiteira": "https://pay.kiwify.com.br/u9T0ILU",
-  "custos-por-hectare": "",
-  "alimentacao-animal": "",
+  "custos-por-hectare": "https://pay.kiwify.com.br/X4h966V",
+  "alimentacao-animal": "https://pay.kiwify.com.br/mTMMUje",
   "financeiro-empresarial": "https://pay.kiwify.com.br/l6ji7xh",
   "pacote-completo": "https://pay.kiwify.com.br/tnVRVis",
 };

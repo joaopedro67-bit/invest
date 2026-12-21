@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Ativados os checkouts de alimentação animal, gestão agrícola e controle financeiro pessoal, completando as seis ofertas.
+
 Ativado o checkout Kiwify da planilha Controle financeiro empresarial.
 
 Ativado o checkout da Kiwify para o pacote das cinco planilhas.

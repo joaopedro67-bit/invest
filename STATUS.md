@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Os seis checkouts públicos da Kiwify estão configurados no catálogo. Arquivos de entrega permanecem privados.
+
 Checkouts da leiteira, do pacote completo e do financeiro empresarial configurados. Faltam financeiro pessoal, gestão agrícola e alimentação animal.
 
 Checkouts da planilha leiteira e do pacote completo configurados. Quatro checkouts individuais pendentes.
