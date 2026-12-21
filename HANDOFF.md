@@ -1,5 +1,7 @@
 # Contexto para a próxima sessão
 
+Validar o deploy do pacote completo e integrar os quatro checkouts individuais restantes quando forem fornecidos.
+
 O link público da leiteira está no catálogo. Conferir a publicação e integrar os outros cinco links quando forem fornecidos.
 
 O guia privado de cadastro usa R$ 5,00 para Controle financeiro pessoal. Ao receber links públicos do titular, associe cada um ao produto correto e verifique preço e destino antes de publicar.

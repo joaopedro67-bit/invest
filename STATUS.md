@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Checkouts da planilha leiteira e do pacote completo configurados. Quatro checkouts individuais pendentes.
+
 Checkout da Gestão de produção leiteira configurado. As outras cinco ofertas aguardam links públicos.
 
 Controle financeiro pessoal ajustado para R$ 5,00 na versão local. Os seis checkouts ainda aguardam cadastro pelo titular na Kiwify.

@@ -105,7 +105,7 @@ const checkoutUrls: Record<StoreItem["slug"], string> = {
   "custos-por-hectare": "",
   "alimentacao-animal": "",
   "financeiro-empresarial": "",
-  "pacote-completo": "",
+  "pacote-completo": "https://pay.kiwify.com.br/tnVRVis",
 };
 export function checkoutFor(slug: StoreItem["slug"]) {
   const value = checkoutUrls[slug];
