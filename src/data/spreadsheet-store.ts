@@ -122,7 +122,19 @@ export const usCommerce: {
   checkouts: Readonly<Record<string, string>>;
   affiliateOffers: readonly { label: string; url: string }[];
   courses: readonly { title: string; url: string }[];
-} = { checkouts: {}, affiliateOffers: [], courses: [] };
+} = {
+  checkouts: {
+    "producao-leiteira": "https://pay.kiwify.com/pei8zFJ",
+    "custos-por-hectare": "https://pay.kiwify.com/EaFQITq",
+    "alimentacao-animal": "https://pay.kiwify.com/D3dbAav",
+    "financeiro-pessoal": "https://pay.kiwify.com/6KhK3s1",
+    "financeiro-empresarial": "https://pay.kiwify.com.br/kx1Al0m",
+    "farm-bundle": "https://pay.kiwify.com.br/JEgihaG",
+    "pacote-completo": "https://pay.kiwify.com.br/PueSfeN",
+  },
+  affiliateOffers: [],
+  courses: [],
+};
 
 export function checkoutFor(slug: string, english = false) {
   const urls: Readonly<Record<string, string>> = english
@@ -134,7 +146,8 @@ export function checkoutFor(slug: string, english = false) {
     const url = new URL(value);
     if (
       url.protocol === "https:" &&
-      url.origin === "https://pay.kiwify.com.br" &&
+      (url.origin === "https://pay.kiwify.com.br" ||
+        (english && url.origin === "https://pay.kiwify.com")) &&
       /^\/[A-Za-z0-9]+\/?$/.test(url.pathname) &&
       !url.username &&
       !url.password
@@ -153,25 +166,25 @@ export const formatStorePrice = (price: number, english = false) =>
 const productCopy = [
   [
     "Dairy Production Tracker",
-    "Track milk revenue and the cost of each liter sold.",
+    "Track milk revenue and the cost of each gallon sold.",
     [
       "Log feed, animal health, labor, and energy costs.",
-      "Compare milk produced and sold, and calculate liters per cow per day.",
-      "Review the monthly trends and average cost per liter.",
+      "Compare milk produced and sold, and calculate gallons per cow per day.",
+      "Review the monthly trends and average cost per gallon.",
     ],
   ],
   [
-    "Crop Costs per Hectare",
-    "Track crop expenses and compare cost per hectare with yield.",
+    "Crop Costs per Acre",
+    "Track crop expenses and compare cost per acre with yield.",
     [
       "Separate seed, fertilizer, equipment, labor, and other costs.",
       "Track acreage and harvest volume to calculate yield.",
-      "Review revenue, net results, and cost per kilogram.",
+      "Review revenue, net results, and cost per pound.",
     ],
   ],
   [
     "Livestock Feed Cost Tracker",
-    "Track feeding costs per animal and per kilogram of weight gained.",
+    "Track feeding costs per animal and per pound of weight gained.",
     [
       "Log concentrates, forage, supplements, freight, and handling.",
       "Track losses, usable feed, and feed conversion.",

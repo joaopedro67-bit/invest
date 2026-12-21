@@ -1,5 +1,9 @@
 # Estado do projeto
 
+Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
+
+Cinco arquivos XLSX internacionais foram criados e validados em armazenamento privado. Cada um contém cinco abas, dois gráficos, fórmulas e dados fictícios em USD. Checkouts USD permanecem pendentes.
+
 Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.
 
 Publicação da versão internacional autorizada pelo proprietário, com checkout USD pendente. QA final: 113 páginas EN, 63 calculadoras, 115 páginas brasileiras indexáveis, 94 pares hreflang, 226 URLs e 99 testes aprovados.

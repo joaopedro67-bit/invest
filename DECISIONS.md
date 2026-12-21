@@ -1,5 +1,9 @@
 # Registro de decisões
 
+Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
+
+- Planilhas internacionais derivam do gerador original brasileiro, com textos em inglês, USD e os mesmos dados fictícios ilustrativos. Unidades métricas são identificadas nas ferramentas agro.
+
 - O proprietário autorizou expressamente publicar a edição internacional com catálogo e demo disponíveis e compras USD indisponíveis, enquanto os artefatos e links internacionais aguardam fornecimento.
 
 - Aprovado pelo proprietário: checklist persistente em docs/I18N-PARITY.md e execução progressiva. Registros em USD isolados de BRL. Alternativas americanas para ferramentas brasileiras quando apropriado.

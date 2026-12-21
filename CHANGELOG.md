@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
+
+- Gerados cinco XLSX localizados em inglês americano e USD, com validação de fórmulas, reabertura e estrutura dos arquivos, mantidos em armazenamento privado.
+
 - Publicação internacional cea993d validada em produção, com 226 URLs HTTP 200 e acesso dos EUA e Alemanha.
 
 - Finalizada a auditoria de rotas e responsividade PT-BR/en-US, com 99 testes e validação de todos os destinos internos, canonicals e alternates. Checkout USD pendente conforme autorização.

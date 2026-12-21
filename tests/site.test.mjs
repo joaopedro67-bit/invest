@@ -660,7 +660,7 @@ test("o diretório reúne as sete novas centrais e cada uma abre no build", asyn
   }
 });
 
-test("the English spreadsheet store renders USD prices and no Brazilian checkouts", async () => {
+test("the English spreadsheet store renders USD prices and the correct checkouts", async () => {
   const home = await readFile(new URL("en/index.html", output), "utf8");
   const store = await readFile(
     new URL("en/spreadsheets/index.html", output),
@@ -675,7 +675,31 @@ test("the English spreadsheet store renders USD prices and no Brazilian checkout
     assert.ok(store.includes("$" + price), price);
   }
   assert.ok(free.includes(base + "modelos/en/monthly-budget.csv"));
-  assert.doesNotMatch(home + store + free, /https:\/\/pay\.kiwify\.com\.br/);
+  const expected = {
+    "producao-leiteira": "https://pay.kiwify.com/pei8zFJ",
+    "custos-por-hectare": "https://pay.kiwify.com/EaFQITq",
+    "alimentacao-animal": "https://pay.kiwify.com/D3dbAav",
+    "financeiro-pessoal": "https://pay.kiwify.com/6KhK3s1",
+    "financeiro-empresarial": "https://pay.kiwify.com.br/kx1Al0m",
+    "farm-bundle": "https://pay.kiwify.com.br/JEgihaG",
+    "pacote-completo": "https://pay.kiwify.com.br/PueSfeN",
+  };
+  const buttons = (html) =>
+    [...html.matchAll(/<a\b[^>]*data-store-action="checkout"[^>]*>/g)].map(
+      ([tag]) => [
+        tag.match(/data-store-product="([^"]+)"/)?.[1],
+        tag.match(/href="([^"]+)"/)?.[1],
+      ],
+    );
+  assert.deepEqual(Object.fromEntries(buttons(store)), expected);
+  for (const [slug, url] of Object.entries(expected)) {
+    const page = await readFile(
+      new URL(`en/spreadsheets/${slug}/index.html`, output),
+      "utf8",
+    );
+    assert.deepEqual(buttons(page), [[slug, url]]);
+  }
+  assert.deepEqual(buttons(free), []);
   const original = await readFile(
     new URL("planilhas/index.html", output),
     "utf8",

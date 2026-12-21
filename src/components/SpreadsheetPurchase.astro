@@ -34,7 +34,7 @@ const buy = english
       data-store-product={item.slug}
       data-store-price={item.price}
     >
-      {label ?? (english ? buy : "Comprar na Kiwify (nova aba)")}
+      {label ?? (english ? "Buy now" : "Comprar na Kiwify (nova aba)")}
     </a>
   ) : (
     <span>{english ? "Checkout coming soon" : "Disponível em breve"}</span>

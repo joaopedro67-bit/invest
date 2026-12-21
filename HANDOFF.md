@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
+
+As planilhas internacionais estão em privado/planilhas-loja/outputs/en-US, com gerador privado gerar-en.mjs e prévias. Arquivos ignorados pelo Git. Nenhuma alteração de checkout ou publicação.
+
 Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.
 
 Publicação anglófona autorizada após QA completo dos fluxos amostrados e todas as rotas. A preparação comercial internacional depende de arquivos e URLs reais; acompanhar após publicação.

@@ -39,7 +39,9 @@ Os arquivos comerciais continuam fora do artefato público. Os preços USD são 
 - [x] Testar os fluxos complementares de importação OFX, backup, documento, Studio, cronômetro, planilha local, cálculo rápido e reabertura de link de cenário. Revisar textos de relatórios, filtros, exportação e mensagens principais.
 - [x] Localizar conversor e indicadores, identificando claramente indicadores brasileiros e suas fontes.
 - [x] Conferir o catálogo internacional, os preços e a demonstração CSV em inglês. Validar que artefatos comerciais não integram o site público.
-- [ ] Dependência comercial externa: obter XLSX internacionais verificados e URLs reais de checkout, cursos e afiliados. Manter compras sem checkout indisponíveis até o fornecimento.
+- [x] Gerar e validar cinco XLSX em inglês e USD em armazenamento privado.
+- [x] Validar os sete checkouts USD no catálogo e nas páginas individuais.
+- [ ] Obter links de cursos e afiliados internacionais.
 - [x] Auditar os links internos das 109 páginas inglesas no lote anterior: nenhum destino HTML inexistente e nenhum link HTML para português fora do seletor.
 - [x] Repetir auditoria estática após o lote seguinte e testar link dinâmico de compartilhamento e transferência.
 - [x] Testar reabertura do link compartilhado, importação OFX em USD, backup JSON, Studio, cronômetro e planilha local no navegador.
@@ -69,3 +71,5 @@ O proprietário autorizou a publicação da edição internacional com compras e
 ## Publicação confirmada
 
 Publicação concluída no commit cea993d, execução GitHub Pages 50769712689 com sucesso. Em produção, as 226 URLs do sitemap responderam HTTP 200, idioma e canonical corretos e sem noindex. /en/ respondeu HTTP 200 de Los Angeles (EUA) e Falkenstein (Alemanha). Loja internacional com demonstração grátis e compras indisponíveis até receber arquivos e links reais, conforme autorização do proprietário.
+
+As cinco planilhas internacionais foram geradas a partir do gerador brasileiro e guardadas em privado/planilhas-loja/outputs/en-US. Cada arquivo tem cinco abas, dois gráficos, fórmulas recalculadas e instruções em inglês. A reabertura e edição em memória passaram. Nenhum arquivo foi publicado.
