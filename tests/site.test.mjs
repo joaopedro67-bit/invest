@@ -494,6 +494,22 @@ test("calculadoras preservam o link e dispensam código de incorporação", asyn
   );
 });
 
+test("a loja publica prévias e mantém os arquivos comerciais fora do artefato", async () => {
+  const files = await readdir(output, { recursive: true });
+  assert.ok(files.every((file) => !/\.(xlsx|zip)$/i.test(file)));
+  const catalog = await readFile(
+    new URL("planilhas/index.html", output),
+    "utf8",
+  );
+  assert.equal((catalog.match(/Disponível em breve/g) ?? []).length, 6);
+  assert.doesNotMatch(catalog, /https:\/\/pay\.(kiwify\.com\.br|hotmart\.com)/);
+  const sample = await readFile(
+    new URL("planilhas-previas/producao-leiteira.png", output),
+  );
+  assert.equal(sample.readUInt32BE(16), 1192);
+  assert.equal(sample.readUInt32BE(20), 532);
+});
+
 test("incorporações usam páginas isoladas e os modelos agro podem ser baixados", async () => {
   for (const slug of [
     "producao-leiteira",

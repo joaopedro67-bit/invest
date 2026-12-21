@@ -1,5 +1,7 @@
 # Histórico de alterações
 
+Adicionadas a loja de planilhas Excel, páginas de produto, pacote e recomendações após o cálculo. Os XLSX são entregues separadamente e somente as imagens de demonstração entram no site.
+
 Adicionados embeds de produção leiteira, plantio por hectare e reajuste salarial, modelos agro e destaques na home. Aprimorados gráficos, histórico, imagens e envio pelo WhatsApp.
 
 Atualizados os ícones de navegador e instalação, imagem de compartilhamento, Twitter Cards e logotipo no JSON-LD usando a marca atual.

@@ -3,6 +3,7 @@ import { centers } from "../data/centers";
 import { help } from "../data/tool-help";
 import { newTools } from "../data/simulators";
 import { tools } from "../data/tools";
+import { products, formatStorePrice } from "../data/spreadsheet-store";
 const base = import.meta.env.BASE_URL;
 const catalog = [...newTools, tools.compoundInterest, tools.savingsGoal];
 const current = catalog.find((item) => base + item.path === Astro.url.pathname);
@@ -70,6 +71,9 @@ const sameCategory = catalog.filter(
   (item) => current && item !== current && category(item) === category(current),
 );
 const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
+const spreadsheet = products.find((item) =>
+  item.tools.some((toolSlug) => toolSlug === slug),
+);
 ---
 
 <section class="panel toolkit" data-toolkit hidden>
@@ -141,6 +145,19 @@ const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
       </label>
       <div></div>
     </details>
+    {spreadsheet && (
+      <div class="spreadsheet-recommendation">
+        <strong>Quer acompanhar esses números ao longo do ano?</strong>
+        <a
+          href={base + "planilhas/" + spreadsheet.slug + "/"}
+          data-store-action="produto"
+          data-store-product={spreadsheet.slug}
+        >
+          Ver prévia de {spreadsheet.name} em Excel ·{" "}
+          {formatStorePrice(spreadsheet.price)}
+        </a>
+      </div>
+    )}
   </div>
   <p role="status"></p>
   <details>
@@ -194,8 +211,20 @@ const related = [...new Set([...preferred, ...sameCategory])].slice(0, 3);
 </nav>
 <script>
   import "../scripts/tool-actions";
+  import "../scripts/spreadsheet-store";
 </script>
 <style>
+  .spreadsheet-recommendation {
+    display: grid;
+    gap: 0.3rem;
+    margin-block: 1rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 2px solid var(--accent);
+    background: var(--accent-soft);
+  }
+  .spreadsheet-recommendation a {
+    overflow-wrap: anywhere;
+  }
   section,
   .related {
     margin-block: 1.5rem;

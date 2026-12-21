@@ -1,0 +1,51 @@
+---
+import {
+  checkoutFor,
+  formatStorePrice,
+  type StoreItem,
+} from "../data/spreadsheet-store";
+const { item } = Astro.props as { item: StoreItem };
+const checkout = checkoutFor(item.slug);
+---
+
+<div class="purchase">
+  <strong>{formatStorePrice(item.price)}</strong>
+  {checkout ? (
+    <a
+      href={checkout}
+      rel="noopener noreferrer"
+      target="_blank"
+      data-store-action="checkout"
+      data-store-product={item.slug}
+    >
+      Comprar na plataforma de pagamento (nova aba)
+    </a>
+  ) : (
+    <span>Disponível em breve</span>
+  )}
+</div>
+<style>
+  .purchase {
+    display: flex;
+    gap: 0.65rem 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .purchase strong {
+    font-size: 1.6rem;
+    color: var(--accent-hover);
+  }
+  .purchase span {
+    color: var(--ink-muted);
+  }
+  .purchase a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 750;
+  }
+</style>

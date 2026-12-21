@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import SpreadsheetPurchase from "../../components/SpreadsheetPurchase.astro";
+import {
+  storeItems,
+  products,
+  bundle,
+  checkoutFor,
+} from "../../data/spreadsheet-store";
+import { newTools } from "../../data/simulators";
+import { tools } from "../../data/tools";
+export function getStaticPaths() {
+  return storeItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+const { item } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const isBundle = item.slug === bundle.slug;
+const previews = isBundle ? products : [item];
+const imagePath = (slug: string) => base + "planilhas-previas/" + slug + ".png";
+const related = [...newTools, tools.compoundInterest, tools.savingsGoal].filter(
+  (tool) => item.tools.some((slug) => tool.id === "ferramenta:" + slug),
+);
+const checkout = checkoutFor(item.slug);
+const schema = {
+  "@type": "Product",
+  name: item.name,
+  description: item.intro,
+  image: canonical && new URL(imagePath(previews[0].slug), canonical).href,
+  url: canonical?.href,
+  brand: { "@type": "Brand", name: "Simula e Poupa" },
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "BRL",
+    price: item.price.toFixed(2),
+    availability: checkout
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock",
+    url: canonical?.href,
+  },
+};
+---
+
+<BaseLayout
+  title={item.name + " em Excel | Simula e Poupa"}
+  description={
+    item.intro +
+    " Veja a prévia gratuita do dashboard e confira os indicadores incluídos."
+  }
+  {canonical}
+  {schema}
+>
+  <Breadcrumb
+    items={[
+      { label: "Início", href: base },
+      { label: "Planilhas", href: base + "planilhas/" },
+      { label: item.name },
+    ]}
+  />
+  <h1>{item.name}</h1>
+  <p>{item.intro}</p>
+  <SpreadsheetPurchase {item} />
+  <section aria-labelledby="beneficios">
+    <h2 id="beneficios">O que você pode acompanhar</h2>
+    <ul>
+      {item.benefits.map((benefit) => (
+        <li>{benefit}</li>
+      ))}
+    </ul>
+    <p>
+      Os arquivos XLSX incluem fórmulas, gráficos, instruções, campos editáveis
+      e dados fictícios de exemplo para você testar no Excel.
+    </p>
+  </section>
+  <section aria-labelledby="previews">
+    <h2 id="previews">Prévia gratuita do dashboard</h2>
+    <p>
+      As imagens mostram o painel com dados fictícios. Abra a prévia para
+      ampliar os indicadores.
+    </p>
+    {previews.map((product) => (
+      <figure>
+        <a
+          href={imagePath(product.slug)}
+          data-store-action="previa"
+          data-store-product={product.slug}
+        >
+          <img
+            src={imagePath(product.slug)}
+            alt={
+              "Dashboard de " +
+              product.name.toLowerCase() +
+              " com indicadores anuais e gráficos mensais"
+            }
+            width="1192"
+            height="532"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        {isBundle && (
+          <figcaption>
+            <a
+              href={base + "planilhas/" + product.slug + "/"}
+              data-store-action="produto"
+              data-store-product={product.slug}
+            >
+              {product.name}
+            </a>
+          </figcaption>
+        )}
+      </figure>
+    ))}
+  </section>
+  {related.length > 0 && (
+    <nav aria-label="Calculadoras relacionadas">
+      <h2>Experimente os cálculos gratuitamente</h2>
+      <ul>
+        {related.map((tool) => (
+          <li>
+            <a href={base + tool.path}>{tool.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <p>
+    <a href={base + "planilhas/"}>Voltar ao catálogo</a>
+  </p>
+</BaseLayout>
+<script>
+  import "../../scripts/spreadsheet-store";
+</script>
+<style>
+  section,
+  nav {
+    margin-block: 1.75rem;
+  }
+  li {
+    margin-block: 0.4rem;
+  }
+  figure {
+    margin: 0 0 1.5rem;
+    max-width: 62rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    background: white;
+  }
+  figcaption {
+    margin-block-start: 0.5rem;
+  }
+</style>

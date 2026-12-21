@@ -1,5 +1,6 @@
 import { newTools } from "../data/simulators";
 import { centers } from "../data/centers";
+import { storeItems } from "../data/spreadsheet-store";
 
 export const coreIndexablePaths = [
   "",
@@ -9,6 +10,8 @@ export const coreIndexablePaths = [
   "centrais/",
   ...centers.map(({ id }) => `centrais/${id}/`),
   "modelos/",
+  "planilhas/",
+  ...storeItems.map(({ slug }) => `planilhas/${slug}/`),
   "ferramentas/juros-compostos/",
   "ferramentas/meta-financeira/",
   ...newTools.map(({ path }) => path),

@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Loja de planilhas com seis ofertas, incluindo o pacote. Cinco XLSX privados com fórmulas recalculadas após reabertura e após edição de dados. As prévias públicas são imagens dos painéis fictícios. Os checkouts aguardam os links fornecidos pelo proprietário.
+
 Crescimento em prévia local. Três calculadoras incorporáveis, atalhos agro na home e dois modelos CSV. O histórico local permite comparar e excluir cenários individuais. Imagens usam a marca atual.
 
 Identidade externa v3 preparada com a marca oficial. Favicon estável, ícones do manifesto e Apple Touch, cartão social de 1200 × 630 e logotipo dos dados estruturados.

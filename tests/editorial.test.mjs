@@ -278,6 +278,15 @@ export async function GET() {
         "centrais/",
         ...centers.map((center) => `centrais/${center.id}/`),
         "modelos/",
+        "planilhas/",
+        ...[
+          "producao-leiteira",
+          "custos-por-hectare",
+          "alimentacao-animal",
+          "financeiro-pessoal",
+          "financeiro-empresarial",
+          "pacote-completo",
+        ].map((slug) => `planilhas/${slug}/`),
         ...portalLinks.map((item) => item.path),
         "ferramentas/quitacao-de-dividas/",
         "ferramentas/custo-de-racao/",
@@ -331,7 +340,7 @@ export async function GET() {
       const link = new URL(href.replaceAll("&amp;", "&"), url);
       if (link.origin !== url.origin) continue;
       assert.ok(link.pathname.startsWith(base), href);
-      if (link.pathname.endsWith(".csv")) {
+      if (/\.(?:csv|png)$/.test(link.pathname)) {
         await readFile(join(dist, link.pathname.slice(base.length)));
         continue;
       }
