@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+Ampliado o destaque da loja de planilhas na home, com prévias, preços e atalho na primeira tela.
+
+Publicada a otimização SEO/CTR das 70 ferramentas e reenviado o sitemap no Search Console.
+
 Otimizados títulos e descrições das 70 ferramentas, FAQ das nove prioridades, fontes de arroba e inflação, links internos, dados estruturados e carregamento inicial.
 
 Criado vídeo vertical de 20 segundos com capturas reais, narração brasileira e trilha instrumental original.

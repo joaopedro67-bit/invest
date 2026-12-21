@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+Publicar e conferir o destaque da loja com cinco cards, acesso ao catálogo e botão de checkout do pacote.
+
+Publicação SEO validada. Após renovar a cota do Search Console, solicitar rastreamento individual das nove ferramentas prioritárias e das páginas de produtos ainda sem indexação confirmada. A página /planilhas/ já está no Google.
+
 SEO/CTR: 86 testes aprovados, build indexável validado, nove ferramentas prioritárias verificadas a 360 px. Comparar consultas, páginas e CTR no Search Console após publicar. A última tentativa de indexar a loja atingiu a cota diária.
 
 O vídeo simula-e-poupa-tiktok.mp4 está nos arquivos de entrega da sessão. A produção do site não foi alterada.
