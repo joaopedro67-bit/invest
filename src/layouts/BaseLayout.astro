@@ -5,6 +5,7 @@ import PrivacyNotice from "../components/PrivacyNotice.astro";
 import CenterNavigation from "../components/CenterNavigation.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import StructuredData from "../components/StructuredData.astro";
+import InstallApp from "../components/InstallApp.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
 import { toolSeo } from "../data/tool-seo";
@@ -114,8 +115,11 @@ const identity = (path === "" || path === "en/") &&
     <meta name="apple-mobile-web-app-title" content="Simula e Poupa" />
     {publisher && <meta name="google-adsense-account" content={publisher} />}
     {!indexable && <meta name="robots" content="noindex" />}
-    <link rel="manifest" href={base + "app.webmanifest"} />
-    <meta name="theme-color" content="#000000" />
+    <link
+      rel="manifest"
+      href={base + (english ? "en/" : "") + "app.webmanifest"}
+    />
+    <meta name="theme-color" content="#102218" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
@@ -232,21 +236,6 @@ const identity = (path === "" || path === "en/") &&
       import "../scripts/scroll-motion";
     </script>
     <script>
-      if (
-        window.self === window.top &&
-        import.meta.env.PROD &&
-        "serviceWorker" in navigator
-      ) {
-        window.addEventListener("load", () => {
-          void navigator.serviceWorker
-            .register(import.meta.env.BASE_URL + "sw.js", {
-              updateViaCache: "none",
-            })
-            .catch(() => {
-              /* O site permanece disponível online. */
-            });
-        });
-      }
       const copy =
         document.querySelector<HTMLButtonElement>("[data-copy-tool]");
       copy?.addEventListener("click", async () => {
@@ -262,6 +251,7 @@ const identity = (path === "" || path === "en/") &&
     </script>
     <footer class="site-footer">
       <div class="container footer-inner">
+        <InstallApp />
         <p>
           <strong>© 2026 Simula e Poupa</strong>
         </p>

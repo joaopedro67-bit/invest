@@ -1,0 +1,77 @@
+---
+const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, en: string) => (english ? en : pt);
+---
+
+<details class="install" data-install-app>
+  <summary>{t("Instalar aplicativo", "Install app")}</summary>
+  <div class="panel">
+    <button type="button" data-native-install hidden>
+      {t("Instalar Simula e Poupa", "Install Simula e Poupa")}
+    </button>
+    <dl>
+      <dt>Android</dt>
+      <dd>
+        {t(
+          "No Chrome, abra o menu ⋮, toque em Adicionar à tela inicial e escolha Instalar.",
+          "In Chrome, open the ⋮ menu, tap Add to Home screen, then Install.",
+        )}
+      </dd>
+      <dt>{t("iPhone e iPad", "iPhone and iPad")}</dt>
+      <dd>
+        {t(
+          "No Safari, toque em Compartilhar, depois em Adicionar à Tela de Início. Ative Abrir como App da Web, quando disponível, e toque em Adicionar.",
+          "In Safari, tap Share, then Add to Home Screen. Enable Open as Web App if available and tap Add.",
+        )}
+      </dd>
+      <dt>{t("Computador", "Desktop")}</dt>
+      <dd>
+        {t(
+          "No Chrome ou Edge, use o ícone de instalação na barra de endereços ou procure Instalar no menu do navegador.",
+          "In Chrome or Edge, use the install icon in the address bar or find Install in the browser menu.",
+        )}
+      </dd>
+    </dl>
+    <p>
+      {t(
+        "Abra o site online uma vez para preparar o uso offline. Cotações e links externos precisam de conexão.",
+        "Open the site online once to prepare offline access. Quotes and external links need an internet connection.",
+      )}
+    </p>
+  </div>
+</details>
+<p class="meta" data-app-update role="status" hidden>
+  {t(
+    "Atualização pronta. Feche as abas ou janelas do Simula e Poupa e abra o aplicativo novamente quando terminar.",
+    "An update is ready. Close the Simula e Poupa tabs or windows and open the app again when you are finished.",
+  )}
+</p>
+<script>
+  import "../scripts/install-app";
+</script>
+<style>
+  .install {
+    margin-block: 0.75rem;
+  }
+  summary {
+    width: fit-content;
+    padding-block: 0.55rem;
+    cursor: pointer;
+    color: var(--accent);
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-weight: bold;
+  }
+  dd {
+    margin: 0 0 0.75rem;
+  }
+  @media print {
+    .install,
+    [data-app-update] {
+      display: none;
+    }
+  }
+</style>

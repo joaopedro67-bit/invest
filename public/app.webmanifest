@@ -1,13 +1,14 @@
 {
   "name": "Simula e Poupa",
   "short_name": "Simula e Poupa",
+  "description": "Simuladores, calculadoras e planejamento financeiro no seu navegador, inclusive offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "lang": "pt-BR",
   "background_color": "#000000",
-  "theme_color": "#000000",
+  "theme_color": "#102218",
   "icons": [
     {
       "src": "marca-v3/icone-192.png",

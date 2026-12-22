@@ -1,32 +1,57 @@
-const prefix="simula:"+self.registration.scope+":"
-const key=prefix+version
-const allowed=new Set(assets.map(path=>new URL(path,self.registration.scope).href))
-self.addEventListener("install",event=>{
-  event.waitUntil((async()=>{
-    const cache=await caches.open(key)
-    for(let i=0;i<assets.length;i+=6){
-      await cache.addAll(assets.slice(i,i+6).map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})))
+const scope = new URL(self.registration.scope);
+const prefix = "simula:" + scope.href + ":";
+const key = prefix + version;
+const allowed = new Set(assets.map((path) => new URL(path, scope).href));
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(key);
+    try {
+      for (let offset = 0; offset < assets.length; offset += 6) {
+        await cache.addAll(assets.slice(offset, offset + 6).map((path) =>
+          new Request(new URL(path, scope), {
+            cache: "reload", credentials: "omit", mode: "same-origin",
+          }),
+        ));
+      }
+    } catch (error) {
+      await caches.delete(key);
+      throw error;
     }
-  })())
-})
-self.addEventListener("activate",event=>{
-  event.waitUntil((async()=>{
-    for(const name of await caches.keys()) if(name.startsWith(prefix)&&name!==key)await caches.delete(name)
-    await self.clients.claim()
-  })())
-})
-self.addEventListener("fetch",event=>{
-  const req=event.request
-  if(req.method!=="GET"||!allowed.has(req.url))return
-  event.respondWith((async()=>{
-    const cache=await caches.open(key)
-    // Only versioned, same-origin static assets from the build allowlist.
-    const saved=await cache.match(req.url,{ignoreVary:true})
-    if(saved&&req.url.includes("/_astro/"))return saved
-    try{
-      const response=await fetch(req)
-      if(response.status>=500&&saved)return saved
-      return response
-    }catch(error){if(saved)return saved;throw error}
-  })())
-})
+    // Wait for existing clients to close so an open form keeps its current version.
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) => name.startsWith(prefix) && name !== key)
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || !url.href.startsWith(scope.href)) return;
+  const navigation = request.mode === "navigate";
+  const staticUrl = new URL(url.pathname, scope).href;
+  const asset = navigation && !allowed.has(staticUrl) && allowed.has(staticUrl + "/")
+    ? staticUrl + "/"
+    : navigation ? staticUrl : url.href;
+  if (!allowed.has(asset) && !navigation) return;
+
+  event.respondWith((async () => {
+    const saved = allowed.has(asset) && await caches.match(asset, { cacheName: key, ignoreVary: true });
+    if (saved) return saved;
+    try {
+      return await fetch(request);
+    } catch (error) {
+      if (!navigation) throw error;
+      const language = url.pathname.slice(scope.pathname.length).startsWith("en/") ? "en/" : "";
+      const fallback = new URL(language + "offline.html", scope);
+      return await caches.match(fallback, { cacheName: key }) ? Response.redirect(fallback.href) : Response.error();
+    }
+  })());
+});

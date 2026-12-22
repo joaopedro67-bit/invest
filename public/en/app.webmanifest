@@ -1,0 +1,24 @@
+{
+  "name": "Simula e Poupa",
+  "short_name": "Simula e Poupa",
+  "description": "Calculators, simulators, and personal finance planning in your browser, including offline.",
+  "id": "../",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "lang": "en-US",
+  "background_color": "#000000",
+  "theme_color": "#102218",
+  "icons": [
+    {
+      "src": "../marca-v3/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../marca-v3/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

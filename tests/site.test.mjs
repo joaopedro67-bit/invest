@@ -502,6 +502,15 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
   const manifest = JSON.parse(
     await readFile(new URL("app.webmanifest", output), "utf8"),
   );
+  const englishManifest = JSON.parse(
+    await readFile(new URL("en/app.webmanifest", output), "utf8"),
+  );
+  assert.equal(manifest.id, base);
+  assert.equal(englishManifest.id, manifest.id);
+  assert.equal(englishManifest.lang, "en-US");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(englishManifest.display, "standalone");
+  assert.ok(manifest.description && englishManifest.description);
   for (const { src, sizes } of manifest.icons) {
     const icon = await readFile(new URL(src, output));
     assert.equal(sizes, `${icon.readUInt32BE(16)}x${icon.readUInt32BE(20)}`);
@@ -516,6 +525,15 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
     "404.html",
   ]) {
     const html = await readFile(new URL(page, output), "utf8");
+    assert.ok(
+      html.includes(
+        'href="' +
+          base +
+          (page.startsWith("en/") ? "en/" : "") +
+          'app.webmanifest"',
+      ),
+    );
+    assert.match(html, /data-install-app/);
     const favicon = html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
     const brand = html.match(/<a\b[^>]*class="brand"[\s\S]*?<\/a>/)?.[0] ?? "";
     const logo = brand.match(/<img[^>]*src="([^"]+)"/)?.[1];
@@ -542,6 +560,24 @@ test("as páginas apontam para versões locais e otimizadas da marca", async () 
     assert.ok(icon.length < 16_000);
     assert.ok(wordmark.length < 32_000);
   }
+});
+
+test("offline precache includes both finance shells and excludes external destinations", async () => {
+  const worker = await readFile(new URL("sw.js", output), "utf8");
+  const assets = JSON.parse(worker.match(/,assets=(\[[^\n]+\]);/)[1]);
+  for (const path of [
+    "./painel/",
+    "./en/dashboard/",
+    "./app.webmanifest",
+    "./en/app.webmanifest",
+    "./offline.html",
+    "./en/offline.html",
+  ])
+    assert.ok(assets.includes(path), path);
+  assert.ok(
+    assets.every((path) => path.startsWith("./") && !/[?#]/.test(path)),
+  );
+  assert.doesNotMatch(worker, /localStorage|indexedDB|skipWaiting/);
 });
 
 test("a folha de estilos referenciada pelas páginas está no artefato", async () => {

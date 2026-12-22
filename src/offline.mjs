@@ -2,11 +2,21 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+let base = "/";
 export default {
   name: "simula-offline",
   hooks: {
+    "astro:config:done": ({ config }) => {
+      base = config.base.replace(/\/?$/, "/");
+    },
     "astro:build:done": async ({ dir }) => {
       const root = fileURLToPath(dir);
+      for (const relative of ["app.webmanifest", "en/app.webmanifest"]) {
+        const path = join(root, relative);
+        const manifest = JSON.parse(await readFile(path, "utf8"));
+        manifest.id = base;
+        await writeFile(path, JSON.stringify(manifest, null, 2) + "\n");
+      }
       const files = (await readdir(root, { recursive: true })).map((path) =>
         path.replaceAll("\\", "/"),
       );
@@ -20,7 +30,7 @@ export default {
         );
       const paths = files
         .filter((path) =>
-          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|app\.webmanifest|.*\.png|favicon\.ico)$/.test(
+          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|(?:en\/)?(?:app\.webmanifest|offline\.html)|.*\.png|favicon\.ico)$/.test(
             path,
           ),
         )
