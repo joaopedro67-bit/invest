@@ -5,7 +5,6 @@ import FavoriteToggle from "../../components/FavoriteToggle.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ToolActions from "../../components/ToolActions.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { usProducts } from "../../data/spreadsheet-store";
 import { alternates } from "../../lib/locales";
 import { usTools } from "../../data/us-tools";
 import { usPages } from "../../data/us-pages";
@@ -26,16 +25,6 @@ const relatedSlug = alternates("en/" + slug + "/")?.[0]
   .split("/")
   .filter(Boolean)
   .at(-1);
-const spreadsheet =
-  tool &&
-  usProducts.find((item) =>
-    item.tools.some(
-      (key) =>
-        key === relatedSlug ||
-        (slug === "credit-card-payoff-calculator" &&
-          key === "quitacao-de-dividas"),
-    ),
-  );
 const isGuide = slug.endsWith("-guide");
 const isTerm = slug.endsWith("-term");
 const isPath = slug.endsWith("-learning-path");
@@ -225,14 +214,6 @@ const schema = tool
             recover closing costs during the time both loans would still have
             payments.
           </p>
-        )}
-        {spreadsheet && (
-          <aside class="panel">
-            <h2>Related spreadsheet</h2>
-            <a href={base + "en/spreadsheets/" + spreadsheet.slug + "/"}>
-              {spreadsheet.name}
-            </a>
-          </aside>
         )}
         <a href={base + "en/#calculators"}>Explore more calculators</a>
       </section>

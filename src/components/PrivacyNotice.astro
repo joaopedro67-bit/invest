@@ -3,6 +3,9 @@ import Icon from "./Icon.astro";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
+const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
+  import.meta.env.GA_MEASUREMENT_ID ?? "",
+);
 ---
 
 <section
@@ -25,6 +28,15 @@ const t = (pt: string, en: string) => (english ? en : pt);
       </p>
     </div>
   </div>
+  {analyticsConfigured && (
+    <label>
+      <input type="checkbox" data-analytics-consent />
+      {t(
+        "Permitir estatísticas de uso (Google Analytics)",
+        "Allow usage analytics (Google Analytics)",
+      )}
+    </label>
+  )}
   <details>
     <summary>{t("Entenda as opções", "Learn about the options")}</summary>
     <dl>
@@ -45,8 +57,8 @@ const t = (pt: string, en: string) => (english ? en : pt);
     </dl>
     <p>
       {t(
-        "Esta escolha não ativa publicidade nem rastreamento externo.",
-        "This choice does not enable advertising or external tracking.",
+        "A opção de recentes é local. As estatísticas de uso, quando disponíveis, têm uma opção separada e não incluem os valores digitados.",
+        "Recent tools are stored locally. Usage analytics, when available, has a separate setting and does not include the amounts you enter.",
       )}
     </p>
     <a href={base + (english ? "en/privacy/" : "privacidade/")}>
@@ -65,6 +77,10 @@ const t = (pt: string, en: string) => (english ? en : pt);
 </section>
 <script>
   import {
+    hasAnalyticsConsent,
+    setAnalyticsConsent,
+  } from "../scripts/analytics";
+  import {
     getPrivacyPreference,
     savePrivacyPreference,
     type PrivacyPreference,
@@ -74,6 +90,23 @@ const t = (pt: string, en: string) => (english ? en : pt);
     "[data-open-privacy]",
   )!;
   const status = panel.querySelector("[role=status]")!;
+  const analytics = panel.querySelector<HTMLInputElement>(
+    "[data-analytics-consent]",
+  );
+  if (analytics) {
+    analytics.checked = hasAnalyticsConsent();
+    analytics.onchange = () => {
+      try {
+        setAnalyticsConsent(analytics.checked);
+      } catch {
+        analytics.checked = hasAnalyticsConsent();
+        status.textContent =
+          document.documentElement.lang === "en-US"
+            ? "Could not save your analytics preference."
+            : "Não foi possível salvar sua preferência de estatísticas.";
+      }
+    };
+  }
   function open(moveFocus = false) {
     panel.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
@@ -100,6 +133,10 @@ const t = (pt: string, en: string) => (english ? en : pt);
   )) {
     button.onclick = () => {
       try {
+        if (button.dataset.privacyChoice === "essential" && analytics) {
+          setAnalyticsConsent(false);
+          analytics.checked = false;
+        }
         savePrivacyPreference(
           button.dataset.privacyChoice as PrivacyPreference,
           import.meta.env.BASE_URL,

@@ -29,6 +29,9 @@ export default defineConfig({
     define: {
       "import.meta.env.PAGES_INDEXABLE": JSON.stringify(indexable),
       "import.meta.env.ADSENSE_PUBLISHER_ID": JSON.stringify(publisher),
+      "import.meta.env.GA_MEASUREMENT_ID": JSON.stringify(
+        env.GA_MEASUREMENT_ID ?? "",
+      ),
     },
   },
 });

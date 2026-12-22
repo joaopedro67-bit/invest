@@ -70,6 +70,10 @@ export const usPages: Record<
         "Hosting and delivery providers receive connection information needed to serve the site and protect it, such as your IP address. If you email us, your address and message are used to respond to your request.",
       ],
       [
+        "Optional usage analytics",
+        "When configured, Google Analytics loads only if you allow usage analytics in the privacy settings. It measures actions such as completing a calculation, sharing a tool address, or opening a checkout. These events omit the values you enter and calculate. You can turn analytics off in the same settings.",
+      ],
+      [
         "Advertising and external links",
         "The English edition includes the site's publisher verification where configured. The English calculators do not load an advertising script. External services apply their own privacy policies.",
       ],

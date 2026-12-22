@@ -1,4 +1,5 @@
 import { getPrivacyPreference } from "../lib/privacy-preferences";
+import { track } from "./analytics";
 import { addRecord, localDay, readWorkspace } from "../lib/workspace";
 const english = document.documentElement.lang === "en-US";
 const t = (pt: string, en: string) => (english ? en : pt);
@@ -190,7 +191,9 @@ function setup(box: HTMLElement) {
     try {
       localStorage.removeItem(key);
       entries = [];
+      previous = [];
       historyList();
+      if (rows.length && !result.hidden) render();
       status.textContent = t(
         "Histórico de cenários apagado.",
         "Scenario history cleared.",
@@ -301,7 +304,27 @@ function setup(box: HTMLElement) {
   window.addEventListener("afterprint", () => {
     graph.open = open;
   });
-  find("[data-print]").onclick = () => window.print();
+  find("[data-print]").onclick = () => {
+    if (!rows.length) return;
+    const report = document.createElement("section");
+    report.dataset.printSimulation = "";
+    const heading = document.createElement("h1");
+    heading.textContent = title;
+    const list = document.createElement("dl");
+    for (const [label, value] of rows) {
+      const term = document.createElement("dt");
+      const amount = document.createElement("dd");
+      term.textContent = label;
+      amount.textContent = value;
+      list.append(term, amount);
+    }
+    report.append("Simula e Poupa", heading, list);
+    document.body.append(report);
+    window.addEventListener("afterprint", () => report.remove(), {
+      once: true,
+    });
+    window.print();
+  };
   async function exportImage(share: boolean) {
     if (!rows.length) return;
     if (!logo.src) {
@@ -397,30 +420,17 @@ function setup(box: HTMLElement) {
   shareImage.onclick = () => void exportImage(true);
   const clean = location.origin + location.pathname;
   find("[data-link]").onclick = async () => {
-    if (
-      !confirm(
-        t(
-          "Qualquer pessoa com o link verá os valores preenchidos. Copiar mesmo assim?",
-          "Anyone with the link can see the input values. Copy the link?",
-        ),
-      )
-    )
-      return;
     try {
-      await navigator.clipboard.writeText(
-        clean +
-          "#simular=" +
-          encodeURIComponent(JSON.stringify(fields.map((f) => f.value))),
-      );
+      await navigator.clipboard.writeText(clean);
+      track("simulation_share", { method: "copy_link" });
       status.textContent = t(
         "Link da simulação copiado.",
         "Simulation link copied.",
       );
     } catch {
-      status.textContent = t(
-        "Não foi possível copiar o link.",
-        "Unable to copy the link.",
-      );
+      status.textContent =
+        t("Copie este endereço manualmente. ", "Copy this address manually. ") +
+        clean;
     }
   };
   if (location.hash.startsWith("#simular=")) {
@@ -465,15 +475,9 @@ function setup(box: HTMLElement) {
   }
 
   find("[data-share]").onclick = () => {
-    const message = box.querySelector<HTMLInputElement>("[data-share-values]")!
-      .checked
-      ? text()
-      : title;
+    track("simulation_share", { method: "whatsapp" });
     window.open(
-      "https://wa.me/?text=" +
-        encodeURIComponent(
-          message + "\n" + location.origin + location.pathname,
-        ),
+      "https://wa.me/?text=" + encodeURIComponent(title + "\n" + clean),
       "_blank",
       "noopener,noreferrer",
     );
@@ -506,7 +510,7 @@ function setup(box: HTMLElement) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
-  function sync() {
+  function sync(changed = false) {
     find("[data-export]").hidden = result.hidden;
     if (result.hidden) return;
     const values = result.querySelectorAll("dd");
@@ -516,6 +520,8 @@ function setup(box: HTMLElement) {
     ]);
     if (!rows.length) return;
     render();
+    if (!changed) return;
+    track("simulation_complete");
     if (auto.checked) save();
     try {
       if (getPrivacyPreference() !== "optional") return;
@@ -533,11 +539,12 @@ function setup(box: HTMLElement) {
       /* recurso opcional */
     }
   }
-  new MutationObserver(sync).observe(result, {
+  const observer = new MutationObserver(() => sync(true));
+  observer.observe(result, {
     attributes: true,
     attributeFilter: ["hidden"],
   });
-  new MutationObserver(sync).observe(result.querySelector("dl")!, {
+  observer.observe(result.querySelector("dl")!, {
     childList: true,
     subtree: true,
     characterData: true,
@@ -580,7 +587,7 @@ function setup(box: HTMLElement) {
         });
     });
   }
-  if (english) form.after(box);
+  if (form.contains(result)) form.after(box);
   else result.after(box);
   box.hidden = false;
   sync();

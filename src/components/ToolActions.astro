@@ -7,7 +7,12 @@ import { priorityFaq } from "../data/tool-editorial";
 import { toolSeo } from "../data/tool-seo";
 import { newTools } from "../data/simulators";
 import { tools } from "../data/tools";
-import { products, formatStorePrice } from "../data/spreadsheet-store";
+import {
+  products,
+  usProducts,
+  formatStorePrice,
+} from "../data/spreadsheet-store";
+import { usTools } from "../data/us-tools";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
@@ -84,9 +89,44 @@ const sameCategory = catalog.filter(
 const related = [...new Set([...preferred, ...sameCategory])]
   .filter((item) => !english || englishPath(item.path).startsWith("en/"))
   .slice(0, 3);
-const spreadsheet = products.find((item) =>
+const spreadsheet = (english ? usProducts : products).find((item) =>
   item.tools.some((toolSlug) => toolSlug === slug),
 );
+const usNext: Record<string, string[]> = {
+  "mortgage-calculator": ["mortgage-refinance-calculator", "loan-calculator"],
+  "mortgage-refinance-calculator": ["mortgage-calculator", "loan-calculator"],
+  "401k-calculator": ["retirement-calculator", "roth-ira-calculator"],
+  "roth-ira-calculator": ["retirement-calculator", "401k-calculator"],
+  "student-loan-calculator": [
+    "loan-calculator",
+    "credit-card-payoff-calculator",
+  ],
+  "credit-card-payoff-calculator": [
+    "monthly-budget-calculator",
+    "loan-calculator",
+  ],
+  "apy-calculator": ["compound-interest-calculator", "savings-calculator"],
+};
+const currentUs = Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? "";
+const recommended = english
+  ? [
+      ...new Set([
+        ...(usNext[currentUs] ?? []),
+        ...related.map(
+          ({ path }) =>
+            englishPath(path).split("/").filter(Boolean).at(-1) ?? "",
+        ),
+        "savings-calculator",
+        "compound-interest-calculator",
+      ]),
+    ]
+      .filter((id) => id !== currentUs && usTools[id])
+      .slice(0, 3)
+      .map((id) => ({ path: `en/${id}/`, title: usTools[id].title }))
+  : related.map((item) => ({
+      path: item.path,
+      title: toolSeo[item.id.split(":")[1]]?.title ?? item.title,
+    }));
 ---
 
 <section class="panel toolkit" data-toolkit hidden>
@@ -105,6 +145,17 @@ const spreadsheet = products.find((item) =>
     )}
   </p>
   <div data-export hidden>
+    {recommended.length > 0 && (
+      <nav
+        class="related"
+        aria-label={t("Ferramentas relacionadas", "Related calculators")}
+      >
+        <h3>{t("Continue simulando", "Explore related calculators")}</h3>
+        {recommended.map(({ path, title }) => (
+          <a href={base + path}>{title}</a>
+        ))}
+      </nav>
+    )}
     <div class="buttons">
       <label>
         {t("Enviar resultado para", "Send result to")}{" "}
@@ -129,10 +180,10 @@ const spreadsheet = products.find((item) =>
         {t("Copiar resultados", "Copy results")}
       </button>
       <button type="button" data-link>
-        {t("Copiar link com valores", "Copy link with inputs")}
+        {t("Copiar link sem valores", "Copy link without values")}
       </button>
       <button type="button" data-print>
-        {t("Imprimir / salvar PDF", "Print or save PDF")}
+        {t("Salvar resultado em PDF", "Save result as PDF")}
       </button>
       <button type="button" data-image>
         {t("Baixar imagem do resultado", "Download result image")}
@@ -143,21 +194,14 @@ const spreadsheet = products.find((item) =>
       <button type="button" data-csv>
         {t("Baixar CSV", "Download CSV")}
       </button>
-      <label>
-        <input type="checkbox" data-share-values />{" "}
-        {t(
-          "Incluir os resultados na mensagem",
-          "Include results in the message",
-        )}
-      </label>
       <button type="button" data-share>
         {t("Compartilhar pelo WhatsApp", "Share on WhatsApp")}
       </button>
     </div>
     <p class="meta">
       {t(
-        "O link com valores inclui suas entradas. Compartilhe apenas dados que possam ser vistos por outras pessoas. Ao compartilhar pelo WhatsApp, você escolhe se inclui os resultados na mensagem.",
-        "A link with inputs includes the values you entered. Share only information others may see. You can choose whether to include results in the WhatsApp message.",
+        "O link e a mensagem do WhatsApp levam à calculadora sem enviar valores. No diálogo de impressão, escolha Salvar como PDF.",
+        "The link and WhatsApp message open the calculator without sending values. In the print dialog, choose Save as PDF.",
       )}
     </p>
     <div class="scroll">
@@ -189,16 +233,26 @@ const spreadsheet = products.find((item) =>
       </label>
       <div></div>
     </details>
-    {!english && spreadsheet && (
+    {spreadsheet && (
       <div class="spreadsheet-recommendation">
-        <strong>Quer acompanhar esses números ao longo do ano?</strong>
+        <strong>
+          {t(
+            "Acompanhe esses números numa planilha",
+            "Track these numbers in a spreadsheet",
+          )}
+        </strong>
         <a
-          href={base + "planilhas/" + spreadsheet.slug + "/"}
+          href={
+            base +
+            (english ? "en/spreadsheets/" : "planilhas/") +
+            spreadsheet.slug +
+            "/"
+          }
           data-store-action="produto"
           data-store-product={spreadsheet.slug}
         >
-          Ver prévia de {spreadsheet.name} em Excel ·{" "}
-          {formatStorePrice(spreadsheet.price)}
+          {t("Ver prévia de ", "Preview ")}
+          {spreadsheet.name} · {formatStorePrice(spreadsheet.price, english)}
         </a>
       </div>
     )}
@@ -243,11 +297,6 @@ const spreadsheet = products.find((item) =>
 {!english && (
   <nav class="related" aria-label="Ferramentas relacionadas">
     <h2>Continue simulando</h2>
-    {related.map((item) => (
-      <a href={base + item.path}>
-        {toolSeo[item.id.split(":")[1]]?.title ?? item.title}
-      </a>
-    ))}
     {[
       "producao-leiteira",
       "custo-de-racao",
@@ -275,6 +324,9 @@ const spreadsheet = products.find((item) =>
   import "../scripts/spreadsheet-store";
 </script>
 <style>
+  :global([data-print-simulation]) {
+    display: none;
+  }
   .spreadsheet-recommendation {
     display: grid;
     gap: 0.3rem;
@@ -336,6 +388,22 @@ const spreadsheet = products.find((item) =>
     accent-color: var(--accent);
   }
   @media print {
+    :global(
+      body:has(> [data-print-simulation]) > :not([data-print-simulation])
+    ) {
+      display: none !important;
+    }
+    :global([data-print-simulation]) {
+      display: block;
+      background: white;
+      color: black;
+    }
+    :global([data-print-simulation] dt) {
+      font-weight: bold;
+    }
+    :global([data-print-simulation] dd) {
+      margin: 0 0 0.75rem;
+    }
     .toolkit {
       break-inside: auto;
     }
