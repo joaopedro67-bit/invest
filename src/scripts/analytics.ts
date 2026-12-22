@@ -4,6 +4,7 @@ const consentKey = "sep:analytics:v1";
 const target = window as Window & { dataLayer?: unknown[] };
 let enabled = false;
 let loaded = false;
+let pageViewed = false;
 
 const gtag: (...args: unknown[]) => void = function () {
   const layer = (target.dataLayer ??= []);
@@ -28,7 +29,15 @@ function applyConsent(allowed: boolean) {
   if (!valid) return;
   enabled = allowed;
   Reflect.set(window, "ga-disable-" + id, !allowed);
-  if (!allowed || loaded) return;
+  if (!allowed) return;
+  if (!loaded) loadTag();
+  if (!pageViewed) {
+    pageViewed = true;
+    track("page_view");
+  }
+}
+
+function loadTag() {
   loaded = true;
   gtag("consent", "default", {
     analytics_storage: "granted",
@@ -53,11 +62,40 @@ function applyConsent(allowed: boolean) {
 
 export function track(
   name:
-    "simulation_complete" | "simulation_share" | "spreadsheet_checkout_click",
-  detail?: { method: "copy_link" | "whatsapp" } | { product: string },
+    | "page_view"
+    | "calculator_use"
+    | "simulation_complete"
+    | "simulation_share"
+    | "file_download"
+    | "spreadsheet_product_click"
+    | "spreadsheet_checkout_click",
+  detail?:
+    | { method: "copy_link" | "whatsapp" }
+    | { product: string }
+    | { file_extension: "csv" | "png" | "pdf" | "json" | "other" },
 ) {
   if (!enabled || !hasAnalyticsConsent()) return;
-  gtag("event", name, { send_to: id, ...detail });
+  gtag("event", name, {
+    send_to: id,
+    page_location: location.origin + location.pathname,
+    ...detail,
+  });
 }
 
 if (hasAnalyticsConsent()) applyConsent(true);
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement>("a[download]");
+  if (!event.isTrusted || !link || link.origin !== location.origin) return;
+  const extension = new URL(link.href).pathname.split(".").at(-1);
+  track("file_download", {
+    file_extension:
+      extension === "csv" ||
+      extension === "pdf" ||
+      extension === "png" ||
+      extension === "json"
+        ? extension
+        : "other",
+  });
+});

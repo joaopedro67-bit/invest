@@ -6,6 +6,8 @@ document.addEventListener("click", (event) => {
   if (!link) return;
   if (link.dataset.storeAction === "checkout" && link.dataset.storeProduct)
     track("spreadsheet_checkout_click", { product: link.dataset.storeProduct });
+  else if (link.dataset.storeAction === "produto" && link.dataset.storeProduct)
+    track("spreadsheet_product_click", { product: link.dataset.storeProduct });
   document.dispatchEvent(
     new CustomEvent("simula:planilhas", {
       detail: {

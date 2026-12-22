@@ -30,7 +30,11 @@ export default defineConfig({
       "import.meta.env.PAGES_INDEXABLE": JSON.stringify(indexable),
       "import.meta.env.ADSENSE_PUBLISHER_ID": JSON.stringify(publisher),
       "import.meta.env.GA_MEASUREMENT_ID": JSON.stringify(
-        env.GA_MEASUREMENT_ID ?? "",
+        env.GA_MEASUREMENT_ID ??
+          (indexable === "true" &&
+          site?.replace(/\/$/, "") === "https://simulaepoupa.com"
+            ? "G-5C88MTKLM0"
+            : ""),
       ),
     },
   },

@@ -20,6 +20,9 @@ function setup(box: HTMLElement) {
   const status = find("[role=status]");
   const title = document.querySelector("h1")!.textContent.trim();
   const key = "sep:scenarios:" + location.pathname;
+  form.addEventListener("submit", (event) => {
+    if (event.isTrusted && event.submitter) track("calculator_use");
+  });
   const recent = "sep:recent:" + import.meta.env.BASE_URL;
   const logo = new Image();
   type Row = [string, string];
@@ -405,6 +408,7 @@ function setup(box: HTMLElement) {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = file.name;
+    track("file_download", { file_extension: "png" });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     status.textContent = t(
@@ -507,6 +511,7 @@ function setup(box: HTMLElement) {
       new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }),
     );
     link.download = "simulacao.csv";
+    track("file_download", { file_extension: "csv" });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
