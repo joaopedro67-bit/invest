@@ -728,10 +728,28 @@ test("the English dashboard keeps USD data and backup formats separate", async (
     "utf8",
   );
   const original = await readFile(new URL("painel/index.html", output), "utf8");
-  assert.match(dashboard, /My financial dashboard/);
+  assert.match(dashboard, /My Finances/);
   assert.match(dashboard, /Amount \(\$\)/);
-  assert.match(original, /Meu painel financeiro/);
+  assert.match(original, /Minhas Finanças/);
   assert.match(original, /Valor \(R\$\)/);
+  for (const page of [dashboard, original]) {
+    assert.match(page, /content="noindex/);
+    assert.match(page, /data-private-finances/);
+    for (const id of [
+      "budget-form",
+      "finance-goal",
+      "finance-csv",
+      "restore",
+      "erase",
+    ])
+      assert.ok(page.includes(`id="${id}"`));
+  }
+  if (indexable) {
+    const sitemap = await readFile(new URL("sitemap.xml", output), "utf8");
+    assert.match(sitemap, /\/minhas-financas\/<\/loc>/);
+    assert.match(sitemap, /\/en\/my-finances\/<\/loc>/);
+    assert.doesNotMatch(sitemap, /\/(?:painel|en\/dashboard)\/<\/loc>/);
+  }
   const home = await readFile(new URL("en/index.html", output), "utf8");
   assert.ok(home.includes(base + "en/dashboard/"));
   assert.ok(home.includes(base + "en/indicators/"));

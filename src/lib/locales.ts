@@ -28,6 +28,7 @@ export const localizedPairs = [
   ["glossario/saldo-do-orcamento/", "en/budget-balance-term/"],
   ["indicadores/", "en/indicators/"],
   ["painel/", "en/dashboard/"],
+  ["minhas-financas/", "en/my-finances/"],
   ["ferramentas/custo-de-racao/", "en/feed-cost-and-conversion-calculator/"],
   [
     "ferramentas/planejamento/criacao-e-engorda/",
@@ -83,7 +84,7 @@ export const englishPaths = [
   "en/glossary/",
   "en/learning-paths/",
   "en/indicators/",
-  "en/dashboard/",
+  "en/my-finances/",
   "en/spreadsheets/",
   ...usStoreItems.map(({ slug }) => `en/spreadsheets/${slug}/`),
   ...Object.keys(usTools)

@@ -8,7 +8,7 @@ export const coreIndexablePaths = [
   "",
   "objetivos/",
   "indicadores/",
-  "painel/",
+  "minhas-financas/",
   "centrais/",
   ...centers.map(({ id }) => `centrais/${id}/`),
   "modelos/",

@@ -237,6 +237,13 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
         ))}
       </ul>
       <div class="hero-actions">
+        <a
+          class="hero-store-link"
+          href={base + t("minhas-financas/", "en/my-finances/")}
+        >
+          <Icon name="orcamento-mensal" />
+          {t("Conheça Minhas Finanças", "Explore My Finances")}
+        </a>
         <ActionLink
           href={base + toolPath(tools.compoundInterest.path)}
           icon="juros-compostos"
@@ -565,9 +572,7 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       <a href={base + toolPath("painel/")}>
         <Icon name="orcamento-mensal" tile />
         <span>
-          <strong>
-            {t("Meu painel financeiro", "My financial dashboard")}
-          </strong>
+          <strong>{t("Minhas Finanças", "My Finances")}</strong>
           <small>
             {t("Organize contas e vencimentos", "Organize bills and due dates")}
           </small>

@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+const base = import.meta.env.BASE_URL;
+const en = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const name = t("Minhas Finanças", "My Finances");
+const dashboard = base + t("painel/", "en/dashboard/");
+const title = t(
+  "Minhas Finanças: orçamento mensal e contas a pagar",
+  "My Finances: Monthly Budget and Bill Calendar",
+);
+const description = t(
+  "Organize receitas, despesas e assinaturas, planeje metas e compare seu orçamento com os gastos do mês. Seu painel financeiro fica neste navegador.",
+  "Track income, expenses, and subscriptions, plan savings goals, and compare your spending with your monthly budget. Your dashboard stays in this browser.",
+);
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const example = en
+  ? [
+      [3200, 2630, 500, 360],
+      [3200, 2390, 500, 280],
+    ]
+  : [
+      [3500, 2860, 600, 450],
+      [3500, 2630, 600, 370],
+    ];
+const money = new Intl.NumberFormat(en ? "en-US" : "pt-BR", {
+  style: "currency",
+  currency: en ? "USD" : "BRL",
+});
+---
+
+<BaseLayout
+  title={title + " | Simula e Poupa"}
+  {description}
+  {canonical}
+  schema={{
+    "@type": "WebApplication",
+    name,
+    url: canonical?.href,
+    description,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web",
+    isAccessibleForFree: true,
+  }}
+>
+  <Breadcrumb
+    items={[
+      { label: t("Início", "Home"), href: base + t("", "en/") },
+      { label: name },
+    ]}
+  />
+  <h1>{name}</h1>
+  <p>{description}</p>
+  <p>
+    <a href={dashboard}>{t("Abrir Minhas Finanças", "Open My Finances")}</a>
+  </p>
+  <section class="panel" data-finance-demo>
+    <h2>{t("Experimente com dados fictícios", "Try it with sample data")}</h2>
+    <p>
+      {t(
+        "Troque o mês para comparar saldo e orçamento. O exemplo não é salvo no seu painel.",
+        "Switch months to compare balances and budgets. The example is not saved to your dashboard.",
+      )}
+    </p>
+    <label>
+      {t("Mês da demonstração", "Demo month")}
+      <select data-demo-period>
+        <option value="0">{t("Janeiro", "January")}</option>
+        <option value="1">{t("Fevereiro", "February")}</option>
+      </select>
+    </label>
+    <div aria-live="polite">
+      {example.map(([income, expenses, limit, spent], index) => (
+        <dl class="demo-grid" data-demo-month={index} hidden={index !== 0}>
+          <div>
+            <dt>{t("Receitas", "Income")}</dt>
+            <dd>{money.format(income)}</dd>
+          </div>
+          <div>
+            <dt>{t("Despesas", "Expenses")}</dt>
+            <dd>{money.format(expenses)}</dd>
+          </div>
+          <div>
+            <dt>{t("Saldo previsto", "Projected balance")}</dt>
+            <dd>{money.format(income - expenses)}</dd>
+          </div>
+          <div>
+            <dt>
+              {t("Limite restante em alimentação", "Grocery budget left")}
+            </dt>
+            <dd>{money.format(limit - spent)}</dd>
+          </div>
+        </dl>
+      ))}
+    </div>
+  </section>
+  <section class="panel">
+    <h2>{t("Comece em três passos", "Get started in three steps")}</h2>
+    <ol>
+      <li>
+        {t(
+          "Abra o painel e registre uma receita e uma despesa deste mês.",
+          "Open the dashboard and enter one income item and one expense for this month.",
+        )}
+      </li>
+      <li>
+        {t(
+          "Classifique as despesas e defina um limite no orçamento mensal.",
+          "Categorize your expenses and set a monthly budget limit.",
+        )}
+      </li>
+      <li>
+        {t(
+          "Marque as contas pagas e exporte um backup JSON em Dados do calendário.",
+          "Mark paid bills and export a JSON backup under Calendar data.",
+        )}
+      </li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>
+      {t(
+        "Monte um orçamento com o que vence este mês",
+        "Build a budget around this month's bills",
+      )}
+    </h2>
+    <p>
+      {t(
+        "Cadastre receitas e despesas com categoria e vencimento. Use a repetição mensal para assinaturas e outras contas fixas. Marque cada lançamento quando o dinheiro entrar ou a conta for paga. O painel distingue o saldo previsto do saldo realizado.",
+        "Add income and expenses with a category and due date. Use monthly repeats for subscriptions and other recurring bills. Mark each entry when the money comes in or the bill is paid. The dashboard separates projected and settled balances.",
+      )}
+    </p>
+    <h3>
+      {t("Exemplo de limite por categoria", "Example of a category budget")}
+    </h3>
+    <p>
+      {t(
+        "Se você reservar R$ 600 para alimentação e planejar R$ 450 em despesas nessa categoria, terá R$ 150 disponíveis no limite do mês.",
+        "If you budget $500 for groceries and schedule $360 in expenses in that category, you have $140 left in that month's budget.",
+      )}
+    </p>
+  </section>
+  <section class="panel">
+    <h2>
+      {t(
+        "Acompanhe metas e compare períodos",
+        "Track savings goals and compare periods",
+      )}
+    </h2>
+    <p>
+      {t(
+        "Defina o valor, o prazo e quanto já guardou para cada meta. Consulte lançamentos mensais ou anuais, veja a evolução dos saldos e exporte um relatório em CSV ou salve em PDF pelo navegador.",
+        "Set a target, a deadline, and how much you have already saved. Review monthly or annual totals, see balance trends, and export a CSV or save a PDF from your browser.",
+      )}
+    </p>
+    <p>
+      <a
+        href={
+          base + t("ferramentas/meta-financeira/", "en/savings-calculator/")
+        }
+      >
+        {t(
+          "Calcular quanto guardar por mês",
+          "Calculate how much to save each month",
+        )}
+      </a>
+    </p>
+  </section>
+  <section class="panel">
+    <h2>
+      {t(
+        "Seus lançamentos ficam no navegador",
+        "Your entries stay in your browser",
+      )}
+    </h2>
+    <p>
+      {t(
+        "Se você apagar os dados do site ou usar outro perfil do navegador, os registros locais não estarão disponíveis. Baixe um backup JSON e guarde-o em local privado. Quem usa o mesmo perfil do navegador pode ver os registros salvos.",
+        "If you clear site data or use a different browser profile, your saved records will no longer be available there. Download a JSON backup and keep it somewhere private. Anyone using the same browser profile may see saved entries.",
+      )}
+    </p>
+  </section>
+</BaseLayout>
+<script>
+  const demo = document.querySelector("[data-finance-demo]");
+  const period = demo?.querySelector<HTMLSelectElement>("[data-demo-period]");
+  const sync = () => {
+    for (const month of demo?.querySelectorAll<HTMLElement>(
+      "[data-demo-month]",
+    ) ?? [])
+      month.hidden = month.dataset.demoMonth !== period?.value;
+  };
+  period?.addEventListener("change", sync);
+  sync();
+</script>
+<style>
+  .demo-grid:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.75rem;
+  }
+  .demo-grid div {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+  }
+  .demo-grid dd {
+    margin: 0;
+    font-weight: bold;
+  }
+  section {
+    margin-block: 1rem;
+  }
+</style>

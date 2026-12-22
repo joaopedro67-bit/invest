@@ -276,7 +276,7 @@ export async function GET() {
         "",
         "objetivos/",
         "indicadores/",
-        "painel/",
+        "minhas-financas/",
         "centrais/",
         ...centers.map((center) => `centrais/${center.id}/`),
         "modelos/",

@@ -26,7 +26,7 @@ export function hasAnalyticsConsent() {
 }
 
 function applyConsent(allowed: boolean) {
-  if (!valid) return;
+  if (!valid || document.querySelector("[data-private-finances]")) return;
   enabled = allowed;
   Reflect.set(window, "ga-disable-" + id, !allowed);
   if (!allowed) return;

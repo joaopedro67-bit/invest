@@ -30,6 +30,7 @@ test("GA4 only loads with consent and sends one sanitized page view", async () =
       createElement: () => ({}),
       head: { append: (script) => scripts.push(script) },
       addEventListener() {},
+      querySelector: () => null,
     },
     location: new URL(
       "https://simulaepoupa.com/en/savings-calculator/?amount=1234#simular=9876",
