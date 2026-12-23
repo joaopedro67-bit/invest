@@ -1,5 +1,7 @@
 # Estado do projeto
 
+23/12/2026 — Revisão de D-1. Aplicar permissões gerais conforme origem e formato, sem exigir autorização individual adicional. Seis notas editoriais bilíngues em src/data/market-milestones.json, separadas das séries numéricas. Critérios em docs/ATUALIZACAO-FINANCEIRA.md.
+
 23/12/2026 — Bolsas: ícones próprios com siglas e bandeiras SVG locais (flag-icons v7.3.2, licença MIT em public/markets/flags/LICENSE). Chrome a 360 e 1280 px nos dois idiomas e temas.
 
 23/12/2026 — Bolsas: 78 observações de fim de mês (fev/2025 a fev/2026) e identificação textual em 26 mercados e índices. Chrome conferido em 360 e 1280 px, nos dois temas e idiomas.

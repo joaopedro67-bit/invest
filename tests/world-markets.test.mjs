@@ -118,3 +118,17 @@ test("All exchanges and indices have local labels and consistent monthly archive
   assert.deepEqual(a.monthEnd["dow-jones"][12], ["2026-02-01", 48978]);
   assert.deepEqual(a.monthEnd["nasdaq-composite"][0], ["2025-02-01", 18847]);
 });
+test("Editorial notes have dated sources and are separate from closing series", async () => {
+  const { default: notes } = await import(
+    "../src/data/market-milestones.json",
+    { with: { type: "json" } }
+  );
+  for (const [id, n] of Object.entries(notes)) {
+    assert.ok(indices.some((i) => i.id === id));
+    assert.ok(n.pt && n.en && n.source && n.pt !== n.en);
+    assert.equal(new URL(n.url).protocol, "https:");
+    assert.equal(new Date(n.date).toISOString().slice(0, 10), n.date);
+    assert.equal("rows" in n, false);
+  }
+});
+import { URL } from "node:url";

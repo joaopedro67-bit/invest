@@ -1,5 +1,7 @@
 # Registro de decisões
 
+23/12/2026 — Revisão de D-1. Aplicar permissões gerais conforme origem e formato, sem exigir autorização individual adicional. Seis notas editoriais bilíngues em src/data/market-milestones.json, separadas das séries numéricas. Critérios em docs/ATUALIZACAO-FINANCEIRA.md.
+
 23/12/2026 — Bolsas: ícones próprios com siglas e bandeiras SVG locais (flag-icons v7.3.2, licença MIT em public/markets/flags/LICENSE). Chrome a 360 e 1280 px nos dois idiomas e temas. Alternativa autorizada pelo titular. Os termos da B3 exigem permissão comercial escrita e o Commons distingue direitos autorais de marcas. Ver https://www.b3.com.br/pt_br/termos-de-uso-e-protecao-de-dados/termos-de-uso/ e https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg.
 
 23/12/2026 — Adotado nesta etapa autorizada: separar estatísticas anuais inteiras da Tabela 6 do BLF dos fechamentos diários para não atribuir falsa precisão ou atualidade aos dados.

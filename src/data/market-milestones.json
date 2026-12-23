@@ -1,0 +1,44 @@
+{
+  "ibovespa": {
+    "date": "2025-11-03",
+    "source": "B3",
+    "url": "https://www.b3.com.br/pt_br/noticias/recorde-8AA8D0CD9A376029019A4BA303646D6B.htm",
+    "pt": "O Ibovespa fechou acima de 150 mil pontos pela primeira vez. O marco se refere ao fim do pregão. Para comparar esse dia com outra data, use dois fechamentos e calcule a variação percentual, pois o mesmo avanço em pontos pesa menos quando a base é maior.",
+    "en": "The Ibovespa closed above 150,000 for the first time. This milestone refers to the end of the session. To compare it with another day, use two closing levels and calculate the percentage change. The same point gain represents a smaller return from a higher starting level."
+  },
+  "sp-500": {
+    "date": "2024-11-11",
+    "source": "Dave Manuel",
+    "url": "https://www.davemanuel.com/sp500-historical-data.php",
+    "pt": "O S&P 500 registrou seu primeiro fechamento acima de 6 mil pontos. O índice de preços não inclui dividendos reinvestidos. Ao comparar o desempenho com um fundo, confira se a referência é a versão de preços ou a de retorno total.",
+    "en": "The S&P 500 recorded its first close above 6,000. The price index excludes reinvested dividends. When comparing a fund against this benchmark, check whether the fund uses the price or total return version."
+  },
+  "dax": {
+    "date": "2024-12-03",
+    "source": "Tagesschau",
+    "url": "https://www.tagesschau.de/wirtschaft/finanzen/dax-rekordhoch-104.html",
+    "pt": "O DAX superou 20 mil pontos durante o pregão e terminou acima desse patamar. A máxima do dia foi maior que o fechamento. Para medir a evolução entre dois pregões, compare valores do mesmo tipo.",
+    "en": "The DAX crossed 20,000 during trading and finished above that threshold. The session high exceeded the closing level. Use the same type of observation on both dates when measuring performance."
+  },
+  "cac-40": {
+    "date": "2024-03-07",
+    "source": "Reuters · Investing.com",
+    "url": "https://fr.investing.com/news/stock-market-news/leurope-finit-en-nette-hausse-rassuree-sur-la-bce-2335328",
+    "pt": "O CAC 40 cruzou os 8 mil pontos no dia em que o Banco Central Europeu divulgou novas projeções. A coincidência ajuda a situar o pregão, mas não permite atribuir a alta a uma única notícia.",
+    "en": "The CAC 40 crossed 8,000 on the day the European Central Bank issued new projections. That timing helps put the session in context, but it cannot establish a single cause for the move."
+  },
+  "tsx-composite": {
+    "date": "2024-11-29",
+    "source": "The Canadian Press · Winnipeg Free Press",
+    "url": "https://www.winnipegfreepress.com/business/2024/11/29/sp-tsx-composite-up-led-by-tech-industrials-and-finance-stocks",
+    "pt": "A bolsa canadense encerrou novembro em alta, com destaque para tecnologia e metais básicos no último pregão. Para medir o resultado do mês inteiro, a referência inicial é o último fechamento de outubro.",
+    "en": "Canadian stocks ended November on a positive note, with technology and base metals leading the final session. To measure the full month’s return, start from the last close in October."
+  },
+  "asx-200": {
+    "date": "2024-07-15",
+    "source": "ABC News Australia",
+    "url": "https://www.abc.net.au/news/2024-07-15/asx-markets-business-news-live-updates/104096438",
+    "pt": "O índice australiano terminou acima de 8 mil pontos. O CAC 40 francês também havia cruzado essa marca em março. Os índices têm bases diferentes, por isso a mesma pontuação não indica mercados de mesmo tamanho.",
+    "en": "Australia’s benchmark ended above 8,000. France’s CAC 40 had crossed the same threshold in March. The two indices have different starting bases, so matching point levels do not imply equal market size."
+  }
+}

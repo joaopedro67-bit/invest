@@ -7,6 +7,7 @@ import HistoricalChart from "./HistoricalChart.astro";
 import { markets, indices, checkedAt } from "../data/world-markets";
 import Identity from "./MarketIdentity.astro";
 import archive from "../../public/data/market-year-end.json";
+import milestones from "../data/market-milestones.json";
 import snapshots from "../../public/data/world-markets.json";
 type Market = (typeof markets)[number];
 type Index = (typeof indices)[number];
@@ -52,6 +53,9 @@ const relatedMarkets = market
 const data = snapshots as unknown as Record<string, Snapshot>;
 const rows = index ? (data[index.id]?.rows ?? []) : [];
 const last = rows.at(-1);
+const event = index
+  ? milestones[index.id as keyof typeof milestones]
+  : undefined;
 const snapshot = index ? data[index.id] : undefined;
 const monthly = snapshot?.monthly;
 const attribution = (series: Series) =>
@@ -468,15 +472,50 @@ const change = (days: number) => marketChange(rows, days);
         >
           <Identity slot="identity" id={index.id} />
         </HistoricalChart>
-      ) : annual ? null : (
-        <section class="panel">
-          <h2>{t("Gráfico histórico", "Historical chart")}</h2>
-          <p>
-            {t(
-              "A série histórica ainda não possui autorização de republicação confirmada. Consulte a fonte indicada acima.",
-              "Historical data has no confirmed redistribution permission yet. Consult the source above.",
+      ) : annual || !event ? null : (
+        <section class="panel" data-market-milestone>
+          <h2>{t("Um pregão em contexto", "A session in context")}</h2>
+          <time datetime={event.date}>
+            {new Date(event.date + "T12:00:00Z").toLocaleDateString(
+              en ? "en-US" : "pt-BR",
+              { dateStyle: "long", timeZone: "UTC" },
             )}
+          </time>
+          <p>{t(event.pt, event.en)}</p>
+          <p>
+            <a href={event.url} target="_blank" rel="noopener noreferrer">
+              {t("Ler a fonte", "Read the source")} · {event.source} ↗
+            </a>
           </p>
+          <details>
+            <summary>
+              {t(
+                "Como interpretar as datas e cotações",
+                "Understanding dates and quotes",
+              )}
+            </summary>
+            <p>
+              {t(
+                "Esta nota descreve um evento passado. Uma cotação em tempo real acompanha o pregão. Uma cotação atrasada mostra um momento anterior e ainda pode mudar antes do fechamento. Uma série histórica reúne observações de várias datas.",
+                "This note describes a past event. A real-time quote tracks the current session. A delayed quote reflects an earlier moment and can still change before the close. A historical series covers multiple dates.",
+              )}
+            </p>
+            {index.id === "ibovespa" && (
+              <p>
+                {t(
+                  "D-1 indica o pregão anterior. A regra da B3 depende da origem dos dados e das condições de distribuição. Para consultar os fechamentos, use a tabela oficial da B3 acima.",
+                  "D-1 refers to the previous trading session. B3’s distribution rule depends on how the data was obtained and distributed. Use the official B3 table above to check closing levels.",
+                )}{" "}
+                <a
+                  href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/distribuidores/perguntas-frequentes/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  B3 · Market Data FAQ
+                </a>
+              </p>
+            )}
+          </details>
         </section>
       )}
       {monthly && (
