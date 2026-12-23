@@ -118,3 +118,21 @@ for (const [id, list] of Object.entries(annual.series)) {
     id + " invalid year-end series",
   );
 }
+for (const [id, list] of Object.entries(annual.monthEnd)) {
+  rows(list, id + " month end", true);
+  assert(
+    annual.series[id] &&
+      list.length > 1 &&
+      list.every(
+        ([d, v], i) =>
+          d.endsWith("-01") &&
+          Number.isInteger(v) &&
+          (!i || Date.parse(d) - Date.parse(list[i - 1][0]) <= 31 * 86400000) &&
+          (!d.endsWith("-12-01") ||
+            annual.series[id].some(
+              ([year, n]) => year.slice(0, 4) === d.slice(0, 4) && v === n,
+            )),
+      ),
+    id + " inconsistent month-end values",
+  );
+}

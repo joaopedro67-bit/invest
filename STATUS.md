@@ -1,5 +1,9 @@
 # Estado do projeto
 
+23/12/2026 — Bolsas: 78 observações de fim de mês (fev/2025 a fev/2026) e identificação textual em 26 mercados e índices. Chrome conferido em 360 e 1280 px, nos dois temas e idiomas.
+
+Publicado e21ac70 em 23/12/2026. 111 testes aprovados, CI 51314680171 e Pages 51314715260 concluídos. Produção conferida nas 54 páginas da seção. Sitemap com 310 URLs únicas.
+
 23/12/2026 — 165 observações anuais em seis índices, somadas aos dois índices com dados diários. As 54 páginas de bolsas passaram pela verificação local de canonical, alternância de idioma, links internos e largura em Chrome a 360 e 1280 px. Sitemap com 310 URLs.
 
 Mapa das bolsas redesenhado localmente com 177 geometrias de países e territórios da Natural Earth 1:110m (v5.1.2), projeção Equal Earth e coordenadas geográficas dos centros financeiros. Seletor de região, rótulos com linhas de ligação, destaque por país e atalhos responsivos. 110 testes, lint, tipos e build aprovados; Chrome validou visão mundial, cinco regiões, links e layout de 360 e 1280 px nos dois idiomas. Publicação autorizada.

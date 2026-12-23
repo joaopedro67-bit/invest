@@ -105,3 +105,16 @@ test("Year-end statistics remain separate from daily quotes", async () => {
   }
   for (const i of indices) assert.match(i.quote ?? i.source, /^https:\/\//);
 });
+test("All exchanges and indices have local labels and consistent monthly archives", async () => {
+  const { default: labels } = await import("../src/data/market-labels.json", {
+    with: { type: "json" },
+  });
+  for (const item of [...markets, ...indices]) assert.ok(labels[item.id]);
+  const { default: a } = await import("../public/data/market-year-end.json", {
+    with: { type: "json" },
+  });
+  for (const key of Object.keys(a.series))
+    assert.ok(a.monthEnd[key].length >= 13);
+  assert.deepEqual(a.monthEnd["dow-jones"][12], ["2026-02-01", 48978]);
+  assert.deepEqual(a.monthEnd["nasdaq-composite"][0], ["2025-02-01", 18847]);
+});

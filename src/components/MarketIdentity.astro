@@ -1,0 +1,28 @@
+---
+import labels from "../data/market-labels.json";
+const { id } = Astro.props as { id: string };
+---
+
+<span data-market-label={id} aria-hidden="true">
+  {labels[id as keyof typeof labels]}
+</span>
+<style>
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    inline-size: 6.5rem;
+    min-height: 2rem;
+    margin: 0.25rem 0.55rem 0.25rem 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    color: var(--accent);
+    font:
+      750 0.78rem/1.25 system-ui,
+      sans-serif;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+</style>

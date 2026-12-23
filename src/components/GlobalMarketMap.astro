@@ -1,4 +1,5 @@
 ---
+import codes from "../data/market-labels.json";
 import { markets } from "../data/world-markets";
 import countries from "../data/market-basemap.json";
 import { marketMapViews, projectMarketPoint } from "../lib/market-map";
@@ -29,18 +30,18 @@ const labels: Record<
   string,
   { code: string; offset: [number, number]; country: string }
 > = {
-  taiwan: { code: "TWSE", offset: [60, 10], country: "TWN" },
-  b3: { code: "B3", offset: [36, 15], country: "BRA" },
-  nyse: { code: "NYSE", offset: [48, -14], country: "USA" },
-  nasdaq: { code: "NASDAQ", offset: [55, 14], country: "USA" },
-  london: { code: "LSE", offset: [-42, -21], country: "GBR" },
-  frankfurt: { code: "XETRA", offset: [48, -12], country: "DEU" },
-  paris: { code: "PAR", offset: [-38, 22], country: "FRA" },
-  tokyo: { code: "TSE", offset: [44, -18], country: "JPN" },
-  "hong-kong": { code: "HKEX", offset: [-49, 23], country: "CHN" },
-  shanghai: { code: "SSE", offset: [-45, -16], country: "CHN" },
-  toronto: { code: "TSX", offset: [-46, -15], country: "CAN" },
-  sydney: { code: "ASX", offset: [36, 12], country: "AUS" },
+  taiwan: { code: codes["taiwan"], offset: [60, 10], country: "TWN" },
+  b3: { code: codes["b3"], offset: [36, 15], country: "BRA" },
+  nyse: { code: codes["nyse"], offset: [48, -14], country: "USA" },
+  nasdaq: { code: codes["nasdaq"], offset: [55, 14], country: "USA" },
+  london: { code: codes["london"], offset: [-42, -21], country: "GBR" },
+  frankfurt: { code: codes["frankfurt"], offset: [48, -12], country: "DEU" },
+  paris: { code: codes["paris"], offset: [-38, 22], country: "FRA" },
+  tokyo: { code: codes["tokyo"], offset: [44, -18], country: "JPN" },
+  "hong-kong": { code: codes["hong-kong"], offset: [-49, 23], country: "CHN" },
+  shanghai: { code: codes["shanghai"], offset: [-45, -16], country: "CHN" },
+  toronto: { code: codes["toronto"], offset: [-46, -15], country: "CAN" },
+  sydney: { code: codes["sydney"], offset: [36, 12], country: "AUS" },
 };
 const points = markets.map((m) => {
   const [x, y] = projectMarketPoint(m.coordinates);

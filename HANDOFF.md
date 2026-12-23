@@ -1,5 +1,9 @@
 # Contexto para a próxima sessão
 
+23/12/2026 — Bolsas: 78 observações de fim de mês (fev/2025 a fev/2026) e identificação textual em 26 mercados e índices. Chrome conferido em 360 e 1280 px, nos dois temas e idiomas.
+
+Publicado e21ac70 em 23/12/2026. 111 testes aprovados, CI 51314680171 e Pages 51314715260 concluídos. Produção conferida nas 54 páginas da seção. Sitemap com 310 URLs únicas.
+
 23/12/2026 — Ver docs/ATUALIZACAO-FINANCEIRA.md antes de atualizar public/data/market-year-end.json. Último ano completo 2025. Seis índices ainda dependem de consulta externa, incluindo Ibovespa e S&P 500.
 
 O mapa das bolsas está em src/components/GlobalMarketMap.astro. src/data/market-basemap.json contém contornos derivados de https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson; termos de domínio público em https://www.naturalearthdata.com/about/terms-of-use/. A projeção Equal Earth está em src/lib/market-map.ts; coordenadas longitude/latitude de cada cidade em src/data/world-markets.ts. Sem mapas, tiles ou consultas externas em runtime.

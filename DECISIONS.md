@@ -179,3 +179,4 @@ Prévia com entrada da Home em sequência, cartões das centrais que se encaixam
 | D-089 | Registrado | Exportar o resumo da calculadora para PNG no navegador e oferecer compartilhamento nativo quando suportado, com download como fallback. | Reutiliza resultados já calculados, sem nova dependência nem envio de valores. PDF e link existentes permanecem disponíveis. |
 
 2026-12-20 — Aprovado pelo proprietário. Controle financeiro pessoal passa a R$ 5,00 para atender ao preço mínimo da Kiwify.
+23/12/2026 — Aplicada a alternativa textual autorizada para as 26 entradas sem licença de marca confirmada. Séries mensais em arquivo local com fonte e licença comuns à tabela anual.

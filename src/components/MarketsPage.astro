@@ -5,6 +5,7 @@ import ManualMarketHistory from "./ManualMarketHistory.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HistoricalChart from "./HistoricalChart.astro";
 import { markets, indices, checkedAt } from "../data/world-markets";
+import Identity from "./MarketIdentity.astro";
 import archive from "../../public/data/market-year-end.json";
 import snapshots from "../../public/data/world-markets.json";
 type Market = (typeof markets)[number];
@@ -67,6 +68,11 @@ const periods = [
 ] as const;
 const years = archive.series as unknown as Record<string, [string, number][]>;
 const annual = index ? years[index.id] : undefined;
+const months = index
+  ? (archive.monthEnd as unknown as Record<string, [string, number][]>)[
+      index.id
+    ]
+  : undefined;
 const end = annual?.at(-1);
 const prev = annual?.at(-2);
 const quoteLabel = t("Consultar cotação oficial", "View official quote");
@@ -102,6 +108,7 @@ const change = (days: number) => marketChange(rows, days);
         : t("← Central Econômica", "← Economic Center")}
     </a>
   </p>
+  {(market || index) && <Identity id={(market ?? index)!.id} />}
   <h1>{name}</h1>
   <p>{desc}</p>
   <p class="panel notice">
@@ -180,7 +187,7 @@ const change = (days: number) => marketChange(rows, days);
                 {t("Bolsa", "Exchange")} · {l(m.country)}
               </small>
               <h3>
-                <a href={link(m.id)}>{l(m.name)}</a>
+                <Identity id={m.id} /> <a href={link(m.id)}>{l(m.name)}</a>
               </h3>
               <p>
                 {m.currency} · {m.hours} · {m.city}
@@ -205,7 +212,7 @@ const change = (days: number) => marketChange(rows, days);
                   {t("Índice", "Index")} · {l(ms[0].country)}
                 </small>
                 <h3>
-                  <a href={link(i.id, true)}>{i.name}</a>
+                  <Identity id={i.id} /> <a href={link(i.id, true)}>{i.name}</a>
                 </h3>
                 <p>
                   {observation ? (
@@ -428,13 +435,29 @@ const change = (days: number) => marketChange(rows, days);
               · {t("Consulta", "Accessed")} {archive.checkedAt}
             </small>
           </section>
+          {months && (
+            <HistoricalChart
+              monthly
+              rows={months}
+              title={index.name}
+              heading={t(
+                "Fim de mês · pontos arredondados",
+                "Month-end levels · rounded points",
+              )}
+              unit={t("pontos", "points")}
+            >
+              <Identity slot="identity" id={index.id} />
+            </HistoricalChart>
+          )}
           <HistoricalChart
             annual
             rows={annual}
             title={index.name}
             heading={t("Histórico anual", "Year-end history")}
             unit={t("pontos", "points")}
-          />
+          >
+            <Identity slot="identity" id={index.id} />
+          </HistoricalChart>
         </>
       )}
       {rows.length > 1 ? (
@@ -442,7 +465,9 @@ const change = (days: number) => marketChange(rows, days);
           rows={rows}
           title={index.name}
           unit={t("pontos", "points")}
-        />
+        >
+          <Identity slot="identity" id={index.id} />
+        </HistoricalChart>
       ) : annual ? null : (
         <section class="panel">
           <h2>{t("Gráfico histórico", "Historical chart")}</h2>
@@ -490,7 +515,9 @@ const change = (days: number) => marketChange(rows, days);
             heading={t("Histórico mensal", "Monthly history")}
             unit={t("pontos", "points")}
             monthly
-          />
+          >
+            <Identity slot="identity" id={index.id} />
+          </HistoricalChart>
         </>
       )}
       <ManualMarketHistory
@@ -507,7 +534,7 @@ const change = (days: number) => marketChange(rows, days);
         </h2>
         {relatedMarkets.map((m) => (
           <div>
-            <a href={link(m.id)}>{l(m.name)}</a>
+            <Identity id={m.id} /> <a href={link(m.id)}>{l(m.name)}</a>
             <p>{m.companies.join(" · ")}</p>
           </div>
         ))}
@@ -529,7 +556,8 @@ const change = (days: number) => marketChange(rows, days);
         return (
           <div>
             <p>
-              <a href={link(i.id, true)}>{i.name}</a> — {l(i.description)}
+              <Identity id={i.id} /> <a href={link(i.id, true)}>{i.name}</a> —{" "}
+              {l(i.description)}
             </p>
             {!close && (
               <a

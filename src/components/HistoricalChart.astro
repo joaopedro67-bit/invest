@@ -72,6 +72,12 @@ const value = (n: number) =>
     <details>
       <summary>{t("Consultar tabela de dados", "View data table")}</summary>
       <table>
+        {Astro.slots.has("identity") && (
+          <caption>
+            <slot name="identity" />
+            {title}
+          </caption>
+        )}
         <thead>
           <tr>
             <th>{t("Data", "Date")}</th>
@@ -163,6 +169,11 @@ const value = (n: number) =>
   }
   input[type="range"] {
     width: 100%;
+  }
+  caption {
+    text-align: left;
+    padding-block: 0.75rem;
+    font-weight: 700;
   }
   table {
     width: 100%;

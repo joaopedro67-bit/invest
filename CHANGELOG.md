@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+23/12/2026 — Bolsas: 78 observações de fim de mês (fev/2025 a fev/2026) e identificação textual em 26 mercados e índices. Chrome conferido em 360 e 1280 px, nos dois temas e idiomas.
+
+Publicado e21ac70 em 23/12/2026. 111 testes aprovados, CI 51314680171 e Pages 51314715260 concluídos. Produção conferida nas 54 páginas da seção. Sitemap com 310 URLs únicas.
+
 23/12/2026 — Histórico anual bilíngue de Nasdaq Composite, Dow Jones, Nikkei 225, FTSE 100, Shanghai Composite e Hang Seng. Consulta oficial nas páginas de índices, bolsas e catálogo.
 
 23/12/2026 — Redesenho do mapa mundial das bolsas com contornos Natural Earth, projeção Equal Earth, marcadores por coordenadas, rótulos separados, aproximação regional e atalhos mobile.
