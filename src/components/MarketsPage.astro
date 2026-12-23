@@ -7,12 +7,16 @@ import { markets, indices, checkedAt } from "../data/world-markets";
 import snapshots from "../../public/data/world-markets.json";
 type Market = (typeof markets)[number];
 type Index = (typeof indices)[number];
-type Snapshot = {
+type Series = {
+  provider?: string;
+  dataset?: string;
+  licenseUrl?: string;
   source: string;
   license: string;
   checkedAt: string;
   rows: [string, number][];
 };
+type Snapshot = Series & { monthly?: Series };
 const { market, index } = Astro.props as { market?: Market; index?: Index };
 const base = import.meta.env.BASE_URL;
 const en = Astro.url.pathname.startsWith(base + "en/");
@@ -42,10 +46,15 @@ const relatedMarkets = market
   : index
     ? markets.filter((m) => index.markets.includes(m.id))
     : markets;
-const data = snapshots as Record<string, Snapshot>;
+const data = snapshots as unknown as Record<string, Snapshot>;
 const rows = index ? (data[index.id]?.rows ?? []) : [];
 const last = rows.at(-1);
 const snapshot = index ? data[index.id] : undefined;
+const monthly = snapshot?.monthly;
+const attribution = (series: Series) =>
+  [series.provider, series.checkedAt.slice(0, 4), series.dataset]
+    .filter(Boolean)
+    .join(" · ");
 const fmt = (v: number) =>
   v.toLocaleString(en ? "en-US" : "pt-BR", { maximumFractionDigits: 2 });
 const periods = [
@@ -151,7 +160,9 @@ const change = (days: number) => marketChange(rows, days);
                                   ? "SSE"
                                   : m.id === "toronto"
                                     ? "TSX"
-                                    : "ASX"}
+                                    : m.id === "taiwan"
+                                      ? "TWSE"
+                                      : "ASX"}
               </span>
             </a>
           ))}
@@ -235,6 +246,7 @@ const change = (days: number) => marketChange(rows, days);
           {indices.map((i) => {
             const ms = markets.filter((m) => i.markets.includes(m.id));
             const observation = data[i.id]?.rows.at(-1);
+            const series = data[i.id];
             return (
               <article
                 class="panel"
@@ -255,6 +267,26 @@ const change = (days: number) => marketChange(rows, days);
                     ? fmt(observation[1]) + " · " + observation[0]
                     : t("Cotação não disponível", "Quote unavailable")}
                 </p>
+                {series && (
+                  <small>
+                    {attribution(series)} ·{" "}
+                    <a
+                      href={series.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("Fonte", "Source")}
+                    </a>{" "}
+                    ·{" "}
+                    <a
+                      href={series.licenseUrl ?? series.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {series.license}
+                    </a>
+                  </small>
+                )}
                 <p>{l(i.description)}</p>
               </article>
             );
@@ -310,11 +342,6 @@ const change = (days: number) => marketChange(rows, days);
   )}
   {index && (
     <>
-      <ManualMarketHistory
-        ticker={"index-" + index.id}
-        unit={t("pontos", "points")}
-        isIndex
-      />
       <section class="panel">
         <h2>
           {t("Último fechamento e variações", "Latest close and changes")}
@@ -358,11 +385,27 @@ const change = (days: number) => marketChange(rows, days);
               >
                 {t("Fonte da série", "Series source")}
               </a>{" "}
-              · {snapshot.license} · {snapshot.checkedAt}
+              · {attribution(snapshot)} ·{" "}
+              <a
+                href={snapshot.licenseUrl ?? snapshot.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {snapshot.license}
+              </a>{" "}
+              · {snapshot.checkedAt}
             </>
           )}
         </p>
       </section>
+      {snapshot?.licenseUrl && (
+        <p>
+          {t(
+            "Dados disponibilizados ao público sob a licença aberta indicada, com uso sujeito às condições da licença.",
+            "Data made available to the public under the indicated open license; use is subject to the license terms.",
+          )}
+        </p>
+      )}
       {rows.length > 1 ? (
         <HistoricalChart
           rows={rows}
@@ -380,6 +423,50 @@ const change = (days: number) => marketChange(rows, days);
           </p>
         </section>
       )}
+      {monthly && (
+        <>
+          <section class="panel">
+            <h2>{t("Série de longo prazo", "Long-term series")}</h2>
+            <p>
+              {t(
+                "Média mensal do índice, publicada pelo Banco Central de Taiwan. Cada ponto representa a média do mês, separada da série de fechamento diário.",
+                "Monthly index average published by Taiwan's central bank. Each point represents a monthly average, separate from daily closing values.",
+              )}
+            </p>
+            <p>
+              {attribution(monthly)} ·{" "}
+              <a
+                href={monthly.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("Fonte oficial", "Official source")}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={monthly.licenseUrl ?? monthly.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {monthly.license}
+              </a>{" "}
+              · {monthly.checkedAt}
+            </p>
+          </section>
+          <HistoricalChart
+            rows={monthly.rows}
+            title={index.name + t(" – médias mensais", " – monthly averages")}
+            heading={t("Histórico mensal", "Monthly history")}
+            unit={t("pontos", "points")}
+            monthly
+          />
+        </>
+      )}
+      <ManualMarketHistory
+        ticker={"index-" + index.id}
+        unit={t("pontos", "points")}
+        isIndex
+      />
       <section class="panel">
         <h2>
           {t(
@@ -405,11 +492,43 @@ const change = (days: number) => marketChange(rows, days);
   {market && (
     <section class="panel">
       <h2>{t("Índices associados", "Related indices")}</h2>
-      {related.map((i) => (
-        <p>
-          <a href={link(i.id, true)}>{i.name}</a> — {l(i.description)}
-        </p>
-      ))}
+      {related.map((i) => {
+        const series = data[i.id];
+        const close = series?.rows.at(-1);
+        return (
+          <div>
+            <p>
+              <a href={link(i.id, true)}>{i.name}</a> — {l(i.description)}
+            </p>
+            {close && (
+              <p>
+                <strong>
+                  {fmt(close[1])} {t("pontos", "points")}
+                </strong>{" "}
+                · {close[0]} ·{" "}
+                <small>
+                  {attribution(series)} ·{" "}
+                  <a
+                    href={series.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("Fonte", "Source")}
+                  </a>{" "}
+                  ·{" "}
+                  <a
+                    href={series.licenseUrl ?? series.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {series.license}
+                  </a>
+                </small>
+              </p>
+            )}
+          </div>
+        );
+      })}
     </section>
   )}
   <section class="panel">

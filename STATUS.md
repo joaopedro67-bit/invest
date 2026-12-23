@@ -1,6 +1,10 @@
 # Estado do projeto
 
-Bolsas de Valores Mundiais: catálogo bilíngue de 11 bolsas e 12 índices, 48 novas rotas, mapa esquemático, horários, busca e filtros, histórico local e integração com PWA. Sem cotações públicas licenciadas confirmadas. Conversor e importação de indicadores usam JSON estático. Publicação autorizada, validação concluída e envio ao GitHub em andamento.
+Cotações abertas de Taiwan: TAIEX e Formosa com 17 fechamentos diários cada, de 01/12 a 23/12/2026; TAIEX inclui 474 médias mensais entre maio/1987 e outubro/2026 em gráfico separado. Dados oficiais com licença de redistribuição comercial, armazenados localmente. Publicação autorizada; testes em andamento.
+
+Validação final: 109 testes aprovados, build e lint sem erros; Chrome confirmou os gráficos, filtros temporais e visual mobile e desktop nos dois idiomas. Mapa SEO: 310 URLs, 272 com hreflang e 330 destinos internos.
+
+Bolsas de Valores Mundiais: catálogo bilíngue de 11 bolsas e 12 índices, 48 novas rotas, mapa esquemático, horários, busca e filtros, histórico local e integração com PWA. Sem cotações públicas licenciadas confirmadas. Conversor e importação de indicadores usam JSON estático. Publicado no commit e3acf3b na Cloudflare e GitHub Pages. CI 51263459646 e Pages 51263570691 concluíram com sucesso. Produção confirmou 48/48 novas URLs HTTP 200, canonical, hreflang, títulos exclusivos, PWA, AdSense e sitemap de 304 URLs.
 
 Validação final: 108 testes aprovados, lint, tipos, validação financeira e build de 326 páginas. Auditoria SEO de 304 URLs indexáveis, 266 com hreflang e 324 destinos internos. Chrome a 360 e 1280 px verificou os dois idiomas, busca, filtros, gráficos pessoais, persistência, horários e PWA, sem chamadas a APIs financeiras.
 

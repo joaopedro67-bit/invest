@@ -1,14 +1,27 @@
 ---
-const { rows, title, unit } = Astro.props as {
+const {
+  rows,
+  title,
+  unit,
+  heading,
+  monthly = false,
+} = Astro.props as {
   rows: [string, number][];
   title: string;
   unit: string;
+  heading?: string;
+  monthly?: boolean;
 };
 const en = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
 const t = (pt: string, english: string) => (en ? english : pt);
 const locale = en ? "en-US" : "pt-BR";
 const period = (day: string) =>
-  new Date(day + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC" });
+  new Date(day + "T12:00:00Z").toLocaleDateString(
+    locale,
+    monthly
+      ? { timeZone: "UTC", year: "numeric", month: "long" }
+      : { timeZone: "UTC" },
+  );
 const value = (n: number) =>
   n.toLocaleString(locale, { maximumFractionDigits: 5 });
 ---
@@ -19,8 +32,9 @@ const value = (n: number) =>
     data-economy-chart
     data-observations={JSON.stringify(rows)}
     data-unit={unit}
+    data-monthly={monthly ? "true" : undefined}
   >
-    <h2>{t("Histórico", "Historical chart")}</h2>
+    <h2>{heading ?? t("Histórico", "Historical chart")}</h2>
     <label>
       {t("Período", "Period")}{" "}
       <select data-period>
@@ -65,8 +79,9 @@ const value = (n: number) =>
   </section>
 )}
 <script>
-  const host = document.querySelector<HTMLElement>("[data-economy-chart]");
-  if (host) {
+  for (const host of document.querySelectorAll<HTMLElement>(
+    "[data-economy-chart]",
+  )) {
     const source = JSON.parse(host.dataset.observations!) as [string, number][];
     const select = host.querySelector<HTMLSelectElement>("[data-period]")!;
     const slider = host.querySelector<HTMLInputElement>("[data-point]")!;
@@ -79,6 +94,9 @@ const value = (n: number) =>
       reading.textContent =
         new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
           timeZone: "UTC",
+          ...(host.dataset.monthly === "true"
+            ? { month: "long" as const, year: "numeric" as const }
+            : {}),
         }) +
         " · " +
         number.toLocaleString(locale, { maximumFractionDigits: 5 }) +

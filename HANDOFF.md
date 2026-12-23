@@ -1,6 +1,12 @@
 # Contexto para a próxima sessão
 
+TAIEX e Formosa usam downloads CSV do catálogo data.gov.tw (conjuntos 11755 e 11669). A série mensal TAIEX vem do conjunto 10804 e deve continuar separada dos fechamentos diários. Ver fontes, atribuição e licença em docs/ATUALIZACAO-FINANCEIRA.md. Os doze índices anteriores não têm autorização de republicação confirmada.
+
+Validação final: 109 testes aprovados, build e lint sem erros; Chrome confirmou os gráficos, filtros temporais e visual mobile e desktop nos dois idiomas. Mapa SEO: 310 URLs, 272 com hreflang e 330 destinos internos.
+
 Procedimento obrigatório para futuras atualizações: [ATUALIZACAO-FINANCEIRA.md](docs/ATUALIZACAO-FINANCEIRA.md). O Codex pesquisa dados oficiais manualmente, confirma licenças, preserva históricos e executa npm run financial:validate. Não usar APIs financeiras.
+
+Publicação confirmada: e3acf3b, CI 51263459646 e Pages 51263570691 aprovados. Domínio principal serve as 48 rotas de bolsas e o sitemap de 304 URLs.
 
 Validação final: 108 testes aprovados, lint, tipos, validação financeira e build de 326 páginas. Chrome a 360 e 1280 px verificou os dois idiomas, busca, filtros, gráficos pessoais, persistência, horários e PWA, sem chamadas a APIs financeiras.
 

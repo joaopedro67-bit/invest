@@ -1,5 +1,7 @@
 # Registro de decisões
 
+- 23/12/2026 · Registrado. Utilizar apenas séries TAIEX e Formosa cobertas pela Open Government Data License de Taiwan, com a média mensal do Banco Central separada de fechamento e sem preencher com dados de terceiros.
+
 - 23/12/2026 · Aprovado pelo proprietário. Atualizações financeiras somente por pesquisa manual do Codex mediante solicitação; nenhum acesso automático a API financeira. Dados históricos licenciados ficam em JSON, com revisão de fonte, data e direitos.
 
 - 23/12/2026 · Registrado. Central do Investidor usa dados de demonstrativos oficiais em JSON. Cotações sem permissão de redistribuição ficam restritas à entrada manual local. Apenas páginas com fundamentos suficientes entram no sitemap.

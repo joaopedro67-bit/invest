@@ -25,6 +25,24 @@ const europe = ["Europa", "Europe"] as const;
 const asia = ["Ásia", "Asia"] as const;
 export const markets: Market[] = [
   {
+    id: "taiwan",
+    name: ["Bolsa de Taiwan (TWSE)", "Taiwan Stock Exchange (TWSE)"],
+    country: ["Taiwan", "Taiwan"],
+    region: asia,
+    city: "Taipei",
+    zone: "Asia/Taipei",
+    currency: "TWD",
+    hours: "09:00–13:30",
+    source: "https://www.twse.com.tw/en/about/company/service.html",
+    description: [
+      "Mercado de ações de Taiwan, com destaque para empresas de semicondutores e tecnologia. A sessão principal usa negociação contínua e leilões na abertura e fechamento.",
+      "Taiwan's equity market includes semiconductor and technology companies. Its main session combines continuous trading with opening and closing auctions.",
+    ],
+    companies: ["TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"],
+    point: [85, 48],
+  },
+
+  {
     id: "b3",
     name: ["B3 — Bolsa do Brasil", "B3 — Brazilian Stock Exchange"],
     country: ["Brasil", "Brazil"],
@@ -228,6 +246,28 @@ export const markets: Market[] = [
   },
 ];
 export const indices: Index[] = [
+  {
+    id: "taiex",
+    name: "TAIEX",
+    markets: ["taiwan"],
+    source: "https://www.twse.com.tw/en/indices/indices/series.html",
+    description: [
+      "Índice de preços ponderado pelo valor de mercado das ações elegíveis da TWSE. A série de fechamento diário e a média mensal do Banco Central de Taiwan são apresentadas separadamente.",
+      "A capitalization-weighted price index of eligible TWSE shares. Daily closes and the central bank's monthly averages are presented separately.",
+    ],
+  },
+  {
+    id: "formosa",
+    name: "Formosa Stock Index",
+    markets: ["taiwan"],
+    source:
+      "https://www.twse.com.tw/downloads/en/products/indices/IndexSen01.pdf",
+    description: [
+      "Índice de preços que reúne as ações das carteiras TAIEX e TPEX, cobrindo os mercados da TWSE e Taipei Exchange. Tem base de 10.000 pontos em dezembro de 2013.",
+      "A price index combining TAIEX and TPEX constituents across the TWSE and Taipei Exchange. Its base was 10,000 points in December 2013.",
+    ],
+  },
+
   {
     id: "ibovespa",
     name: "Ibovespa",

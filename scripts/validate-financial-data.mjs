@@ -50,6 +50,20 @@ for (const [id, s] of Object.entries(markets)) {
     id + ": source, license or date missing",
   );
   rows(s.rows, id, true);
+  if (s.monthly) {
+    assert(
+      s.monthly.source?.startsWith("https://") &&
+        s.monthly.provider &&
+        s.monthly.licenseUrl?.startsWith("https://") &&
+        date(s.monthly.checkedAt),
+      id + ": invalid monthly provenance",
+    );
+    rows(s.monthly.rows, id + " monthly", true);
+    assert(
+      s.monthly.rows.every(([d]) => d.endsWith("-01")),
+      id + ": invalid month",
+    );
+  }
 }
 const investor = await json("public/data/investor.json");
 for (const [id, s] of Object.entries(investor)) {

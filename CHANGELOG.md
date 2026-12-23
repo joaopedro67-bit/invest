@@ -1,6 +1,10 @@
 # Histórico de alterações
 
+23/12/2026 — Taiwan Stock Exchange adicionada ao catálogo, com dados reais TAIEX e Formosa (34 fechamentos diários) e 474 médias mensais TAIEX; gráficos separados, atribuição oficial e nenhum acesso a API.
+
 23/12/2026 — Adicionada seção Bolsas de Valores Mundiais em português e inglês, com 11 bolsas, 12 índices, mapa, filtro, busca, horários, fontes e gráficos pessoais. Removidas consultas financeiras de rede em favor de JSON local.
+
+23/12/2026 — Publicação e3acf3b concluída; CI e Pages aprovados, 48 rotas de bolsas verificadas em produção.
 
 23/12/2026 — Central do Investidor bilíngue, catálogo, comparação, favoritos, dados estáticos SEC/CVM e destaque de instalação PWA nas homes.
 

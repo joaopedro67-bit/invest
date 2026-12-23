@@ -1,5 +1,7 @@
 # Memória oficial
 
+O catálogo de bolsas contém TAIEX e Formosa com dados licenciados pelo portal governamental de Taiwan; a atualização manual lê CSVs oficiais e preserva as séries diárias e mensais separadas.
+
 As centrais de economia, investidor e bolsas utilizam dados locais. Consulte [ATUALIZACAO-FINANCEIRA.md](docs/ATUALIZACAO-FINANCEIRA.md) antes de atualizar qualquer valor. Nenhuma API financeira pode ser utilizada, inclusive durante o build.
 
 A Central do Investidor compartilha componentes nos dois idiomas. A atualização de dados públicos SEC/CVM é manual, conforme docs/ATUALIZACAO-FINANCEIRA.md; preços e favoritos inseridos pelo visitante ficam no navegador.
