@@ -4,81 +4,34 @@ import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ExchangeWidget from "../components/ExchangeWidget.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
-import { series } from "../lib/series";
-const icons: Record<number, string> = {
-  432: "selic",
-  4389: "cdi",
-  433: "ipca",
-  188: "inpc",
-  189: "igpm",
-  27575: "commodities",
-};
-const toolLinks: Record<number, [string, string]> = {
-  432: ["ferramentas/calculo/poupanca/", "Simular rendimento da poupança"],
-  4389: ["ferramentas/calculo/cdb-lci-lca/", "Simular renda fixa"],
-  433: [
-    "ferramentas/planejamento/inflacao-e-poder-de-compra/",
-    "Simular perda do poder de compra",
-  ],
-  188: ["ferramentas/orcamento-mensal/", "Rever o orçamento mensal"],
-  189: ["ferramentas/calculo/aluguel-ou-compra/", "Comparar aluguel e compra"],
-  27575: [
-    "ferramentas/calculo/custo-producao-unitario/",
-    "Estimar custo por unidade",
-  ],
-};
+import { indicators, indicatorSource } from "../data/economy";
+import snapshots from "../../public/data/economy.json";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
-const localizedSeries: Record<number, [string, string, string, string]> = {
-  432: [
-    "Selic target",
-    "% per year",
-    "en/compound-interest-calculator/",
-    "Model compound interest",
-  ],
-  4389: [
-    "Annualized CDI",
-    "% per year",
-    "en/investment-calculator/",
-    "Compare investment scenarios",
-  ],
-  433: [
-    "IPCA consumer price index",
-    "% per month",
-    englishPath(toolLinks[433][0]),
-    "Model purchasing power",
-  ],
-  188: [
-    "INPC consumer price index",
-    "% per month",
-    englishPath(toolLinks[188][0]),
-    "Review your monthly budget",
-  ],
-  189: [
-    "IGP-M general price index",
-    "% per month",
-    englishPath(toolLinks[189][0]),
-    "Compare renting and buying",
-  ],
-  27575: [
-    "IC-Br agriculture commodity index",
-    "index points",
-    englishPath(toolLinks[27575][0]),
-    "Estimate costs per unit",
-  ],
-};
+const data = snapshots as unknown as Record<
+  string,
+  { checkedAt: string; rows: [string, number][] }
+>;
+const locale = english ? "en-US" : "pt-BR";
+const ordered = [...indicators].sort(
+  (a, b) =>
+    Number(b.market === (english ? "US" : "BR")) -
+    Number(a.market === (english ? "US" : "BR")),
+);
+const formatDay = (d: string) =>
+  new Date(d + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC" });
 const link = (path: string) => base + (english ? englishPath(path) : path);
 ---
 
 <BaseLayout
   title={t(
-    "Indicadores econômicos do Brasil | Simula e Poupa",
-    "Brazilian Economic Indicators | Simula e Poupa",
+    "Central econômica: indicadores, notícias e calendário | Simula e Poupa",
+    "Economic Center: Indicators, News and Calendar | Simula e Poupa",
   )}
   description={t(
-    "Consulte Selic, CDI, inflação, salário mínimo, câmbio e índice de commodities agropecuárias com fontes e datas.",
-    "Check Brazilian interest rates, inflation, minimum wage, exchange rates, and agricultural commodity indicators with sources and dates.",
+    "Consulte indicadores do Brasil e dos Estados Unidos, histórico, notícias e calendário econômico.",
+    "Explore U.S. and Brazilian economic indicators, historical charts, news and release dates.",
   )}
   canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
 >
@@ -88,48 +41,63 @@ const link = (path: string) => base + (english ? englishPath(path) : path);
       { label: t("Indicadores", "Indicators") },
     ]}
   />
-  <h1>{t("Indicadores econômicos", "Brazilian economic indicators")}</h1>
+  <h1>{t("Central econômica", "Economic center")}</h1>
   <p>
     {t(
-      "Última observação de cada série do Banco Central. As séries mensais usam a data de referência do mês. Consultas ficam em cache por uma hora.",
-      "These are the latest readings published by the Central Bank of Brazil. Monthly series display their reference month. Lookups are cached for one hour.",
+      "Dados históricos publicados por fontes oficiais. Cada série mostra a data da referência e da consulta.",
+      "Historical data from official sources. Each series shows its observation date and retrieval date.",
     )}
   </p>
   <div class="cards">
-    {series.map(([id, label, unit]) => (
-      <article class="panel">
-        <h2>
-          <Icon name={icons[id]} tile />
-          {english ? localizedSeries[id][0] : label}
-        </h2>
-        <p
-          data-series={id}
-          data-unit={english ? localizedSeries[id][1] : unit}
-          role="status"
-        >
-          {t(
-            "Consulte a fonte se o valor não carregar.",
-            "Check the source if the value does not load.",
+    {ordered.map((item) => {
+      const snapshot = data[item.id];
+      const latest = snapshot?.rows.at(-1);
+      return (
+        <article class="panel">
+          <h2>
+            <Icon name="selic" tile />
+            {english ? item.en : item.pt}
+          </h2>
+          <p>{item.market === "BR" ? "Brasil" : "United States"}</p>
+          {latest ? (
+            <>
+              <strong>
+                {latest[1].toLocaleString(locale, { maximumFractionDigits: 5 })}{" "}
+                {english ? item.unitEn : item.unit}
+              </strong>
+              <p>
+                {t("Referência", "Reference")}: {formatDay(latest[0])} ·{" "}
+                {t("Consulta", "Retrieved")}:{" "}
+                {formatDay(snapshot.checkedAt.slice(0, 10))}
+              </p>
+            </>
+          ) : (
+            <p>{t("Dados indisponíveis", "Data unavailable")}</p>
           )}
-        </p>
-        <a
-          href={
-            "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&series=" +
-            id
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          BCB · SGS {id}
-        </a>
-        <a
-          class="use-indicator"
-          href={base + (english ? localizedSeries[id][2] : toolLinks[id][0])}
-        >
-          {english ? localizedSeries[id][3] : toolLinks[id][1]} →
-        </a>
-      </article>
-    ))}
+          <a
+            href={indicatorSource(item)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.market === "BR"
+              ? "BCB / SGS " + item.series
+              : "FRED / " + item.series}
+          </a>
+          <a
+            class="use-indicator"
+            href={base + t("indicadores/", "en/indicators/") + item.id + "/"}
+          >
+            {t("Histórico e explicação →", "History and explanation →")}
+          </a>
+          <a
+            class="use-indicator"
+            href={base + (english ? item.toolEn : item.tool)}
+          >
+            {t("Calculadora relacionada", "Related calculator")}
+          </a>
+        </article>
+      );
+    })}
     <article class="panel">
       <h2>
         <Icon name="orcamento-mensal" tile />
@@ -184,6 +152,108 @@ const link = (path: string) => base + (english ? englishPath(path) : path);
     </article>
   </div>
   <section class="panel">
+    <h2>{t("Notícias econômicas", "Economic news")}</h2>
+    <article>
+      <h3>
+        {t(
+          "Copom mantém a Selic em dezembro de 2026",
+          "Brazil's Copom holds the Selic target in December 2026",
+        )}
+      </h3>
+      <p>
+        <time datetime="2026-12-09">09/12/2026</time> ·{" "}
+        {t(
+          "O Copom decidiu preservar a meta em 13,75% ao ano. A decisão mantém a referência para as condições de crédito e de aplicações no Brasil.",
+          "The Copom kept its target at 13.75% annually, leaving the benchmark for borrowing and saving conditions in Brazil unchanged.",
+        )}
+      </p>
+      <a
+        href="https://bcb.gov.br/controleinflacao/comunicadoscopom/21352"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        BCB · {t("Comunicado oficial", "Official statement")}
+      </a>
+    </article>
+    <article>
+      <h3>
+        {t(
+          "Fed eleva a faixa-meta em dezembro de 2026",
+          "Fed raises the target range in December 2026",
+        )}
+      </h3>
+      <p>
+        <time datetime="2026-12-09">09/12/2026</time> ·{" "}
+        {t(
+          "O FOMC elevou a faixa-meta em 0,25 ponto percentual, para 4%–4,25%. A decisão é uma referência de política monetária dos EUA.",
+          "The FOMC raised the target range by 0.25 percentage points to 4%–4.25%, setting a new benchmark for U.S. monetary policy.",
+        )}
+      </p>
+      <a
+        href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Federal Reserve · {t("Comunicado oficial", "Official statement")}
+      </a>
+    </article>
+  </section>
+  <section class="panel">
+    <h2>{t("Calendário econômico", "Economic calendar")}</h2>
+    <p>
+      {t(
+        "Datas anunciadas pelas instituições, sujeitas a alterações. Confira os horários e revisões na fonte.",
+        "Dates announced by the institutions and subject to change. Check times and revisions at the source.",
+      )}
+    </p>
+    <ul>
+      <li>
+        <time datetime="2027-01-13">{formatDay("2027-01-13")}</time> ·{" "}
+        {t("IPC dos EUA de dezembro", "U.S. December CPI")} —{" "}
+        <a
+          href="https://www.bls.gov/schedule/2027/01_sched_list.htm"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BLS
+        </a>
+      </li>
+      <li>
+        <time datetime="2027-01-27">{formatDay("2027-01-27")}</time> ·{" "}
+        {t("Decisão do Copom", "Brazil Copom decision")} —{" "}
+        <a
+          href="https://bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=45452&amp;tipo=Comunicado"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BCB
+        </a>
+      </li>
+      {[
+        "2027-01-27",
+        "2027-03-17",
+        "2027-04-28",
+        "2027-06-09",
+        "2027-07-28",
+        "2027-09-15",
+        "2027-10-27",
+        "2027-12-08",
+      ].map((day) => (
+        <li>
+          <time datetime={day}>{formatDay(day)}</time> ·{" "}
+          {t("Decisão prevista do FOMC", "Tentative FOMC decision")} —{" "}
+          <a
+            href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Federal Reserve
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="panel">
     <h2>
       {t("Como interpretar os indicadores", "How to interpret the indicators")}
     </h2>
@@ -201,37 +271,8 @@ const link = (path: string) => base + (english ? englishPath(path) : path);
       {t("Simular juros", "Model compound interest")}
     </a>
   </section>
-  <ExchangeWidget />
+  <ExchangeWidget manualOnly />
 </BaseLayout>
-<script>
-  import { getIndicator } from "../lib/series";
-  const locale = document.documentElement.lang === "en-US" ? "en-US" : "pt-BR";
-  const english = locale === "en-US";
-  document
-    .querySelectorAll<HTMLElement>("[data-series]")
-    .forEach(async (el) => {
-      el.textContent = english ? "Checking…" : "Consultando…";
-      const data = await getIndicator(Number(el.dataset.series));
-      el.textContent = data
-        ? (data.offline
-            ? english
-              ? "Lookup unavailable. Last saved reading · "
-              : "Consulta indisponível. Último registro salvo · "
-            : "") +
-          data.value.toLocaleString(locale, { maximumFractionDigits: 5 }) +
-          " " +
-          el.dataset.unit +
-          " · " +
-          (english
-            ? data.date.replace(/^(\d{2})\/(\d{2})\/(\d{4})$/, "$2/$1/$3")
-            : data.date) +
-          (english ? " · Checked on " : " · Consulta em ") +
-          new Date(data.checked).toLocaleString(locale)
-        : english
-          ? "Currently unavailable."
-          : "Indisponível no momento.";
-    });
-</script>
 <style>
   .use-indicator {
     display: block;

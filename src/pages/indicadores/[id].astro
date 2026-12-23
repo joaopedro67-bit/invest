@@ -1,0 +1,12 @@
+---
+import EconomyDetail from "../../components/EconomyDetail.astro";
+import { indicators } from "../../data/economy";
+export function getStaticPaths() {
+  return indicators.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+---
+
+<EconomyDetail item={Astro.props.item} />

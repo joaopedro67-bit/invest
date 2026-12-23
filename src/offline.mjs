@@ -30,7 +30,7 @@ export default {
         );
       const paths = files
         .filter((path) =>
-          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|(?:en\/)?(?:app\.webmanifest|offline\.html)|.*\.png|favicon\.ico)$/.test(
+          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|(?:en\/)?(?:app\.webmanifest|offline\.html)|data\/economy\.json|.*\.png|favicon\.ico)$/.test(
             path,
           ),
         )

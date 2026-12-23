@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { indicatorSource, type indicators } from "../data/economy";
+import data from "../../public/data/economy.json";
+const { item } = Astro.props as { item: (typeof indicators)[number] };
+const base = import.meta.env.BASE_URL;
+const en = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const snapshot = (
+  data as unknown as Record<
+    string,
+    { checkedAt: string; rows: [string, number][] }
+  >
+)[item.id];
+const rows = snapshot?.rows ?? [];
+const last = rows.at(-1);
+const title = en ? item.en : item.pt;
+const desc = en ? item.explanationEn : item.explanation;
+const unit = en ? item.unitEn : item.unit;
+const locale = en ? "en-US" : "pt-BR";
+const period = (day: string) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC" });
+const value = (n: number) =>
+  n.toLocaleString(locale, { maximumFractionDigits: 5 });
+---
+
+<BaseLayout
+  title={
+    title +
+    t(
+      ": histórico e atualização | Simula e Poupa",
+      ": Historical Data | Simula e Poupa",
+    )
+  }
+  description={desc}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <p>
+    <a href={base + t("indicadores/", "en/indicators/")}>
+      {t("Central econômica", "Economic center")}
+    </a>
+  </p>
+  <h1>{title}</h1>
+  <section class="panel">
+    <h2>{t("Última observação", "Latest observation")}</h2>
+    {last ? (
+      <>
+        <p class="latest">
+          {value(last[1])} {unit}
+        </p>
+        <p>
+          {t("Referência", "Reference")}: {period(last[0])} ·{" "}
+          {t("Consulta", "Retrieved")}:{" "}
+          {period(snapshot.checkedAt.slice(0, 10))}
+        </p>
+      </>
+    ) : (
+      <p>{t("Série indisponível.", "Series unavailable.")}</p>
+    )}
+    <p>
+      {t("Fonte", "Source")}:{" "}
+      <a href={indicatorSource(item)} target="_blank" rel="noopener noreferrer">
+        {item.market === "BR"
+          ? "BCB / SGS " + item.series
+          : "FRED / " + item.series}
+      </a>
+    </p>
+  </section>
+  {rows.length > 1 && (
+    <section
+      class="panel"
+      data-economy-chart
+      data-observations={JSON.stringify(rows)}
+      data-unit={unit}
+    >
+      <h2>{t("Histórico", "Historical chart")}</h2>
+      <label>
+        {t("Período", "Period")}{" "}
+        <select data-period>
+          <option value="365">{t("12 meses", "12 months")}</option>
+          <option value="180">{t("6 meses", "6 months")}</option>
+          <option value="90">{t("3 meses", "3 months")}</option>
+          <option value="0">
+            {t("Todo o histórico", "All available history")}
+          </option>
+        </select>
+      </label>
+      <svg viewBox="0 0 640 240" role="img" aria-label={title} data-plot>
+        <path fill="none" stroke="currentColor" stroke-width="3" />
+      </svg>
+      <label>
+        {t("Explorar observação", "Explore observation")}{" "}
+        <input type="range" min="0" max="0" value="0" data-point />
+      </label>
+      <p role="status" data-reading></p>
+      <details>
+        <summary>{t("Consultar tabela de dados", "View data table")}</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>{t("Data", "Date")}</th>
+              <th>{unit}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows
+              .slice()
+              .reverse()
+              .map(([day, n]) => (
+                <tr>
+                  <td>{period(day)}</td>
+                  <td>{value(n)}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </details>
+    </section>
+  )}
+  <section class="panel">
+    <h2>
+      {t("O que significa este indicador?", "What does this indicator mean?")}
+    </h2>
+    <p>{desc}</p>
+    <p>
+      {t(
+        "Os dados são históricos, podem ser revisados e não garantem resultados futuros.",
+        "Historical observations may be revised and do not guarantee future results.",
+      )}
+    </p>
+    <a href={base + (en ? item.toolEn : item.tool)}>
+      {t(
+        "Explorar uma calculadora relacionada",
+        "Explore a related calculator",
+      )}
+    </a>
+  </section>
+</BaseLayout>
+<script>
+  const host = document.querySelector<HTMLElement>("[data-economy-chart]");
+  if (host) {
+    const source = JSON.parse(host.dataset.observations!) as [string, number][];
+    const select = host.querySelector<HTMLSelectElement>("[data-period]")!;
+    const slider = host.querySelector<HTMLInputElement>("[data-point]")!;
+    const plot = host.querySelector<SVGPathElement>("path")!;
+    const reading = host.querySelector("[data-reading]")!;
+    let visible = source;
+    const locale = document.documentElement.lang;
+    function read() {
+      const [day, number] = visible[Number(slider.value)];
+      reading.textContent =
+        new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
+          timeZone: "UTC",
+        }) +
+        " · " +
+        number.toLocaleString(locale, { maximumFractionDigits: 5 }) +
+        " " +
+        host!.dataset.unit;
+    }
+    function draw() {
+      const days = Number(select.value);
+      const end = Date.parse(source.at(-1)![0]);
+      visible = days
+        ? source.filter(([day]) => Date.parse(day) >= end - days * 86400000)
+        : source;
+      const values = visible.map(([, v]) => v);
+      const min = Math.min(...values),
+        max = Math.max(...values);
+      const start = Date.parse(visible[0][0]);
+      plot.setAttribute(
+        "d",
+        visible
+          .map(
+            ([day, v], i) =>
+              (i ? "L" : "M") +
+              (20 +
+                (600 * (Date.parse(day) - start)) / Math.max(1, end - start)) +
+              " " +
+              (220 - (200 * (v - min)) / Math.max(max - min, 0.000001)),
+          )
+          .join(" "),
+      );
+      slider.max = String(visible.length - 1);
+      slider.value = slider.max;
+      read();
+    }
+    slider.addEventListener("input", read);
+    select.addEventListener("change", draw);
+    draw();
+  }
+</script>
+<style>
+  section {
+    margin-block: 1rem;
+  }
+  .latest {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  svg {
+    width: 100%;
+    color: var(--accent);
+    display: block;
+  }
+  input[type="range"] {
+    width: 100%;
+  }
+  table {
+    width: 100%;
+    text-align: left;
+  }
+</style>

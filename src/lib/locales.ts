@@ -3,6 +3,7 @@ import { localizedPortalTools } from "../data/portal-tools.en.ts";
 import { storeItems, usStoreItems } from "../data/spreadsheet-store.ts";
 import { usTools } from "../data/us-tools.ts";
 import { usPages } from "../data/us-pages.ts";
+import { economyPaths, economyEnglishPaths } from "../data/economy.ts";
 
 export const localizedPairs = [
   ["", "en/"],
@@ -27,6 +28,9 @@ export const localizedPairs = [
   ["glossario/reserva-de-emergencia/", "en/emergency-fund-term/"],
   ["glossario/saldo-do-orcamento/", "en/budget-balance-term/"],
   ["indicadores/", "en/indicators/"],
+  ...economyPaths.map(
+    (path, index) => [path, economyEnglishPaths[index]] as const,
+  ),
   ["painel/", "en/dashboard/"],
   ["minhas-financas/", "en/my-finances/"],
   ["ferramentas/custo-de-racao/", "en/feed-cost-and-conversion-calculator/"],
@@ -84,6 +88,7 @@ export const englishPaths = [
   "en/glossary/",
   "en/learning-paths/",
   "en/indicators/",
+  ...economyEnglishPaths,
   "en/my-finances/",
   "en/spreadsheets/",
   ...usStoreItems.map(({ slug }) => `en/spreadsheets/${slug}/`),

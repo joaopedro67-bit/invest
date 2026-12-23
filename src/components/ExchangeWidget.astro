@@ -10,6 +10,7 @@ import archive from "../data/ptax-snapshot.json";
 const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
 const snapshot = { ...archive };
+const { manualOnly = false } = Astro.props as { manualOnly?: boolean };
 if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   await Promise.allSettled(
     currencies.map(async (currency) => {
@@ -25,6 +26,7 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
   id="cotacoes"
   aria-labelledby="titulo-cotacoes"
   data-exchange
+  data-manual-only={manualOnly ? "true" : undefined}
   data-ptax={JSON.stringify(snapshot)}
 >
   <header>

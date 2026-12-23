@@ -202,6 +202,7 @@ function mount(section: HTMLElement) {
         `[data-quote="${currency}"] [data-quote-status]`,
       )!.textContent = t("Consultando cotação…", "Checking rate…");
     }
+    if (section.dataset.manualOnly === "true" && !force) return;
     try {
       const quote = await fetchClosingQuote(currency);
       if (backup && quote.observedAt < backup.quote.observedAt) {
@@ -306,6 +307,7 @@ function mount(section: HTMLElement) {
   });
 
   function checkVisible() {
+    if (section.dataset.manualOnly === "true") return;
     if (!started || document.hidden || Date.now() - lastCheck < cacheDuration)
       return;
     const rect = section.getBoundingClientRect();
