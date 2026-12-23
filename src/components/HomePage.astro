@@ -1,4 +1,5 @@
 ---
+import InstallApp from "./InstallApp.astro";
 import { portalLinks, recentSlugs } from "../lib/portal";
 import Icon from "../components/Icon.astro";
 import { centerCopy } from "../data/center-copy.en";
@@ -352,6 +353,7 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       </section>
     </div>
   </section>
+  <InstallApp featured />
   <section
     class="panel home-spreadsheets"
     id="planilhas-em-destaque"
@@ -584,6 +586,32 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
           <strong>{t("Objetivos financeiros", "Financial goals")}</strong>
           <small>
             {t("Encontre por onde começar", "Find a starting point")}
+          </small>
+        </span>
+      </a>
+      <a href={base + t("bolsas-de-valores/", "en/stock-exchanges/")}>
+        <Icon name="selic" tile />
+        <span>
+          <strong>
+            {t("Bolsas de Valores Mundiais", "Global Stock Exchanges")}
+          </strong>
+          <small>
+            {t(
+              "Explore bolsas, índices e horários",
+              "Explore exchanges, indices and hours",
+            )}
+          </small>
+        </span>
+      </a>
+      <a href={base + t("investidor/", "en/investor/")}>
+        <Icon name="juros-compostos" tile />
+        <span>
+          <strong>{t("Central do Investidor", "Investor Center")}</strong>
+          <small>
+            {t(
+              "Explore ativos e fundamentos",
+              "Explore assets and fundamentals",
+            )}
           </small>
         </span>
       </a>

@@ -2,19 +2,8 @@ export const currencies = ["USD", "EUR"] as const;
 export type Currency = (typeof currencies)[number];
 
 const day = 24 * 60 * 60 * 1000;
-export const cacheDuration = 15 * 60 * 1000;
 const staleAfter = 3 * day;
 const usableFor = 7 * day;
-const endpoint =
-  "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)";
-
-const dateInBrazil = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/Sao_Paulo",
-  month: "2-digit",
-  day: "2-digit",
-  year: "numeric",
-});
-
 export interface ClosingQuote {
   rate: number;
   change: number | null;
@@ -118,24 +107,16 @@ export function quoteReading(
   };
 }
 
-export async function fetchClosingQuote(
-  currency: Currency,
-  fetcher = fetch,
-  clock = Date.now,
-): Promise<ClosingQuote> {
-  const now = clock();
-  const start = dateInBrazil.format(now - 14 * day).replaceAll("/", "-");
-  const end = dateInBrazil.format(now).replaceAll("/", "-");
-  const url =
-    `${endpoint}?@moeda='${currency}'&@dataInicial='${start}'` +
-    `&@dataFinalCotacao='${end}'&$format=json`;
-  const response = await fetcher(url, {
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok)
-    throw new Error(`PTAX respondeu com HTTP ${response.status}`);
-  const data: unknown = await response.json();
-  return parseClosingQuote(data, clock());
+export function historicalQuoteReading(
+  value: unknown,
+  now: number,
+): QuoteReading | undefined {
+  if (
+    !record(value) ||
+    !positive(value.fetchedAt) ||
+    !usableQuote(value, value.fetchedAt) ||
+    value.fetchedAt > now
+  )
+    return undefined;
+  return { quote: value, stale: now - value.observedAt > staleAfter };
 }

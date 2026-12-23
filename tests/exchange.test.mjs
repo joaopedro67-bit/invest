@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { URL } from "node:url";
 import { convertAmount, parseAmount } from "../src/lib/currency-conversion.ts";
 import { quoteChange } from "../src/lib/format-number.ts";
 import {
-  fetchClosingQuote,
+  historicalQuoteReading,
   parseClosingQuote,
   quoteReading,
 } from "../src/lib/ptax.ts";
@@ -69,38 +68,18 @@ test("uma falha conserva um fechamento utilizável com aviso de atraso", () => {
   assert.equal(quoteReading({ ...quote, fetchedAt: now + 1 }, now), undefined);
 });
 
-test("a consulta envia apenas par e período e propaga falhas", async () => {
-  const quote = await fetchClosingQuote(
-    "EUR",
-    async (url, options) => {
-      assert.equal(new URL(url).hostname, "olinda.bcb.gov.br");
-      assert.equal(
-        new URL(url).search,
-        "?@moeda=%27EUR%27&@dataInicial=%2709-02-2030%27&@dataFinalCotacao=%2709-16-2030%27&$format=json",
-      );
-      assert.equal(options.credentials, "omit");
-      assert.equal(options.referrerPolicy, "no-referrer");
-      assert.ok(options.signal instanceof globalThis.AbortSignal);
-      return globalThis.Response.json({ value: [latest] });
-    },
-    () => now,
-  );
-  assert.equal(quote.rate, 6);
-  await assert.rejects(
-    fetchClosingQuote(
-      "USD",
-      async () => new globalThis.Response(null, { status: 503 }),
-    ),
-    /HTTP 503/,
-  );
-  await assert.rejects(
-    fetchClosingQuote("USD", async () => {
-      throw new globalThis.DOMException("Tempo esgotado", "TimeoutError");
-    }),
-    { name: "TimeoutError" },
+test("o registro histórico continua disponível com aviso de atraso, sem consulta de rede", () => {
+  const quote = parseClosingQuote({ value: [latest, older] }, now);
+  assert.deepEqual(historicalQuoteReading(quote, now + 30 * day), {
+    quote,
+    stale: true,
+  });
+  assert.equal(historicalQuoteReading({ ...quote, rate: 0 }, now), undefined);
+  assert.equal(
+    historicalQuoteReading({ ...quote, fetchedAt: now + 1 }, now),
+    undefined,
   );
 });
-
 test("a conversão usa valores em pt-BR e funciona nos dois sentidos", () => {
   assert.equal(parseAmount("1.234,56"), 1234.56);
   assert.equal(parseAmount(" 0,00 "), 0);

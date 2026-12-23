@@ -58,7 +58,7 @@ export const usTools: Record<string, UsTool> = {
   "savings-calculator": {
     title: "Savings Goal Calculator",
     description:
-      "Find how much to save each month to reach a goal based on your starting balance and deadline.",
+      "Find how much you need to save per month or how long it will take to reach your savings goal. Start with your current balance and target amount.",
     fields: [
       ["Savings goal ($)", 5000, 1, 10000000, "0.01"],
       principal,
@@ -109,7 +109,7 @@ export const usTools: Record<string, UsTool> = {
   "mortgage-calculator": {
     title: "Fixed-Rate Mortgage Calculator",
     description:
-      "Estimate monthly mortgage principal, interest, and housing costs with down payment, term, property tax, insurance, and optional monthly charges.",
+      "Estimate a fixed-rate monthly mortgage payment with your down payment, property taxes, insurance, and optional PMI or HOA dues.",
     fields: [
       ["Home price ($)", 350000, 1, 10000000, "0.01"],
       ["Down payment ($)", 70000, 0, 10000000, "0.01"],

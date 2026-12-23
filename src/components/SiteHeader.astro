@@ -15,8 +15,11 @@ const home = import.meta.env.BASE_URL;
 const toolsHref = home + (english ? "en/" : "") + "#calculadoras";
 const currentPath = Astro.url.pathname;
 const financesHref = home + (english ? "en/my-finances/" : "minhas-financas/");
+const marketsHref =
+  home + (english ? "en/stock-exchanges/" : "bolsas-de-valores/");
 const menu = [
   ...links,
+  { href: marketsHref, label: english ? "Markets" : "Bolsas mundiais" },
   { href: financesHref, label: english ? "My Finances" : "Minhas Finanças" },
 ];
 ---
@@ -57,17 +60,19 @@ const menu = [
               >
                 <Icon
                   name={
-                    href === financesHref
-                      ? "orcamento-mensal"
-                      : href === home + "en/"
-                        ? home
-                        : href === toolsHref
-                          ? home + "#calculadoras"
-                          : href === home + "en/goals/"
-                            ? "objetivos"
-                            : href === home + "en/favorites/"
-                              ? "favoritos"
-                              : href
+                    href === marketsHref
+                      ? "selic"
+                      : href === financesHref
+                        ? "orcamento-mensal"
+                        : href === home + "en/"
+                          ? home
+                          : href === toolsHref
+                            ? home + "#calculadoras"
+                            : href === home + "en/goals/"
+                              ? "objetivos"
+                              : href === home + "en/favorites/"
+                                ? "favoritos"
+                                : href
                   }
                 />
                 {label}

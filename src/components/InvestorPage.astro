@@ -1,0 +1,363 @@
+---
+import ManualMarketHistory from "./ManualMarketHistory.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { assets, type Asset } from "../data/investor";
+import snapshots from "../../public/data/investor.json";
+const { asset } = Astro.props as { asset?: Asset };
+const base = import.meta.env.BASE_URL;
+const en = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const folder = base + t("investidor/", "en/investor/");
+const labels: Record<string, string> = {
+  stock: t("Ações", "Stocks"),
+  fii: "FIIs",
+  etf: "ETFs",
+  reit: "REITs",
+};
+const list = [...assets].sort(
+  (a, b) =>
+    Number(b.market === (en ? "US" : "BR")) -
+    Number(a.market === (en ? "US" : "BR")),
+);
+type Fact = { date: string; value: number; filed: string };
+type Snapshot = {
+  source: string;
+  checkedAt: string;
+  currency?: string;
+  earnings: Fact[];
+  equity: Fact[];
+  eps: Fact[];
+  dividends: Fact[];
+  shares?: Fact[];
+};
+const data = snapshots as Record<string, Snapshot>;
+const snapshot = asset && data[asset.ticker];
+const equity = snapshot?.equity.at(-1);
+const shares = snapshot?.shares?.find((s) => s.date === equity?.date);
+const bookValue =
+  equity && shares && equity.value > 0 && shares.value > 0
+    ? equity.value / shares.value
+    : undefined;
+const currency = asset?.market === "BR" ? "BRL" : "USD";
+const title = asset
+  ? asset.ticker + " — " + asset.name
+  : t("Central do Investidor", "Investor Center");
+const description = asset
+  ? asset.description[en ? 1 : 0]
+  : t(
+      "Pesquise ações, FIIs, ETFs e REITs e compare informações financeiras.",
+      "Search stocks, FIIs, ETFs and REITs and compare financial information.",
+    );
+const fmt = (v: number) =>
+  v.toLocaleString(en ? "en-US" : "pt-BR", { maximumFractionDigits: 2 });
+const roe = (a: Asset) => {
+  const s = data[a.ticker];
+  const income = s?.earnings.at(-1);
+  const current = s?.equity.find((x) => x.date === income?.date);
+  const prior = s?.equity
+    .filter((x) => {
+      const days =
+        (Date.parse(income?.date ?? "") - Date.parse(x.date)) / 86400000;
+      return days >= 330 && days <= 400;
+    })
+    .at(-1);
+  return income && current && prior && current.value + prior.value > 0
+    ? {
+        value: (income.value / ((current.value + prior.value) / 2)) * 100,
+        date: income.date,
+      }
+    : undefined;
+};
+---
+
+<BaseLayout
+  title={
+    title +
+    (asset ? t(" – Fundamentos", " – Fundamentals") : "") +
+    " | Simula e Poupa"
+  }
+  description={description}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <a href={asset ? folder : base + t("centrais/investe/", "en/hubs/investe/")}>
+    {asset
+      ? t("← Todos os ativos", "← All assets")
+      : t("← Central Investe", "← Invest hub")}
+  </a>
+  <h1>{title}</h1>
+  <p>
+    <a href={base + t("bolsas-de-valores/", "en/stock-exchanges/")}>
+      {t("Bolsas de Valores Mundiais", "Global Stock Exchanges")}
+    </a>
+  </p>
+  <p>{description}</p>
+  <p class="panel">
+    {t(
+      "Pesquisa educativa. As cotações públicas não estão disponíveis nesta central; registre preços localmente quando desejar. Os dados de balanço são históricos e não constituem recomendação.",
+      "Educational research. Public quotes are unavailable here; enter prices locally if desired. Filing data is historical and does not constitute a recommendation.",
+    )}
+  </p>
+  {asset ? (
+    <>
+      <section class="panel">
+        <h2>{t("Perfil e fundamentos", "Profile and fundamentals")}</h2>
+        <p>
+          {labels[asset.category]} · {asset.sector[en ? 1 : 0]} · {asset.market}{" "}
+          · {asset.market === "BR" ? "BRL" : "USD"}
+        </p>
+        <p>
+          <a href={asset.source} target="_blank" rel="noopener noreferrer">
+            {t("Fonte oficial / emissor", "Official source / issuer")}
+          </a>
+        </p>
+        {snapshot ? (
+          <>
+            <p>
+              <a
+                href={snapshot.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {asset.market === "BR" ? "CVM / DFP" : "SEC EDGAR"}
+              </a>{" "}
+              · {t("Consultado em", "Retrieved")}{" "}
+              {snapshot.checkedAt.slice(0, 10)}
+            </p>
+            <p>
+              {t("Lucro anual", "Annual net income")}:{" "}
+              {snapshot.earnings.at(-1)
+                ? fmt(snapshot.earnings.at(-1)!.value) +
+                  " " +
+                  currency +
+                  " · " +
+                  snapshot.earnings.at(-1)!.date
+                : "—"}
+            </p>
+            <p>
+              {t("Patrimônio líquido", "Stockholders’ equity")}:{" "}
+              {snapshot.equity.at(-1)
+                ? fmt(snapshot.equity.at(-1)!.value) +
+                  " " +
+                  currency +
+                  " · " +
+                  snapshot.equity.at(-1)!.date
+                : "—"}
+            </p>
+            <p>
+              ROE:{" "}
+              {roe(asset)
+                ? fmt(roe(asset)!.value) + "% · " + roe(asset)!.date
+                : "—"}
+            </p>
+            <p>
+              {t("Lucro diluído por ação", "Diluted earnings per share")}:{" "}
+              {snapshot.eps.at(-1)
+                ? fmt(snapshot.eps.at(-1)!.value) +
+                  " " +
+                  currency +
+                  " · " +
+                  snapshot.eps.at(-1)!.date
+                : "—"}
+            </p>
+            <h3>
+              {t(
+                "Dividendos declarados por ação (ano fiscal)",
+                "Declared dividends per share (fiscal year)",
+              )}
+            </h3>
+            {snapshot.dividends.length ? (
+              <ul>
+                {snapshot.dividends.map((row) => (
+                  <li>
+                    {row.date} · USD {fmt(row.value)}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>{t("Sem dados nessa fonte.", "No data from this source.")}</p>
+            )}
+          </>
+        ) : (
+          <p>
+            {t(
+              "Dados fundamentalistas e dividendos indisponíveis na base atual.",
+              "Fundamentals and dividends unavailable in the current dataset.",
+            )}
+          </p>
+        )}
+        <p>
+          {t(
+            "P/L, P/VP e Dividend Yield dependem de cotação e dados compatíveis; indisponíveis na base pública.",
+            "P/E, P/B and dividend yield require compatible price and filing data; unavailable in the public dataset.",
+          )}
+        </p>
+      </section>
+      <ManualMarketHistory
+        ticker={asset.ticker}
+        unit={currency}
+        bookValue={bookValue}
+        equity={equity}
+        eps={snapshot?.eps.at(-1)}
+        dividend={snapshot?.dividends.at(-1)}
+      />
+    </>
+  ) : (
+    <>
+      <section class="panel" data-investor-catalog>
+        <label>
+          {t("Buscar ativo", "Search assets")}{" "}
+          <input type="search" data-search placeholder="AAPL, PETR4..." />
+        </label>
+        <div class="filters">
+          <label>
+            {t("Categoria", "Category")}{" "}
+            <select data-filter="category">
+              <option value="">{t("Todas", "All")}</option>
+              {Object.entries(labels).map(([key, label]) => (
+                <option value={key}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("Mercado", "Market")}{" "}
+            <select data-filter="market">
+              <option value="">{t("Todos", "All")}</option>
+              <option>BR</option>
+              <option>US</option>
+            </select>
+          </label>
+          <label>
+            {t("Setor", "Sector")}{" "}
+            <select data-filter="sector">
+              <option value="">{t("Todos", "All")}</option>
+              {[...new Set(list.map((a) => a.sector[en ? 1 : 0]))].map((s) => (
+                <option>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" data-favorites-only />{" "}
+            {t("Só favoritos", "Favorites only")}
+          </label>
+        </div>
+        <p data-count aria-live="polite"></p>
+        <div class="catalog">
+          {list.map((a) => (
+            <article
+              class="panel"
+              data-asset={a.ticker}
+              data-category={a.category}
+              data-market={a.market}
+              data-sector={a.sector[en ? 1 : 0]}
+            >
+              <h2>
+                <a href={folder + a.ticker.toLowerCase() + "/"}>
+                  {a.ticker} · {a.name}
+                </a>
+              </h2>
+              <p>
+                {labels[a.category]} · {a.sector[en ? 1 : 0]} · {a.market}
+              </p>
+              <p>{a.description[en ? 1 : 0]}</p>
+              <button type="button" data-favorite aria-pressed="false">
+                ☆ {t("Favorito", "Favorite")}
+              </button>
+              <label>
+                <input type="checkbox" data-compare />{" "}
+                {t("Comparar", "Compare")}
+              </label>
+              <p hidden data-metrics>
+                {t("ROE", "ROE")}:{" "}
+                {roe(a) ? fmt(roe(a)!.value) + "% · " + roe(a)!.date : "—"} |{" "}
+                {t("Lucro por ação (USD)", "Earnings per share (USD)")}:{" "}
+                {data[a.ticker]?.eps.at(-1)
+                  ? fmt(data[a.ticker].eps.at(-1)!.value) +
+                    " · " +
+                    data[a.ticker].eps.at(-1)!.date
+                  : "—"}
+              </p>
+            </article>
+          ))}
+        </div>
+        <h2>{t("Comparação selecionada", "Selected comparison")}</h2>
+        <div data-comparison aria-live="polite"></div>
+      </section>
+    </>
+  )}
+  <section class="panel">
+    <h2>
+      {t("Entenda os indicadores e riscos", "Understand indicators and risks")}
+    </h2>
+    <ul>
+      <li>
+        {t(
+          "P/L: preço dividido pelo lucro por ação. Lucro negativo torna o múltiplo pouco informativo.",
+          "P/E: price divided by earnings per share. Negative earnings make this multiple less informative.",
+        )}
+      </li>
+      <li>
+        {t(
+          "P/VP: preço dividido pelo patrimônio por ação.",
+          "P/B: price divided by book value per share.",
+        )}
+      </li>
+      <li>
+        {t(
+          "Dividend Yield: dividendos por ação em um período divididos pelo preço da ação.",
+          "Dividend yield: dividends per share over a period divided by the share price.",
+        )}
+      </li>
+      <li>
+        {t(
+          "ROE: lucro anual dividido pelo patrimônio líquido médio. Compare períodos e setores semelhantes.",
+          "ROE: annual profit divided by average equity. Compare similar periods and industries.",
+        )}
+      </li>
+    </ul>
+    <p>
+      {t(
+        "Ações, fundos e ETFs podem perder valor. Resultados passados não garantem resultados futuros.",
+        "Stocks, funds and ETFs can lose value. Past performance does not guarantee future results.",
+      )}
+    </p>
+    <p>
+      <a href={base + t("indicadores/", "en/indicators/")}>
+        {t("Central Econômica", "Economic Center")}
+      </a>{" "}
+      ·{" "}
+      <a
+        href={
+          base +
+          t("ferramentas/juros-compostos/", "en/compound-interest-calculator/")
+        }
+      >
+        {t("Simular juros compostos", "Compound interest calculator")}
+      </a>
+    </p>
+  </section>
+</BaseLayout>
+<script>
+  import "../scripts/investor";
+</script>
+<style>
+  .filters,
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  section {
+    margin-block: 1.2rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  [aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

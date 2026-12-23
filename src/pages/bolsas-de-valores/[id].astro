@@ -1,0 +1,15 @@
+---
+import MarketsPage from "../../components/MarketsPage.astro";
+import { markets, indices } from "../../data/world-markets";
+export function getStaticPaths() {
+  return [
+    ...markets.map((m) => ({ params: { id: m.id }, props: { market: m } })),
+    ...indices.map((i) => ({
+      params: { id: "indice-" + i.id },
+      props: { index: i },
+    })),
+  ];
+}
+---
+
+<MarketsPage {...Astro.props} />

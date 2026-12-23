@@ -1,5 +1,9 @@
 # Memória oficial
 
+As centrais de economia, investidor e bolsas utilizam dados locais. Consulte [ATUALIZACAO-FINANCEIRA.md](docs/ATUALIZACAO-FINANCEIRA.md) antes de atualizar qualquer valor. Nenhuma API financeira pode ser utilizada, inclusive durante o build.
+
+A Central do Investidor compartilha componentes nos dois idiomas. A atualização de dados públicos SEC/CVM é manual, conforme docs/ATUALIZACAO-FINANCEIRA.md; preços e favoritos inseridos pelo visitante ficam no navegador.
+
 Minhas Finanças e My Finances usam os painéis existentes e armazenamento separado por moeda. Os painéis têm noindex e bloqueiam o Analytics. A descoberta pelo Google usa somente as páginas públicas de apresentação.
 
 O checklist I18N-PARITY.md é o registro obrigatório da internacionalização, com conclusão condicionada a implementação e teste.

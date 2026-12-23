@@ -1,4 +1,5 @@
 import { portalLinks } from "../src/lib/portal.ts";
+import { marketPaths } from "../src/data/world-markets.ts";
 import { centers } from "../src/data/centers.ts";
 import { englishPaths } from "../src/lib/locales.ts";
 import assert from "node:assert/strict";
@@ -276,6 +277,11 @@ export async function GET() {
         "",
         "objetivos/",
         "indicadores/",
+        ...marketPaths,
+        "investidor/",
+        ...["petr4", "vale3", "aapl", "msft", "o"].map(
+          (t) => "investidor/" + t + "/",
+        ),
         ...[
           "selic",
           "cdi",

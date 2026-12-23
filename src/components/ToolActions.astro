@@ -41,6 +41,7 @@ function category(item: (typeof catalog)[number]) {
     : (legacy[item.id.slice(11)] ?? "Agropecuária");
 }
 const nextSteps: Record<string, string[]> = {
+  "cdb-lci-lca": ["comparador-renda-fixa", "tesouro-direto", "poupanca"],
   "tesouro-direto": [
     "comparador-renda-fixa",
     "cdb-lci-lca",

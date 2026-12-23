@@ -4,7 +4,13 @@ import { storeItems } from "../data/spreadsheet-store";
 import { englishPaths } from "./locales";
 import { economyPaths } from "../data/economy";
 
+import { investorPaths } from "../data/investor";
+import { marketPaths } from "../data/world-markets";
 export const coreIndexablePaths = [
+  ...marketPaths,
+  ...investorPaths.filter(
+    (p) => !p.match(/\/(hglg11|knri11|bova11|ivvb11|spy|voo)\/$/),
+  ),
   ...englishPaths,
   "",
   "objetivos/",

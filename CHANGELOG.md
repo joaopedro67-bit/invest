@@ -1,5 +1,27 @@
 # Histórico de alterações
 
+23/12/2026 — Adicionada seção Bolsas de Valores Mundiais em português e inglês, com 11 bolsas, 12 índices, mapa, filtro, busca, horários, fontes e gráficos pessoais. Removidas consultas financeiras de rede em favor de JSON local.
+
+23/12/2026 — Central do Investidor bilíngue, catálogo, comparação, favoritos, dados estáticos SEC/CVM e destaque de instalação PWA nas homes.
+
+- Central econômica com indicadores do Brasil e dos EUA, históricos, calendário, notícias e integração com calculadoras.
+
+- Corrigidas dependências sinalizadas pela auditoria do npm. Astro atualizado para 7.5.3.
+
+- PWA em pt-BR e en-US com instalação guiada, uso offline das calculadoras e de Minhas Finanças e aviso de atualização sem recarregamento forçado.
+
+- Finalização de Minhas Finanças com destaque na home e no menu, demonstração bilíngue, instruções de uso, confirmação de restauração e download PDF local.
+
+- Minhas Finanças em pt-BR e en-US reutiliza o painel local. Inclui categorias, orçamento, metas, edição de lançamentos, cancelamento de recorrências, relatórios e backup completo.
+
+- Configurado GA4 para pt-BR e en-US, com eventos explícitos, consentimento separado e URLs sem parâmetros ou fragmentos.
+
+- Centralizadas recomendações pós-cálculo em pt-BR e en-US. Compartilhamento por endereço sem dados, relatório para salvar em PDF, exclusão do histórico e opção separada de estatísticas.
+
+- Consolidada a declaração pública do favicon verde e verificados ícones Apple, PWA e imagens sociais.
+
+- Mapa de palavras-chave por URL, alternativas de idiomas no sitemap e ajustes de conteúdo e links nas ferramentas de CDB, metas e hipoteca.
+
 Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
 
 - Gerados cinco XLSX localizados em inglês americano e USD, com validação de fórmulas, reabertura e estrutura dos arquivos, mantidos em armazenamento privado.

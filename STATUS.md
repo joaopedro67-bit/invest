@@ -1,5 +1,33 @@
 # Estado do projeto
 
+Bolsas de Valores Mundiais: catálogo bilíngue de 11 bolsas e 12 índices, 48 novas rotas, mapa esquemático, horários, busca e filtros, histórico local e integração com PWA. Sem cotações públicas licenciadas confirmadas. Conversor e importação de indicadores usam JSON estático. Publicação autorizada, validação concluída e envio ao GitHub em andamento.
+
+Validação final: 108 testes aprovados, lint, tipos, validação financeira e build de 326 páginas. Auditoria SEO de 304 URLs indexáveis, 266 com hreflang e 324 destinos internos. Chrome a 360 e 1280 px verificou os dois idiomas, busca, filtros, gráficos pessoais, persistência, horários e PWA, sem chamadas a APIs financeiras.
+
+Central do Investidor implementada localmente. Catálogo bilíngue com onze ativos, filtros, favoritos, comparação, preços manuais e fundamentos oficiais SEC/CVM para cinco ativos. Destaque PWA nas duas homes. Publicação pendente de autorização.
+
+Validação local final: 106 testes aprovados, lint e checagem Astro sem erros, build de 278 páginas. Chrome a 360 px verificou filtros, favoritos, comparação, preços persistidos, P/VP local e instruções de instalação nos dois idiomas.
+
+Central econômica bilíngue publicada no commit `f5311c7`: nove séries históricas oficiais em JSON, 18 páginas individuais, gráficos, resumos de comunicados e agenda. 106 testes aprovados, CI e deploy aprovados. Chrome verificou os gráficos a 360 px sem chamadas às APIs de indicadores. Atualização manual com `npm run economy:update`.
+
+A auditoria do npm voltou a indicar zero vulnerabilidades após atualizar Astro para 7.5.3 e corrigir as dependências transitivas do otimizador de SVG. Commit `961801b` aprovado no CI de raiz e subdiretório, publicado na Cloudflare após nova tentativa e validado em produção.
+
+PWA bilíngue publicado em `731efde`. Produção confirmou manifestos, sitemap, GA4 e AdSense. Os 105 testes passaram nos builds locais. Chrome confirmou elegibilidade de instalação, cálculos e lançamentos offline, atualização ao reabrir e preservação dos registros. A auditoria remota sinalizou dependências preexistentes no lockfile, que ficou intacto.
+
+Minhas Finanças publicado no commit `6e20805`. Produção confirmou as duas páginas públicas canônicas no sitemap e os dois painéis com noindex. Os 104 testes passaram. Chrome verificou os dois idiomas a 360 px e 1280 px, demonstração, restauração pelo seletor, download PDF e persistência após reinício em perfil isolado.
+
+Minhas Finanças e My Finances prontos na prévia local, com 103 testes aprovados. O painel mantém URLs e chaves por moeda. As páginas de apresentação entram no sitemap e os painéis ficam com noindex e sem GA4. Navegador confirmou cadastro, edição, orçamento, metas, persistência, separação BRL/USD, downloads de CSV e JSON e layout a 360 px. A validação do conteúdo de backup foi automatizada.
+
+GA4 do Simula e Poupa configurado com `G-5C88MTKLM0` nos builds indexáveis do domínio. A medição otimizada foi desativada no fluxo Web. A tag exige consentimento específico.
+
+Retenção publicada no commit `bb5c695`. CI de raiz e subdiretório e deploy do Workers passaram. Juros compostos de pt-BR e en-US verificados em produção, com HTTP 200, recomendações, compartilhamento sem valores, PDF e exclusão de histórico. GA4 depende de `GA_MEASUREMENT_ID` e de consentimento separado.
+
+Prévia de juros compostos revisada em 360 px nos dois idiomas, com resultados e recomendações sem rolagem horizontal. O teste em inglês confirmou salvamento e exclusão de cenários e a ausência da tag do Analytics após escolher somente recursos essenciais.
+
+Favicon verde de 96 × 96 definido como único ícone anunciado no HTML pt-BR e en-US, com URL estável `/favicon.png`. O Apple Touch Icon usa `/apple-touch-icon.png`. Ajuste local.
+
+SEO local com mapa das 226 URLs indexáveis e 94 pares de idiomas no sitemap. Ajustes editoriais em CDB, metas e hipoteca. Consulte [o relatório](docs/KEYWORD-MAP.md).
+
 Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
 
 Cinco arquivos XLSX internacionais foram criados e validados em armazenamento privado. Cada um contém cinco abas, dois gráficos, fórmulas e dados fictícios em USD. Checkouts USD permanecem pendentes.

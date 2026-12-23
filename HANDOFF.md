@@ -1,5 +1,31 @@
 # Contexto para a próxima sessão
 
+Procedimento obrigatório para futuras atualizações: [ATUALIZACAO-FINANCEIRA.md](docs/ATUALIZACAO-FINANCEIRA.md). O Codex pesquisa dados oficiais manualmente, confirma licenças, preserva históricos e executa npm run financial:validate. Não usar APIs financeiras.
+
+Validação final: 108 testes aprovados, lint, tipos, validação financeira e build de 326 páginas. Chrome a 360 e 1280 px verificou os dois idiomas, busca, filtros, gráficos pessoais, persistência, horários e PWA, sem chamadas a APIs financeiras.
+
+Central do Investidor: consulte docs/ATUALIZACAO-FINANCEIRA.md para atualizações manuais; detalhes em [INVESTIDOR.md](docs/INVESTIDOR.md). Sem licença de cotações, o histórico de preços é local. Confira a cobertura e a indexabilidade antes de expandir o catálogo.
+
+Validação local final: 106 testes aprovados, lint e checagem Astro sem erros, build de 278 páginas. Chrome a 360 px verificou filtros, favoritos, comparação, preços persistidos, P/VP local e instruções de instalação nos dois idiomas.
+
+Atualizar indicadores pela rotina documentada em [ECONOMIA.md](docs/ECONOMIA.md). Revisar notícias e eventos nas fontes oficiais antes de editar o conteúdo.
+
+Os overrides do otimizador SVG mantêm as versões corrigidas de css-select, css-what e domutils. Revise esses overrides quando o SVGO passar a aceitar as versões corrigidas diretamente.
+
+O cache do PWA inclui somente HTML estático e recursos do build. As telas financeiras offline leem os registros do armazenamento do navegador. A migração de versão limpa apenas caches anteriores do mesmo escopo, sem alterar LocalStorage ou IndexedDB.
+
+Minhas Finanças tem guias públicos e demonstração com dados fictícios em ambos os idiomas. O PDF usa um relatório de totais gerado no navegador. A restauração exige confirmação na página depois de validar o arquivo e a moeda.
+
+Minhas Finanças amplia o calendário existente com categorias, orçamento, metas, edição, relatórios e exportação. O armazenamento aceita os lançamentos e backups de calendário anteriores. As páginas públicas são `/minhas-financas/` e `/en/my-finances/`. O painel continua em `/painel/` e `/en/dashboard/`.
+
+O layout compartilhado carrega a integração GA4 nas duas versões. Eventos explícitos: `page_view`, `calculator_use`, `simulation_complete`, `simulation_share`, `file_download`, `spreadsheet_product_click` e `spreadsheet_checkout_click`. Manter a medição otimizada desligada para preservar a filtragem e a contagem única.
+
+Para habilitar GA4 em um build autorizado, configure `GA_MEASUREMENT_ID` com o ID real do fluxo Web e desative a medição aprimorada nesse fluxo. Verifique os eventos em DebugView. A tag carrega somente com aceite separado. Eventos previstos: `simulation_complete`, `simulation_share` e `spreadsheet_checkout_click`. O clique de checkout não confirma venda.
+
+Após publicar o ajuste de favicon, confirme uma única declaração `rel="icon"` nas duas homes e solicite novo rastreamento da raiz no Search Console.
+
+O comando `npm run seo:map` audita o HTML do build indexável e regenera o [mapa](docs/KEYWORD-MAP.csv). O próximo refinamento editorial pode usar dados de consulta, página e país do Search Console.
+
 Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
 
 As planilhas internacionais estão em privado/planilhas-loja/outputs/en-US, com gerador privado gerar-en.mjs e prévias. Arquivos ignorados pelo Git. Nenhuma alteração de checkout ou publicação.

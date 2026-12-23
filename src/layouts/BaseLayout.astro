@@ -193,6 +193,21 @@ const identity = (path === "" || path === "en/") &&
           }}
         />
       )}
+    {indexable &&
+      !schema &&
+      !applicationSchema &&
+      !identity &&
+      !path.startsWith("ferramentas/") && (
+        <StructuredData
+          data={{
+            "@type": "WebPage",
+            name: title,
+            description,
+            url: canonical?.href,
+            inLanguage: locale,
+          }}
+        />
+      )}
     {indexable && identity && <StructuredData data={identity} />}
     <link
       rel="icon"
@@ -215,6 +230,7 @@ const identity = (path === "" || path === "en/") &&
     <CenterNavigation />
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
+
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
       {Astro.url.pathname.startsWith(base + "ferramentas/") && (
         <details class="panel cite">
@@ -251,7 +267,7 @@ const identity = (path === "" || path === "en/") &&
     </script>
     <footer class="site-footer">
       <div class="container footer-inner">
-        <InstallApp />
+        {path !== "" && path !== "en/" && <InstallApp />}
         <p>
           <strong>© 2026 Simula e Poupa</strong>
         </p>

@@ -10,3 +10,4 @@ Os dados brasileiros são obtidos no SGS do Banco Central, com o código da sér
 As notícias são resumos editoriais em português e inglês, com data e link do comunicado original. O calendário usa datas anunciadas pelo BCB, Federal Reserve e BLS. Revise manualmente as notícias e os eventos nas fontes antes de atualizar as páginas. A agenda pode sofrer alterações.
 
 O conversor de câmbio na central continua disponível e sua consulta externa é iniciada pelo visitante ao solicitar atualização. Os gráficos das nove séries usam o JSON gerado, sem consultas externas durante a visita.
+\nAtualização vigente: seguir [ATUALIZACAO-FINANCEIRA.md](ATUALIZACAO-FINANCEIRA.md). O comando de coleta anterior foi desativado; utilize somente pesquisa manual e validação local.

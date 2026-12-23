@@ -431,6 +431,17 @@ const answer = answers[tool.slug];
         .join(" · ")}
     </p>
     <h2>Perguntas frequentes</h2>
+    {tool.slug === "cdb-lci-lca" && (
+      <details>
+        <summary>Quanto rendem R$ 10 mil em um CDB por um ano?</summary>
+        <p>
+          Com uma taxa efetiva hipotética de 10% ao ano por 365 dias, o ganho
+          bruto é de R$ 1.000. Pelo modelo, o IR de 17,5% sobre esse ganho reduz
+          o rendimento a R$ 825, para um saldo líquido de R$ 10.825. Substitua a
+          taxa pela da sua aplicação para comparar cenários.
+        </p>
+      </details>
+    )}
     <details>
       <summary>{help[tool.slug][0]}</summary>
       <p>{help[tool.slug][1]}</p>

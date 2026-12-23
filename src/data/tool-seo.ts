@@ -21,9 +21,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Estime o capital para uma renda complementar na aposentadoria usando hipóteses de retorno real.",
   },
   "cdb-lci-lca": {
-    title: "Simulador de CDB, LCI e LCA",
+    title: "Simulador de CDB, LCI e LCA com rendimento líquido",
     description:
-      "Estime quanto uma aplicação em CDB, LCI ou LCA pode render até o vencimento, com as condições informadas.",
+      "Simule quanto R$ 10 mil ou outro valor podem render em CDB, LCI ou LCA. Informe a taxa e o prazo para estimar o saldo líquido no vencimento.",
   },
   "comparador-renda-fixa": {
     title: "Comparador de renda fixa líquida",

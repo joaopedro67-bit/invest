@@ -123,6 +123,11 @@ const related = category
     <Icon name={center.icon} tile />
     <h1>{english ? centerCopy[center.id][0] : center.name}</h1>
     <p>{english ? centerCopy[center.id][1] : center.description}</p>
+    {center.id === "investe" && (
+      <a class="button" href={base + t("investidor/", "en/investor/")}>
+        {t("Central do Investidor", "Investor Center")}
+      </a>
+    )}
   </header>
   <nav
     aria-label={t("Atalhos da central", "Hub shortcuts")}

@@ -48,6 +48,16 @@ const link = (path: string) => base + (english ? englishPath(path) : path);
       "Historical data from official sources. Each series shows its observation date and retrieval date.",
     )}
   </p>
+  <p>
+    <a href={base + t("investidor/", "en/investor/")}>
+      {t("Explorar a Central do Investidor", "Explore the Investor Center")}
+    </a>
+  </p>
+  <p>
+    <a href={base + t("bolsas-de-valores/", "en/stock-exchanges/")}>
+      {t("Bolsas de Valores Mundiais", "Global Stock Exchanges")}
+    </a>
+  </p>
   <div class="cards">
     {ordered.map((item) => {
       const snapshot = data[item.id];

@@ -4,22 +4,13 @@ import FavoriteToggle from "./FavoriteToggle.astro";
 import MoneyField from "./MoneyField.astro";
 import QuoteCard from "./QuoteCard.astro";
 import { tools } from "../data/tools";
-import { currencies, fetchClosingQuote } from "../lib/ptax";
+import { currencies } from "../lib/ptax";
 import archive from "../data/ptax-snapshot.json";
 
 const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
 const snapshot = { ...archive };
 const { manualOnly = false } = Astro.props as { manualOnly?: boolean };
-if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
-  await Promise.allSettled(
-    currencies.map(async (currency) => {
-      const closing = await fetchClosingQuote(currency);
-      if (closing.observedAt >= snapshot[currency].observedAt)
-        Object.assign(snapshot, { [currency]: closing });
-    }),
-  );
-}
 ---
 
 <section
@@ -40,8 +31,8 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
       </h2>
       <p class="description">
         {t(
-          "Consulte o valor em reais de um dólar ou euro pela PTAX de venda. A variação compara os dois fechamentos mais recentes disponíveis.",
-          "See the value of one U.S. dollar or euro in Brazilian reais at the PTAX selling rate. The change compares the two latest available closing rates.",
+          "Consulte o último registro local da PTAX de venda, atualizado manualmente. A variação compara os dois fechamentos mais recentes disponíveis.",
+          "See the latest locally saved PTAX selling rate, updated manually. The change compares the two latest available closing rates.",
         )}
       </p>
     </div>
@@ -78,7 +69,7 @@ if (import.meta.env.PROD && import.meta.env.PAGES_INDEXABLE === "true") {
         · {t("Horário de Brasília", "Brasília time")}
       </p>
       <button class="refresh" type="button" data-exchange-refresh disabled>
-        {t("Atualizar cotações", "Refresh exchange rates")}
+        {t("Recarregar dados locais", "Reload local rates")}
       </button>
       <p class="meta" data-exchange-status role="status"></p>
       <noscript>

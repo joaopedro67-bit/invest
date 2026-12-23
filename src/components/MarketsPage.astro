@@ -1,0 +1,552 @@
+---
+import { marketChange } from "../lib/market-series";
+import ManualMarketHistory from "./ManualMarketHistory.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HistoricalChart from "./HistoricalChart.astro";
+import { markets, indices, checkedAt } from "../data/world-markets";
+import snapshots from "../../public/data/world-markets.json";
+type Market = (typeof markets)[number];
+type Index = (typeof indices)[number];
+type Snapshot = {
+  source: string;
+  license: string;
+  checkedAt: string;
+  rows: [string, number][];
+};
+const { market, index } = Astro.props as { market?: Market; index?: Index };
+const base = import.meta.env.BASE_URL;
+const en = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const l = (value: readonly [string, string]) => value[en ? 1 : 0];
+const folder = base + t("bolsas-de-valores/", "en/stock-exchanges/");
+const link = (id: string, isIndex = false) =>
+  folder + (isIndex ? t("indice-", "index-") : "") + id + "/";
+const name = market
+  ? l(market.name)
+  : (index?.name ?? t("Bolsas de Valores Mundiais", "Global Stock Exchanges"));
+const desc = market
+  ? l(market.description)
+  : index
+    ? l(index.description)
+    : t(
+        "Conheça os mercados de ações do mundo, seus horários, moedas, índices e empresas.",
+        "Explore global equity exchanges, trading hours, currencies, indices and companies.",
+      );
+const related = market
+  ? indices.filter((i) => i.markets.includes(market.id))
+  : index
+    ? [index]
+    : indices;
+const relatedMarkets = market
+  ? [market]
+  : index
+    ? markets.filter((m) => index.markets.includes(m.id))
+    : markets;
+const data = snapshots as Record<string, Snapshot>;
+const rows = index ? (data[index.id]?.rows ?? []) : [];
+const last = rows.at(-1);
+const snapshot = index ? data[index.id] : undefined;
+const fmt = (v: number) =>
+  v.toLocaleString(en ? "en-US" : "pt-BR", { maximumFractionDigits: 2 });
+const periods = [
+  [1, t("Diária", "Daily")],
+  [7, t("Semanal", "Weekly")],
+  [30, t("Mensal", "Monthly")],
+  [365, t("Anual", "Annual")],
+] as const;
+const change = (days: number) => marketChange(rows, days);
+---
+
+<BaseLayout
+  title={
+    name +
+    (index
+      ? t(" – Índice e desempenho", " – Index and performance")
+      : market
+        ? t(" – Horários e empresas", " – Trading hours and listings")
+        : "") +
+    " | Simula e Poupa"
+  }
+  description={desc}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <p>
+    <a
+      href={
+        market || index ? folder : base + t("indicadores/", "en/indicators/")
+      }
+    >
+      {market || index
+        ? t("← Bolsas mundiais", "← Global exchanges")
+        : t("← Central Econômica", "← Economic Center")}
+    </a>
+  </p>
+  <h1>{name}</h1>
+  <p>{desc}</p>
+  <p class="panel notice">
+    {t(
+      "Dados de referência, sem cotações em tempo real. Fechamentos e históricos só são publicados quando a redistribuição é autorizada. Horários locais são indicativos e podem mudar em feriados e sessões especiais.",
+      "Reference information without real-time quotes. Closing levels and histories are published only when redistribution is permitted. Local hours are indicative and may change on holidays and special sessions.",
+    )}
+  </p>
+  {!market && !index && (
+    <>
+      <section class="panel">
+        <h2>{t("Mapa dos mercados", "Global market map")}</h2>
+        <p>
+          {t(
+            "Selecione um mercado no mapa esquemático. As posições são aproximadas.",
+            "Select a market on the schematic map. Locations are approximate.",
+          )}
+        </p>
+        <div class="map">
+          <svg
+            viewBox="0 0 1000 470"
+            role="img"
+            aria-label={t(
+              "Mapa esquemático dos continentes",
+              "Schematic world continents",
+            )}
+          >
+            <g
+              fill="currentColor"
+              opacity=".18"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M68 70 135 39 229 44 320 83 339 130 293 159 251 203 199 186 162 142 108 123Z" />
+              <path d="M257 220 310 231 369 282 358 335 314 420 289 374 286 315 263 262Z" />
+              <path d="M430 82 470 50 526 58 573 104 548 132 505 121 466 150 438 132Z" />
+              <path d="M447 165 525 147 581 190 568 258 529 335 489 301 466 243Z" />
+              <path d="M565 83 673 49 765 70 878 64 948 100 917 159 863 179 843 240 808 231 777 175 721 200 675 159 620 164 590 125Z" />
+              <path d="M810 345 862 312 927 334 951 382 908 411 846 397Z" />
+            </g>
+          </svg>
+          {markets.map((m) => (
+            <a
+              class="marker"
+              style={`--x:${m.point[0]}%;--y:${m.point[1]}%`}
+              href={link(m.id)}
+              aria-label={l(m.name)}
+              title={l(m.name)}
+            >
+              <span>
+                {m.id === "b3"
+                  ? "B3"
+                  : m.id === "nyse"
+                    ? "NYSE"
+                    : m.id === "nasdaq"
+                      ? "N"
+                      : m.id === "london"
+                        ? "LSE"
+                        : m.id === "frankfurt"
+                          ? "XET"
+                          : m.id === "paris"
+                            ? "PAR"
+                            : m.id === "tokyo"
+                              ? "TSE"
+                              : m.id === "hong-kong"
+                                ? "HK"
+                                : m.id === "shanghai"
+                                  ? "SSE"
+                                  : m.id === "toronto"
+                                    ? "TSX"
+                                    : "ASX"}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section class="panel" data-market-directory>
+        <h2>
+          {t("Pesquisar bolsas e índices", "Search exchanges and indices")}
+        </h2>
+        <label>
+          {t("Pesquisa", "Search")}{" "}
+          <input
+            type="search"
+            data-market-search
+            placeholder={t(
+              "Ex.: B3, Japão, S&P 500",
+              "E.g. NYSE, Japan, S&P 500",
+            )}
+          />
+        </label>
+        <div class="filters">
+          <label>
+            {t("País", "Country")}{" "}
+            <select data-market-filter="country">
+              <option value="">{t("Todos", "All")}</option>
+              {[...new Set(markets.map((m) => l(m.country)))].map((v) => (
+                <option>{v}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("Continente", "Continent")}{" "}
+            <select data-market-filter="region">
+              <option value="">{t("Todos", "All")}</option>
+              {[...new Set(markets.map((m) => l(m.region)))].map((v) => (
+                <option>{v}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("Bolsa", "Exchange")}{" "}
+            <select data-market-filter="exchange">
+              <option value="">{t("Todas", "All")}</option>
+              {markets.map((m) => (
+                <option value={m.id}>{l(m.name)}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("Tipo", "Type")}{" "}
+            <select data-market-filter="kind">
+              <option value="">{t("Todos", "All")}</option>
+              <option value="exchange">{t("Bolsas", "Exchanges")}</option>
+              <option value="index">{t("Índices", "Indices")}</option>
+            </select>
+          </label>
+        </div>
+        <p data-market-count aria-live="polite"></p>
+        <div class="market-grid">
+          {markets.map((m) => (
+            <article
+              class="panel"
+              data-market-row
+              data-country={l(m.country)}
+              data-region={l(m.region)}
+              data-exchange={m.id}
+              data-kind="exchange"
+            >
+              <small>
+                {t("Bolsa", "Exchange")} · {l(m.country)}
+              </small>
+              <h3>
+                <a href={link(m.id)}>{l(m.name)}</a>
+              </h3>
+              <p>
+                {m.currency} · {m.hours} · {m.city}
+              </p>
+              <p>{l(m.description)}</p>
+            </article>
+          ))}
+          {indices.map((i) => {
+            const ms = markets.filter((m) => i.markets.includes(m.id));
+            const observation = data[i.id]?.rows.at(-1);
+            return (
+              <article
+                class="panel"
+                data-market-row
+                data-country={ms.map((m) => l(m.country)).join("|")}
+                data-region={ms.map((m) => l(m.region)).join("|")}
+                data-exchange={i.markets.join("|")}
+                data-kind="index"
+              >
+                <small>
+                  {t("Índice", "Index")} · {l(ms[0].country)}
+                </small>
+                <h3>
+                  <a href={link(i.id, true)}>{i.name}</a>
+                </h3>
+                <p>
+                  {observation
+                    ? fmt(observation[1]) + " · " + observation[0]
+                    : t("Cotação não disponível", "Quote unavailable")}
+                </p>
+                <p>{l(i.description)}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  )}
+  {market && (
+    <section class="panel">
+      <h2>
+        {t("Horários, moeda e negociação", "Hours, currency and trading")}
+      </h2>
+      <dl>
+        <dt>{t("País", "Country")}</dt>
+        <dd>{l(market.country)}</dd>
+        <dt>{t("Sessão principal local", "Core local session")}</dt>
+        <dd>{market.hours}</dd>
+        <dt>{t("Fuso horário", "Time zone")}</dt>
+        <dd>
+          {market.zone} · <span data-market-clock={market.zone}></span>
+        </dd>
+        <dt>{t("Moeda predominante", "Main trading currency")}</dt>
+        <dd>{market.currency}</dd>
+      </dl>
+      <p>
+        {t(
+          "Consulte a grade oficial para feriados, leilões e sessões estendidas. A B3 tem horários sujeitos a ajuste sazonal; a ASX tem abertura por leilão.",
+          "Consult the official schedule for holidays, auctions and extended sessions. B3 has seasonal adjustments; ASX opens through auctions.",
+        )}
+      </p>
+      <p>
+        <a href={market.source} target="_blank" rel="noopener noreferrer">
+          {t("Calendário e horários oficiais", "Official calendar and hours")}
+        </a>{" "}
+        · {t("Referência editorial", "Editorial review")} {checkedAt}
+      </p>
+      <h3>
+        {t("Exemplos de empresas listadas", "Examples of listed companies")}
+      </h3>
+      <ul>
+        {market.companies.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+      <p>
+        {t(
+          "Exemplos educativos, sem ordenação por capitalização ou recomendação.",
+          "Educational examples without market-cap ranking or recommendation.",
+        )}
+      </p>
+    </section>
+  )}
+  {index && (
+    <>
+      <ManualMarketHistory
+        ticker={"index-" + index.id}
+        unit={t("pontos", "points")}
+        isIndex
+      />
+      <section class="panel">
+        <h2>
+          {t("Último fechamento e variações", "Latest close and changes")}
+        </h2>
+        <p>
+          {last
+            ? fmt(last[1]) + " " + t("pontos", "points") + " · " + last[0]
+            : t(
+                "Cotação pública indisponível nesta base.",
+                "Public quote unavailable in this dataset.",
+              )}
+        </p>
+        <div class="filters">
+          {periods.map(([days, label]) => (
+            <div>
+              <strong>{label}</strong>
+              <p>
+                {change(days) === undefined ? "—" : fmt(change(days)!) + "%"}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p>
+          {t(
+            "As variações usam o último fechamento e a observação anterior mais próxima da data de referência. Não confunda índices de preço e retorno total.",
+            "Changes compare the latest close with the preceding observation closest to each reference date. Price and total-return indices are different.",
+          )}
+        </p>
+        <p>
+          <a href={index.source} target="_blank" rel="noopener noreferrer">
+            {t("Metodologia e dados oficiais", "Official methodology and data")}
+          </a>
+          {snapshot && (
+            <>
+              {" "}
+              ·{" "}
+              <a
+                href={snapshot.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("Fonte da série", "Series source")}
+              </a>{" "}
+              · {snapshot.license} · {snapshot.checkedAt}
+            </>
+          )}
+        </p>
+      </section>
+      {rows.length > 1 ? (
+        <HistoricalChart
+          rows={rows}
+          title={index.name}
+          unit={t("pontos", "points")}
+        />
+      ) : (
+        <section class="panel">
+          <h2>{t("Gráfico histórico", "Historical chart")}</h2>
+          <p>
+            {t(
+              "A série histórica ainda não possui autorização de republicação confirmada. Consulte a fonte indicada acima.",
+              "Historical data has no confirmed redistribution permission yet. Consult the source above.",
+            )}
+          </p>
+        </section>
+      )}
+      <section class="panel">
+        <h2>
+          {t(
+            "Mercados e empresas relacionadas",
+            "Related exchanges and companies",
+          )}
+        </h2>
+        {relatedMarkets.map((m) => (
+          <div>
+            <a href={link(m.id)}>{l(m.name)}</a>
+            <p>{m.companies.join(" · ")}</p>
+          </div>
+        ))}
+        <p>
+          {t(
+            "Os exemplos são de listagem nas bolsas relacionadas; a composição do índice é definida pelo provedor.",
+            "Examples are listed on related exchanges; index membership is determined by the provider.",
+          )}
+        </p>
+      </section>
+    </>
+  )}
+  {market && (
+    <section class="panel">
+      <h2>{t("Índices associados", "Related indices")}</h2>
+      {related.map((i) => (
+        <p>
+          <a href={link(i.id, true)}>{i.name}</a> — {l(i.description)}
+        </p>
+      ))}
+    </section>
+  )}
+  <section class="panel">
+    <h2>{t("Como interpretar os mercados", "How to interpret markets")}</h2>
+    <p>
+      {t(
+        "Uma bolsa é uma infraestrutura de negociação. Um índice mede uma carteira teórica. Uma ação representa participação em uma empresa; um ETF pode acompanhar um índice. O valor em pontos de dois índices não permite comparar diretamente seu tamanho ou preço.",
+        "An exchange is a trading venue. An index tracks a theoretical portfolio. A share represents ownership in a company; an ETF can track an index. Point levels of different indices cannot be compared directly as market size or price.",
+      )}
+    </p>
+    <p>
+      {t(
+        "O desempenho passado não garante retorno futuro. Compare variações percentuais com a mesma moeda, período e tratamento de dividendos.",
+        "Past performance does not guarantee future returns. Compare percentage changes using consistent currency, period and dividend treatment.",
+      )}
+    </p>
+    <p>
+      <a href={base + t("indicadores/", "en/indicators/")}>
+        {t("Central Econômica", "Economic Center")}
+      </a>{" "}
+      ·{" "}
+      <a href={base + t("investidor/", "en/investor/")}>
+        {t("Central do Investidor", "Investor Center")}
+      </a>{" "}
+      ·{" "}
+      <a
+        href={
+          base +
+          t("ferramentas/juros-compostos/", "en/compound-interest-calculator/")
+        }
+      >
+        {t("Juros compostos", "Compound interest")}
+      </a>
+    </p>
+  </section>
+</BaseLayout>
+<script>
+  const host = document.querySelector<HTMLElement>("[data-market-directory]");
+  if (host) {
+    const search = host.querySelector<HTMLInputElement>(
+      "[data-market-search]",
+    )!;
+    const filters = [
+      ...host.querySelectorAll<HTMLSelectElement>("[data-market-filter]"),
+    ];
+    const rows = [...host.querySelectorAll<HTMLElement>("[data-market-row]")];
+    const norm = (v: string) =>
+      v
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .trim();
+    function render() {
+      let count = 0;
+      for (const row of rows) {
+        row.hidden =
+          !norm(row.textContent ?? "").includes(norm(search.value)) ||
+          filters.some(
+            (f) =>
+              f.value &&
+              !(row.dataset[f.dataset.marketFilter!] ?? "")
+                .split("|")
+                .includes(f.value),
+          );
+        if (!row.hidden) count++;
+      }
+      host!.querySelector("[data-market-count]")!.textContent = String(count);
+    }
+    host.addEventListener("input", render);
+    host.addEventListener("change", render);
+    render();
+  }
+  for (const clock of document.querySelectorAll<HTMLElement>(
+    "[data-market-clock]",
+  ))
+    clock.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
+      timeZone: clock.dataset.marketClock,
+      timeStyle: "short",
+    }).format(new Date());
+</script>
+<style>
+  section {
+    margin-block: 1rem;
+  }
+  .market-grid,
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.8rem;
+    margin-block: 1rem;
+  }
+  .market-grid h3 {
+    margin: 0.4rem 0;
+  }
+  .map {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--surface);
+    aspect-ratio: 1000/470;
+  }
+  .map svg {
+    width: 100%;
+    height: 100%;
+    color: var(--accent);
+  }
+  .marker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: clamp(0.49rem, 1.3vw, 0.85rem);
+    font-weight: 700;
+    padding: 0.2rem;
+    border-radius: 0.3rem;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .marker:focus,
+  .marker:hover {
+    z-index: 3;
+    outline: 2px solid var(--accent);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0 0 0.8rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+</style>

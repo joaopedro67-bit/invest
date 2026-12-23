@@ -5,7 +5,11 @@ import { usTools } from "../data/us-tools.ts";
 import { usPages } from "../data/us-pages.ts";
 import { economyPaths, economyEnglishPaths } from "../data/economy.ts";
 
+import { investorPaths, investorEnglishPaths } from "../data/investor.ts";
+import { marketPaths, marketEnglishPaths } from "../data/world-markets.ts";
 export const localizedPairs = [
+  ...marketPaths.map((p, i) => [p, marketEnglishPaths[i]] as const),
+  ...investorPaths.map((p, i) => [p, investorEnglishPaths[i]] as const),
   ["", "en/"],
   ...centers.map(({ id }) => [`centrais/${id}/`, `en/hubs/${id}/`] as const),
   ["busca/", "en/search/"],
@@ -77,6 +81,10 @@ export const localizedPairs = [
 ] as const;
 
 export const englishPaths = [
+  ...marketEnglishPaths,
+  ...investorEnglishPaths.filter(
+    (p) => !p.match(/\/(hglg11|knri11|bova11|ivvb11|spy|voo)\/$/),
+  ),
   "en/",
   "en/goals/",
   "en/hubs/",

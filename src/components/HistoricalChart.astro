@@ -1,0 +1,136 @@
+---
+const { rows, title, unit } = Astro.props as {
+  rows: [string, number][];
+  title: string;
+  unit: string;
+};
+const en = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const locale = en ? "en-US" : "pt-BR";
+const period = (day: string) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC" });
+const value = (n: number) =>
+  n.toLocaleString(locale, { maximumFractionDigits: 5 });
+---
+
+{rows.length > 1 && (
+  <section
+    class="panel"
+    data-economy-chart
+    data-observations={JSON.stringify(rows)}
+    data-unit={unit}
+  >
+    <h2>{t("Histórico", "Historical chart")}</h2>
+    <label>
+      {t("Período", "Period")}{" "}
+      <select data-period>
+        <option value="365">{t("12 meses", "12 months")}</option>
+        <option value="180">{t("6 meses", "6 months")}</option>
+        <option value="90">{t("3 meses", "3 months")}</option>
+        <option value="0">
+          {t("Todo o histórico", "All available history")}
+        </option>
+      </select>
+    </label>
+    <svg viewBox="0 0 640 240" role="img" aria-label={title} data-plot>
+      <path fill="none" stroke="currentColor" stroke-width="3" />
+    </svg>
+    <label>
+      {t("Explorar observação", "Explore observation")}{" "}
+      <input type="range" min="0" max="0" value="0" data-point />
+    </label>
+    <p role="status" data-reading></p>
+    <details>
+      <summary>{t("Consultar tabela de dados", "View data table")}</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>{t("Data", "Date")}</th>
+            <th>{unit}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows
+            .slice()
+            .reverse()
+            .map(([day, n]) => (
+              <tr>
+                <td>{period(day)}</td>
+                <td>{value(n)}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </details>
+  </section>
+)}
+<script>
+  const host = document.querySelector<HTMLElement>("[data-economy-chart]");
+  if (host) {
+    const source = JSON.parse(host.dataset.observations!) as [string, number][];
+    const select = host.querySelector<HTMLSelectElement>("[data-period]")!;
+    const slider = host.querySelector<HTMLInputElement>("[data-point]")!;
+    const plot = host.querySelector<SVGPathElement>("path")!;
+    const reading = host.querySelector("[data-reading]")!;
+    let visible = source;
+    const locale = document.documentElement.lang;
+    function read() {
+      const [day, number] = visible[Number(slider.value)];
+      reading.textContent =
+        new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
+          timeZone: "UTC",
+        }) +
+        " · " +
+        number.toLocaleString(locale, { maximumFractionDigits: 5 }) +
+        " " +
+        host!.dataset.unit;
+    }
+    function draw() {
+      const days = Number(select.value);
+      const end = Date.parse(source.at(-1)![0]);
+      visible = days
+        ? source.filter(([day]) => Date.parse(day) >= end - days * 86400000)
+        : source;
+      const values = visible.map(([, v]) => v);
+      const min = Math.min(...values),
+        max = Math.max(...values);
+      const start = Date.parse(visible[0][0]);
+      plot.setAttribute(
+        "d",
+        visible
+          .map(
+            ([day, v], i) =>
+              (i ? "L" : "M") +
+              (20 +
+                (600 * (Date.parse(day) - start)) / Math.max(1, end - start)) +
+              " " +
+              (220 - (200 * (v - min)) / Math.max(max - min, 0.000001)),
+          )
+          .join(" "),
+      );
+      slider.max = String(visible.length - 1);
+      slider.value = slider.max;
+      read();
+    }
+    slider.addEventListener("input", read);
+    select.addEventListener("change", draw);
+    draw();
+  }
+</script>
+<style>
+  section {
+    margin-block: 1rem;
+  }
+  svg {
+    width: 100%;
+    color: var(--accent);
+    display: block;
+  }
+  input[type="range"] {
+    width: 100%;
+  }
+  table {
+    width: 100%;
+    text-align: left;
+  }
+</style>

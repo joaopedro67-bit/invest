@@ -1,4 +1,5 @@
 ---
+import { markets, indices } from "../data/world-markets";
 import { localizedPortalTools } from "../data/portal-tools.en";
 import { usTools } from "../data/us-tools";
 import { usPages } from "../data/us-pages";
@@ -206,11 +207,44 @@ const englishEntries: Result[] = [
     href: base + "en/templates/",
   },
 ];
-const entries = english
-  ? englishEntries.sort((left, right) =>
-      left.title.localeCompare(right.title, "en-US"),
-    )
-  : brazilianEntries;
+const marketFolder = base + t("bolsas-de-valores/", "en/stock-exchanges/");
+const marketEntries: Result[] = [
+  {
+    title: t("Bolsas de Valores Mundiais", "Global Stock Exchanges"),
+    description: t(
+      "Pesquise bolsas, índices e horários de negociação.",
+      "Search exchanges, indices and trading hours.",
+    ),
+    terms: "B3 NYSE Nasdaq S&P 500 Ibovespa",
+    kind: "ferramenta",
+    href: marketFolder,
+  },
+  ...markets.map((m) => ({
+    title: m.name[english ? 1 : 0],
+    description: m.description[english ? 1 : 0],
+    terms:
+      m.country[english ? 1 : 0] +
+      " " +
+      m.currency +
+      " " +
+      m.companies.join(" "),
+    kind: "guia" as const,
+    href: marketFolder + m.id + "/",
+  })),
+  ...indices.map((i) => ({
+    title: i.name,
+    description: i.description[english ? 1 : 0],
+    terms: t("índice bolsa", "stock market index"),
+    kind: "guia" as const,
+    href: marketFolder + t("indice-", "index-") + i.id + "/",
+  })),
+];
+const entries = [
+  ...(english ? englishEntries : brazilianEntries),
+  ...marketEntries,
+].sort((left, right) =>
+  left.title.localeCompare(right.title, english ? "en-US" : "pt-BR"),
+);
 const englishCategories: Record<string, string> = {
   "Veículos e transporte": "Vehicles and transportation",
   "Economia doméstica": "Household finances",

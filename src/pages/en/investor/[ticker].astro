@@ -1,0 +1,13 @@
+---
+import InvestorPage from "../../../components/InvestorPage.astro";
+import { assets } from "../../../data/investor";
+export function getStaticPaths() {
+  return assets.map((asset) => ({
+    params: { ticker: asset.ticker.toLowerCase() },
+    props: { asset },
+  }));
+}
+const { asset } = Astro.props;
+---
+
+<InvestorPage asset={asset} />

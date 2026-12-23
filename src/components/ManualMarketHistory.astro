@@ -1,0 +1,109 @@
+---
+type Fact = { date: string; filed: string; value: number };
+const {
+  ticker,
+  unit,
+  isIndex = false,
+  bookValue,
+  equity,
+  eps,
+  dividend,
+} = Astro.props as {
+  ticker: string;
+  unit: string;
+  isIndex?: boolean;
+  bookValue?: number;
+  equity?: Fact;
+  eps?: Fact;
+  dividend?: Fact;
+};
+const en = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+---
+
+<section
+  class="panel"
+  data-price-tool
+  data-ticker={ticker}
+  data-index={isIndex ? "true" : undefined}
+  data-book={bookValue}
+  data-book-date={equity?.date}
+  data-book-filed={equity?.filed}
+  data-eps={eps?.value}
+  data-eps-filed={eps?.filed}
+  data-eps-date={eps?.date}
+  data-dividend={dividend?.value}
+  data-dividend-filed={dividend?.filed}
+  data-dividend-date={dividend?.date}
+>
+  <h2>
+    {isIndex
+      ? t("Histórico pessoal de pontos", "Personal index history")
+      : t("Histórico de preços manual", "Manual price history")}
+  </h2>
+  <p>
+    {t(
+      "Registre os valores de fechamento nas datas escolhidas. Os dados ficam neste navegador.",
+      "Enter closing values for your chosen dates. Data remains in this browser.",
+    )}
+  </p>
+  <form>
+    <label>
+      {t("Data", "Date")} <input name="day" type="date" required />
+    </label>
+    <label>
+      {isIndex ? t("Pontos", "Points") : t("Preço", "Price")} ({unit}){" "}
+      <input name="price" type="number" min="0.01" step="any" required />
+    </label>
+    <button>
+      {isIndex
+        ? t("Salvar observação", "Save observation")
+        : t("Salvar preço", "Save price")}
+    </button>
+  </form>
+  <canvas
+    width="600"
+    height="220"
+    aria-label={t("Gráfico de preços registrados", "Chart of recorded prices")}
+    role="img"
+  ></canvas>
+  <label>
+    {t("Consultar fechamento", "Inspect closing price")}{" "}
+    <select data-observation></select>
+  </label>
+  <p data-observation-value aria-live="polite"></p>
+  <p data-local-ratios aria-live="polite"></p>
+  {!isIndex && (
+    <small>
+      {t(
+        "Quando disponíveis, os múltiplos usam o último ano fiscal publicado e o preço manual na data selecionada. Dividendos declarados não equivalem necessariamente aos pagos.",
+        "When available, ratios use the latest reported fiscal year and manually entered price for the selected date. Declared dividends may differ from payments.",
+      )}
+    </small>
+  )}
+  <button type="button" data-delete-price>
+    {t("Excluir data selecionada", "Delete selected date")}
+  </button>
+  <ul data-price-list></ul>
+</section>
+<script>
+  import "../scripts/investor";
+</script>
+<style>
+  section {
+    margin-block: 1rem;
+  }
+  canvas {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    color: var(--accent);
+    margin-block: 1rem;
+  }
+  form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: end;
+  }
+</style>

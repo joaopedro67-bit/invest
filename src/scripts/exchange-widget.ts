@@ -1,11 +1,8 @@
 import { convertAmount, parseAmount } from "../lib/currency-conversion";
 import { formatExchangeRate, quoteChange } from "../lib/format-number";
 import {
-  cacheDuration,
   currencies,
-  fetchClosingQuote,
-  quoteReading,
-  type ClosingQuote,
+  historicalQuoteReading,
   type Currency,
   type QuoteReading,
 } from "../lib/ptax";
@@ -65,24 +62,6 @@ const directions = {
   },
 } as const;
 
-function readCache(key: string): QuoteReading | undefined {
-  try {
-    const saved = sessionStorage.getItem(key);
-    const data: unknown = saved ? JSON.parse(saved) : undefined;
-    return quoteReading(data, Date.now());
-  } catch {
-    return undefined;
-  }
-}
-
-function saveCache(key: string, quote: ClosingQuote) {
-  try {
-    sessionStorage.setItem(key, JSON.stringify(quote));
-  } catch {
-    // A consulta funciona sem acesso ao armazenamento.
-  }
-}
-
 function showTime(element: HTMLTimeElement, value: number) {
   element.dateTime = new Date(value).toISOString();
   element.textContent = timestamp.format(value);
@@ -111,7 +90,7 @@ function mount(section: HTMLElement) {
 
   function selectedReading() {
     const reading = readings.get(currentDirection().pair);
-    return quoteReading(reading?.quote, Date.now(), reading?.stale);
+    return reading;
   }
 
   function clearConversion() {
@@ -170,102 +149,21 @@ function mount(section: HTMLElement) {
     showTime(card.querySelector("[data-quote-fetched]")!, quote.fetchedAt);
   }
 
-  const unconfirmed = new Set<Currency>();
-  async function loadQuote(currency: Currency, force: boolean) {
-    const key = `investprofit:ptax:v1:${currency}`;
-    const cached = readCache(key);
-    unconfirmed.delete(currency);
-    const backup = [
-      cached,
-      readings.get(currency),
-      quoteReading(snapshot[currency], Date.now()),
-    ]
-      .filter((item): item is QuoteReading => Boolean(item))
-      .sort(
-        (a, b) =>
-          b.quote.observedAt - a.quote.observedAt ||
-          b.quote.fetchedAt - a.quote.fetchedAt,
-      )[0];
-    if (
-      !force &&
-      cached &&
-      backup === cached &&
-      Date.now() - cached.quote.fetchedAt < cacheDuration
-    ) {
-      renderQuote(currency, cached);
-      return;
+  function update() {
+    for (const currency of currencies) {
+      const reading = historicalQuoteReading(snapshot[currency], Date.now());
+      renderQuote(currency, reading);
     }
-    if (backup) {
-      renderQuote(currency, quoteReading(backup.quote, Date.now()));
-    } else {
-      section.querySelector(
-        `[data-quote="${currency}"] [data-quote-status]`,
-      )!.textContent = t("Consultando cotação…", "Checking rate…");
-    }
-    if (section.dataset.manualOnly === "true" && !force) return;
-    try {
-      const quote = await fetchClosingQuote(currency);
-      if (backup && quote.observedAt < backup.quote.observedAt) {
-        unconfirmed.add(currency);
-        return;
-      }
-      saveCache(key, quote);
-      renderQuote(currency, quoteReading(quote, Date.now()));
-    } catch {
-      unconfirmed.add(currency);
-      renderQuote(currency, quoteReading(backup?.quote, Date.now()));
-    }
-  }
-
-  let loading = false;
-  let started = false;
-  let lastCheck = 0;
-  async function update(force: boolean) {
-    if (loading || (started && !force)) return;
-    started = true;
-    loading = true;
-    refresh.setAttribute("aria-disabled", "true");
-    status.textContent = t(
-      "Consultando o Banco Central…",
-      "Checking rates from the Central Bank of Brazil…",
-    );
-    await Promise.all(currencies.map((currency) => loadQuote(currency, force)));
-    refresh.removeAttribute("aria-disabled");
-    loading = false;
-    lastCheck = Date.now();
     const available = [...readings.values()];
-    status.textContent = !available.length
-      ? t(
-          "Cotações indisponíveis. Tente atualizar novamente.",
-          "No rates are available. Try refreshing.",
-        )
-      : available.some((reading) => reading.stale)
-        ? t(
-            "Há cotações desatualizadas. Confira as datas dos boletins.",
-            "Some rates are outdated. Check their closing dates.",
-          )
-        : available.length < currencies.length
-          ? t(
-              "Uma das cotações está indisponível.",
-              "One currency rate is unavailable.",
-            )
-          : unconfirmed.size
-            ? t(
-                "Último fechamento salvo. Não foi possível confirmar se há novo boletim.",
-                "Showing the saved closing rate. A new release could not be confirmed.",
-              )
-            : t(
-                "Cotações PTAX disponíveis.",
-                "PTAX closing rates are available.",
-              );
-    const recalculate = Boolean(result.value && input.value);
     fieldset.disabled = !available.length;
+    status.textContent = t(
+      "Último registro local. Atualização manual; não é cotação em tempo real.",
+      "Latest local snapshot. Updated manually; not real-time.",
+    );
     syncConverter();
-    if (recalculate && !input.disabled) form.requestSubmit();
   }
-
   refresh.disabled = false;
-  refresh.addEventListener("click", () => void update(true));
+  refresh.addEventListener("click", update);
   input.addEventListener("input", clearConversion);
   direction.addEventListener("change", () => {
     input.value = "";
@@ -306,28 +204,7 @@ function mount(section: HTMLElement) {
       : t(`Aproximadamente ${value}`, `About ${value}`);
   });
 
-  function checkVisible() {
-    if (section.dataset.manualOnly === "true") return;
-    if (!started || document.hidden || Date.now() - lastCheck < cacheDuration)
-      return;
-    const rect = section.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight) void update(true);
-  }
-  window.setInterval(checkVisible, 60000);
-  document.addEventListener("visibilitychange", checkVisible);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      if (started) {
-        checkVisible();
-        return;
-      }
-      void update(false);
-    });
-    observer.observe(section);
-  } else {
-    void update(false);
-  }
+  update();
 }
 
 const widget = document.querySelector<HTMLElement>("[data-exchange]");

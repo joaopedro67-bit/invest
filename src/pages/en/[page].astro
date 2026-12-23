@@ -215,7 +215,25 @@ const schema = tool
             payments.
           </p>
         )}
-        <a href={base + "en/#calculators"}>Explore more calculators</a>
+        {slug === "savings-calculator" && (
+          <p>
+            To include estimated interest on your savings, use the{" "}
+            <a href={base + "en/compound-interest-calculator/"}>
+              compound interest calculator with monthly contributions
+            </a>
+            .
+          </p>
+        )}
+        {slug === "mortgage-calculator" && (
+          <p>
+            Already have a mortgage? Use the{" "}
+            <a href={base + "en/mortgage-refinance-calculator/"}>
+              mortgage refinance calculator
+            </a>{" "}
+            to compare monthly savings with closing costs.
+          </p>
+        )}
+        <a href={base + "en/#calculadoras"}>Explore more calculators</a>
       </section>
     </>
   ) : (

@@ -1,5 +1,25 @@
 # Registro de decisões
 
+- 23/12/2026 · Aprovado pelo proprietário. Atualizações financeiras somente por pesquisa manual do Codex mediante solicitação; nenhum acesso automático a API financeira. Dados históricos licenciados ficam em JSON, com revisão de fonte, data e direitos.
+
+- 23/12/2026 · Registrado. Central do Investidor usa dados de demonstrativos oficiais em JSON. Cotações sem permissão de redistribuição ficam restritas à entrada manual local. Apenas páginas com fundamentos suficientes entram no sitemap.
+
+- Central econômica: consultas de séries oficiais concentradas no comando de atualização. Páginas usam dados públicos gerados no build e preservam o último histórico válido.
+
+- Registrado. Manter o Astro na linha 7.5 e fixar as versões corrigidas das dependências transitivas do SVGO. A validação inclui otimização SVG e auditoria do npm.
+
+- 22/12/2026 · Registrado. O PWA usa um cache estático por versão e escopo. A atualização só se torna ativa após o encerramento das sessões antigas, para proteger formulários em uso. Dados financeiros ficam fora do cache.
+
+- 22/12/2026 · Registrado. Separar a apresentação pública de Minhas Finanças do painel local. Preservar o calendário e os backups anteriores por moeda. Os painéis recebem noindex e bloqueiam o GA4.
+
+- 22/12/2026 · Aprovado. Usar GA4 `G-5C88MTKLM0` no domínio de produção, somente após consentimento. Usar eventos explícitos para evitar duplicidade e coleta automática de caminhos ou parâmetros não revisados.
+
+- Retenção e privacidade · Registrado. Novos links compartilhados usam o endereço público da calculadora. Valores continuam disponíveis no histórico local e nas exportações escolhidas. GA4 depende de uma configuração explícita e de aceite separado.
+
+- 21/12/2026 · Registrado. Usar `/favicon.png` como única opção anunciada no HTML para o favicon do domínio. A URL estável e o formato PNG quadrado de 96 × 96 simplificam a identificação do ícone principal.
+
+- 21/12/2026 · Registrado. Gerar o mapa de palavras-chave em `docs/` a partir do HTML canônico. Manter hipóteses editoriais separadas de métricas e gerar alternativas do sitemap a partir dos pares de idiomas existentes.
+
 Loja inglesa com sete checkouts Kiwify e preços em USD. Os destinos do catálogo e das páginas individuais passaram nos testes. Os sete links responderam HTTP 200. Cursos e afiliados internacionais aguardam links próprios.
 
 - Planilhas internacionais derivam do gerador original brasileiro, com textos em inglês, USD e os mesmos dados fictícios ilustrativos. Unidades métricas são identificadas nas ferramentas agro.

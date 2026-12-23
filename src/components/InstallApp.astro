@@ -1,10 +1,26 @@
 ---
+const { featured = false } = Astro.props;
 const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
 ---
 
-<details class="install" data-install-app>
-  <summary>{t("Instalar aplicativo", "Install app")}</summary>
+<details
+  class:list={["install", featured && "install-featured"]}
+  data-install-app
+>
+  <summary>
+    {featured
+      ? t("Instalar aplicativo grátis", "Install free app")
+      : t("Instalar aplicativo", "Install app")}
+    {featured && (
+      <small>
+        {t(
+          "Acesse calculadoras e suas finanças direto da tela inicial, inclusive ferramentas compatíveis offline.",
+          "Access calculators and your finances from your home screen, including compatible offline tools.",
+        )}
+      </small>
+    )}
+  </summary>
   <div class="panel">
     <button type="button" data-native-install hidden>
       {t("Instalar Simula e Poupa", "Install Simula e Poupa")}
@@ -52,6 +68,22 @@ const t = (pt: string, en: string) => (english ? en : pt);
 <style>
   .install {
     margin-block: 0.75rem;
+  }
+  .install-featured {
+    padding: 1.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 1rem;
+  }
+  .install-featured small {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 0.35rem;
+    color: var(--ink-muted);
+  }
+  .install-featured summary {
+    font-weight: 700;
+    font-size: 1.2rem;
   }
   summary {
     width: fit-content;

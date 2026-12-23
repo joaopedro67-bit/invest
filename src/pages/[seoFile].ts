@@ -8,6 +8,13 @@ import {
   getPublicEditorialEntries,
 } from "../lib/editorial-content";
 import { coreIndexablePaths, indexingEnabled } from "../lib/seo";
+import { alternates } from "../lib/locales";
+
+const escapeXml = (value: string) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll('"', "&quot;");
 
 export const getStaticPaths: GetStaticPaths = () => {
   const site = import.meta.env.SITE ? new URL(import.meta.env.SITE) : undefined;
@@ -62,14 +69,22 @@ export const GET: APIRoute = async ({ site, params }) => {
   const urls = [...pages]
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([path, lastmod]) => {
-      const loc = new URL(path, site).href
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;");
-      return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+      const loc = escapeXml(new URL(path, site).href);
+      const pair = alternates(path.slice(base.length));
+      const localized = pair?.every((target) => pages.has(base + target))
+        ? [
+            ["pt-BR", pair[0]],
+            ["en-US", pair[1]],
+            ["x-default", pair[0]],
+          ].map(
+            ([language, target]) =>
+              `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(new URL(base + target, site).href)}"/>`,
+          )
+        : [];
+      return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${localized.join("")}</url>`;
     });
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
     {
       headers: { "Content-Type": "application/xml; charset=utf-8" },
     },
