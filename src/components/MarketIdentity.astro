@@ -1,28 +1,122 @@
 ---
 import labels from "../data/market-labels.json";
-const { id } = Astro.props as { id: string };
+import { indices } from "../data/world-markets";
+const { id } = Astro.props as { id: keyof typeof labels };
+const flags: Record<string, string> = {
+  taiwan: "tw",
+  b3: "br",
+  nyse: "us",
+  nasdaq: "us",
+  london: "gb",
+  frankfurt: "de",
+  paris: "fr",
+  tokyo: "jp",
+  "hong-kong": "hk",
+  shanghai: "cn",
+  toronto: "ca",
+  sydney: "au",
+};
+const index = indices.find((item) => item.id === id);
+const flag = flags[index?.markets[0] ?? id];
+const label = labels[id];
 ---
 
-<span data-market-label={id} aria-hidden="true">
-  {labels[id as keyof typeof labels]}
+<span
+  class:list={["emblem", { benchmark: !!index, long: label.length > 7 }]}
+  data-market-label={id}
+  aria-hidden="true"
+>
+  <svg
+    viewBox="0 0 40 24"
+    width="40"
+    height="24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {index ? (
+      <>
+        <path
+          fill="currentColor"
+          fill-opacity=".16"
+          stroke="none"
+          d="M3 18 13 8 21 14 36 3V22H3Z"
+        />
+        <path d="M3 18 13 8 21 14 36 3M29 3h7v7" />
+        <path opacity=".55" d="M4 22h32" />
+      </>
+    ) : (
+      <>
+        <path d="M5 9 20 2l15 7H5Zm4 3v6m7-6v6m8-6v6m7-6v6M5 21h30" />
+        <path opacity=".35" d="M13 7h14" />
+      </>
+    )}
+  </svg>
+  <span>{label}</span>
+  <img
+    src={import.meta.env.BASE_URL + "markets/flags/" + flag + ".svg"}
+    alt=""
+    width="24"
+    height="18"
+    decoding="async"
+  />
 </span>
 <style>
-  span {
+  .emblem {
+    position: relative;
     display: inline-flex;
+    flex: none;
+    vertical-align: middle;
     align-items: center;
     justify-content: center;
-    vertical-align: middle;
-    inline-size: 6.5rem;
-    min-height: 2rem;
-    margin: 0.25rem 0.55rem 0.25rem 0;
-    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
-    border-radius: 0.55rem;
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
-    color: var(--accent);
+    flex-direction: column;
+    gap: 0.17rem;
+    inline-size: 4.5rem;
+    block-size: 3.85rem;
+    margin: 0.35rem 1rem 0.65rem 0;
+    border-radius: 0.95rem;
+    color: #b5f6cf;
+    background: linear-gradient(140deg, #195541, #0b2823 82%);
+    box-shadow:
+      inset 0 0 0 1px #9af1bc55,
+      0 3px 8px #0002;
     font:
-      750 0.78rem/1.25 system-ui,
+      800 0.73rem/1.15 system-ui,
       sans-serif;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.015em;
     white-space: nowrap;
+  }
+  .benchmark {
+    background: linear-gradient(140deg, #264962, #102537 82%);
+    color: #ace2ff;
+    box-shadow:
+      inset 0 0 0 1px #9bdcff55,
+      0 3px 8px #0002;
+  }
+  .long {
+    font-size: 0.635rem;
+    letter-spacing: 0;
+  }
+  .emblem span {
+    color: white;
+  }
+  svg {
+    width: 2.3rem;
+    height: 1.38rem;
+  }
+  img {
+    position: absolute;
+    right: -0.46rem;
+    bottom: -0.43rem;
+    width: 1.5rem;
+    height: 1.125rem;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 0.2rem;
+    box-shadow:
+      0 0 0 2px var(--surface, #fff),
+      0 2px 6px #0004;
   }
 </style>
