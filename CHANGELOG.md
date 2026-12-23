@@ -1,6 +1,12 @@
 # Histórico de alterações
 
+23/12/2026 — Histórico anual bilíngue de Nasdaq Composite, Dow Jones, Nikkei 225, FTSE 100, Shanghai Composite e Hang Seng. Consulta oficial nas páginas de índices, bolsas e catálogo.
+
+23/12/2026 — Redesenho do mapa mundial das bolsas com contornos Natural Earth, projeção Equal Earth, marcadores por coordenadas, rótulos separados, aproximação regional e atalhos mobile.
+
 23/12/2026 — Taiwan Stock Exchange adicionada ao catálogo, com dados reais TAIEX e Formosa (34 fechamentos diários) e 474 médias mensais TAIEX; gráficos separados, atribuição oficial e nenhum acesso a API.
+
+23/12/2026 — Publicação c69bcd8 confirmada no domínio principal e GitHub Pages; 508 observações e 310 URLs verificadas em produção. CI 51311629528 e Pages 51311672659 aprovados.
 
 23/12/2026 — Adicionada seção Bolsas de Valores Mundiais em português e inglês, com 11 bolsas, 12 índices, mapa, filtro, busca, horários, fontes e gráficos pessoais. Removidas consultas financeiras de rede em favor de JSON local.
 

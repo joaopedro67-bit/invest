@@ -11,9 +11,10 @@ type Market = {
   source: string;
   description: Localized;
   companies: readonly string[];
-  point: readonly [number, number];
+  coordinates: readonly [number, number];
 };
 type Index = {
+  quote?: string;
   id: string;
   name: string;
   markets: readonly string[];
@@ -39,7 +40,7 @@ export const markets: Market[] = [
       "Taiwan's equity market includes semiconductor and technology companies. Its main session combines continuous trading with opening and closing auctions.",
     ],
     companies: ["TSMC (2330)", "Hon Hai (2317)", "MediaTek (2454)"],
-    point: [85, 48],
+    coordinates: [121.5654, 25.033],
   },
 
   {
@@ -58,7 +59,7 @@ export const markets: Market[] = [
       "B3 is Brazil's market for equities, real estate funds and other securities. Its equity schedule can change with seasonal changes in international markets.",
     ],
     companies: ["Petrobras (PETR4)", "Vale (VALE3)"],
-    point: [35, 73],
+    coordinates: [-46.6333, -23.5505],
   },
   {
     id: "nyse",
@@ -75,7 +76,7 @@ export const markets: Market[] = [
       "The NYSE combines electronic trading with opening and closing auctions. Its listed companies span finance, industry, energy and other sectors.",
     ],
     companies: ["Realty Income (O)", "Coca-Cola (KO)", "JPMorgan Chase (JPM)"],
-    point: [29, 32],
+    coordinates: [-74.006, 40.7128],
   },
   {
     id: "nasdaq",
@@ -93,7 +94,7 @@ export const markets: Market[] = [
       "This electronic U.S. exchange is associated with technology but lists companies across industries. Its core session remains a reference when extended sessions are available.",
     ],
     companies: ["Apple (AAPL)", "Microsoft (MSFT)", "Nvidia (NVDA)"],
-    point: [31, 34],
+    coordinates: [-74.006, 40.7128],
   },
   {
     id: "london",
@@ -111,7 +112,7 @@ export const markets: Market[] = [
       "A British exchange with international listings across energy, financial services and consumer sectors. Share prices may be quoted in pence.",
     ],
     companies: ["Shell (SHEL)", "HSBC (HSBA)", "Unilever (ULVR)"],
-    point: [49, 24],
+    coordinates: [-0.1276, 51.5072],
   },
   {
     id: "frankfurt",
@@ -129,7 +130,7 @@ export const markets: Market[] = [
       "Xetra is an electronic trading system of the Frankfurt Stock Exchange. Core equity hours coexist with extended services, and listed sectors include industry, finance and technology.",
     ],
     companies: ["SAP (SAP)", "Siemens (SIE)", "Allianz (ALV)"],
-    point: [52, 29],
+    coordinates: [8.6821, 50.1109],
   },
   {
     id: "paris",
@@ -146,7 +147,7 @@ export const markets: Market[] = [
       "France's market is integrated into Euronext infrastructure. Listed sectors include luxury goods, industry, energy and financial services.",
     ],
     companies: ["LVMH (MC)", "TotalEnergies (TTE)", "Airbus (AIR)"],
-    point: [50, 31],
+    coordinates: [2.3522, 48.8566],
   },
   {
     id: "tokyo",
@@ -163,7 +164,7 @@ export const markets: Market[] = [
       "Japan's exchange within JPX has a midday break. Listed companies include manufacturers, technology businesses and financial services.",
     ],
     companies: ["Toyota (7203)", "Sony (6758)", "Mitsubishi UFJ (8306)"],
-    point: [89, 36],
+    coordinates: [139.6917, 35.6895],
   },
   {
     id: "hong-kong",
@@ -181,7 +182,7 @@ export const markets: Market[] = [
       "Hong Kong's securities market connects with mainland China. Continuous trading has a midday interval and is followed by a closing auction where applicable.",
     ],
     companies: ["Tencent (0700)", "AIA (1299)", "HKEX (0388)"],
-    point: [82, 47],
+    coordinates: [114.1694, 22.3193],
   },
   {
     id: "shanghai",
@@ -202,7 +203,7 @@ export const markets: Market[] = [
       "ICBC (601398)",
       "PetroChina (601857)",
     ],
-    point: [84, 41],
+    coordinates: [121.4737, 31.2304],
   },
   {
     id: "toronto",
@@ -224,7 +225,7 @@ export const markets: Market[] = [
       "Shopify (SHOP)",
       "Enbridge (ENB)",
     ],
-    point: [27, 27],
+    coordinates: [-79.3832, 43.6532],
   },
   {
     id: "sydney",
@@ -242,7 +243,7 @@ export const markets: Market[] = [
       "Australia's exchange lists mining, banks and other industries. Opening auctions can have slightly different times.",
     ],
     companies: ["BHP (BHP)", "Commonwealth Bank (CBA)", "CSL (CSL)"],
-    point: [89, 78],
+    coordinates: [151.2093, -33.8688],
   },
 ];
 export const indices: Index[] = [
@@ -270,6 +271,8 @@ export const indices: Index[] = [
 
   {
     id: "ibovespa",
+    quote:
+      "https://sistemaswebb3-listados.b3.com.br/indexStatisticsPage/daily-evolution/IBOVESPA?language=pt-br",
     name: "Ibovespa",
     markets: ["b3"],
     source:
@@ -281,6 +284,7 @@ export const indices: Index[] = [
   },
   {
     id: "sp-500",
+    quote: "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
     name: "S&P 500",
     markets: ["nyse", "nasdaq"],
     source:
@@ -292,6 +296,8 @@ export const indices: Index[] = [
   },
   {
     id: "dow-jones",
+    quote:
+      "https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/",
     name: "Dow Jones Industrial Average",
     markets: ["nyse", "nasdaq"],
     source:
@@ -303,6 +309,7 @@ export const indices: Index[] = [
   },
   {
     id: "nasdaq-composite",
+    quote: "https://indexes.nasdaq.com/Index/Overview/COMP",
     name: "Nasdaq Composite",
     markets: ["nasdaq"],
     source: "https://www.nasdaq.com/products/global-indexes/nasdaq-composite",
@@ -313,6 +320,7 @@ export const indices: Index[] = [
   },
   {
     id: "ftse-100",
+    quote: "https://www.londonstockexchange.com/en/market-data/equity?lang=en",
     name: "FTSE 100",
     markets: ["london"],
     source: "https://www.lseg.com/en/ftse-russell/indices/ftse100",
@@ -323,6 +331,7 @@ export const indices: Index[] = [
   },
   {
     id: "dax",
+    quote: "https://stoxx.com/index/DAX/",
     name: "DAX",
     markets: ["frankfurt"],
     source: "https://stoxx.com/solutions/dax-de/",
@@ -343,6 +352,7 @@ export const indices: Index[] = [
   },
   {
     id: "nikkei-225",
+    quote: "https://indexes.nikkei.co.jp/en/nkave/archives/data",
     name: "Nikkei 225",
     markets: ["tokyo"],
     source: "https://indexes.nikkei.co.jp/en/nkave/index/profile",
@@ -363,6 +373,8 @@ export const indices: Index[] = [
   },
   {
     id: "shanghai-composite",
+    quote:
+      "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000001",
     name: "SSE Composite",
     markets: ["shanghai"],
     source: "https://english.sse.com.cn/markets/indices/overview/",

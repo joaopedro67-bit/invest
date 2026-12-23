@@ -1,0 +1,500 @@
+---
+import { markets } from "../data/world-markets";
+import countries from "../data/market-basemap.json";
+import { marketMapViews, projectMarketPoint } from "../lib/market-map";
+const base = import.meta.env.BASE_URL;
+const en = Astro.url.pathname.startsWith(base + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const local = (text: readonly [string, string]) => text[en ? 1 : 0];
+const href = (id: string) =>
+  base + t("bolsas-de-valores/", "en/stock-exchanges/") + id + "/";
+type View = keyof typeof marketMapViews;
+const views: { id: View; label: string; region?: string }[] = [
+  { id: "world", label: t("Mundo", "World") },
+  {
+    id: "northAmerica",
+    label: t("América do Norte", "North America"),
+    region: "North America",
+  },
+  {
+    id: "southAmerica",
+    label: t("América do Sul", "South America"),
+    region: "South America",
+  },
+  { id: "europe", label: t("Europa", "Europe"), region: "Europe" },
+  { id: "asia", label: t("Ásia", "Asia"), region: "Asia" },
+  { id: "oceania", label: t("Oceania", "Oceania"), region: "Oceania" },
+];
+const labels: Record<
+  string,
+  { code: string; offset: [number, number]; country: string }
+> = {
+  taiwan: { code: "TWSE", offset: [60, 10], country: "TWN" },
+  b3: { code: "B3", offset: [36, 15], country: "BRA" },
+  nyse: { code: "NYSE", offset: [48, -14], country: "USA" },
+  nasdaq: { code: "NASDAQ", offset: [55, 14], country: "USA" },
+  london: { code: "LSE", offset: [-42, -21], country: "GBR" },
+  frankfurt: { code: "XETRA", offset: [48, -12], country: "DEU" },
+  paris: { code: "PAR", offset: [-38, 22], country: "FRA" },
+  tokyo: { code: "TSE", offset: [44, -18], country: "JPN" },
+  "hong-kong": { code: "HKEX", offset: [-49, 23], country: "CHN" },
+  shanghai: { code: "SSE", offset: [-45, -16], country: "CHN" },
+  toronto: { code: "TSX", offset: [-46, -15], country: "CAN" },
+  sydney: { code: "ASX", offset: [36, 12], country: "AUS" },
+};
+const points = markets.map((m) => {
+  const [x, y] = projectMarketPoint(m.coordinates);
+  const display = labels[m.id] ?? {
+    code: m.id.toUpperCase(),
+    offset: [40, -20] as [number, number],
+    country: "",
+  };
+  return {
+    ...m,
+    ...display,
+    x,
+    y,
+    regionId: views.find((v) => v.region === m.region[1])?.id ?? "world",
+  };
+});
+const featuredCountries = new Set(points.map((p) => p.country));
+const path = (coordinates: readonly (readonly [number, number])[]) =>
+  coordinates
+    .map((p, i) => {
+      const [x, y] = projectMarketPoint(p);
+      return (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+    })
+    .join("");
+const grid = [
+  ...[-120, -60, 0, 60, 120].map((lon) =>
+    path(Array.from({ length: 37 }, (_, i) => [lon, i * 5 - 90] as const)),
+  ),
+  ...[-60, -30, 0, 30, 60].map((lat) =>
+    path(Array.from({ length: 73 }, (_, i) => [i * 5 - 180, lat] as const)),
+  ),
+];
+---
+
+<section class="panel map-panel" data-global-market-map data-view="world">
+  <div class="map-header">
+    <div>
+      <h2>{t("Mapa dos mercados", "Global market map")}</h2>
+      <p>
+        {t(
+          "Explore os centros financeiros, aproxime uma região ou selecione a bolsa no mapa.",
+          "Explore financial centers, zoom into a region or select an exchange on the map.",
+        )}
+      </p>
+    </div>
+    <span class="map-total">
+      {markets.length} {t("bolsas", "exchanges")}
+    </span>
+  </div>
+  <div
+    class="map-controls"
+    role="group"
+    aria-label={t("Regiões do mapa", "Map regions")}
+  >
+    {views.map((v) => (
+      <button
+        type="button"
+        data-map-view={v.id}
+        data-map-box={marketMapViews[v.id].join(" ")}
+        aria-pressed={v.id === "world" ? "true" : "false"}
+      >
+        {v.label}
+      </button>
+    ))}
+  </div>
+  <div class="map-canvas">
+    <svg
+      data-map-svg
+      viewBox={marketMapViews.world.join(" ")}
+      width="1000"
+      height="490"
+      role="group"
+      aria-label={t(
+        "Mapa mundial com ligações para as bolsas de valores",
+        "World map with links to stock exchanges",
+      )}
+    >
+      <g class="map-gridlines" aria-hidden="true">
+        {grid.map((d) => (
+          <path d={d} />
+        ))}
+      </g>
+      <g class="map-land" aria-hidden="true">
+        {countries.map((c) => (
+          <path
+            d={c.path}
+            fill-rule="evenodd"
+            class:list={{ "market-country": featuredCountries.has(c.id) }}
+          />
+        ))}
+      </g>
+      <g class="map-markers">
+        {points.map((p) => {
+          const [dx, dy] = p.offset;
+          const width = p.code.length * 7.5 + 17;
+          return (
+            <a
+              href={href(p.id)}
+              data-map-marker
+              data-region={p.regionId}
+              aria-label={local(p.name) + " · " + p.city}
+              class="map-market"
+            >
+              <title>{local(p.name)} · {p.city}</title>
+              <g
+                data-map-pin
+                data-x={p.x}
+                data-y={p.y}
+                transform={`translate(${p.x} ${p.y})`}
+              >
+                <circle class="pin-touch" r="13" />
+                <circle class="pin-halo" r="8" />
+                <circle class="pin-dot" r="4.4" />
+                <g class="pin-label">
+                  <path class="pin-leader" d={`M0 0 L${dx} ${dy}`} />
+                  <rect
+                    x={dx - width / 2}
+                    y={dy - 11}
+                    width={width}
+                    height="22"
+                    rx="7"
+                  />
+                  <text
+                    x={dx}
+                    y={dy + 0.5}
+                    dominant-baseline="middle"
+                    text-anchor="middle"
+                  >
+                    {p.code}
+                  </text>
+                </g>
+              </g>
+            </a>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+  <div class="map-notes">
+    <span>
+      <i class="legend-pin"></i>
+      {t("Centro financeiro", "Financial center")}
+    </span>
+    <span>
+      <i class="legend-land"></i>
+      {t("Mercados no catálogo", "Markets in the catalog")}
+    </span>
+    <span class="map-credit">
+      {t("Cartografia", "Map data")} ·{" "}
+      <a
+        href="https://www.naturalearthdata.com/about/terms-of-use/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Natural Earth
+      </a>{" "}
+      · {t("Coordenadas das cidades", "City coordinates")}
+    </span>
+  </div>
+  <div
+    class="map-link-list"
+    aria-label={t("Bolsas localizadas no mapa", "Exchanges shown on the map")}
+  >
+    {points.map((p) => (
+      <a href={href(p.id)} data-map-market-link data-region={p.regionId}>
+        <strong>{p.code}</strong>
+        <span>{p.city}</span>
+      </a>
+    ))}
+  </div>
+  <p class="sr-only" role="status" data-map-status></p>
+</section>
+<script>
+  for (const host of document.querySelectorAll<HTMLElement>(
+    "[data-global-market-map]",
+  )) {
+    const svg = host.querySelector<SVGSVGElement>("[data-map-svg]")!;
+    const buttons = [
+      ...host.querySelectorAll<HTMLButtonElement>("[data-map-view]"),
+    ];
+    const markers = [
+      ...host.querySelectorAll<SVGAElement>("[data-map-marker]"),
+    ];
+    const links = [
+      ...host.querySelectorAll<HTMLAnchorElement>("[data-map-market-link]"),
+    ];
+    const pins = [...host.querySelectorAll<SVGGElement>("[data-map-pin]")];
+    const status = host.querySelector("[data-map-status]")!;
+    let current = buttons[0];
+    function resize() {
+      const width = Number(current.dataset.mapBox!.split(" ")[2]);
+      const mobileBoost = Math.max(
+        1,
+        650 / Math.max(svg.getBoundingClientRect().width, 1),
+      );
+      const scale = (width / 1000) * mobileBoost;
+      for (const pin of pins)
+        pin.setAttribute(
+          "transform",
+          `translate(${pin.dataset.x} ${pin.dataset.y}) scale(${scale})`,
+        );
+    }
+    function select(button: HTMLButtonElement) {
+      current = button;
+      const view = button.dataset.mapView!;
+      host!.dataset.view = view;
+      svg.setAttribute("viewBox", button.dataset.mapBox!);
+      for (const b of buttons)
+        b.setAttribute("aria-pressed", String(b === button));
+      for (const marker of markers) {
+        const visible = view === "world" || marker.dataset.region === view;
+        marker.style.display = visible ? "" : "none";
+        marker.setAttribute("aria-hidden", String(!visible));
+        marker.setAttribute("tabindex", visible ? "0" : "-1");
+      }
+      for (const anchor of links)
+        anchor.hidden = view !== "world" && anchor.dataset.region !== view;
+      status.textContent =
+        button.textContent + " · " + links.filter((a) => !a.hidden).length;
+      resize();
+    }
+    for (const button of buttons)
+      button.addEventListener("click", () => select(button));
+    if (typeof ResizeObserver !== "undefined")
+      new ResizeObserver(resize).observe(svg);
+    window.addEventListener("resize", resize);
+    resize();
+  }
+</script>
+<style>
+  .map-panel {
+    margin-block: 1rem;
+    overflow: hidden;
+  }
+  .map-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .map-header h2 {
+    margin-bottom: 0.35rem;
+  }
+  .map-header p {
+    margin: 0;
+    color: var(--muted, var(--text));
+  }
+  .map-total {
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 100px;
+    padding: 0.42rem 0.8rem;
+    white-space: nowrap;
+  }
+  .map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.2rem 0 0.8rem;
+  }
+  .map-controls button {
+    min-height: 2.6rem;
+    border-radius: 9px;
+    padding: 0.5rem 0.85rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: inherit;
+    font: inherit;
+    font-size: 0.89rem;
+    cursor: pointer;
+  }
+  .map-controls [aria-pressed="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+    font-weight: 700;
+  }
+  .map-canvas {
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: radial-gradient(
+      ellipse at 48% 42%,
+      color-mix(in srgb, var(--accent) 7%, var(--surface)),
+      var(--surface)
+    );
+  }
+  .map-canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000/490;
+  }
+  .map-gridlines {
+    stroke: color-mix(in srgb, var(--accent) 14%, transparent);
+    stroke-width: 0.65;
+    stroke-dasharray: 2 4;
+    fill: none;
+  }
+  .map-land path {
+    fill: color-mix(in srgb, var(--accent) 13%, var(--surface));
+    stroke: color-mix(in srgb, var(--accent) 26%, var(--surface));
+    stroke-width: 0.55;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-land .market-country {
+    fill: color-mix(in srgb, var(--accent) 28%, var(--surface));
+    stroke: color-mix(in srgb, var(--accent) 48%, var(--surface));
+  }
+  .map-market {
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--accent);
+    outline: none;
+  }
+  .pin-touch {
+    fill: transparent;
+  }
+  .pin-halo {
+    fill: var(--accent);
+    opacity: 0.2;
+  }
+  .pin-dot {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 1.4;
+  }
+  .pin-leader {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    opacity: 0.8;
+  }
+  .pin-label rect {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 0.8;
+  }
+  .pin-label text {
+    fill: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    pointer-events: none;
+  }
+  .map-market:hover .pin-label rect,
+  .map-market:focus-visible .pin-label rect {
+    fill: var(--accent);
+    stroke-width: 2;
+  }
+  .map-market:hover .pin-label text,
+  .map-market:focus-visible .pin-label text {
+    fill: var(--surface);
+  }
+  .map-market:hover .pin-halo,
+  .map-market:focus-visible .pin-halo {
+    opacity: 0.65;
+  }
+  .map-notes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.8rem;
+    font-size: 0.76rem;
+    color: var(--muted, var(--text));
+  }
+  .map-notes span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .map-credit {
+    margin-inline-start: auto;
+  }
+  .legend-pin,
+  .legend-land {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .legend-land {
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--surface));
+  }
+  .map-link-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.2rem), 1fr));
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+  .map-link-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.8rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.45rem 0.65rem;
+    background: var(--surface);
+    text-decoration: none;
+    color: inherit;
+  }
+  .map-link-list a:hover,
+  .map-link-list a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .map-link-list strong {
+    font-size: 0.77rem;
+    color: var(--accent);
+  }
+  .map-link-list span {
+    font-size: 0.83rem;
+    overflow-wrap: anywhere;
+  }
+  .map-link-list [hidden] {
+    display: none;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 600px) {
+    .map-controls {
+      gap: 0.35rem;
+    }
+    .map-controls button {
+      font-size: 0.78rem;
+      padding: 0.43rem 0.65rem;
+    }
+    [data-view="world"] .pin-label {
+      display: none;
+    }
+    .map-credit {
+      margin-inline-start: 0;
+    }
+    .map-link-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

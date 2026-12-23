@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import snapshots from "../public/data/world-markets.json" with { type: "json" };
+import { marketMapViews, projectMarketPoint } from "../src/lib/market-map.ts";
+import basemap from "../src/data/market-basemap.json" with { type: "json" };
 import { marketChange } from "../src/lib/market-series.ts";
 import {
   markets,
@@ -58,4 +60,48 @@ test("Taiwan snapshots keep official daily closing series and monthly averages d
     assert.ok(s.provider && s.dataset);
     assert.equal(new Set(s.rows.map(([d]) => d)).size, s.rows.length);
   }
+});
+
+test("map positions use consistent geographic projection and region views", () => {
+  assert.equal(basemap.length, 177);
+  assert.deepEqual(projectMarketPoint([0, 0]), [500, 245]);
+  const regions = {
+    "North America": "northAmerica",
+    "South America": "southAmerica",
+    Europe: "europe",
+    Asia: "asia",
+    Oceania: "oceania",
+  };
+  for (const market of markets) {
+    const [x, y] = projectMarketPoint(market.coordinates);
+    const [left, top, width, height] =
+      marketMapViews[regions[market.region[1]]];
+    assert.ok(
+      x >= left && x <= left + width && y >= top && y <= top + height,
+      market.id,
+    );
+  }
+  assert.deepEqual(
+    markets.find((m) => m.id === "nyse").coordinates,
+    markets.find((m) => m.id === "nasdaq").coordinates,
+  );
+});
+test("Year-end statistics remain separate from daily quotes", async () => {
+  const { default: a } = await import("../public/data/market-year-end.json", {
+    with: { type: "json" },
+  });
+  for (const [id, n] of Object.entries({
+    "nasdaq-composite": 23242,
+    "dow-jones": 48063,
+    "nikkei-225": 50339,
+    "ftse-100": 9931,
+    "shanghai-composite": 3969,
+    "hang-seng": 25631,
+  })) {
+    assert.deepEqual(
+      a.series[id].find(([d]) => d === "2025-12-31"),
+      ["2025-12-31", n],
+    );
+  }
+  for (const i of indices) assert.match(i.quote ?? i.source, /^https:\/\//);
 });

@@ -94,3 +94,27 @@ for (const c of ["USD", "EUR"]) {
   );
 }
 console.log("Financial snapshots validated locally without network access.");
+const annual = await json("public/data/market-year-end.json");
+assert(
+  date(annual.checkedAt) &&
+    annual.source.startsWith("https://") &&
+    annual.licenseUrl.startsWith("https://") &&
+    annual.provider &&
+    annual.license,
+  "Annual attribution",
+);
+for (const [id, list] of Object.entries(annual.series)) {
+  assert(indices.some((i) => i.id === id) && list.length >= 2, id);
+  rows(list, id, true);
+  assert(
+    list.every(
+      ([d, v], i) =>
+        d.endsWith("-12-31") &&
+        d <= annual.checkedAt &&
+        Number.isInteger(v) &&
+        (!i ||
+          Number(d.slice(0, 4)) === Number(list[i - 1][0].slice(0, 4)) + 1),
+    ),
+    id + " invalid year-end series",
+  );
+}

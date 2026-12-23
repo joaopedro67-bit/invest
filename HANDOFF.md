@@ -1,6 +1,12 @@
 # Contexto para a próxima sessão
 
+23/12/2026 — Ver docs/ATUALIZACAO-FINANCEIRA.md antes de atualizar public/data/market-year-end.json. Último ano completo 2025. Seis índices ainda dependem de consulta externa, incluindo Ibovespa e S&P 500.
+
+O mapa das bolsas está em src/components/GlobalMarketMap.astro. src/data/market-basemap.json contém contornos derivados de https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson; termos de domínio público em https://www.naturalearthdata.com/about/terms-of-use/. A projeção Equal Earth está em src/lib/market-map.ts; coordenadas longitude/latitude de cada cidade em src/data/world-markets.ts. Sem mapas, tiles ou consultas externas em runtime.
+
 TAIEX e Formosa usam downloads CSV do catálogo data.gov.tw (conjuntos 11755 e 11669). A série mensal TAIEX vem do conjunto 10804 e deve continuar separada dos fechamentos diários. Ver fontes, atribuição e licença em docs/ATUALIZACAO-FINANCEIRA.md. Os doze índices anteriores não têm autorização de republicação confirmada.
+
+23/12/2026 — Publicação c69bcd8 confirmada no domínio principal e GitHub Pages; 508 observações e 310 URLs verificadas em produção. CI 51311629528 e Pages 51311672659 aprovados.
 
 Validação final: 109 testes aprovados, build e lint sem erros; Chrome confirmou os gráficos, filtros temporais e visual mobile e desktop nos dois idiomas. Mapa SEO: 310 URLs, 272 com hreflang e 330 destinos internos.
 

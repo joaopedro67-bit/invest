@@ -5,12 +5,14 @@ const {
   unit,
   heading,
   monthly = false,
+  annual = false,
 } = Astro.props as {
   rows: [string, number][];
   title: string;
   unit: string;
   heading?: string;
   monthly?: boolean;
+  annual?: boolean;
 };
 const en = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
 const t = (pt: string, english: string) => (en ? english : pt);
@@ -18,9 +20,11 @@ const locale = en ? "en-US" : "pt-BR";
 const period = (day: string) =>
   new Date(day + "T12:00:00Z").toLocaleDateString(
     locale,
-    monthly
-      ? { timeZone: "UTC", year: "numeric", month: "long" }
-      : { timeZone: "UTC" },
+    annual
+      ? { timeZone: "UTC", year: "numeric" }
+      : monthly
+        ? { timeZone: "UTC", year: "numeric", month: "long" }
+        : { timeZone: "UTC" },
   );
 const value = (n: number) =>
   n.toLocaleString(locale, { maximumFractionDigits: 5 });
@@ -32,18 +36,29 @@ const value = (n: number) =>
     data-economy-chart
     data-observations={JSON.stringify(rows)}
     data-unit={unit}
+    data-annual={annual ? "true" : undefined}
     data-monthly={monthly ? "true" : undefined}
   >
     <h2>{heading ?? t("Histórico", "Historical chart")}</h2>
     <label>
       {t("Período", "Period")}{" "}
       <select data-period>
-        <option value="365">{t("12 meses", "12 months")}</option>
-        <option value="180">{t("6 meses", "6 months")}</option>
-        <option value="90">{t("3 meses", "3 months")}</option>
-        <option value="0">
-          {t("Todo o histórico", "All available history")}
-        </option>
+        {annual ? (
+          <>
+            <option value="0">{t("Todos os anos", "All years")}</option>
+            <option value="3653">{t("10 anos", "10 years")}</option>
+            <option value="1827">{t("5 anos", "5 years")}</option>
+          </>
+        ) : (
+          <>
+            <option value="365">{t("12 meses", "12 months")}</option>
+            <option value="180">{t("6 meses", "6 months")}</option>
+            <option value="90">{t("3 meses", "3 months")}</option>
+            <option value="0">
+              {t("Todo o histórico", "All available history")}
+            </option>
+          </>
+        )}
       </select>
     </label>
     <svg viewBox="0 0 640 240" role="img" aria-label={title} data-plot>
@@ -94,9 +109,11 @@ const value = (n: number) =>
       reading.textContent =
         new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
           timeZone: "UTC",
-          ...(host.dataset.monthly === "true"
-            ? { month: "long" as const, year: "numeric" as const }
-            : {}),
+          ...(host.dataset.annual === "true"
+            ? { year: "numeric" as const }
+            : host.dataset.monthly === "true"
+              ? { month: "long" as const, year: "numeric" as const }
+              : {}),
         }) +
         " · " +
         number.toLocaleString(locale, { maximumFractionDigits: 5 }) +

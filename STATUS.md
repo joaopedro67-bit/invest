@@ -1,6 +1,10 @@
 # Estado do projeto
 
-Cotações abertas de Taiwan: TAIEX e Formosa com 17 fechamentos diários cada, de 01/12 a 23/12/2026; TAIEX inclui 474 médias mensais entre maio/1987 e outubro/2026 em gráfico separado. Dados oficiais com licença de redistribuição comercial, armazenados localmente. Publicação autorizada; testes em andamento.
+23/12/2026 — 165 observações anuais em seis índices, somadas aos dois índices com dados diários. As 54 páginas de bolsas passaram pela verificação local de canonical, alternância de idioma, links internos e largura em Chrome a 360 e 1280 px. Sitemap com 310 URLs.
+
+Mapa das bolsas redesenhado localmente com 177 geometrias de países e territórios da Natural Earth 1:110m (v5.1.2), projeção Equal Earth e coordenadas geográficas dos centros financeiros. Seletor de região, rótulos com linhas de ligação, destaque por país e atalhos responsivos. 110 testes, lint, tipos e build aprovados; Chrome validou visão mundial, cinco regiões, links e layout de 360 e 1280 px nos dois idiomas. Publicação autorizada.
+
+Cotações abertas de Taiwan: TAIEX e Formosa com 17 fechamentos diários cada, de 01/12 a 23/12/2026; TAIEX inclui 474 médias mensais entre maio/1987 e outubro/2026 em gráfico separado. Dados oficiais com licença de redistribuição comercial, armazenados localmente. Publicado no commit c69bcd8. CI 51311629528 e Pages 51311672659 aprovados; Cloudflare confirmou 508 observações, quatro páginas de índices e sitemap de 310 URLs.
 
 Validação final: 109 testes aprovados, build e lint sem erros; Chrome confirmou os gráficos, filtros temporais e visual mobile e desktop nos dois idiomas. Mapa SEO: 310 URLs, 272 com hreflang e 330 destinos internos.
 
@@ -8,7 +12,7 @@ Bolsas de Valores Mundiais: catálogo bilíngue de 11 bolsas e 12 índices, 48 n
 
 Validação final: 108 testes aprovados, lint, tipos, validação financeira e build de 326 páginas. Auditoria SEO de 304 URLs indexáveis, 266 com hreflang e 324 destinos internos. Chrome a 360 e 1280 px verificou os dois idiomas, busca, filtros, gráficos pessoais, persistência, horários e PWA, sem chamadas a APIs financeiras.
 
-Central do Investidor implementada localmente. Catálogo bilíngue com onze ativos, filtros, favoritos, comparação, preços manuais e fundamentos oficiais SEC/CVM para cinco ativos. Destaque PWA nas duas homes. Publicação pendente de autorização.
+Central do Investidor implementada localmente. Catálogo bilíngue com onze ativos, filtros, favoritos, comparação, preços manuais e fundamentos oficiais SEC/CVM para cinco ativos. Destaque PWA nas duas homes. Publicação autorizada.
 
 Validação local final: 106 testes aprovados, lint e checagem Astro sem erros, build de 278 páginas. Chrome a 360 px verificou filtros, favoritos, comparação, preços persistidos, P/VP local e instruções de instalação nos dois idiomas.
 

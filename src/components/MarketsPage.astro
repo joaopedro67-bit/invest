@@ -1,9 +1,11 @@
 ---
+import GlobalMarketMap from "./GlobalMarketMap.astro";
 import { marketChange } from "../lib/market-series";
 import ManualMarketHistory from "./ManualMarketHistory.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HistoricalChart from "./HistoricalChart.astro";
 import { markets, indices, checkedAt } from "../data/world-markets";
+import archive from "../../public/data/market-year-end.json";
 import snapshots from "../../public/data/world-markets.json";
 type Market = (typeof markets)[number];
 type Index = (typeof indices)[number];
@@ -63,6 +65,11 @@ const periods = [
   [30, t("Mensal", "Monthly")],
   [365, t("Anual", "Annual")],
 ] as const;
+const years = archive.series as unknown as Record<string, [string, number][]>;
+const annual = index ? years[index.id] : undefined;
+const end = annual?.at(-1);
+const prev = annual?.at(-2);
+const quoteLabel = t("Consultar cotação oficial", "View official quote");
 const change = (days: number) => marketChange(rows, days);
 ---
 
@@ -70,7 +77,12 @@ const change = (days: number) => marketChange(rows, days);
   title={
     name +
     (index
-      ? t(" – Índice e desempenho", " – Index and performance")
+      ? annual || last
+        ? t(" – Histórico e variações", " – History and changes")
+        : t(
+            " – Como funciona e onde consultar",
+            " – Overview and official quote",
+          )
       : market
         ? t(" – Horários e empresas", " – Trading hours and listings")
         : "") +
@@ -100,74 +112,7 @@ const change = (days: number) => marketChange(rows, days);
   </p>
   {!market && !index && (
     <>
-      <section class="panel">
-        <h2>{t("Mapa dos mercados", "Global market map")}</h2>
-        <p>
-          {t(
-            "Selecione um mercado no mapa esquemático. As posições são aproximadas.",
-            "Select a market on the schematic map. Locations are approximate.",
-          )}
-        </p>
-        <div class="map">
-          <svg
-            viewBox="0 0 1000 470"
-            role="img"
-            aria-label={t(
-              "Mapa esquemático dos continentes",
-              "Schematic world continents",
-            )}
-          >
-            <g
-              fill="currentColor"
-              opacity=".18"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M68 70 135 39 229 44 320 83 339 130 293 159 251 203 199 186 162 142 108 123Z" />
-              <path d="M257 220 310 231 369 282 358 335 314 420 289 374 286 315 263 262Z" />
-              <path d="M430 82 470 50 526 58 573 104 548 132 505 121 466 150 438 132Z" />
-              <path d="M447 165 525 147 581 190 568 258 529 335 489 301 466 243Z" />
-              <path d="M565 83 673 49 765 70 878 64 948 100 917 159 863 179 843 240 808 231 777 175 721 200 675 159 620 164 590 125Z" />
-              <path d="M810 345 862 312 927 334 951 382 908 411 846 397Z" />
-            </g>
-          </svg>
-          {markets.map((m) => (
-            <a
-              class="marker"
-              style={`--x:${m.point[0]}%;--y:${m.point[1]}%`}
-              href={link(m.id)}
-              aria-label={l(m.name)}
-              title={l(m.name)}
-            >
-              <span>
-                {m.id === "b3"
-                  ? "B3"
-                  : m.id === "nyse"
-                    ? "NYSE"
-                    : m.id === "nasdaq"
-                      ? "N"
-                      : m.id === "london"
-                        ? "LSE"
-                        : m.id === "frankfurt"
-                          ? "XET"
-                          : m.id === "paris"
-                            ? "PAR"
-                            : m.id === "tokyo"
-                              ? "TSE"
-                              : m.id === "hong-kong"
-                                ? "HK"
-                                : m.id === "shanghai"
-                                  ? "SSE"
-                                  : m.id === "toronto"
-                                    ? "TSX"
-                                    : m.id === "taiwan"
-                                      ? "TWSE"
-                                      : "ASX"}
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+      <GlobalMarketMap />
       <section class="panel" data-market-directory>
         <h2>
           {t("Pesquisar bolsas e índices", "Search exchanges and indices")}
@@ -263,10 +208,25 @@ const change = (days: number) => marketChange(rows, days);
                   <a href={link(i.id, true)}>{i.name}</a>
                 </h3>
                 <p>
-                  {observation
-                    ? fmt(observation[1]) + " · " + observation[0]
-                    : t("Cotação não disponível", "Quote unavailable")}
+                  {observation ? (
+                    fmt(observation[1]) + " · " + observation[0]
+                  ) : years[i.id] ? (
+                    <a href={link(i.id, true) + "#annual"}>
+                      {t("Histórico anual", "Year-end history")} ·{" "}
+                      {years[i.id][0][0].slice(0, 4)}–
+                      {years[i.id].at(-1)![0].slice(0, 4)}
+                    </a>
+                  ) : null}
                 </p>
+                {!series && (
+                  <a
+                    href={i.quote ?? i.source}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {quoteLabel} ↗
+                  </a>
+                )}{" "}
                 {series && (
                   <small>
                     {attribution(series)} ·{" "}
@@ -344,7 +304,9 @@ const change = (days: number) => marketChange(rows, days);
     <>
       <section class="panel">
         <h2>
-          {t("Último fechamento e variações", "Latest close and changes")}
+          {!last
+            ? t("Consulta do índice", "Index lookup")
+            : t("Último fechamento e variações", "Latest close and changes")}
         </h2>
         <p>
           {last
@@ -354,49 +316,70 @@ const change = (days: number) => marketChange(rows, days);
                 "Public quote unavailable in this dataset.",
               )}
         </p>
-        <div class="filters">
-          {periods.map(([days, label]) => (
-            <div>
-              <strong>{label}</strong>
-              <p>
-                {change(days) === undefined ? "—" : fmt(change(days)!) + "%"}
-              </p>
-            </div>
-          ))}
-        </div>
         <p>
-          {t(
-            "As variações usam o último fechamento e a observação anterior mais próxima da data de referência. Não confunda índices de preço e retorno total.",
-            "Changes compare the latest close with the preceding observation closest to each reference date. Price and total-return indices are different.",
-          )}
-        </p>
-        <p>
-          <a href={index.source} target="_blank" rel="noopener noreferrer">
-            {t("Metodologia e dados oficiais", "Official methodology and data")}
+          <a
+            class="button"
+            href={index.quote ?? index.source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {quoteLabel} ↗
           </a>
-          {snapshot && (
-            <>
-              {" "}
-              ·{" "}
-              <a
-                href={snapshot.source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("Fonte da série", "Series source")}
-              </a>{" "}
-              · {attribution(snapshot)} ·{" "}
-              <a
-                href={snapshot.licenseUrl ?? snapshot.source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {snapshot.license}
-              </a>{" "}
-              · {snapshot.checkedAt}
-            </>
-          )}
         </p>
+        {last && (
+          <>
+            <div class="filters">
+              {periods.map(([days, label]) => (
+                <div>
+                  <strong>{label}</strong>
+                  <p>
+                    {change(days) === undefined
+                      ? "—"
+                      : fmt(change(days)!) + "%"}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p>
+              {t(
+                "As variações usam o último fechamento e a observação anterior mais próxima da data de referência. Não confunda índices de preço e retorno total.",
+                "Changes compare the latest close with the preceding observation closest to each reference date. Price and total-return indices are different.",
+              )}
+            </p>
+          </>
+        )}
+        {(index.quote || snapshot) && (
+          <p>
+            <a href={index.source} target="_blank" rel="noopener noreferrer">
+              {t(
+                "Metodologia e dados oficiais",
+                "Official methodology and data",
+              )}
+            </a>
+            {snapshot && (
+              <>
+                {" "}
+                ·{" "}
+                <a
+                  href={snapshot.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("Fonte da série", "Series source")}
+                </a>{" "}
+                · {attribution(snapshot)} ·{" "}
+                <a
+                  href={snapshot.licenseUrl ?? snapshot.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {snapshot.license}
+                </a>{" "}
+                · {snapshot.checkedAt}
+              </>
+            )}
+          </p>
+        )}
       </section>
       {snapshot?.licenseUrl && (
         <p>
@@ -406,13 +389,61 @@ const change = (days: number) => marketChange(rows, days);
           )}
         </p>
       )}
+      {annual && end && prev && (
+        <>
+          <section class="panel" id="annual">
+            <h2>
+              {t("Fim de ano", "Year-end level")} · {end[0].slice(0, 4)}
+            </h2>
+            <p>
+              <strong>
+                {fmt(end[1])} {t("pontos", "points")}
+              </strong>{" "}
+              · {fmt(100 * (end[1] / prev[1] - 1))}% {t("em relação a", "vs.")}{" "}
+              {prev[0].slice(0, 4)}
+            </p>
+            <p>
+              {t(
+                "Estatísticas históricas arredondadas a pontos inteiros. A variação aproximada compara dois fins de ano consecutivos. Não representa uma cotação atual.",
+                "Historical statistics rounded to whole points. The approximate change compares consecutive year ends. This is not a current quote.",
+              )}
+            </p>
+            <small>
+              {archive.provider} ·{" "}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={archive.source}
+              >
+                {archive.dataset} (PDF)
+              </a>{" "}
+              ·{" "}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={archive.licenseUrl}
+              >
+                {archive.license}
+              </a>{" "}
+              · {t("Consulta", "Accessed")} {archive.checkedAt}
+            </small>
+          </section>
+          <HistoricalChart
+            annual
+            rows={annual}
+            title={index.name}
+            heading={t("Histórico anual", "Year-end history")}
+            unit={t("pontos", "points")}
+          />
+        </>
+      )}
       {rows.length > 1 ? (
         <HistoricalChart
           rows={rows}
           title={index.name}
           unit={t("pontos", "points")}
         />
-      ) : (
+      ) : annual ? null : (
         <section class="panel">
           <h2>{t("Gráfico histórico", "Historical chart")}</h2>
           <p>
@@ -500,6 +531,15 @@ const change = (days: number) => marketChange(rows, days);
             <p>
               <a href={link(i.id, true)}>{i.name}</a> — {l(i.description)}
             </p>
+            {!close && (
+              <a
+                href={i.quote ?? i.source}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {quoteLabel} ↗
+              </a>
+            )}{" "}
             {close && (
               <p>
                 <strong>
@@ -622,42 +662,6 @@ const change = (days: number) => marketChange(rows, days);
   }
   .market-grid h3 {
     margin: 0.4rem 0;
-  }
-  .map {
-    position: relative;
-    max-width: 900px;
-    margin: auto;
-    overflow: hidden;
-    border-radius: 1rem;
-    background: var(--surface);
-    aspect-ratio: 1000/470;
-  }
-  .map svg {
-    width: 100%;
-    height: 100%;
-    color: var(--accent);
-  }
-  .marker {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-size: clamp(0.49rem, 1.3vw, 0.85rem);
-    font-weight: 700;
-    padding: 0.2rem;
-    border-radius: 0.3rem;
-    line-height: 1.1;
-    text-decoration: none;
-  }
-  .marker:focus,
-  .marker:hover {
-    z-index: 3;
-    outline: 2px solid var(--accent);
   }
   dt {
     font-weight: 700;

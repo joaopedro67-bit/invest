@@ -1,5 +1,9 @@
 # Registro de decisões
 
+23/12/2026 — Adotado nesta etapa autorizada: separar estatísticas anuais inteiras da Tabela 6 do BLF dos fechamentos diários para não atribuir falsa precisão ou atualidade aos dados.
+
+- 23/12/2026 · Registrado. A cartografia das bolsas utiliza vetores Natural Earth de domínio público 1:110m versão 5.1.2, convertidos localmente para caminhos SVG em projeção Equal Earth. Marcadores representam cidades, não endereços individuais das bolsas. Nenhum serviço cartográfico externo.
+
 - 23/12/2026 · Registrado. Utilizar apenas séries TAIEX e Formosa cobertas pela Open Government Data License de Taiwan, com a média mensal do Banco Central separada de fechamento e sem preencher com dados de terceiros.
 
 - 23/12/2026 · Aprovado pelo proprietário. Atualizações financeiras somente por pesquisa manual do Codex mediante solicitação; nenhum acesso automático a API financeira. Dados históricos licenciados ficam em JSON, com revisão de fonte, data e direitos.
