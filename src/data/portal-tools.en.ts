@@ -1,3 +1,4 @@
+import { expansion } from "./expansion.ts";
 import { evaluate, portal } from "../lib/portal.ts";
 
 type Translation = [
@@ -17,6 +18,16 @@ const optionCopy: Record<string, readonly string[]> = {
 };
 
 const translations: Translation[] = [
+  ...expansion.map(
+    ({ tool, route, enTitle, inputs, outputs, methodEn }): Translation => [
+      tool.slug,
+      route,
+      enTitle,
+      inputs,
+      outputs,
+      methodEn,
+    ],
+  ),
   [
     "financiamento-veiculos",
     "auto-loan",

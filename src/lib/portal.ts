@@ -1,3 +1,4 @@
+import { expansion } from "../data/expansion.ts";
 export type Field = {
   label: string;
   example: number;
@@ -1251,6 +1252,7 @@ add(
     };
   },
 );
+tools.push(...expansion.map((x) => x.tool));
 export const recentSlugs = new Set(tools.slice(startNew).map((t) => t.slug));
 export const portalLinks = portal.map(
   ({ title, description, slug, category }) => ({

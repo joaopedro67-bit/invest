@@ -30,8 +30,8 @@ test("estoque fracionado e orçamento inverso", () => {
     0,
   );
 });
-test("58 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
-  assert.equal(new Set(portal.map((t) => t.slug)).size, 58);
+test("102 páginas e todos os exemplos produzem números finitos e rejeitam entradas fora de faixa", async () => {
+  assert.equal(new Set(portal.map((t) => t.slug)).size, 102);
   for (const t of portal) {
     const args = t.fields.map((f) => f.example);
     assert.ok(Object.values(evaluate(t, args)).every(Number.isFinite));

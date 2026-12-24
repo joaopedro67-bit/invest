@@ -1,0 +1,127 @@
+---
+import { expansion } from "../data/expansion.ts";
+import { evaluate } from "../lib/portal.ts";
+const { slug, en = false } = Astro.props;
+const item = expansion.find((x) =>
+  en ? x.route + "-calculator" === slug : x.tool.slug === slug,
+);
+const refs: Record<string, string> = {
+  "equilibrio-vendas":
+    "https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/",
+  ltv: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-to-value-ratio-in-an-auto-loan-en-769/",
+};
+function scenarios(x: (typeof expansion)[number]) {
+  const { tool } = x;
+  const f = tool.fields[0];
+  const fmt = new Intl.NumberFormat(en ? "en-US" : "pt-BR", {
+    maximumFractionDigits: 4,
+  });
+  const rows = [0.8, 1, 1.2].map((scale) => {
+    const input = f.example * scale;
+    const output = Object.values(
+      evaluate(tool, [input, ...tool.fields.slice(1).map((y) => y.example)]),
+    )[0];
+    return { input, output };
+  });
+  const max = Math.max(...rows.map((r) => Math.abs(r.output)));
+  const key = Object.keys(
+    evaluate(
+      tool,
+      tool.fields.map((y) => y.example),
+    ),
+  )[0];
+  const result = en
+    ? x.outputs.split(";")[0].replace(/^\$/, "") +
+      " " +
+      (x.outputs.startsWith("$") ? "(USD)" : "")
+    : key + (key.endsWith(")") ? "" : " (R$)");
+  return {
+    rows,
+    max,
+    result,
+    fmt,
+    field: en ? x.inputs.split(";")[0] : f.label,
+  };
+}
+const data = item && scenarios(item);
+const similar = item
+  ? expansion.filter(
+      (x) => x.tool.category === item.tool.category && x !== item,
+    )
+  : [];
+const next =
+  similar.find(
+    (x) => expansion.indexOf(x) > (item ? expansion.indexOf(item) : -1),
+  ) ?? similar[0];
+---
+
+{item && data && (
+  <section class="panel">
+    <h2>
+      {en ? "What changes in this example?" : "O que muda neste exemplo?"}
+    </h2>
+    <p>
+      {en
+        ? "Only the first input varies. All other example values stay fixed."
+        : "Apenas a primeira entrada varia. Os demais valores do exemplo ficam fixos."}
+    </p>
+    <div class="comparison">
+      <strong>{data.field}</strong>
+      <strong>{data.result}</strong>
+      {data.rows.map((r) => (
+        <>
+          <span>{data.fmt.format(r.input)}</span>
+          <span>
+            {data.fmt.format(r.output)}
+            <i
+              style={{ width: (100 * Math.abs(r.output)) / data.max + "%" }}
+            ></i>
+          </span>
+        </>
+      ))}
+    </div>
+    {refs[item.tool.slug] && (
+      <p>
+        <a
+          href={refs[item.tool.slug]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {item.tool.slug === "ltv"
+            ? "CFPB · Loan-to-value"
+            : "SBA · Break-even point"}
+        </a>
+      </p>
+    )}
+    {next && (
+      <a
+        href={
+          import.meta.env.BASE_URL.replace(/\/?$/, "/") +
+          (en
+            ? "en/" + next.route + "-calculator/"
+            : "ferramentas/calculo/" + next.tool.slug + "/")
+        }
+      >
+        {en ? next.enTitle : next.tool.title} →
+      </a>
+    )}
+  </section>
+)}
+<style>
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-block: 1rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .comparison i {
+    display: block;
+    height: 0.4rem;
+    background: currentColor;
+    border-radius: 1rem;
+    margin-top: 0.25rem;
+    color: var(--accent, currentColor);
+  }
+</style>

@@ -1,4 +1,11 @@
+import { expansion } from "./expansion.ts";
 export const help: Record<string, [string, string, string?]> = {
+  ...Object.fromEntries(
+    expansion.map(({ tool }) => [
+      tool.slug,
+      ["Que cuidado tomar ao simular?", tool.method.split(". ").at(-1)],
+    ]),
+  ),
   "duracao-estoque-racao": [
     "Uma fração de dia cobre a próxima alimentação?",
     "Depende do tamanho da refeição. Com 375 kg disponíveis e consumo de 20 kg por dia, sobram 15 kg após 18 dias completos. Para chegar ao fim do dia 20 faltam 25 kg. Se a loja vende apenas sacas de 50 kg, compre uma e registre os 25 kg restantes no próximo inventário.",

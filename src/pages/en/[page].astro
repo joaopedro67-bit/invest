@@ -1,4 +1,5 @@
 ---
+import ExampleRange from "../../components/ExampleRange.astro";
 import { animalProfiles } from "../../data/planning-tools";
 import Icon from "../../components/Icon.astro";
 import FavoriteToggle from "../../components/FavoriteToggle.astro";
@@ -195,6 +196,7 @@ const schema = tool
         <p>{tool.method}</p>
         <h2>Example</h2>
         <p>{tool.example}</p>
+        <ExampleRange en slug={slug} />
         <h2>{tool.question}</h2>
         <p>{tool.answer}</p>
         <p>

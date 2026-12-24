@@ -51,7 +51,7 @@ O recorte, as evidências de aceite e o ambiente candidato estão em [ARCHITECTU
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregáveis |
 | --- | --- | --- | --- | --- |
 | 6.1 | Entregar calculadora piloto de juros compostos | 1.1, 2.2 e fórmula aprovada | Revisão independente de fórmula, casos de limite, unidades e ausência de tráfego com entradas | Motor testado, interface e metodologia |
-| 6.2 | Ampliar calculadoras e comparadores prioritários | 6.1 e aprovação individual das ferramentas | Cada ferramenta tem limites, cenários de referência, avaliação editorial e saídas acessíveis | Ferramentas do recorte aprovado e documentação de cálculo |
+| 6.2 | Ampliar calculadoras e comparadores prioritários — lote de 44 pares PT/EN em src/data/expansion.ts, com cenários em tests/expansion.test.mjs | 6.1 e aprovação individual das ferramentas | Cada ferramenta tem limites, cenários de referência, avaliação editorial e saídas acessíveis | Ferramentas do recorte aprovado e documentação de cálculo |
 
 ## Fase 7 — Favoritos e salvamento local de simulações
 

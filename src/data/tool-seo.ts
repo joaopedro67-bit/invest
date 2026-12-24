@@ -1,5 +1,12 @@
+import { expansion } from "./expansion.ts";
 // Metadados editoriais de cada ferramenta, separados dos títulos de navegação.
 export const toolSeo: Record<string, { title: string; description: string }> = {
+  ...Object.fromEntries(
+    expansion.map(({ tool }) => [
+      tool.slug,
+      { title: tool.title, description: tool.description },
+    ]),
+  ),
   "agua-animais": {
     title: "Consumo de água dos animais por dia",
     description:
