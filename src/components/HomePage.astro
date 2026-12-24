@@ -1,4 +1,5 @@
 ---
+import BrandArt from "./BrandArt.astro";
 import EconomicPreview from "./EconomicPreview.astro";
 import InstallApp from "./InstallApp.astro";
 import { portalLinks, recentSlugs } from "../lib/portal";
@@ -217,62 +218,65 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
   {canonical}
 >
   <section class="hero" data-home-intro aria-labelledby="titulo-inicial">
-    <div class="hero-content">
-      <span class="kicker">
-        <Icon name="juros-compostos" />{" "}
-        {t("Planejamento financeiro", "Financial planning")}
-      </span>
-      <h1 id="titulo-inicial">
-        {t(
-          "Simuladores e calculadoras online gratuitas",
-          "Free online calculators and simulators",
-        )}
-      </h1>
-      <p>
-        {t(
-          "Planeje suas finanças, simule investimentos, calcule salários,\n        financiamentos e custos de produção rural. Tudo grátis e sem cadastro.",
-          "Plan your finances, model investments, and estimate pay, loan payments, and farm production costs. Free and no sign-up required.",
-        )}
-      </p>
-      <ul class="benefits">
-        {(english
-          ? ["Free", "No sign-up", "Instant results"]
-          : ["Grátis", "Sem cadastro", "Resultado na hora"]
-        ).map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      <div class="hero-actions">
-        <ActionLink
-          href={base + toolPath(tools.compoundInterest.path)}
-          icon="juros-compostos"
-        >
-          {t("Calcular juros compostos", "Calculate compound interest")}
-        </ActionLink>
-        <ActionLink href="#calculadoras" variant="secondary">
-          {t("Todas as calculadoras", "All calculators")}
-        </ActionLink>
+    <div class="stage">
+      <div class="hero-content">
+        <span class="kicker">
+          <Icon name="juros-compostos" />{" "}
+          {t("Planejamento financeiro", "Financial planning")}
+        </span>
+        <h1 id="titulo-inicial">
+          {t(
+            "Simuladores e calculadoras online gratuitas",
+            "Free online calculators and simulators",
+          )}
+        </h1>
+        <p>
+          {t(
+            "Planeje suas finanças, simule investimentos, calcule salários,\n        financiamentos e custos de produção rural. Tudo grátis e sem cadastro.",
+            "Plan your finances, model investments, and estimate pay, loan payments, and farm production costs. Free and no sign-up required.",
+          )}
+        </p>
+        <ul class="benefits">
+          {(english
+            ? ["Free", "No sign-up", "Instant results"]
+            : ["Grátis", "Sem cadastro", "Resultado na hora"]
+          ).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <div class="hero-actions">
+          <ActionLink
+            href={base + toolPath(tools.compoundInterest.path)}
+            icon="juros-compostos"
+          >
+            {t("Calcular juros compostos", "Calculate compound interest")}
+          </ActionLink>
+          <ActionLink href="#calculadoras" variant="secondary">
+            {t("Todas as calculadoras", "All calculators")}
+          </ActionLink>
+        </div>
+        <div class="direct">
+          <a
+            class="hero-store-link"
+            href={base + t("minhas-financas/", "en/my-finances/")}
+          >
+            <Icon name="orcamento-mensal" />
+            {t("Conheça Minhas Finanças", "Explore My Finances")}
+          </a>
+          <a class="hero-store-link" href="#planilhas-em-destaque">
+            <Icon name="calculadoras" />
+            {t("Planilhas Excel", "Excel spreadsheets")}
+            <span>
+              {t("A partir de", "Starting at")}{" "}
+              {formatStorePrice(
+                Math.min(...featuredProducts.map(({ price }) => price)),
+                english,
+              )}
+            </span>
+          </a>
+        </div>
       </div>
-      <div class="direct">
-        <a
-          class="hero-store-link"
-          href={base + t("minhas-financas/", "en/my-finances/")}
-        >
-          <Icon name="orcamento-mensal" />
-          {t("Conheça Minhas Finanças", "Explore My Finances")}
-        </a>
-        <a class="hero-store-link" href="#planilhas-em-destaque">
-          <Icon name="calculadoras" />
-          {t("Planilhas Excel", "Excel spreadsheets")}
-          <span>
-            {t("A partir de", "Starting at")}{" "}
-            {formatStorePrice(
-              Math.min(...featuredProducts.map(({ price }) => price)),
-              english,
-            )}
-          </span>
-        </a>
-      </div>
+      <BrandArt />
     </div>
     <EconomicPreview {english} />
     <div class="hero-media">
@@ -293,7 +297,6 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
           .map((center, index) => (
             <details
               name="center-demo"
-
               style={`--tile-delay: ${170 + index * 65}ms`}
             >
               <summary>
@@ -1855,6 +1858,160 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     .hero .center-demo {
       grid-template-columns: repeat(6, minmax(0, 1fr));
       overflow-wrap: anywhere;
+    }
+  }
+
+  .hero[data-home-intro],
+  .hero {
+    display: block;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    padding: 0;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    padding: clamp(1.5rem, 3vw, 3.4rem);
+    gap: 1rem;
+    align-items: center;
+    border-radius: 1.8rem;
+    overflow: hidden;
+  }
+  :global(:root:not([data-high-contrast])) .stage {
+    --surface: #053c30;
+    --accent: #c1ff92;
+    --accent-hover: #ddffbf;
+    --ink: #fff;
+    --ink-muted: #d3efdc;
+    --secondary: #e1f2eb;
+    --accent-soft: #145944;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 78% 56%, #0c6849, transparent 46%), #053c30;
+  }
+  .hero .stage .hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 4.65vw, 4.6rem);
+    letter-spacing: -0.052em;
+    line-height: 0.99;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .stage .kicker {
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .stage .hero-content {
+    gap: 1.25rem;
+  }
+  .stage .hero-actions :global(.action) {
+    border-radius: 3rem;
+    min-height: 3.1rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.94rem;
+  }
+  .stage .direct {
+    gap: 0 1rem;
+  }
+  .stage .hero-content p {
+    font-size: 1.04rem;
+    line-height: 1.5;
+  }
+  .stage .direct a {
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .hero .center-demo {
+    padding: 1.45rem 0 0.5rem;
+    border: 0;
+  }
+  .hero .center-demo summary {
+    font-size: 0.94rem;
+    gap: 0.25rem;
+  }
+  .hero .center-demo details {
+    padding: 0.45rem 0.55rem;
+    border-radius: 1rem;
+  }
+  .hero .center-demo .demo-heading h2 {
+    font-size: 1.55rem;
+  }
+  .learn .home-academy {
+    padding: clamp(1.3rem, 3vw, 2.25rem);
+    border-radius: 1.4rem;
+  }
+  .learn .home-academy:first-child {
+    background: var(--accent-soft);
+  }
+  .learn .home-academy h2 {
+    font-family: Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+  }
+  .hero .demo-actions a {
+    font-size: 0.92rem;
+    text-decoration: none;
+    font-weight: 650;
+  }
+  @media (max-width: 55rem) {
+    .stage {
+      position: relative;
+      display: block;
+    }
+    .stage :global(.sculpture) {
+      position: absolute;
+      width: 32%;
+      top: 0.5rem;
+      right: 0.3rem;
+    }
+    .stage .hero-content h1 {
+      max-width: 68%;
+    }
+    .hero .stage .hero-content h1 {
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+    }
+  }
+  @media (max-width: 36rem) {
+    .stage {
+      padding: 1.2rem;
+      border-radius: 1.25rem;
+    }
+    .stage :global(.sculpture) {
+      width: 37%;
+      right: -4%;
+      top: 3rem;
+    }
+    .hero .stage .hero-content h1 {
+      font-size: clamp(1.55rem, 8.1vw, 2.8rem);
+      max-width: 71%;
+      overflow-wrap: anywhere;
+    }
+    .stage .hero-content {
+      gap: 0.9rem;
+    }
+    .stage .hero-content p {
+      font-size: 0.97rem;
+    }
+    .stage .kicker {
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+    }
+    .stage .benefits {
+      gap: 0.38rem 0.55rem;
+    }
+    .hero .center-demo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero .center-demo summary {
+      font-size: 0.85rem;
+      overflow-wrap: anywhere;
+    }
+    .hero .center-demo summary :global(svg) {
+      width: 1.45rem;
+      height: 1.45rem;
     }
   }
 </style>

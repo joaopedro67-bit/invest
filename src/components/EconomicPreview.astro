@@ -25,21 +25,42 @@ const date = (s: string) =>
 ---
 
 <div class="economic-preview">
-  <a href={base}>{english ? "Economic center" : "Central Econômica"} ↗</a>
+  <div class="chooser">
+    <a href={base}>{english ? "Economic center" : "Central Econômica"} ↗</a>
+    <div class="switch" hidden>
+      {series.map((item, i) => (
+        <button type="button" aria-pressed={i === 0 ? "true" : "false"}>
+          {english
+            ? ((
+                {
+                  "fed-funds": "Fed funds",
+                  "us-cpi": "CPI",
+                  "us-unemployment": "Unemployment",
+                } as Record<string, string>
+              )[item.id] ?? item.en)
+            : item.id.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  </div>
   {series.map((item, i) => {
     const rows = data[item.id].rows.slice(-365);
     const [day, value] = rows[rows.length - 1];
     return (
       <div hidden={i !== 0} data-series>
-        <h2>{english ? item.en : item.pt}</h2>
-        <strong>
-          {value.toLocaleString(locale, { maximumFractionDigits: 5 })}
-        </strong>{" "}
-        {english ? item.unitEn : item.unit}
-        <TrendLine rows={rows} id={item.id} />
-        <div class="dates">
-          <span>{date(rows[0][0])}</span>
-          <span>{date(day)}</span>
+        <div class="quote">
+          <h2>{english ? item.en : item.pt}</h2>
+          <strong>
+            {value.toLocaleString(locale, { maximumFractionDigits: 5 })}
+          </strong>{" "}
+          {english ? item.unitEn : item.unit}
+        </div>
+        <div class="plot">
+          <TrendLine rows={rows} id={item.id} />
+          <div class="dates">
+            <span>{date(rows[0][0])}</span>
+            <span>{date(day)}</span>
+          </div>
         </div>
         <a href={base + item.id + "/"}>
           {english ? "View history" : "Ver histórico"} ·{" "}
@@ -48,21 +69,6 @@ const date = (s: string) =>
       </div>
     );
   })}
-  <div class="switch" hidden>
-    {series.map((item, i) => (
-      <button type="button" aria-pressed={i === 0 ? "true" : "false"}>
-        {english
-          ? ((
-              {
-                "fed-funds": "Fed funds",
-                "us-cpi": "CPI",
-                "us-unemployment": "Unemployment",
-              } as Record<string, string>
-            )[item.id] ?? item.en)
-          : item.id.toUpperCase()}
-      </button>
-    ))}
-  </div>
 </div>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>(
@@ -141,5 +147,85 @@ const date = (s: string) =>
   .switch button[aria-pressed="true"] {
     background: var(--accent);
     color: var(--surface);
+  }
+
+  .economic-preview {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr);
+    padding: 1.1rem 1.6rem;
+    margin-top: 1rem;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  [data-series]:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+  .quote {
+    border-left: 1px solid var(--border);
+    padding-left: 1.25rem;
+  }
+  .quote strong {
+    font-size: 2rem;
+  }
+  .quote h2 {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+  .plot :global(svg.trend) {
+    margin: 0.25rem auto;
+    max-height: 4.8rem;
+  }
+  .dates {
+    font-size: 0.73rem;
+  }
+  .switch {
+    margin: 0;
+  }
+  .switch button {
+    font-size: 0.8rem;
+  }
+  @media (max-width: 68rem) {
+    .economic-preview {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .chooser {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .switch {
+      flex: 1 1 16rem;
+      max-width: 25rem;
+    }
+    .quote {
+      border: none;
+      padding: 0;
+    }
+  }
+  @media (max-width: 44rem) {
+    [data-series]:not([hidden]) {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .plot {
+      grid-column: 1/-1;
+      grid-row: 2;
+    }
+    .quote strong {
+      font-size: 1.7rem;
+    }
+    .plot :global(svg.trend) {
+      max-height: 7rem;
+    }
+    .economic-preview a {
+      font-size: 0.84rem;
+    }
   }
 </style>

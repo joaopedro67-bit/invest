@@ -442,6 +442,7 @@ summary:focus-visible {
     :is(form, .simulator, .panel)
     :is(
       input:not(
+        .input-group input,
         [type="checkbox"],
         [type="radio"],
         [type="range"],
@@ -599,5 +600,270 @@ summary:focus-visible {
       .market-grid article
     ):hover {
     translate: 0 -2px;
+  }
+}
+
+@media screen {
+  :root {
+    --rail: 15.5rem;
+    --nav-bg: #062f26;
+    --nav-text: #effaf4;
+    --nav-dim: #92c7b4;
+    --nav-active: #bdfb9a;
+    --radius-panel: 1.25rem;
+  }
+  :root[data-high-contrast] {
+    --nav-bg: var(--surface-muted);
+    --nav-text: var(--ink);
+    --nav-dim: var(--ink);
+    --nav-active: var(--accent);
+  }
+  :root:not([data-high-contrast]):not([data-light]) {
+    --surface-muted: #071510;
+    --surface: #10261e;
+    --accent: #a6f2a0;
+    --accent-soft: #193d2d;
+    --border: #2a483a;
+  }
+  :root[data-light]:not([data-high-contrast]) {
+    --surface-muted: #f3f6f1;
+    --accent: #006044;
+    --accent-soft: #ddf3e2;
+  }
+  .skip-link:focus {
+    z-index: 30;
+  }
+  main.page:not(:has(.stage)) h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.35rem, 4.45vw, 4.25rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.03;
+  }
+  main.page:not(:has(.stage)) :is(.intro, h1) + p {
+    line-height: 1.55;
+  }
+  main.page:not(:has(.stage)) > h1,
+  main.page header.intro h1 {
+    padding-block: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  main.page:not(:has(.stage)) > h1:after,
+  main.page header.intro h1:after {
+    display: block;
+    content: "";
+    width: 3.3rem;
+    height: 0.28rem;
+    border-radius: 1rem;
+    background: var(--accent);
+    margin-top: 1.3rem;
+  }
+  main.page .panel:is(form, .outcome, .simulator, .lab, .quiz),
+  main.page [data-finance-demo] {
+    border: none;
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 14px 36px #011b1209;
+    overflow-wrap: anywhere;
+  }
+  main.page
+    :is(form.panel, .simulator, .outcome, .lab, .quiz, [data-finance-demo])
+    > h2:first-child {
+    background: var(--accent-soft);
+    border-radius: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1.35rem;
+    letter-spacing: -0.035em;
+  }
+  main.page
+    :is(form.panel, .simulator, .layout, .quiz, .filters)
+    :is(
+      input:not(
+        .input-group input,
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="hidden"],
+        [type="color"],
+        [type="submit"]
+      ),
+      select,
+      textarea
+    ) {
+    background: var(--surface-muted);
+    color: var(--ink);
+    border: 1px solid var(--control-border);
+    padding: 0.72rem;
+    max-width: 100%;
+  }
+  main.page
+    :is(form.panel, .actions, .toolkit, .panel, .layout)
+    button[type="submit"],
+  main.page .purchase a {
+    border-radius: 2rem;
+    padding-inline: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  main.page .outcome .balance {
+    font-size: 1.2rem;
+    padding: 1.5rem;
+  }
+  main.page .input-group {
+    background: var(--surface-muted);
+  }
+  main.page .input-group input {
+    min-height: 2.95rem;
+    font-size: 1rem;
+  }
+  main.page .input-group:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  main.page .input-group input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .site-header .primary-menu a[aria-current] .icon {
+    fill-opacity: 0.13;
+  }
+  main.page .outcome .balance strong {
+    letter-spacing: -0.04em;
+  }
+  main.page .cards article.panel,
+  main.page .catalog article.panel,
+  main.page .market-grid .panel,
+  main.page .academy .unit {
+    border-radius: 1.1rem;
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+  main.page .cards article.panel:before,
+  main.page .market-grid .panel:before {
+    content: "";
+    display: block;
+    width: 1.6rem;
+    height: 0.2rem;
+    background: var(--accent);
+    margin-bottom: 0.85rem;
+  }
+  main.page #dictionary .grid {
+    gap: 0 1.8rem;
+  }
+  main.page #dictionary .grid a.panel {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.45rem 0.35rem;
+  }
+  main.page #dictionary .grid a.panel:hover {
+    background: var(--accent-soft);
+  }
+  main.page #dictionary h2 {
+    font-size: 1.42rem;
+    letter-spacing: -0.035em;
+  }
+  main.page #dictionary .grid small {
+    color: var(--ink-muted);
+    font-weight: 650;
+  }
+  main.page .academy .intro,
+  main.page .panel.bundle,
+  main.page .home-spreadsheets {
+    border-radius: 1.35rem;
+  }
+  :root:not([data-high-contrast])
+    main.page
+    :is(.academy .intro, .panel.bundle) {
+    background: #063d30;
+    color: #fff;
+    --accent: #c2ff97;
+    --ink: #fff;
+    --accent-hover: #dbffbe;
+    --ink-muted: #d0e6dc;
+    --surface: #063d30;
+    border: 0;
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+  }
+  main.page .products article.panel {
+    border-radius: 1.2rem;
+  }
+  main.page .products article .preview {
+    padding: 1rem;
+    background: var(--accent-soft);
+  }
+  main.page .products article h2 {
+    font-size: 1.42rem;
+    line-height: 1.2;
+  }
+  main.page article:not(.panel) > p {
+    max-width: 69ch;
+    font-size: 1.08rem;
+  }
+  main.page .method h2,
+  main.page .unit h3,
+  main.page section.goal-section > h2 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.55rem, 2.9vw, 2.6rem);
+    letter-spacing: -0.045em;
+  }
+  main.page .unit h3 {
+    font-size: 1.55rem;
+  }
+  main.page .catalog-links .goal-card {
+    padding: 1.2rem;
+    border-radius: 1rem;
+  }
+  main.page .goal-card h3 {
+    line-height: 1.22;
+  }
+  main.page :is(.notice, .cite) {
+    border-inline-start: 0.26rem solid var(--accent);
+  }
+  .site-footer .footer-inner {
+    padding-block: 2rem;
+  }
+}
+@media screen and (min-width: 74rem) {
+  body {
+    padding-inline-start: var(--rail);
+  }
+  .container {
+    width: min(100% - 5vw, var(--content-width));
+  }
+  main.page:not(:has(.stage)) {
+    padding-top: 2.4rem;
+  }
+  main.page .intro {
+    max-width: 100%;
+  }
+  main.page .breadcrumb {
+    margin-bottom: 1.4rem;
+  }
+  main.page:has(> .simulator)
+    > :is(.simulator, .outcome, .method, header.intro, .breadcrumb) {
+    max-width: 58rem;
+  }
+}
+@media screen and (max-width: 44rem) {
+  main.page:not(:has(.stage)) h1 {
+    font-size: clamp(2.1rem, 9.4vw, 3rem);
+  }
+  main.page .panel {
+    border-radius: 1rem;
+  }
+  main.page .catalog-links .goal-card {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0.25rem;
+  }
+  main.page .catalog-links {
+    gap: 0;
   }
 }

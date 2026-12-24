@@ -1,0 +1,117 @@
+<svg class="sculpture" viewBox="0 0 480 410" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="alloy" x2=".85" y2="1">
+      <stop stop-color="#e3ffc2" />
+      <stop offset=".28" stop-color="#96fca6" />
+      <stop offset=".62" stop-color="#40d895" />
+      <stop offset="1" stop-color="#098762" />
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".3">
+      <stop stop-color="#117555" />
+      <stop offset=".21" stop-color="#76e6a0" />
+      <stop offset=".41" stop-color="#198c64" />
+      <stop offset=".78" stop-color="#034f40" />
+      <stop offset="1" stop-color="#2fc78b" />
+    </linearGradient>
+    <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#80ffd0" opacity=".35" />
+    </pattern>
+    <g id="loop">
+      <path
+        d="M-4 -6 C-22 -25 -35 -36 -53 -36 A36 36 0 1 0 -53 36 C-15 36 14 -36 53 -36 A36 36 0 1 1 53 36 C35 36 23 25 9 11"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
+    </g>
+  </defs>
+  <circle cx="240" cy="205" r="203" fill="url(#mesh)" />
+  <g transform="rotate(-28 240 205)" stroke="#91ffbf">
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+      <ellipse
+        cx="240"
+        cy="205"
+        rx={198 + i * 7}
+        ry={147 - i * 9}
+        opacity={0.12 + i * 0.026}
+      />
+    ))}
+    <circle cx="40" cy="205" r="6" fill="#baff99" />
+    <circle cx="465" cy="205" r="4" fill="#baff99" />
+  </g>
+  <g class="coin">
+    <g transform="translate(237 193) rotate(-22) skewY(6) scale(.83 1)">
+      <path
+        d="M-128 0a128 128 0 0 1 256 0v23a128 128 0 0 1 -256 0Z"
+        fill="url(#rim)"
+        stroke="#77e7a0"
+      />
+      {Array.from({ length: 65 }, (_, i) => {
+        const a = ((i + 1) * Math.PI) / 66;
+        return (
+          <path
+            d={"M" + 127 * Math.cos(a) + " " + 127 * Math.sin(a) + "v22"}
+            stroke="#00392b"
+            opacity=".45"
+            stroke-width="2"
+          />
+        );
+      })}
+      <circle r="128" fill="url(#alloy)" stroke="#d7ffca" stroke-width="2" />
+      <circle
+        r="116"
+        stroke="#076044"
+        stroke-width="5"
+        stroke-dasharray="1 5"
+      />
+      <circle r="107" stroke="#d2ffbc" stroke-width="2" />
+      <circle r="104" stroke="#008453" />
+      <use href="#loop" y="3" stroke="#bcffbc" />
+      <use href="#loop" stroke="#054534" />
+      <path
+        d="M0 -87v24m-12 -12h24M0 63v24m-12 -12h24"
+        stroke="#145939"
+        stroke-width="3"
+      />
+    </g>
+  </g>
+  <path
+    d="M13 311C29 378 229 273 295 237S501 97 465 78"
+    stroke="#aeffc2"
+    stroke-width="1.7"
+  />
+  {[
+    [100, 82, 1],
+    [375, 299, 1.35],
+    [410, 62, 0.6],
+    [135, 346, 0.45],
+  ].map(([x, y, k]) => (
+    <path
+      transform={"translate(" + x + " " + y + ") scale(" + k + ")"}
+      d="M0 -18 Q1 -1 16 0Q1 1 0 18Q-1 1 -16 0Q-1 -1 0 -18"
+      fill="#dbffac"
+    />
+  ))}
+</svg>
+<style>
+  .sculpture {
+    width: 100%;
+    max-height: 27rem;
+    align-self: center;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .coin {
+      animation: float 1.25s ease-out both;
+    }
+    @keyframes float {
+      from {
+        transform: translateY(22px);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+</style>
