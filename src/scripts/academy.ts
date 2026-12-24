@@ -1,5 +1,7 @@
 import { calculate } from "../lib/academy";
-const root = document.querySelector<HTMLElement>(".academy")!;
+const root = document.querySelector<HTMLElement>(
+  "main [data-lesson][data-total]",
+)!;
 const locale = document.documentElement.lang;
 const t = (pt: string, en: string) => (locale.startsWith("en") ? en : pt);
 const key = "sep:academy:v1:" + locale;

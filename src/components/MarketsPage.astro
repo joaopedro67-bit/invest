@@ -744,4 +744,39 @@ const change = (days: number) => marketChange(rows, days);
   [hidden] {
     display: none !important;
   }
+  .notice {
+    background: var(--accent-soft);
+    font-size: 0.92rem;
+    border: 0;
+  }
+  .market-grid .panel {
+    padding: 1.05rem;
+  }
+  .market-grid h3 {
+    gap: 0.5rem;
+    font-size: 1.12rem;
+  }
+  .market-grid p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+  [data-market-clock] {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .filters :is(input, select) {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    background: var(--surface-muted);
+    color: var(--ink);
+    border: 1px solid var(--control-border);
+    padding-inline: 0.7rem;
+  }
+  .filters label {
+    font-size: 0.92rem;
+    font-weight: 650;
+    min-width: 0;
+  }
 </style>

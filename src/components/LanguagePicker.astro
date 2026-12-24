@@ -105,4 +105,26 @@ const pair =
     background: var(--surface);
     border: 1px solid var(--border);
   }
+  .language-picker a {
+    text-decoration: none;
+    font-size: 0.87rem;
+  }
+  @media (max-width: 44rem) {
+    .language-picker nav {
+      gap: 0;
+    }
+    .language-picker nav a {
+      font-size: 0;
+      padding: 0;
+      justify-content: center;
+      min-width: 2.6rem;
+    }
+    .language-picker nav a:after {
+      font-size: 0.85rem;
+      content: "PT";
+    }
+    .language-picker nav a[lang="en-US"]:after {
+      content: "EN";
+    }
+  }
 </style>

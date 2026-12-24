@@ -1,4 +1,5 @@
 ---
+import CenterNavigation from "./CenterNavigation.astro";
 import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import wordmark from "../assets/simula-e-poupa-cabecalho.png";
@@ -30,6 +31,10 @@ const menu = [
     label: english ? "Glossary" : "Dicionário",
   },
   ...links.slice(2),
+  {
+    href: home + (english ? "en/indicators/" : "indicadores/"),
+    label: english ? "Economy" : "Economia",
+  },
   { href: marketsHref, label: english ? "Markets" : "Bolsas mundiais" },
   { href: financesHref, label: english ? "My Finances" : "Minhas Finanças" },
 ];
@@ -53,7 +58,10 @@ const menu = [
       />
     </a>
     {links.length > 0 && (
-      <nav aria-label={english ? "Main navigation" : "Navegação principal"}>
+      <nav
+        class="primary-menu"
+        aria-label={english ? "Main navigation" : "Navegação principal"}
+      >
         <ul>
           {menu.map(({ href, label }) => (
             <li>
@@ -76,21 +84,26 @@ const menu = [
               >
                 <Icon
                   name={
-                    href === academyHref
-                      ? "guias"
-                      : href === marketsHref
-                        ? "selic"
-                        : href === financesHref
-                          ? "orcamento-mensal"
-                          : href === home + "en/"
-                            ? home
-                            : href === toolsHref
-                              ? home + "#calculadoras"
-                              : href === home + "en/goals/"
-                                ? "objetivos"
-                                : href === home + "en/favorites/"
-                                  ? "favoritos"
-                                  : href
+                    href.endsWith("indicators/") ||
+                    href.endsWith("indicadores/")
+                      ? "selic"
+                      : href.endsWith("glossary/")
+                        ? "glossario"
+                        : href === academyHref
+                          ? "guias"
+                          : href === marketsHref
+                            ? "selic"
+                            : href === financesHref
+                              ? "orcamento-mensal"
+                              : href === home + "en/"
+                                ? home
+                                : href === toolsHref
+                                  ? home + "#calculadoras"
+                                  : href === home + "en/goals/"
+                                    ? "objetivos"
+                                    : href === home + "en/favorites/"
+                                      ? "favoritos"
+                                      : href
                   }
                 />
                 {label}
@@ -98,6 +111,14 @@ const menu = [
             </li>
           ))}
         </ul>
+        <button
+          class="scroll-menu"
+          type="button"
+          hidden
+          aria-label={english ? "Scroll navigation" : "Percorrer menu"}
+        >
+          →
+        </button>
       </nav>
     )}
     <form
@@ -114,14 +135,41 @@ const menu = [
           english ? "Search the site" : "Buscar ferramentas e conteúdos"
         }
         placeholder={english ? "Search the site" : "Buscar no site"}
+        list="global-suggestions"
         name="q"
         maxlength="100"
         autocomplete="off"
       />
+      <datalist id="global-suggestions">
+        {(english
+          ? [
+              "Compound interest",
+              "Mortgage",
+              "Monthly budget",
+              "Inflation",
+              "Retirement",
+              "Student loan",
+              "Spreadsheets",
+            ]
+          : [
+              "Juros compostos",
+              "Financiamento",
+              "Orçamento mensal",
+              "Inflação",
+              "Aposentadoria",
+              "Produção leiteira",
+              "Planilhas",
+            ]
+        ).map((word) => (
+          <option value={word} />
+        ))}
+      </datalist>
+      <kbd>Ctrl K</kbd>
       <button type="submit" aria-label={english ? "Search" : "Pesquisar"}>
         <Icon name="busca" />
       </button>
     </form>
+    <CenterNavigation />
     <ReadingPreferences />
     <LanguagePicker />
   </div>
@@ -147,6 +195,33 @@ const menu = [
     window.addEventListener("hashchange", sync);
   }
 
+  const rail = document.querySelector<HTMLElement>(".primary-menu ul");
+  const more = document.querySelector<HTMLButtonElement>(".scroll-menu");
+  if (rail && more) {
+    const end = () =>
+      rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    const update = () => {
+      more.hidden = rail.scrollWidth <= rail.clientWidth + 1;
+      more.textContent = end() ? "←" : "→";
+    };
+    more.onclick = () =>
+      rail.scrollTo({
+        left: end() ? 0 : rail.scrollLeft + rail.clientWidth * 0.78,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    rail.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(rail);
+    update();
+    const active = rail.querySelector<HTMLElement>("[aria-current]");
+    if (
+      active &&
+      active.getBoundingClientRect().right > rail.getBoundingClientRect().right
+    )
+      rail.scrollLeft =
+        active.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+  }
   const search = document.querySelector<HTMLFormElement>(
     "[data-header-search]",
   );
@@ -308,6 +383,122 @@ const menu = [
       gap: 0.15rem;
       padding: 0.35rem 0.25rem;
       min-width: var(--target);
+    }
+  }
+
+  .header-inner {
+    gap: 0.5rem 1rem;
+  }
+  .header-inner form {
+    max-width: 26rem;
+    margin-inline: auto;
+    border-radius: 0.8rem;
+    border-color: var(--border);
+  }
+  kbd {
+    white-space: nowrap;
+    font: 600 0.72rem system-ui;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+  }
+  .primary-menu {
+    order: 4;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 0.35rem;
+  }
+  .primary-menu ul {
+    justify-content: space-between;
+    font-size: 0.92rem;
+  }
+  .primary-menu a:not([aria-current]):not(:hover) {
+    background: transparent;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  @media (max-width: 70rem) {
+    .primary-menu ul {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      gap: 0.5rem;
+      padding: 0.25rem;
+    }
+    .primary-menu a {
+      white-space: nowrap;
+    }
+    .header-inner form {
+      order: 3;
+      max-width: none;
+      flex-basis: 100%;
+    }
+    kbd {
+      display: none;
+    }
+  }
+  @media (max-width: 44rem) {
+    .header-inner {
+      gap: 0.25rem 0.45rem;
+    }
+    .brand img {
+      inline-size: clamp(7.5rem, 39vw, 11rem);
+    }
+    .brand {
+      padding: 0;
+      margin-right: auto;
+    }
+    .primary-menu ul {
+      font-size: 0.825rem;
+    }
+    .primary-menu a {
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.25rem 0.45rem;
+    }
+    .header-inner form {
+      order: 3;
+    }
+  }
+  .primary-menu a[aria-current] {
+    background: var(--accent-soft);
+  }
+  @media (max-width: 70rem) {
+    .primary-menu ul {
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 0.5rem;
+    }
+    .primary-menu li {
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 44rem) {
+    .primary-menu ul {
+      scrollbar-width: none;
+    }
+    .primary-menu a {
+      padding-inline: 0.3rem;
+    }
+  }
+  .scroll-menu {
+    display: none;
+  }
+  @media (max-width: 70rem) {
+    .primary-menu {
+      display: flex;
+      align-items: center;
+    }
+    .primary-menu ul {
+      min-width: 0;
+      flex: 1;
+    }
+    .scroll-menu:not([hidden]) {
+      display: grid;
+      min-width: 2.4rem;
+      background: var(--accent-soft);
+      font-size: 1.3rem;
     }
   }
 </style>

@@ -1,0 +1,70 @@
+---
+interface Props {
+  rows: [string, number][];
+  id: string;
+  compact?: boolean;
+}
+const { rows, id, compact } = Astro.props;
+const series = rows.slice(-365);
+const values = series.map((r) => r[1]);
+const min = Math.min(...values),
+  max = Math.max(...values);
+const start = Date.parse(series[0]?.[0] ?? "");
+const duration = Date.parse(series.at(-1)?.[0] ?? "") - start;
+const points = values.map((v, i) => [
+  Math.round(
+    (400 * (Date.parse(series[i][0]) - start)) / Math.max(1, duration),
+  ),
+  max === min ? 60 : Math.round(110 - ((v - min) * 100) / (max - min)),
+]);
+const line =
+  "M" +
+  points
+    .filter(([, y], i) => points[i - 1]?.[1] !== y || points[i + 1]?.[1] !== y)
+    .join(" ");
+const uid = "trend-" + id;
+---
+
+{series.length > 1 && (
+  <svg
+    class:list={["trend", { compact }]}
+    viewBox="-6 0 412 120"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id={uid} x2="0" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".28" />
+        <stop offset="1" stop-color="currentColor" stop-opacity=".01" />
+      </linearGradient>
+    </defs>
+    {[10, 43, 77, 110].map((y) => (
+      <path
+        d={"M0 " + y + "h400"}
+        stroke="currentColor"
+        opacity=".22"
+        stroke-dasharray="3 5"
+      />
+    ))}
+    <path d={line + " V120 H0Z"} fill={"url(#" + uid + ")"} />
+    <path
+      d={line}
+      fill="none"
+      stroke="currentColor"
+      stroke-width={compact ? 5 : 3}
+      stroke-linejoin="round"
+    />
+    <circle cx="400" cy={points.at(-1)?.[1]} r="5" fill="currentColor" />
+  </svg>
+)}
+<style>
+  .trend {
+    display: block;
+    width: 100%;
+    color: var(--accent);
+    margin: 0.75rem auto;
+  }
+  .compact {
+    max-width: 14rem;
+    margin-inline: 0;
+  }
+</style>

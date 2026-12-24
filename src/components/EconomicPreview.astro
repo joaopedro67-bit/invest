@@ -1,0 +1,145 @@
+---
+import TrendLine from "./TrendLine.astro";
+import { indicators } from "../data/economy";
+import snapshots from "../../public/data/economy.json";
+const { english } = Astro.props;
+const base =
+  import.meta.env.BASE_URL + (english ? "en/indicators/" : "indicadores/");
+const locale = english ? "en-US" : "pt-BR";
+const data = snapshots as unknown as Record<
+  string,
+  { rows: [string, number][] }
+>;
+const series = indicators
+  .filter(
+    (i) => i.market === (english ? "US" : "BR") && data[i.id]?.rows.length > 1,
+  )
+  .slice(0, 3);
+const date = (s: string) =>
+  new Date(s + "T12:00:00Z").toLocaleDateString(locale, {
+    timeZone: "UTC",
+    month: "short",
+    year: "numeric",
+    day: "numeric",
+  });
+---
+
+<div class="economic-preview">
+  <a href={base}>{english ? "Economic center" : "Central Econômica"} ↗</a>
+  {series.map((item, i) => {
+    const rows = data[item.id].rows.slice(-365);
+    const [day, value] = rows[rows.length - 1];
+    return (
+      <div hidden={i !== 0} data-series>
+        <h2>{english ? item.en : item.pt}</h2>
+        <strong>
+          {value.toLocaleString(locale, { maximumFractionDigits: 5 })}
+        </strong>{" "}
+        {english ? item.unitEn : item.unit}
+        <TrendLine rows={rows} id={item.id} />
+        <div class="dates">
+          <span>{date(rows[0][0])}</span>
+          <span>{date(day)}</span>
+        </div>
+        <a href={base + item.id + "/"}>
+          {english ? "View history" : "Ver histórico"} ·{" "}
+          {english ? "FRED" : "BCB"} →
+        </a>
+      </div>
+    );
+  })}
+  <div class="switch" hidden>
+    {series.map((item, i) => (
+      <button type="button" aria-pressed={i === 0 ? "true" : "false"}>
+        {english
+          ? ((
+              {
+                "fed-funds": "Fed funds",
+                "us-cpi": "CPI",
+                "us-unemployment": "Unemployment",
+              } as Record<string, string>
+            )[item.id] ?? item.en)
+          : item.id.toUpperCase()}
+      </button>
+    ))}
+  </div>
+</div>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    ".economic-preview .switch button",
+  );
+  const panels = document.querySelectorAll<HTMLElement>("[data-series]");
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        panels.forEach((p, j) => (p.hidden = i !== j));
+        buttons.forEach((a, j) =>
+          a.setAttribute("aria-pressed", String(i === j)),
+        );
+      }),
+  );
+  if (buttons.length) buttons[0].parentElement!.hidden = false;
+</script>
+<style>
+  .economic-preview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: clamp(1rem, 2.3vw, 2rem);
+    border-radius: 1.4rem;
+    box-shadow: 0 16px 40px #011b1212;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+  .economic-preview a {
+    font-weight: 650;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .economic-preview a:hover {
+    text-decoration: underline;
+  }
+  .economic-preview h2 {
+    font-size: 1.12rem;
+    color: var(--ink);
+    margin: 0.4rem 0;
+  }
+  .economic-preview strong {
+    font-size: 2.7rem;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+  .dates,
+  .switch:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .dates {
+    font-size: 0.8rem;
+  }
+  .switch {
+    margin-top: 0.6rem;
+    padding: 0.2rem;
+    border-radius: 0.8rem;
+    background: var(--surface-muted);
+  }
+  .switch button {
+    background: transparent;
+    border: 0;
+    border-radius: 0.65rem;
+    min-height: 44px;
+    flex: 1;
+    font: inherit;
+    font-weight: 650;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--surface);
+  }
+</style>

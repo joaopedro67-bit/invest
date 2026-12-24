@@ -1,4 +1,5 @@
 ---
+import EconomicPreview from "./EconomicPreview.astro";
 import InstallApp from "./InstallApp.astro";
 import { portalLinks, recentSlugs } from "../lib/portal";
 import Icon from "../components/Icon.astro";
@@ -217,6 +218,10 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
 >
   <section class="hero" data-home-intro aria-labelledby="titulo-inicial">
     <div class="hero-content">
+      <span class="kicker">
+        <Icon name="juros-compostos" />{" "}
+        {t("Planejamento financeiro", "Financial planning")}
+      </span>
       <h1 id="titulo-inicial">
         {t(
           "Simuladores e calculadoras online gratuitas",
@@ -238,13 +243,6 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
         ))}
       </ul>
       <div class="hero-actions">
-        <a
-          class="hero-store-link"
-          href={base + t("minhas-financas/", "en/my-finances/")}
-        >
-          <Icon name="orcamento-mensal" />
-          {t("Conheça Minhas Finanças", "Explore My Finances")}
-        </a>
         <ActionLink
           href={base + toolPath(tools.compoundInterest.path)}
           icon="juros-compostos"
@@ -254,6 +252,15 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
         <ActionLink href="#calculadoras" variant="secondary">
           {t("Todas as calculadoras", "All calculators")}
         </ActionLink>
+      </div>
+      <div class="direct">
+        <a
+          class="hero-store-link"
+          href={base + t("minhas-financas/", "en/my-finances/")}
+        >
+          <Icon name="orcamento-mensal" />
+          {t("Conheça Minhas Finanças", "Explore My Finances")}
+        </a>
         <a class="hero-store-link" href="#planilhas-em-destaque">
           <Icon name="calculadoras" />
           {t("Planilhas Excel", "Excel spreadsheets")}
@@ -266,38 +273,8 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
           </span>
         </a>
       </div>
-      <nav
-        class="hero-shortcuts"
-        aria-label={t("Atalhos de cálculo", "Calculator shortcuts")}
-      >
-        <a href={base + toolPath("ferramentas/calculo/area-por-orcamento/")}>
-          {t("Planejar uma obra", "Plan a construction project")}
-        </a>
-        <a href={base + toolPath("ferramentas/calculo/producao-leiteira/")}>
-          {t("Calcular custo do leite", "Calculate milk production costs")}
-        </a>
-        <a
-          href={
-            base +
-            (english
-              ? "en/take-home-pay-calculator/"
-              : "ferramentas/calculo/salario-liquido/")
-          }
-        >
-          {t("Calcular salário líquido", "Calculate take-home pay")}
-        </a>
-        <a
-          href={
-            base +
-            (english
-              ? "en/credit-card-payoff-calculator/"
-              : "ferramentas/quitacao-de-dividas/")
-          }
-        >
-          {t("Simular quitação de dívidas", "Model debt payoff")}
-        </a>
-      </nav>
     </div>
+    <EconomicPreview {english} />
     <div class="hero-media">
       <section
         class="center-demo"
@@ -316,7 +293,7 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
           .map((center, index) => (
             <details
               name="center-demo"
-              open={index === 0}
+
               style={`--tile-delay: ${170 + index * 65}ms`}
             >
               <summary>
@@ -343,6 +320,10 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
             </details>
           ))}
         <div class="demo-actions">
+          <a href={base + t("bolsas-de-valores/", "en/stock-exchanges/")}>
+            <Icon name="selic" />{" "}
+            {t("Bolsas mundiais", "Global stock exchanges")} →
+          </a>
           <a href={base + (english ? "en/hubs/" : "centrais/")}>
             {t("Explorar todas as centrais →", "Explore all hubs →")}
           </a>
@@ -353,40 +334,42 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       </section>
     </div>
   </section>
-  <section class="panel home-academy" aria-labelledby="titulo-academia">
-    <div>
-      <h2 id="titulo-academia">
-        <Icon name="guias" tile />{" "}
-        {t("Academia Financeira", "Financial Academy")}
-      </h2>
-      <p>
-        {t(
-          "Aprenda a organizar seu dinheiro, comparar crédito e entender investimentos em 40 aulas gratuitas com exercícios interativos.",
-          "Learn to manage your money, compare loans and understand investing with 40 free lessons and interactive exercises.",
-        )}
-      </p>
-    </div>
-    <a href={base + t("academia-financeira/", "en/financial-academy/")}>
-      {t("Acessar Academia Financeira", "Open Financial Academy")} →
-    </a>
-  </section>
-  <section class="panel home-academy">
-    <div>
-      <h2>
-        <Icon name="glossario" tile />{" "}
-        {t("Dicionário Financeiro", "Financial Glossary")}
-      </h2>
-      <p>
-        {t(
-          "De renda bruta a juros reais, consulte definições e exemplos de cálculo.",
-          "From gross income to real interest rates, explore definitions and worked examples.",
-        )}
-      </p>
-    </div>
-    <a href={base + t("glossario/", "en/glossary/")}>
-      {t("Pesquisar termos", "Browse terms")} →
-    </a>
-  </section>
+  <div class="learn">
+    <section class="panel home-academy" aria-labelledby="titulo-academia">
+      <div>
+        <h2 id="titulo-academia">
+          <Icon name="guias" tile />{" "}
+          {t("Academia Financeira", "Financial Academy")}
+        </h2>
+        <p>
+          {t(
+            "Aprenda a organizar seu dinheiro, comparar crédito e entender investimentos em 40 aulas gratuitas com exercícios interativos.",
+            "Learn to manage your money, compare loans and understand investing with 40 free lessons and interactive exercises.",
+          )}
+        </p>
+      </div>
+      <a href={base + t("academia-financeira/", "en/financial-academy/")}>
+        {t("Acessar Academia Financeira", "Open Financial Academy")} →
+      </a>
+    </section>
+    <section class="panel home-academy">
+      <div>
+        <h2>
+          <Icon name="glossario" tile />{" "}
+          {t("Dicionário Financeiro", "Financial Glossary")}
+        </h2>
+        <p>
+          {t(
+            "De renda bruta a juros reais, consulte definições e exemplos de cálculo.",
+            "From gross income to real interest rates, explore definitions and worked examples.",
+          )}
+        </p>
+      </div>
+      <a href={base + t("glossario/", "en/glossary/")}>
+        {t("Pesquisar termos", "Browse terms")} →
+      </a>
+    </section>
+  </div>
   <InstallApp featured />
   <section
     class="panel home-spreadsheets"
@@ -529,6 +512,37 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     <h2 id="titulo-ferramentas">
       {t("Qual cálculo você quer fazer?", "What would you like to calculate?")}
     </h2>
+    <nav
+      class="hero-shortcuts"
+      aria-label={t("Atalhos de cálculo", "Calculator shortcuts")}
+    >
+      <a href={base + toolPath("ferramentas/calculo/area-por-orcamento/")}>
+        {t("Planejar uma obra", "Plan a construction project")}
+      </a>
+      <a href={base + toolPath("ferramentas/calculo/producao-leiteira/")}>
+        {t("Calcular custo do leite", "Calculate milk production costs")}
+      </a>
+      <a
+        href={
+          base +
+          (english
+            ? "en/take-home-pay-calculator/"
+            : "ferramentas/calculo/salario-liquido/")
+        }
+      >
+        {t("Calcular salário líquido", "Calculate take-home pay")}
+      </a>
+      <a
+        href={
+          base +
+          (english
+            ? "en/credit-card-payoff-calculator/"
+            : "ferramentas/quitacao-de-dividas/")
+        }
+      >
+        {t("Simular quitação de dívidas", "Model debt payoff")}
+      </a>
+    </nav>
     <search hidden id="tool-search">
       <label for="tool-query">
         {t(
@@ -1180,7 +1194,7 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     .hero[data-home-intro]
       .center-demo
       > :is(.demo-heading, details, .demo-actions) {
-      animation: home-assemble 1350ms cubic-bezier(0.19, 0.8, 0.3, 1)
+      animation: home-assemble 520ms cubic-bezier(0.19, 0.8, 0.3, 1)
         var(--tile-delay, 0ms) both;
     }
 
@@ -1680,6 +1694,167 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     }
     .goal-card h3 {
       font-size: 1.06rem;
+    }
+  }
+
+  .hero {
+    background: var(--accent-soft);
+    padding: clamp(1rem, 3vw, 2.6rem);
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: center;
+  }
+  .hero-content {
+    padding: 0;
+    gap: 1rem;
+  }
+  .hero .hero-content h1 {
+    font-size: clamp(2rem, 4vw, 3.55rem);
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+    max-inline-size: 19ch;
+  }
+  .hero .hero-content p {
+    max-inline-size: 49ch;
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+  }
+  .direct {
+    display: flex;
+    gap: 0.3rem 1rem;
+    flex-wrap: wrap;
+  }
+  .direct .hero-store-link {
+    background: none;
+    padding: 0;
+    border: 0;
+    font-size: 0.91rem;
+  }
+  .direct a:hover {
+    text-decoration: underline;
+  }
+  .hero-media {
+    grid-column: 1/-1;
+    contain-intrinsic-size: auto 14rem;
+  }
+  .hero .center-demo {
+    margin: 0;
+    padding: 1.2rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: transparent;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .demo-heading,
+  .demo-actions {
+    grid-column: 1/-1;
+  }
+  .hero .center-demo details {
+    background: var(--surface);
+  }
+  .hero .center-demo details[open] {
+    border-color: var(--accent);
+  }
+  .hero .center-demo summary:after {
+    content: "+";
+    margin-left: auto;
+    color: var(--accent);
+  }
+  .hero .center-demo details[open] summary:after {
+    content: "−";
+  }
+  .hero .center-demo details p {
+    font-size: 0.94rem;
+  }
+  .learn {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.25rem;
+  }
+  .learn .home-academy {
+    margin: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    align-content: space-between;
+  }
+  .learn h2 {
+    font-size: 1.42rem;
+  }
+  .learn p {
+    color: var(--ink-muted);
+  }
+  .learn a {
+    justify-self: start;
+    border: none;
+    background: none;
+    padding: 0;
+    text-decoration: none;
+  }
+  .learn a:hover {
+    text-decoration: underline;
+  }
+  .hero-shortcuts {
+    gap: 0.4rem 1.25rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+    }
+    .learn {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 55.99rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero .center-demo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 35rem) {
+    .hero-actions,
+    .hero-actions :global(a) {
+      width: 100%;
+    }
+    .hero .center-demo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-shortcuts {
+      display: grid;
+      gap: 0;
+    }
+    .benefits {
+      font-size: 0.8rem;
+    }
+  }
+  @media (min-width: 46rem) and (max-width: 55.99rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+    }
+    .hero .hero-content p {
+      font-size: 1rem;
+    }
+  }
+  @media (min-width: 68rem) {
+    .hero .center-demo {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      overflow-wrap: anywhere;
     }
   }
 </style>

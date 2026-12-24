@@ -212,4 +212,24 @@ const money = new Intl.NumberFormat(en ? "en-US" : "pt-BR", {
   section {
     margin-block: 1rem;
   }
+  .demo-grid div {
+    padding: 1.15rem;
+    background: var(--surface-muted);
+  }
+  .demo-grid div:last-child {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .demo-grid dd {
+    font-size: clamp(1.2rem, 2.1vw, 1.7rem);
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  [data-demo-period] {
+    background: var(--surface-muted);
+    border: 1px solid var(--control-border);
+    color: var(--ink);
+    padding-inline: 0.8rem;
+    margin: 0.4rem;
+  }
 </style>

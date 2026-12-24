@@ -62,7 +62,31 @@ const value = (n: number) =>
       </select>
     </label>
     <svg viewBox="0 0 640 240" role="img" aria-label={title} data-plot>
-      <path fill="none" stroke="currentColor" stroke-width="3" />
+      {[20, 70, 120, 170, 220].map((y) => (
+        <line
+          x1="20"
+          x2="620"
+          y1={y}
+          y2={y}
+          stroke="currentColor"
+          opacity=".24"
+          stroke-dasharray="4 6"
+        />
+      ))}
+      <path
+        data-line
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <circle
+        data-marker
+        r="7"
+        fill="currentColor"
+        stroke="var(--surface)"
+        stroke-width="3"
+      />
     </svg>
     <label>
       {t("Explorar observação", "Explore observation")}{" "}
@@ -106,12 +130,17 @@ const value = (n: number) =>
     const source = JSON.parse(host.dataset.observations!) as [string, number][];
     const select = host.querySelector<HTMLSelectElement>("[data-period]")!;
     const slider = host.querySelector<HTMLInputElement>("[data-point]")!;
-    const plot = host.querySelector<SVGPathElement>("path")!;
+    const plot = host.querySelector<SVGPathElement>("[data-line]")!;
+    const marker = host.querySelector<SVGCircleElement>("[data-marker]")!;
+    let points: number[][] = [];
     const reading = host.querySelector("[data-reading]")!;
     let visible = source;
     const locale = document.documentElement.lang;
     function read() {
       const [day, number] = visible[Number(slider.value)];
+      const [x, y] = points[Number(slider.value)];
+      marker.setAttribute("cx", String(x));
+      marker.setAttribute("cy", String(y));
       reading.textContent =
         new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
           timeZone: "UTC",
@@ -136,19 +165,11 @@ const value = (n: number) =>
       const min = Math.min(...values),
         max = Math.max(...values);
       const start = Date.parse(visible[0][0]);
-      plot.setAttribute(
-        "d",
-        visible
-          .map(
-            ([day, v], i) =>
-              (i ? "L" : "M") +
-              (20 +
-                (600 * (Date.parse(day) - start)) / Math.max(1, end - start)) +
-              " " +
-              (220 - (200 * (v - min)) / Math.max(max - min, 0.000001)),
-          )
-          .join(" "),
-      );
+      points = visible.map(([day, v]) => [
+        20 + (600 * (Date.parse(day) - start)) / Math.max(1, end - start),
+        max === min ? 120 : 220 - (200 * (v - min)) / (max - min),
+      ]);
+      plot.setAttribute("d", "M" + points.join(" L"));
       slider.max = String(visible.length - 1);
       slider.value = slider.max;
       read();
@@ -178,5 +199,30 @@ const value = (n: number) =>
   table {
     width: 100%;
     text-align: left;
+  }
+  svg {
+    margin-block: 1.2rem;
+    background: var(--surface-muted);
+    border-radius: 0.8rem;
+  }
+  [data-reading] {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  select {
+    border: 1px solid var(--border);
+    padding-inline: 0.8rem;
+    color: var(--ink);
+    background: var(--surface-muted);
+  }
+  input {
+    accent-color: var(--accent);
+    min-height: 44px;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 44px;
   }
 </style>

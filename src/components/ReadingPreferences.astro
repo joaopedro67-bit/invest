@@ -248,4 +248,17 @@ const t = (pt: string, en: string) => (english ? en : pt);
     border-color: var(--ink);
     text-decoration: underline;
   }
+  @media (max-width: 44rem) {
+    .controls {
+      position: fixed;
+      top: 4rem;
+      right: 5vw;
+    }
+    summary span {
+      display: none;
+    }
+    summary {
+      padding-inline: 0.5rem;
+    }
+  }
 </style>

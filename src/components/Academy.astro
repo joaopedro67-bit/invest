@@ -366,6 +366,7 @@ const schema = {
     gap: 1rem;
   }
   .intro {
+    max-inline-size: none;
     background: var(--accent-soft);
     border-radius: 1.3rem;
     padding: clamp(1.1rem, 4vw, 2.4rem);
@@ -530,5 +531,27 @@ const schema = {
     .academy:has(.diploma:not([hidden])) > :not(.diploma) {
       display: none;
     }
+  }
+  .status {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+  }
+  .status strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .unit a {
+    color: var(--ink);
+    gap: 0.75rem;
+  }
+  .unit a b {
+    color: var(--accent);
+  }
+  .unit a:hover {
+    color: var(--accent);
+  }
+  .quiz button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--accent);
   }
 </style>

@@ -67,8 +67,7 @@ const directory = base + (english ? "en/hubs/" : "centrais/");
 <style>
   .central-nav {
     position: relative;
-    margin: 0 auto;
-    width: min(calc(100% - 2rem), 72rem);
+    margin: 0;
     z-index: 3;
   }
   .central-nav summary {
@@ -87,7 +86,10 @@ const directory = base + (english ? "en/hubs/" : "centrais/");
     inset-inline-start: 0;
     inset-block-start: 100%;
     display: grid;
-    width: min(15rem, 100%);
+    width: 15rem;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    box-shadow: 0 16px 32px #0002;
     padding: 0.5rem;
     border: 1px solid var(--border);
     border-radius: 0.65rem;

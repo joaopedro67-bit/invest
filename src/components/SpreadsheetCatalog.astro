@@ -179,4 +179,28 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     border-radius: 0.75rem;
     background: white;
   }
+  .bundle {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+  }
+  .products article {
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .products article h2 {
+    font-size: 1.32rem;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .products article p {
+    color: var(--ink-muted);
+  }
+  .preview {
+    padding: 0.5rem;
+    border-radius: 0.9rem;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+  }
+  .preview:hover {
+    border-color: var(--accent);
+  }
 </style>

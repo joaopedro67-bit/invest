@@ -1149,4 +1149,29 @@ const t = (pt: string, en: string) => (english ? en : pt);
     flex: none;
     accent-color: var(--accent);
   }
+  .layout h2 {
+    font-size: 1.45rem;
+  }
+  .layout h3 {
+    margin-top: 1.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .layout label {
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+  .layout :is(input, select) {
+    background: var(--surface-muted);
+    font-weight: 400;
+  }
+  .layout button {
+    cursor: pointer;
+  }
+  #summary {
+    padding: 1.1rem;
+    line-height: 1.8;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
 </style>
