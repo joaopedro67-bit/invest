@@ -1,0 +1,200 @@
+---
+import { groups, terms, dictionaryPairs } from "../data/dictionary";
+import Icon from "./Icon.astro";
+interface Props {
+  legacy: { name: string; description: string; href: string }[];
+  lang: 0 | 1;
+}
+const { legacy, lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const t = (pt: string, en: string) => (lang ? en : pt);
+const entries = [
+  ...legacy.map((item) => ({ ...item, group: 0 })),
+  ...terms.map((item, i) => ({
+    name: item.name[lang],
+    description: item.definition[lang],
+    group: item.group,
+    href: base + dictionaryPairs[i][lang],
+  })),
+].sort((a, b) => a.name.localeCompare(b.name, t("pt-BR", "en-US")));
+const initial = (word: string) => word.normalize("NFD")[0].toUpperCase();
+const letters = [...new Set(entries.map((item) => initial(item.name)))];
+---
+
+<div id="dictionary">
+  <section class="panel">
+    <div class="fields">
+      <label>
+        {t("Pesquisar termos", "Search terms")}
+        <input
+          type="search"
+          placeholder={t(
+            "Ex. juros, IPCA, fundo imobiliário",
+            "Try interest, CPI, REIT",
+          )}
+        />
+      </label>
+      <label>
+        {t("Categoria", "Category")}
+        <select>
+          <option value="">{t("Todas", "All categories")}</option>
+          {groups.map((group, i) => (
+            <option value={i}>{group[lang]}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <div role="group" aria-label={t("Letra inicial", "First letter")}>
+      {["", ...letters].map((letter) => (
+        <button
+          data-letter={letter}
+          aria-pressed={letter === "" ? "true" : "false"}
+        >
+          {letter || t("A–Z", "A–Z")}
+        </button>
+      ))}
+    </div>
+    <p role="status">
+      {entries.length} {t("termos", "terms")}
+    </p>
+    <button data-clear>{t("Limpar filtros", "Clear filters")}</button>
+  </section>
+  <section class="grid">
+    {entries.map((item) => (
+      <a
+        class="panel"
+        href={item.href}
+        data-category={item.group}
+        data-initial={initial(item.name)}
+      >
+        <small>{groups[item.group][lang]}</small>
+        <h2>{item.name} →</h2>
+        <span>{item.description}</span>
+      </a>
+    ))}
+  </section>
+  <nav>
+    <a href={base + t("#calculadoras", "en/#calculadoras")}>
+      <Icon name="calculadoras" />
+      {t("Calculadoras", "Calculators")}
+    </a>
+    <a href={base + t("academia-financeira/", "en/financial-academy/")}>
+      {t("Academia Financeira", "Financial Academy")}
+    </a>
+    <a href={base + t("indicadores/", "en/indicators/")}>
+      {t("Central Econômica", "Economic indicators")}
+    </a>
+  </nav>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>("#dictionary")!;
+  const input = root.querySelector("input")!,
+    select = root.querySelector("select")!;
+  const buttons = root.querySelectorAll<HTMLButtonElement>("[data-letter]");
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const cards = Array.from(
+    root.querySelectorAll<HTMLElement>("[data-category]"),
+    (card) => ({ card, text: normalize(card.textContent ?? "") }),
+  );
+  let letter = "";
+  function filter() {
+    const words = normalize(input.value.trim()).split(/\s+/);
+    let count = 0;
+    for (const { card, text } of cards) {
+      card.hidden = !!(
+        (letter && letter !== card.dataset.initial) ||
+        (select.value && select.value !== card.dataset.category) ||
+        !words.every((w) => text.includes(w))
+      );
+      if (!card.hidden) count++;
+    }
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.letter === letter)),
+    );
+    const en = document.documentElement.lang.startsWith("en");
+    root.querySelector("p")!.textContent = count
+      ? (en ? "Results" : "Resultados") + " · " + count
+      : en
+        ? "No matching terms. Try clearing filters."
+        : "Nenhum termo encontrado. Tente limpar os filtros.";
+  }
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        letter = b.dataset.letter || "";
+        filter();
+      }),
+  );
+  input.oninput = select.onchange = filter;
+  root.querySelector<HTMLButtonElement>("[data-clear]")!.onclick = () => {
+    letter = input.value = select.value = "";
+    filter();
+    input.focus();
+  };
+  filter();
+</script>
+<style>
+  .grid,
+  .fields {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    margin-block: 1rem;
+  }
+  input,
+  select,
+  button {
+    min-height: 44px;
+    font: inherit;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    padding: 0.5rem;
+  }
+  input,
+  select {
+    display: block;
+    width: 100%;
+  }
+  button {
+    cursor: pointer;
+    min-width: 44px;
+    font-weight: 700;
+  }
+  button[aria-pressed="true"],
+  button:hover,
+  .grid a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  [role="group"],
+  nav {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  nav {
+    gap: 1.2rem;
+    margin-block: 2rem;
+  }
+  p {
+    display: inline-block;
+    margin: 1rem;
+  }
+  .grid a {
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .grid a[hidden] {
+    display: none;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 0.5rem 0;
+    color: var(--accent);
+  }
+</style>

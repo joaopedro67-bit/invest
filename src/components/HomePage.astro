@@ -370,6 +370,23 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       {t("Acessar Academia Financeira", "Open Financial Academy")} →
     </a>
   </section>
+  <section class="panel home-academy">
+    <div>
+      <h2>
+        <Icon name="glossario" tile />{" "}
+        {t("Dicionário Financeiro", "Financial Glossary")}
+      </h2>
+      <p>
+        {t(
+          "De renda bruta a juros reais, consulte definições e exemplos de cálculo.",
+          "From gross income to real interest rates, explore definitions and worked examples.",
+        )}
+      </p>
+    </div>
+    <a href={base + t("glossario/", "en/glossary/")}>
+      {t("Pesquisar termos", "Browse terms")} →
+    </a>
+  </section>
   <InstallApp featured />
   <section
     class="panel home-spreadsheets"

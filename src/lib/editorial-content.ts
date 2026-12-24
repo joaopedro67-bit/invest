@@ -1,3 +1,4 @@
+import { dictionaryPairs } from "../data/dictionary.ts";
 import { getCollection, type CollectionEntry } from "astro:content";
 import registryData from "../data/editorial-registry.json";
 import { editorialId, registrySchema } from "./editorial-schema";
@@ -12,7 +13,7 @@ export const editorialSections = {
   artigo: { slug: "artigos", title: "Artigos" },
   guia: { slug: "guias", title: "Guias" },
   trilha: { slug: "trilhas", title: "Trilhas" },
-  termo: { slug: "glossario", title: "Glossário" },
+  termo: { slug: "glossario", title: "Dicionário Financeiro" },
 } as const;
 
 export function editorialHref(entry: EditorialEntry) {
@@ -288,6 +289,7 @@ export function getEditorialPageEntries() {
 export async function publicEditorialPathExists(
   path: string,
 ): Promise<boolean> {
+  if (dictionaryPairs.some(([pt]) => pt === path)) return true;
   const section = path.split("/")[0];
   if (
     section !== "categorias" &&

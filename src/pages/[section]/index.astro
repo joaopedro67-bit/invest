@@ -1,4 +1,5 @@
 ---
+import DictionaryIndex from "../../components/DictionaryIndex.astro";
 import Icon from "../../components/Icon.astro";
 import type { GetStaticPaths } from "astro";
 import ArticleCard from "../../components/ArticleCard.astro";
@@ -7,6 +8,7 @@ import EditorialGrid from "../../components/EditorialGrid.astro";
 import Notice from "../../components/Notice.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
+  editorialHref,
   categoryHref,
   editorialSections,
   getCategoryListings,
@@ -61,7 +63,7 @@ const descriptions = {
   trilhas:
     "Siga uma sequência de leituras e atividades para cada objetivo financeiro.",
   glossario:
-    "Entenda os termos de finanças pessoais com definições e exemplos.",
+    "Pesquise termos de crédito, investimentos, economia e finanças pessoais por letra ou categoria. Veja exemplos e fórmulas.",
   categorias:
     "Encontre guias, trilhas e termos por assunto. Para aplicar o que aprendeu, escolha uma calculadora e compare os resultados.",
 };
@@ -116,6 +118,18 @@ const descriptions = {
         </li>
       ))}
     </ul>
+  ) : section.slug === "glossario" ? (
+    <DictionaryIndex
+      lang={0}
+      legacy={entries.map((entry) => ({
+        name: entry.data.title,
+        description:
+          entry.data.kind === "termo"
+            ? entry.data.definition
+            : entry.data.summary,
+        href: editorialHref(entry),
+      }))}
+    />
   ) : (
     <EditorialGrid {entries} />
   )}

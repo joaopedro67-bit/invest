@@ -1,3 +1,4 @@
+import { dictionaryPairs } from "../data/dictionary.ts";
 import { newTools } from "../data/simulators";
 import { centers } from "../data/centers";
 import { storeItems } from "../data/spreadsheet-store";
@@ -8,6 +9,7 @@ import { investorPaths } from "../data/investor";
 import { marketPaths } from "../data/world-markets";
 import { academyPairs } from "../data/academy-paths";
 export const coreIndexablePaths = [
+  ...dictionaryPairs.map((p) => p[0]),
   ...academyPairs.map((p) => p[0]),
   ...marketPaths,
   ...investorPaths.filter(

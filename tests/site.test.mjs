@@ -602,7 +602,7 @@ test("busca e navegação incluem as novas ferramentas e excluem a Bolsa", async
     "favoritos/index.html",
   ]) {
     const page = await readFile(new URL(path, output), "utf8");
-    assert.doesNotMatch(page, /mercado\/|Bolsa e cotações/);
+    assert.doesNotMatch(page, /\/mercado\/|Bolsa e cotações/);
     for (const slug of ["quitacao-de-dividas", "custo-de-racao"])
       assert.ok(page.includes("ferramentas/" + slug + "/"), path);
   }
@@ -809,6 +809,24 @@ test("all English hubs, calculators and content link within the localized site",
       if (/\.[a-z]+$/i.test(local)) continue;
       assert.ok(local.startsWith("en/"), path + " → " + href);
       await readFile(new URL(local + "index.html", output));
+    }
+  }
+});
+test("dicionário mantém 60 pares de verbetes com exemplos e rotas recíprocas", async () => {
+  const { dictionaryPairs } = await import("../src/data/dictionary.ts");
+  assert.equal(new Set(dictionaryPairs.flat()).size, 120);
+  for (const pair of dictionaryPairs) {
+    for (const path of pair) {
+      const html = await readFile(new URL(path + "index.html", output), "utf8");
+      assert.ok(html.includes("DefinedTerm"), path);
+      assert.ok(
+        html.includes(
+          path.startsWith("en/") ? "Worked example" : "Exemplo prático",
+        ),
+        path,
+      );
+      for (const target of pair)
+        assert.ok(html.includes("/" + target + '"'), target);
     }
   }
 });

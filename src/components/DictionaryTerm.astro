@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { terms, groups, dictionaryPairs } from "../data/dictionary";
+interface Props {
+  index: number;
+  lang: 0 | 1;
+}
+const { index, lang } = Astro.props;
+const term = terms[index],
+  name = term.name[lang],
+  description = term.definition[lang];
+const base = import.meta.env.BASE_URL;
+const t = (pt: string, en: string) => (lang ? en : pt);
+const folder = base + t("glossario/", "en/glossary/");
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const tools = [
+  [
+    "ferramentas/orcamento-mensal/",
+    "en/monthly-budget-calculator/",
+    "Orçamento mensal",
+    "Monthly budget",
+  ],
+  [
+    "ferramentas/calculo/emprestimo-pessoal/",
+    "en/loan-calculator/",
+    "Empréstimo pessoal",
+    "Loan calculator",
+  ],
+  [
+    "ferramentas/juros-compostos/",
+    "en/compound-interest-calculator/",
+    "Juros compostos",
+    "Compound interest",
+  ],
+  [
+    "ferramentas/juros-compostos/",
+    "en/investment-calculator/",
+    "Juros compostos",
+    "Investment calculator",
+  ],
+  [
+    "ferramentas/planejamento/inflacao-e-poder-de-compra/",
+    "en/inflation-calculator/",
+    "Poder de compra",
+    "Inflation calculator",
+  ],
+  [
+    "ferramentas/orcamento-mensal/",
+    "en/monthly-budget-calculator/",
+    "Orçamento mensal",
+    "Monthly budget",
+  ],
+];
+const tool = tools[term.group];
+const related = terms
+  .map((item, i) => ({ item, i }))
+  .filter(({ item, i }) => item.group === term.group && i !== index)
+  .sort((a, b) => Math.abs(index - a.i) - Math.abs(index - b.i))
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={
+    name +
+    t(" – Significado e exemplo", " – Definition and example") +
+    " | Simula e Poupa"
+  }
+  {canonical}
+  {description}
+  schema={{
+    "@type": "DefinedTerm",
+    name,
+    description,
+    url: canonical?.href,
+    inDefinedTermSet: Astro.site && new URL(folder, Astro.site).href,
+  }}
+>
+  <article>
+    <a href={folder}>← {t("Dicionário Financeiro", "Financial Glossary")}</a>
+    <p>{groups[term.group][lang]}</p>
+    <h1>{name}</h1>
+    <p>{description}</p>
+    <section class="panel">
+      <h2>{t("Exemplo prático", "Worked example")}</h2>
+      <p>{term.example[lang]}</p>
+      <strong>{term.formula[lang]}</strong>
+      <small>{t("Valores ilustrativos", "Illustrative figures")}</small>
+    </section>
+    <h2>{t("Termos relacionados", "Related terms")}</h2>
+    <nav>
+      {related.map(({ item, i }) => (
+        <a href={base + dictionaryPairs[i][lang]}>{item.name[lang]}</a>
+      ))}
+    </nav>
+    <h2>{t("Para aprofundar", "Explore further")}</h2>
+    <nav>
+      <a href={base + tool[lang]}>{tool[lang + 2]}</a>
+      <a href={base + t("academia-financeira/", "en/financial-academy/")}>
+        {t("Academia Financeira", "Financial Academy")}
+      </a>
+      <a href={base + t("indicadores/", "en/indicators/")}>
+        {t("Central Econômica", "Economic indicators")}
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+  article {
+    max-width: 48rem;
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin-block: 1rem;
+    font-size: 1.12rem;
+  }
+  strong {
+    display: block;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1rem;
+    border-radius: 1rem;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  h2 {
+    margin-block: 1.7rem 0.65rem;
+  }
+  .panel h2 {
+    margin-top: 0;
+  }
+</style>

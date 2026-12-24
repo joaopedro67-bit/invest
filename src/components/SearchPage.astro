@@ -208,6 +208,7 @@ const englishEntries: Result[] = [
   },
 ];
 import lessons from "../data/academy.json";
+import { dictionaryPairs, terms as dictionaryTerms } from "../data/dictionary";
 import { academyPairs } from "../data/academy-paths";
 const marketFolder = base + t("bolsas-de-valores/", "en/stock-exchanges/");
 const marketEntries: Result[] = [
@@ -244,6 +245,13 @@ const marketEntries: Result[] = [
 const entries = [
   ...(english ? englishEntries : brazilianEntries),
   ...marketEntries,
+  ...dictionaryTerms.map((item, i): Result => ({
+    title: item.name[english ? 1 : 0],
+    description: item.definition[english ? 1 : 0],
+    kind: "termo",
+    terms: t("Dicionário Financeiro", "Financial Glossary"),
+    href: base + dictionaryPairs[i][english ? 1 : 0],
+  })),
   ...academyPairs.map((pair, i): Result => {
     const item = lessons[i - 1]?.local[english ? 1 : 0];
     return {

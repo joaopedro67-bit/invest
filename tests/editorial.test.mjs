@@ -1,3 +1,4 @@
+import { dictionaryPairs } from "../src/data/dictionary.ts";
 import { portalLinks } from "../src/lib/portal.ts";
 import { marketPaths } from "../src/data/world-markets.ts";
 import { centers } from "../src/data/centers.ts";
@@ -275,6 +276,7 @@ export async function GET() {
     new Set(
       [
         ...englishPaths,
+        ...dictionaryPairs.map((p) => p[0]),
         ...academyPairs.map((p) => p[0]),
         "",
         "objetivos/",

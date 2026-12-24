@@ -278,7 +278,7 @@ export const englishEditorial = {
     suffix: "-guide",
   },
   glossary: {
-    title: "Glossary",
+    title: "Financial Glossary",
     description: "Plain-language financial definitions and practical examples.",
     suffix: "-term",
   },

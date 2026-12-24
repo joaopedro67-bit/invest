@@ -1,0 +1,12 @@
+---
+import DictionaryTerm from "../../components/DictionaryTerm.astro";
+import { dictionaryPairs } from "../../data/dictionary";
+export function getStaticPaths() {
+  return dictionaryPairs.map((pair, index) => ({
+    params: { term: pair[0].split("/").at(-2) },
+    props: { index },
+  }));
+}
+---
+
+<DictionaryTerm index={Astro.props.index} lang={0} />

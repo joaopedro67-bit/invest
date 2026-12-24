@@ -1,3 +1,4 @@
+import { dictionaryPairs } from "../data/dictionary.ts";
 import { centers } from "../data/centers.ts";
 import { localizedPortalTools } from "../data/portal-tools.en.ts";
 import { storeItems, usStoreItems } from "../data/spreadsheet-store.ts";
@@ -9,6 +10,7 @@ import { investorPaths, investorEnglishPaths } from "../data/investor.ts";
 import { marketPaths, marketEnglishPaths } from "../data/world-markets.ts";
 import { academyPairs } from "../data/academy-paths.ts";
 export const localizedPairs = [
+  ...dictionaryPairs,
   ...academyPairs,
   ...marketPaths.map((p, i) => [p, marketEnglishPaths[i]] as const),
   ...investorPaths.map((p, i) => [p, investorEnglishPaths[i]] as const),
@@ -83,6 +85,7 @@ export const localizedPairs = [
 ] as const;
 
 export const englishPaths = [
+  ...dictionaryPairs.map((p) => p[1]),
   ...academyPairs.map((p) => p[1]),
   ...marketEnglishPaths,
   ...investorEnglishPaths.filter(
