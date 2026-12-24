@@ -282,6 +282,17 @@ const identity = (path === "" || path === "en/") &&
           }
         >
           <ul>
+            <li>
+              <a
+                href={
+                  base +
+                  (english ? "en/financial-academy/" : "academia-financeira/")
+                }
+              >
+                <Icon name="guias" />{" "}
+                {english ? "Financial Academy" : "Academia Financeira"}
+              </a>
+            </li>
             {[
               ["sobre", "about", "Sobre", "About"],
               ["contato", "contact", "Contato", "Contact"],

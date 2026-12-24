@@ -13,6 +13,8 @@ import {
   formatStorePrice,
 } from "../data/spreadsheet-store";
 import { usTools } from "../data/us-tools";
+import { academyPairs } from "../data/academy-paths";
+import lessons from "../data/academy.json";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
 const t = (pt: string, en: string) => (english ? en : pt);
@@ -120,6 +122,58 @@ const usNext: Record<string, string[]> = {
   "apy-calculator": ["compound-interest-calculator", "savings-calculator"],
 };
 const currentUs = Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? "";
+const lessonTopics: [string[], string][] = [
+  [
+    ["juros-compostos", "compound-interest-calculator", "apy-calculator"],
+    "capitalizacao-mensal",
+  ],
+  [["meta-financeira", "savings-calculator"], "meta-com-prazo"],
+  [["orcamento-mensal", "monthly-budget-calculator"], "saldo-antes-do-salario"],
+  [["reserva-de-emergencia", "emergency-fund-calculator"], "reserva-em-meses"],
+  [
+    [
+      "inflacao-e-poder-de-compra",
+      "inflation-calculator",
+      "investment-calculator",
+    ],
+    "rendimento-real",
+  ],
+  [["tesouro-direto"], "prefixado-antes-do-vencimento"],
+  [["cdb-lci-lca", "comparador-renda-fixa"], "liquidez-no-vencimento"],
+  [
+    ["emprestimo-pessoal", "loan-calculator", "student-loan-calculator"],
+    "cet-e-parcelas",
+  ],
+  [["juros-cartao", "credit-card-payoff-calculator"], "saldo-do-cartao"],
+  [
+    [
+      "financiamento-imobiliario",
+      "mortgage-calculator",
+      "home-loan-amortization-calculator",
+    ],
+    "amortizacao-da-prestacao",
+  ],
+  [["quitacao-de-dividas", "mortgage-refinance-calculator"], "troca-de-divida"],
+  [
+    [
+      "aposentadoria",
+      "retirement-calculator",
+      "retirement-income-calculator",
+      "401k-calculator",
+      "roth-ira-calculator",
+    ],
+    "lacuna-de-renda",
+  ],
+  [["salario-liquido"], "salario-disponivel"],
+];
+const topic = lessonTopics.find(([ids]) =>
+  ids.includes(english ? currentUs : slug),
+)?.[1];
+const lessonIndex = topic
+  ? academyPairs.findIndex(([pt]) => pt === `academia-financeira/${topic}/`)
+  : -1;
+const lessonLanguage = english ? 1 : 0;
+const lesson = lessons[lessonIndex - 1]?.local[lessonLanguage];
 const recommended = english
   ? [
       ...new Set([
@@ -140,6 +194,17 @@ const recommended = english
       title: toolSeo[item.id.split(":")[1]]?.title ?? item.title,
     }));
 ---
+
+{lesson && (
+  <aside class="panel" aria-label={t("Aula relacionada", "Related lesson")}>
+    <strong>{t("Academia Financeira", "Financial Academy")}</strong>
+    <p>
+      <a href={base + academyPairs[lessonIndex][lessonLanguage]}>
+        {lesson.title} →
+      </a>
+    </p>
+  </aside>
+)}
 
 <section class="panel toolkit" data-toolkit hidden>
   <h2>{t("Cenários e exportação", "Scenarios and export")}</h2>

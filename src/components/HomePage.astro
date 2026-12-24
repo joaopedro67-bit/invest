@@ -353,6 +353,23 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       </section>
     </div>
   </section>
+  <section class="panel home-academy" aria-labelledby="titulo-academia">
+    <div>
+      <h2 id="titulo-academia">
+        <Icon name="guias" tile />{" "}
+        {t("Academia Financeira", "Financial Academy")}
+      </h2>
+      <p>
+        {t(
+          "Aprenda a organizar seu dinheiro, comparar crédito e entender investimentos em 40 aulas gratuitas com exercícios interativos.",
+          "Learn to manage your money, compare loans and understand investing with 40 free lessons and interactive exercises.",
+        )}
+      </p>
+    </div>
+    <a href={base + t("academia-financeira/", "en/financial-academy/")}>
+      {t("Acessar Academia Financeira", "Open Financial Academy")} →
+    </a>
+  </section>
   <InstallApp featured />
   <section
     class="panel home-spreadsheets"
@@ -571,18 +588,6 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       <p class="meta" role="status"></p>
     </search>
     <nav class="quick-links" aria-label={t("Acessos rápidos", "Quick links")}>
-      <a href={base + t("academia-financeira/", "en/financial-academy/")}>
-        <Icon name="guias" tile />
-        <span>
-          <strong>{t("Academia Financeira", "Financial Academy")}</strong>
-          <small>
-            {t(
-              "40 aulas grátis com simuladores e desafios",
-              "40 free lessons with simulations and quizzes",
-            )}
-          </small>
-        </span>
-      </a>
       <a href={base + toolPath("painel/")}>
         <Icon name="orcamento-mensal" tile />
         <span>
@@ -960,6 +965,39 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     color: var(--ink-muted);
   }
 
+  .home-academy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 1.5rem;
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border-inline-start: 4px solid var(--accent);
+  }
+  .home-academy div {
+    flex: 1 1 26rem;
+  }
+  .home-academy h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-block-start: 0;
+  }
+  .home-academy p {
+    margin-block-end: 0;
+  }
+  .home-academy a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-interactive);
+    background: var(--accent-soft);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
   .home-spreadsheets {
     display: grid;
     gap: 1.25rem;
