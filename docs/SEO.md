@@ -54,3 +54,13 @@ Validar Schema.org e usar os testes do Google para tipos elegíveis. Dados estru
 ## YMYL e E-E-A-T
 
 Finanças têm impacto potencial no bem-estar financeiro. Adotar evidência de experiência pertinente, conhecimento especializado e confiança pela própria página. Identificar autor e revisor reais, indicar atualização, metodologia e fontes primárias. Manter regras e condições datadas, exemplos identificados, canal de correção e avisos educacionais. Evitar spam, avaliações fictícias, lucro garantido, repetição artificial de termos e publicação automática em volume. [Conteúdo útil e confiável no Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+## Revisão de 24/12/2026
+
+O Search Console exportado cobre 16 a 22/12/2026. Foram 1.297 impressões e 11 cliques (CTR de 0,85%). Brasil teve 1.155 impressões e 10 cliques. Estados Unidos tiveram 18 impressões e zero cliques. As tabelas agregadas por consulta e por página não demonstram quais páginas dividiram uma mesma consulta.
+
+- Consórcio (70 impressões, posição 14,1), Tesouro Direto (36, posição 15,64) e Conversor de Unidades (31, posição 12,16) tiveram zero cliques. Ajustados títulos, descrições e exemplos das três páginas. O Tesouro usa apenas cenário prefixado. O conversor trata unidades do campo e custo por unidade. Consórcio estima parcela e custo total.
+- Consultas específicas para acompanhar: parcela de consórcio com taxa de administração, rendimento líquido do Tesouro Prefixado no vencimento e conversão de sacas para kg pelo peso da embalagem. Sem estimativa de concorrência.
+- Em inglês, o cálculo de custo de diesel agrícola (três impressões e posição 11,67 na aba Páginas, sem filtro de país) passa a apontar para ferramentas agrícolas relacionadas. Amostra dos EUA insuficiente para troca de títulos.
+- Verificadas 310 URLs públicas (153 em inglês), HTTP 200, canonical, reciprocidade de hreflang, robots e unicidade de títulos e descrições. A rota de categorias no host www responde 301 para o domínio canônico.
+- Chrome local a 360 px verificou as duas homes e as quatro páginas priorizadas, sem rolagem horizontal nem deslocamento de layout observado durante o carregamento. Amostra de laboratório sem tráfego de terceiros. Não mede Core Web Vitals de campo.

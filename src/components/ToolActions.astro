@@ -62,6 +62,12 @@ const nextSteps: Record<string, string[]> = {
   ],
   "criacao-e-engorda": ["lucro-bovinos", "custo-arroba", "custo-de-racao"],
   "plantio-hectare": ["diesel-rural", "maquinas-agricolas", "lucro-hectare"],
+  "conversor-de-unidades": [
+    "custo-de-racao",
+    "custo-arroba",
+    "produtividade-graos",
+  ],
+  "comparador-renda-fixa": ["tesouro-direto", "cdb-lci-lca", "poupanca"],
   "diesel-rural": ["maquinas-agricolas", "plantio-hectare"],
   "produtividade-graos": ["plantio-hectare", "lucro-hectare"],
   consorcio: [
@@ -94,6 +100,11 @@ const spreadsheet = (english ? usProducts : products).find((item) =>
   item.tools.some((toolSlug) => toolSlug === slug),
 );
 const usNext: Record<string, string[]> = {
+  "farm-diesel-cost-calculator": [
+    "farm-machinery-cost-calculator",
+    "planting-cost-per-hectare-calculator",
+    "profit-per-hectare-calculator",
+  ],
   "mortgage-calculator": ["mortgage-refinance-calculator", "loan-calculator"],
   "mortgage-refinance-calculator": ["mortgage-calculator", "loan-calculator"],
   "401k-calculator": ["retirement-calculator", "roth-ira-calculator"],

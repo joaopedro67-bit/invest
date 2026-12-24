@@ -51,9 +51,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Some assinaturas mensais e anuais. Veja o gasto total em um ano e quanto economizaria ao reduzir despesas recorrentes.",
   },
   consorcio: {
-    title: "Simulador de consórcio: parcela e custo total",
+    title: "Simulador de Consórcio: parcela e custo da carta",
     description:
-      "Calcule a parcela média do consórcio com carta de crédito, prazo, taxa de administração, reserva e seguro. Simulação gratuita, sem reajustes.",
+      "Veja quanto pode custar um consórcio de carro ou imóvel. Informe o valor da carta, o prazo e as taxas para estimar a parcela média e o total.",
   },
   "custo-silagem": {
     title: "Calculadora de custo da silagem por tonelada",
@@ -276,9 +276,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Estime o valor da parcela do seguro-desemprego com os salários informados e a tabela indicada na metodologia.",
   },
   "tesouro-direto": {
-    title: "Simulador de Tesouro Direto Prefixado",
+    title: "Tesouro Direto Prefixado: simulador de rendimento líquido",
     description:
-      "Calcule o rendimento bruto, imposto de renda e saldo líquido do Tesouro Prefixado no vencimento. Simule taxas e prazos gratuitamente.",
+      "Quanto rende o Tesouro Prefixado até o vencimento? Informe valor, taxa e prazo para estimar o rendimento bruto, o IR e o saldo líquido.",
   },
   "salario-liquido": {
     title: "Calculadora de salário líquido (INSS e IRRF)",
@@ -321,9 +321,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Compare o preço à vista com o total parcelado e veja a diferença em reais e percentual antes de decidir.",
   },
   "conversor-de-unidades": {
-    title: "Conversor de sacas, kg, arrobas e dúzias",
+    title: "Conversor agrícola: sacas para kg, arrobas e dúzias",
     description:
-      "Converta unidades usadas no campo e compare custos por quilo, saca, arroba, dúzia e caixa com os valores informados.",
+      "Converta sacas em quilos com o peso da embalagem. Compare custo por kg, saca ou arroba e converta dúzias e caixas na mesma ferramenta.",
   },
   "inflacao-e-poder-de-compra": {
     title: "Calculadora de inflação e poder de compra",

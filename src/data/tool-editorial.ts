@@ -20,7 +20,17 @@ export const priorityFaq: Record<string, [string, string][]> = {
       "Se o lote gastou R$ 1.200 em ração e ganhou 150 kg no total, o gasto alimentar foi de R$ 8 por kg ganho. Ele exclui as despesas de compra, sanidade e manejo.",
     ],
   ],
+  "conversor-de-unidades": [
+    [
+      "Como converter sacas em quilos e comparar o preço?",
+      "Multiplique a quantidade pelo peso de cada saca. Se 10 sacas de 50 kg custam R$ 900 no total, são 500 kg a R$ 1,80 por kg. Compare preços usando o peso da embalagem de cada fornecedor.",
+    ],
+  ],
   consorcio: [
+    [
+      "Como estimar a parcela de uma carta de R$ 60 mil?",
+      "Com prazo de 60 meses e taxa de administração total de 15%, a carta mais a taxa somam R$ 69.000. Divida pelo prazo para estimar R$ 1.150 por mês antes de fundo de reserva, seguro e reajustes.",
+    ],
     [
       "Como informar a taxa de administração?",
       "Use o percentual total previsto para o contrato, não o percentual mensal. Uma taxa de 15% sobre carta de R$ 50.000 representa R$ 7.500 antes dos demais encargos.",
@@ -71,6 +81,10 @@ export const priorityFaq: Record<string, [string, string][]> = {
     ],
   ],
   "tesouro-direto": [
+    [
+      "Quanto rendem R$ 10 mil no Tesouro Prefixado em dois anos?",
+      "Em um cenário ilustrativo de 10% ao ano, R$ 10.000 chegam a R$ 12.100 brutos em dois anos. Sem custos e com IR de 15% sobre o ganho de R$ 2.100, o saldo líquido estimado é de R$ 11.785.",
+    ],
     [
       "Quais taxas devo informar no simulador?",
       "Informe a taxa prefixada anual da hipótese e os custos totais para o período. O cálculo não consulta preços de títulos nem projeta a cotação de venda antecipada.",
