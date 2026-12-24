@@ -818,15 +818,17 @@ test("dicionário mantém 60 pares de verbetes com exemplos e rotas recíprocas"
   for (const pair of dictionaryPairs) {
     for (const path of pair) {
       const html = await readFile(new URL(path + "index.html", output), "utf8");
-      assert.ok(html.includes("DefinedTerm"), path);
+      if (indexable) assert.ok(html.includes("DefinedTerm"), path);
+      else assert.ok(html.includes('content="noindex"'), path);
       assert.ok(
         html.includes(
           path.startsWith("en/") ? "Worked example" : "Exemplo prático",
         ),
         path,
       );
-      for (const target of pair)
-        assert.ok(html.includes("/" + target + '"'), target);
+      if (indexable)
+        for (const target of pair)
+          assert.ok(html.includes("/" + target + '"'), target);
     }
   }
 });
