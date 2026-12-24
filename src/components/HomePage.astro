@@ -236,14 +236,6 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
             "Plan your finances, model investments, and estimate pay, loan payments, and farm production costs. Free and no sign-up required.",
           )}
         </p>
-        <ul class="benefits">
-          {(english
-            ? ["Free", "No sign-up", "Instant results"]
-            : ["Grátis", "Sem cadastro", "Resultado na hora"]
-          ).map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
         <div class="hero-actions">
           <ActionLink
             href={base + toolPath("ferramentas/calculo/salario-liquido/")}
@@ -255,6 +247,14 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
             {t("Todas as calculadoras", "All calculators")}
           </ActionLink>
         </div>
+        <ul class="benefits">
+          {(english
+            ? ["Free", "No sign-up", "Instant results"]
+            : ["Grátis", "Sem cadastro", "Resultado na hora"]
+          ).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
         <div class="direct">
           <a
             class="hero-store-link"
@@ -2005,6 +2005,76 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
     .hero .center-demo summary :global(svg) {
       width: 1.45rem;
       height: 1.45rem;
+    }
+  }
+  @media (min-width: 44.01rem) {
+    .stage .benefits {
+      grid-row: 4;
+    }
+  }
+  @media (max-width: 44rem) {
+    :global(main.page:has(.stage)) {
+      padding-top: 0;
+    }
+    .hero .stage {
+      margin-inline: -1rem;
+      border-radius: 0 0 1.6rem 1.6rem;
+      padding: 1.25rem;
+    }
+    .hero .stage .hero-content {
+      gap: 0.8rem;
+    }
+    .hero .stage .hero-content h1 {
+      font-size: clamp(1.6rem, 8.8vw, 3.45rem);
+      max-width: 69%;
+    }
+    .stage :global(.sculpture) {
+      top: 2.2rem;
+      right: -2%;
+      width: 35%;
+    }
+    .stage .hero-actions {
+      display: grid;
+      width: 100%;
+      gap: 0.35rem;
+    }
+    .stage .hero-actions :global(a.primary) {
+      font-size: 1.06rem;
+      min-height: 3.4rem;
+      justify-content: space-between;
+      padding-inline: 1.3rem;
+    }
+    .stage .hero-actions :global(a.primary)::after {
+      content: "→";
+      font-size: 1.45rem;
+    }
+    .stage .hero-actions :global(a.secondary) {
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+    }
+    .hero .stage .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+      gap: 0.4rem 0.8rem;
+      font-size: 0.78rem;
+    }
+    .stage .direct {
+      border-top: 1px solid var(--border);
+      width: 100%;
+      padding-top: 0.6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .stage .direct .hero-store-link {
+      align-content: center;
+      gap: 0.2rem;
+      line-height: 1.3;
+    }
+    .stage .direct .hero-store-link span {
+      font-size: 0.76rem;
     }
   }
 </style>
