@@ -1,0 +1,123 @@
+---
+import coverage from "../data/tradingview-markets.json";
+const { id, name } = Astro.props as { id: string; name: string };
+const market = coverage[id as keyof typeof coverage];
+const en = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
+const t = (pt: string, english: string) => (en ? english : pt);
+const url = market
+  ? "https://www.tradingview.com/symbols/" + market.page + "/"
+  : undefined;
+---
+
+{market && (
+  <section class="panel" data-tradingview-market={id}>
+    <h2>{t("Gráfico do TradingView", "TradingView chart")}</h2>
+    {market.embed ? (
+      <>
+        <p>
+          {t(
+            "Gráfico externo gratuito. As cotações podem ter atraso ou mostrar apenas o último fechamento. Ao carregar, você conecta seu navegador ao TradingView, sujeito à política de privacidade desse serviço.",
+            "Free external chart. Quotes may be delayed or limited to the latest close. Loading connects your browser to TradingView under its privacy policy.",
+          )}
+        </p>
+        <button
+          type="button"
+          data-load-chart
+          data-symbol={market.symbol}
+          data-locale={en ? "en" : "br"}
+          data-title={name}
+          data-hide-label={t("Fechar gráfico", "Close chart")}
+          data-show-label={t("Carregar gráfico", "Load chart")}
+        >
+          {t("Carregar gráfico", "Load chart")}
+        </button>
+        <div data-chart-host hidden></div>
+      </>
+    ) : (
+      <p>
+        {t(
+          "A cobertura gratuita deste símbolo em widgets externos não está confirmada. Consulte o gráfico diretamente no TradingView.",
+          "Free external widget coverage for this symbol is unconfirmed. View the chart directly on TradingView.",
+        )}
+      </p>
+    )}
+    <p>
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {name} · TradingView ↗
+      </a>{" "}
+      ·{" "}
+      <a
+        href="https://www.tradingview.com/privacy-policy/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t("Privacidade", "Privacy")}
+      </a>
+    </p>
+  </section>
+)}
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "[data-load-chart]",
+  )) {
+    const host =
+      button.parentElement?.querySelector<HTMLElement>("[data-chart-host]");
+    if (!host) continue;
+    button.addEventListener("click", () => {
+      if (!host.hidden) {
+        host.replaceChildren();
+        host.hidden = true;
+        button.textContent = button.dataset.showLabel!;
+        return;
+      }
+      const { symbol, locale, title } = button.dataset;
+      const config = {
+        autosize: true,
+        symbol,
+        interval: "D",
+        timezone: "Etc/UTC",
+        theme: document.documentElement.hasAttribute("data-light")
+          ? "light"
+          : "dark",
+        style: "1",
+        locale,
+        allow_symbol_change: false,
+        hide_side_toolbar: true,
+        hide_top_toolbar: false,
+        hide_legend: false,
+        save_image: false,
+        calendar: false,
+        support_host: "https://www.tradingview.com",
+      };
+      const frame = document.createElement("iframe");
+      frame.title = title + " — TradingView";
+      frame.setAttribute(
+        "sandbox",
+        "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
+      );
+      frame.referrerPolicy = "no-referrer";
+      // The official advanced-chart embed script creates this hosted iframe.
+      const widgetUrl = new URL(
+        "https://www.tradingview-widget.com/embed-widget/advanced-chart/",
+      );
+      widgetUrl.searchParams.set("locale", locale!);
+      widgetUrl.hash = encodeURIComponent(JSON.stringify(config));
+      frame.src = widgetUrl.toString();
+      host.replaceChildren(frame);
+      host.hidden = false;
+      button.textContent = button.dataset.hideLabel!;
+    });
+  }
+</script>
+<style>
+  [data-chart-host] {
+    margin-top: 1rem;
+  }
+  [data-chart-host] :global(iframe) {
+    display: block;
+    width: 100%;
+    height: clamp(400px, 65vh, 640px);
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+  }
+</style>

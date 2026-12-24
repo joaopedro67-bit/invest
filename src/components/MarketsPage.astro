@@ -7,6 +7,7 @@ import HistoricalChart from "./HistoricalChart.astro";
 import { markets, indices, checkedAt } from "../data/world-markets";
 import Identity from "./MarketIdentity.astro";
 import archive from "../../public/data/market-year-end.json";
+import TradingViewMarket from "./TradingViewMarket.astro";
 import milestones from "../data/market-milestones.json";
 import snapshots from "../../public/data/world-markets.json";
 type Market = (typeof markets)[number];
@@ -313,6 +314,7 @@ const change = (days: number) => marketChange(rows, days);
   )}
   {index && (
     <>
+      <TradingViewMarket id={index.id} name={index.name} />
       <section class="panel">
         <h2>
           {!last

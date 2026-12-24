@@ -1,5 +1,7 @@
 # Estado do projeto
 
+Widgets oficiais do TradingView em português e inglês, carregados só por clique em iframe externo, com atribuição e link de privacidade. Ibovespa habilitado após confirmação de preços no Chrome. Os cinco demais índices têm consulta externa enquanto a exibição dos dados no widget gratuito não for confirmada. Os arquivos de séries locais continuam disponíveis.
+
 23/12/2026 — Revisão de D-1. Aplicar permissões gerais conforme origem e formato, sem exigir autorização individual adicional. Seis notas editoriais bilíngues em src/data/market-milestones.json, separadas das séries numéricas. Critérios em docs/ATUALIZACAO-FINANCEIRA.md.
 
 23/12/2026 — Bolsas: ícones próprios com siglas e bandeiras SVG locais (flag-icons v7.3.2, licença MIT em public/markets/flags/LICENSE). Chrome a 360 e 1280 px nos dois idiomas e temas.

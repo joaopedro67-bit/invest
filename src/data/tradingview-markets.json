@@ -1,0 +1,16 @@
+{
+  "ibovespa": {
+    "symbol": "BMFBOVESPA:IBOV",
+    "page": "BMFBOVESPA-IBOV",
+    "embed": true
+  },
+  "sp-500": { "symbol": "SP:SPX", "page": "SP-SPX", "embed": false },
+  "dax": { "symbol": "XETR:DAX", "page": "XETR-DAX", "embed": false },
+  "cac-40": {
+    "symbol": "EURONEXT:PX1",
+    "page": "EURONEXT-PX1",
+    "embed": false
+  },
+  "tsx-composite": { "symbol": "TSX:TSX", "page": "TSX-TSX", "embed": false },
+  "asx-200": { "symbol": "ASX:XJO", "page": "ASX-XJO", "embed": false }
+}
