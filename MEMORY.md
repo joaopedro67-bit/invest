@@ -1,5 +1,7 @@
 # Memória oficial
 
+24/12/2026 — Academia Financeira usa src/data/academy.json, academy-modules.ts e academy-paths.ts na mesma ordem. Chaves de progresso sep:academy:v1 por idioma guardam apenas rotas concluídas. Ao expandir, revisar índices de referências, ferramentas e resultados de tests/academy.test.mjs.
+
 O catálogo de bolsas contém TAIEX e Formosa com dados licenciados pelo portal governamental de Taiwan; a atualização manual lê CSVs oficiais e preserva as séries diárias e mensais separadas.
 
 As centrais de economia, investidor e bolsas utilizam dados locais. Consulte [ATUALIZACAO-FINANCEIRA.md](docs/ATUALIZACAO-FINANCEIRA.md) antes de atualizar qualquer valor. Nenhuma API financeira pode ser utilizada, inclusive durante o build.

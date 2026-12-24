@@ -1,0 +1,135 @@
+const bcb =
+  "https://bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf";
+const sec = "https://www.investor.gov/introduction-investing";
+const cvm = "https://www.gov.br/investidor/pt-br";
+const ir =
+  "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/";
+export const levels = [
+  ["Iniciante", "Beginner"],
+  ["Intermediário", "Intermediate"],
+  ["Avançado", "Advanced"],
+];
+export const modules = [
+  [
+    0,
+    "guias",
+    "Primeiros passos com dinheiro",
+    "Money basics",
+    "ferramentas/meta-financeira/",
+    "en/savings-calculator/",
+    bcb,
+    sec,
+  ],
+  [
+    0,
+    "orcamento-mensal",
+    "Organização financeira pessoal",
+    "Managing personal finances",
+    "minhas-financas/",
+    "en/my-finances/",
+    bcb,
+    "https://www.consumerfinance.gov/consumer-tools/",
+  ],
+  [
+    0,
+    "objetivos",
+    "Orçamento e planejamento",
+    "Budgeting and planning",
+    "ferramentas/orcamento-mensal/",
+    "en/monthly-budget-calculator/",
+    bcb,
+    "https://www.consumerfinance.gov/consumer-tools/",
+  ],
+  [
+    1,
+    "juros-compostos",
+    "Juros simples e compostos",
+    "Simple and compound interest",
+    "ferramentas/juros-compostos/",
+    "en/compound-interest-calculator/",
+    bcb,
+    sec,
+  ],
+  [
+    1,
+    "selic",
+    "Renda fixa e renda variável",
+    "Fixed income and equities",
+    "ferramentas/calculo/comparador-renda-fixa/",
+    "en/investment-calculator/",
+    cvm,
+    "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/what-are",
+  ],
+  [
+    2,
+    "cdi",
+    "Ações, FIIs, ETFs e REITs",
+    "Stocks, ETFs and REITs",
+    "investidor/",
+    "en/investor/",
+    "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/fundos-de-investimentos-imobiliarios-fii/principais-riscos",
+    "https://www.investor.gov/introduction-investing/investing-basics/glossary/real-estate-investment-trust-reit",
+  ],
+  [
+    1,
+    "ipca",
+    "Inflação e economia",
+    "Inflation and the economy",
+    "ferramentas/planejamento/inflacao-e-poder-de-compra/",
+    "en/inflation-calculator/",
+    bcb,
+    "https://www.bls.gov/cpi/",
+  ],
+  [
+    1,
+    "quitacao-de-dividas",
+    "Crédito, empréstimos e financiamentos",
+    "Credit, loans and mortgages",
+    "ferramentas/calculo/emprestimo-pessoal/",
+    "en/loan-calculator/",
+    bcb,
+    "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/",
+  ],
+  [
+    2,
+    "meta-financeira",
+    "Aposentadoria e longo prazo",
+    "Retirement and long-term planning",
+    "ferramentas/calculo/aposentadoria/",
+    "en/retirement-calculator/",
+    "https://www.gov.br/pt-br/servicos/simular-aposentadoria",
+    "https://www.ssa.gov/benefits/retirement/estimator.html",
+  ],
+  [
+    2,
+    "igpm",
+    "Tributação dos investimentos",
+    "Investment taxes",
+    "investidor/",
+    "en/investor/",
+    ir + "ganho-liquido",
+    "https://www.irs.gov/taxtopics/tc409",
+  ],
+  [
+    0,
+    "reserva-de-emergencia",
+    "Riscos e prevenção de golpes",
+    "Risk and fraud prevention",
+    "ferramentas/reserva-de-emergencia/",
+    "en/emergency-fund-calculator/",
+    cvm +
+      "/investir/cuidados-ao-investir/evitando-problemas/bandeira-vermelha-os-principais-sinais-de-fraude",
+    "https://www.investor.gov/protect-your-investments/fraud/how-avoid-fraud/red-flags-investment-fraud-checklist",
+  ],
+] as const;
+export const sources: Record<number, string[]> = {
+  35: [ir + "deducoes", "https://www.irs.gov/taxtopics/tc409"],
+  36: [
+    ir + "ganho-liquido",
+    "https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/stocks-options-splits-traders/stocks-options-splits-traders-1",
+  ],
+  37: [
+    "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda",
+    "https://www.irs.gov/instructions/i1099int",
+  ],
+};

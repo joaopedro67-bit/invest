@@ -6,7 +6,9 @@ import { economyPaths } from "../data/economy";
 
 import { investorPaths } from "../data/investor";
 import { marketPaths } from "../data/world-markets";
+import { academyPairs } from "../data/academy-paths";
 export const coreIndexablePaths = [
+  ...academyPairs.map((p) => p[0]),
   ...marketPaths,
   ...investorPaths.filter(
     (p) => !p.match(/\/(hglg11|knri11|bova11|ivvb11|spy|voo)\/$/),

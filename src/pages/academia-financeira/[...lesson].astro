@@ -1,0 +1,12 @@
+---
+import Academy from "../../components/Academy.astro";
+import { academyPairs } from "../../data/academy-paths";
+export function getStaticPaths() {
+  return academyPairs.map((pair, index) => ({
+    params: { lesson: index ? pair[0].split("/").at(-2) : undefined },
+    props: { index },
+  }));
+}
+---
+
+<Academy index={Astro.props.index} en={false} />

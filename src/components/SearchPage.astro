@@ -207,6 +207,8 @@ const englishEntries: Result[] = [
     href: base + "en/templates/",
   },
 ];
+import lessons from "../data/academy.json";
+import { academyPairs } from "../data/academy-paths";
 const marketFolder = base + t("bolsas-de-valores/", "en/stock-exchanges/");
 const marketEntries: Result[] = [
   {
@@ -242,6 +244,21 @@ const marketEntries: Result[] = [
 const entries = [
   ...(english ? englishEntries : brazilianEntries),
   ...marketEntries,
+  ...academyPairs.map((pair, i): Result => {
+    const item = lessons[i - 1]?.local[english ? 1 : 0];
+    return {
+      title: item?.title ?? t("Academia Financeira", "Financial Academy"),
+      description:
+        item?.summary ??
+        t(
+          "Trilhas gratuitas de educação financeira",
+          "Free financial learning paths",
+        ),
+      kind: "trilha",
+      terms: t("academia financeira aula", "financial academy lesson"),
+      href: base + pair[english ? 1 : 0],
+    };
+  }),
 ].sort((left, right) =>
   left.title.localeCompare(right.title, english ? "en-US" : "pt-BR"),
 );

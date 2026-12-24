@@ -1,0 +1,1362 @@
+[
+  {
+    "module": 0,
+    "op": "sub",
+    "x": 3200,
+    "y": 2700,
+    "local": [
+      {
+        "title": "Quanto do salário líquido está livre?",
+        "summary": "Seu contracheque já descontou INSS e outras retenções. Parta do depósito recebido e identifique a parte comprometida até o próximo pagamento.",
+        "example": "Lia recebeu R$ 3.200 e reservou R$ 2.700 para contas e alimentação. Restam R$ 500. O vale-refeição ajuda no almoço, mas não paga o aluguel. Misturar benefícios e dinheiro na conta mascara esse limite.",
+        "practice": "Marque cada desconto em folha antes de importar as despesas. Conte uma consignação já descontada apenas na conciliação do salário bruto.",
+        "question": "Onde entra a parcela descontada em folha?",
+        "right": "Na conferência do bruto até o líquido",
+        "wrong": "Também como saída do líquido",
+        "why": "Subtrair de novo diminuiria artificialmente a sobra.",
+        "a": "Depósito",
+        "b": "Compromissos",
+        "label": "Livre"
+      },
+      {
+        "title": "How much of your paycheck is available?",
+        "summary": "Start with direct deposit after payroll deductions. Separate the dollars already spoken for from the money you can spend before payday.",
+        "example": "Lee takes home $3,200 and sets aside $2,700 for bills and groceries. That leaves $500. A restricted transit benefit can pay for a commute but cannot cover rent. Counting it as checking account cash overstates flexibility.",
+        "practice": "Trace each deduction on your pay stub. A health premium already withheld belongs in the gross-to-net reconciliation.",
+        "question": "Where should a withheld premium appear?",
+        "right": "In the gross-to-net check",
+        "wrong": "Again as spending from net pay",
+        "why": "Subtracting it twice understates available cash.",
+        "a": "Deposit",
+        "b": "Commitments",
+        "label": "Available"
+      }
+    ]
+  },
+  {
+    "module": 0,
+    "op": "mul",
+    "x": 18,
+    "y": 16,
+    "local": [
+      {
+        "title": "Custo de oportunidade de um hábito",
+        "summary": "Compare duas formas de usar o mesmo dinheiro. O custo de oportunidade depende da alternativa viável que você deixa de escolher.",
+        "example": "Uma corrida de aplicativo custa R$ 18 a mais que o ônibus. Em 16 trajetos, a diferença chega a R$ 288. Se o ônibus não circula após o turno de noite, esses trajetos precisam sair da comparação.",
+        "practice": "Conte só viagens substituíveis. Divida a diferença pelo tempo extra de deslocamento para avaliar quanto custa ganhar uma hora.",
+        "question": "Se só oito trajetos admitem troca, qual a economia possível?",
+        "right": "R$ 144",
+        "wrong": "R$ 288",
+        "why": "Só metade da diferença mensal pode ser recuperada.",
+        "a": "Diferença por viagem",
+        "b": "Viagens",
+        "label": "Economia possível"
+      },
+      {
+        "title": "Opportunity cost of a daily habit",
+        "summary": "Compare two realistic uses for the same money. A cheaper alternative only matters when it actually fits your schedule.",
+        "example": "A rideshare costs $18 more than the bus. Over 16 trips the gap reaches $288. If the bus stops running before a late shift ends, counting those trips exaggerates what a switch could save.",
+        "practice": "Count replaceable trips and divide the difference by extra travel time. That puts a price on each hour the ride saves.",
+        "question": "What if the bus works for just eight trips?",
+        "right": "$144 in potential savings",
+        "wrong": "$288 in potential savings",
+        "why": "Only half the trips can generate savings.",
+        "a": "Gap per ride",
+        "b": "Trips",
+        "label": "Potential savings"
+      }
+    ]
+  },
+  {
+    "module": 0,
+    "op": "sub",
+    "x": 42000,
+    "y": 17000,
+    "local": [
+      {
+        "title": "Patrimônio líquido com veículo financiado",
+        "summary": "Use o valor provável de venda dos bens e o saldo para quitar dívidas na mesma data. A entrada paga no passado já está refletida nessa conta.",
+        "example": "Um carro vale R$ 42 mil e a quitação hoje custa R$ 17 mil. A participação líquida é R$ 25 mil antes de custos de venda. Somar as parcelas futuras incluiria juros que talvez não sejam devidos na liquidação.",
+        "practice": "Registre o preço de revenda e peça o valor de quitação para o mesmo dia. Separe patrimônio de dinheiro disponível para emergências.",
+        "question": "Uma queda de R$ 2 mil no preço reduz qual saldo?",
+        "right": "O patrimônio líquido",
+        "wrong": "A dívida com o banco",
+        "why": "O preço de mercado muda independentemente do contrato.",
+        "a": "Valor de venda",
+        "b": "Quitação",
+        "label": "Patrimônio no bem"
+      },
+      {
+        "title": "How a car loan affects net worth",
+        "summary": "Measure vehicle equity using a resale estimate and a loan payoff quote from the same day. A past down payment is already reflected in that snapshot.",
+        "example": "A car worth $42,000 with a $17,000 payoff contributes $25,000 before selling expenses. Adding future payments instead could include interest you would avoid by paying off early.",
+        "practice": "Pair a realistic trade-in estimate with a dated payoff quote. Keep this equity separate from emergency cash because selling takes time.",
+        "question": "What falls when resale value drops by $2,000?",
+        "right": "Net worth",
+        "wrong": "The loan balance",
+        "why": "Market prices change independently of the loan contract.",
+        "a": "Resale value",
+        "b": "Payoff",
+        "label": "Equity"
+      }
+    ]
+  },
+  {
+    "module": 0,
+    "op": "div",
+    "x": 1800,
+    "y": 6,
+    "local": [
+      {
+        "title": "Quanto separar até a data de uma compra?",
+        "summary": "Transforme uma meta em depósitos possíveis. Conte os pagamentos que chegam antes da compra e desconte o que já está reservado.",
+        "example": "Uma geladeira custa R$ 2.400. Com R$ 600 guardados faltam R$ 1.800. Seis depósitos iguais de R$ 300 fecham a conta sem juros. Se a entrega exigir pagamento antecipado, o último salário pode chegar tarde.",
+        "practice": "Anote no calendário o último dia para pagar. Teste perder um depósito e veja se o plano ainda cabe na renda livre.",
+        "question": "Com cinco depósitos, quanto guardar por vez?",
+        "right": "R$ 360",
+        "wrong": "R$ 480",
+        "why": "Divida o valor que falta, descontando o saldo inicial.",
+        "a": "Falta guardar",
+        "b": "Depósitos",
+        "label": "Por depósito"
+      },
+      {
+        "title": "How to save for a purchase by payday",
+        "summary": "Turn a deadline into a deposit schedule. Count checks that clear before the purchase and subtract savings already earmarked for it.",
+        "example": "A replacement appliance costs $2,400. With $600 saved, the gap is $1,800. Six deposits of $300 cover it without interest. A required advance payment could put the last paycheck outside the window.",
+        "practice": "Mark the payment deadline and remove one payday. Check whether the revised contribution fits after bills.",
+        "question": "How much per check with five deposits?",
+        "right": "$360",
+        "wrong": "$480",
+        "why": "Use the remaining gap after existing savings.",
+        "a": "Savings gap",
+        "b": "Deposits",
+        "label": "Per deposit"
+      }
+    ]
+  },
+  {
+    "module": 1,
+    "op": "sub",
+    "x": 900,
+    "y": 1150,
+    "local": [
+      {
+        "title": "Por que falta dinheiro antes do salário?",
+        "summary": "Um mês positivo pode incluir dias negativos. Ordene as movimentações pela data em que o dinheiro fica disponível.",
+        "example": "Na segunda há R$ 900 e na terça vence um aluguel de R$ 1.150. Mesmo com R$ 2 mil entrando na sexta, faltam R$ 250 na terça. O cheque especial poderia esconder a falta no saldo exibido.",
+        "practice": "Faça uma linha por dia e carregue o saldo anterior. Localize o menor saldo antes de negociar um novo vencimento.",
+        "question": "Qual data determina a necessidade de caixa?",
+        "right": "A terça do aluguel",
+        "wrong": "A sexta do depósito",
+        "why": "A entrada posterior não cobre a saída no dia exigido.",
+        "a": "Saldo inicial",
+        "b": "Saídas antes do salário",
+        "label": "Saldo mínimo sem entradas"
+      },
+      {
+        "title": "Why bills can bounce before payday",
+        "summary": "A positive month can still contain negative days. Sort transactions by the date funds become available.",
+        "example": "Checking starts Monday at $900. Rent of $1,150 clears Tuesday and a $2,000 deposit arrives Friday. Tuesday is short $250 even though the week ends positive. Overdraft coverage could mask that gap.",
+        "practice": "Carry each closing balance into the next day. Find the lowest point before asking a biller to change the due date.",
+        "question": "Which day sets the cash requirement?",
+        "right": "Rent day on Tuesday",
+        "wrong": "Payday on Friday",
+        "why": "A later deposit cannot fund an earlier withdrawal on time.",
+        "a": "Opening cash",
+        "b": "Bills before payday",
+        "label": "Low point without inflows"
+      }
+    ]
+  },
+  {
+    "module": 1,
+    "op": "sub",
+    "x": 1650,
+    "y": 450,
+    "local": [
+      {
+        "title": "Como conciliar Pix entre contas próprias",
+        "summary": "Consolide as duas pontas de cada transferência antes de calcular despesas. Uma mudança de conta altera onde o dinheiro está guardado.",
+        "example": "O extrato soma R$ 1.650 em débitos. Um Pix de R$ 450 foi para outra conta sua. Se o restante foi consumo, as despesas são R$ 1.200. Uma tarifa separada continuaria sendo gasto.",
+        "practice": "Procure o crédito de mesmo valor e confirme o titular. Se uma ponta ainda não apareceu, marque a transferência como pendente.",
+        "question": "E o crédito de R$ 450 no destino?",
+        "right": "É transferência interna",
+        "wrong": "É renda extra",
+        "why": "O total das duas contas não aumentou.",
+        "a": "Débitos",
+        "b": "Transferências próprias",
+        "label": "Consumo e tarifas"
+      },
+      {
+        "title": "Avoid double counting bank transfers",
+        "summary": "Match both sides of a transfer before totaling expenses. Moving cash between checking and savings changes its location.",
+        "example": "Your statement lists $1,650 in debits including $450 sent to your own savings account. If everything else was spending, expenses were $1,200. A separate wire fee still counts as spending.",
+        "practice": "Match the credit by amount and account owner. Leave an unmatched leg pending when ACH settlement crosses month-end.",
+        "question": "How should you classify the $450 credit?",
+        "right": "Internal transfer",
+        "wrong": "New income",
+        "why": "Combined account balances did not increase.",
+        "a": "Debits",
+        "b": "Internal transfers",
+        "label": "Spending and fees"
+      }
+    ]
+  },
+  {
+    "module": 1,
+    "op": "div",
+    "x": 7200,
+    "y": 2400,
+    "local": [
+      {
+        "title": "Quantos meses sua reserva realmente cobre?",
+        "summary": "Meça a duração do dinheiro acessível usando despesas essenciais em um cenário de interrupção da renda.",
+        "example": "Uma reserva de R$ 7.200 cobre três meses de R$ 2.400. Se o trabalho acaba e o plano de saúde passa a ser particular, o gasto mensal muda. Um título bloqueado até o vencimento não paga a conta de amanhã.",
+        "practice": "Liste custos que surgem com a perda da renda e retire os que cessam. Confira também em que dias é possível resgatar cada aplicação.",
+        "question": "Com gasto de R$ 3.600 por mês, quanto dura?",
+        "right": "Dois meses",
+        "wrong": "Três meses",
+        "why": "O mesmo saldo é consumido mais depressa.",
+        "a": "Recursos acessíveis",
+        "b": "Custo mensal",
+        "label": "Meses"
+      },
+      {
+        "title": "How long will emergency savings last?",
+        "summary": "Measure cash runway against essential spending during an income interruption. Benefits lost with a job can change that estimate.",
+        "example": "Accessible savings of $7,200 cover three months at $2,400. Paying for replacement health coverage could raise the monthly draw. A restricted balance may be unavailable for tomorrow’s bill.",
+        "practice": "Add costs that start after a layoff and remove commuting expenses that end. Check transfer times for each account.",
+        "question": "How long at $3,600 per month?",
+        "right": "Two months",
+        "wrong": "Three months",
+        "why": "Higher monthly withdrawals exhaust the same balance faster.",
+        "a": "Accessible funds",
+        "b": "Monthly cost",
+        "label": "Months"
+      }
+    ]
+  },
+  {
+    "module": 1,
+    "op": "mul",
+    "x": 35,
+    "y": 12,
+    "local": [
+      {
+        "title": "Como medir o custo de assinaturas esquecidas",
+        "summary": "Procure cobranças que se repetem em dias diferentes e converta cada plano para o mesmo horizonte antes de comparar.",
+        "example": "Um app de R$ 35 por mês consome R$ 420 em doze cobranças. Um plano anual de R$ 300 parece mais barato até você perceber que precisa do serviço por só seis meses.",
+        "practice": "Confira a renovação automática e o prazo de cancelamento. Compare o total evitável a partir de hoje, excluindo pagamentos sem reembolso.",
+        "question": "Se puder cancelar após seis meses, qual custa menos?",
+        "right": "Mensal por R$ 210",
+        "wrong": "Anual por R$ 300",
+        "why": "O desconto anual exige pagar por meses sem uso.",
+        "a": "Mensalidade",
+        "b": "Cobranças",
+        "label": "Custo acumulado"
+      },
+      {
+        "title": "When an annual subscription costs more",
+        "summary": "Spot recurring charges even when billing dates shift. Compare plans over the months you actually expect to use them.",
+        "example": "A $35 monthly app costs $420 over twelve charges. A $300 annual deal looks cheaper until you realize the project ends after six months.",
+        "practice": "Check auto-renewal dates and cancellation terms. Compare avoidable costs from today forward, excluding nonrefundable past charges.",
+        "question": "Which costs less if you can cancel after six months?",
+        "right": "Monthly at $210",
+        "wrong": "Annual at $300",
+        "why": "The yearly discount requires paying for unused months.",
+        "a": "Monthly fee",
+        "b": "Charges",
+        "label": "Total cost"
+      }
+    ]
+  },
+  {
+    "module": 2,
+    "op": "sub",
+    "x": 2600,
+    "y": 2350,
+    "local": [
+      {
+        "title": "Orçamento para quem recebe por serviço",
+        "summary": "Use um mês fraco para testar as contas fixas do autônomo. Receitas faturadas podem levar semanas para entrar.",
+        "example": "Depois de separar custos do trabalho e tributos, sobram R$ 2.600 num mês fraco. Compromissos de R$ 2.350 deixam margem de R$ 250. Um contrato de R$ 400 mensais transformaria a margem em déficit.",
+        "practice": "Compare três meses fracos com o calendário de recebimentos. Modele atrasos separadamente de uma queda no número de clientes.",
+        "question": "Se o novo contrato for assumido, qual o saldo?",
+        "right": "Menos R$ 150",
+        "wrong": "Mais R$ 150",
+        "why": "A nova cobrança supera a margem por R$ 150.",
+        "a": "Renda disponível",
+        "b": "Compromissos",
+        "label": "Margem"
+      },
+      {
+        "title": "Budgeting with irregular freelance income",
+        "summary": "Stress-test fixed bills against a slow month. Invoiced work can take weeks to turn into spendable cash.",
+        "example": "After business costs and tax reserves, a freelancer keeps $2,600 in a slow month. Commitments of $2,350 leave $250. A new $400 monthly lease would turn that cushion into a shortfall.",
+        "practice": "Compare three slow months against actual collection dates. Model late invoices separately from losing clients.",
+        "question": "What balance remains with the new lease?",
+        "right": "Negative $150",
+        "wrong": "Positive $150",
+        "why": "The lease exceeds the cushion by $150.",
+        "a": "Spendable income",
+        "b": "Commitments",
+        "label": "Cushion"
+      }
+    ]
+  },
+  {
+    "module": 2,
+    "op": "div",
+    "x": 960,
+    "y": 8,
+    "local": [
+      {
+        "title": "Como provisionar o IPVA com o ano em curso",
+        "summary": "Quando a cobrança está próxima, dividir a estimativa por doze pode deixar um buraco. Conte os meses restantes até o vencimento real.",
+        "example": "A previsão ilustrativa é R$ 1.200 e já há R$ 240 separados. Faltam R$ 960 em oito depósitos de R$ 120. Guardar só R$ 100 por mês deixaria R$ 160 em aberto.",
+        "practice": "Confirme guia e calendário na Secretaria da Fazenda do estado. Atualize o valor restante quando a cobrança oficial chegar.",
+        "question": "O que recalcular se o prazo encurtar?",
+        "right": "A provisão por depósito",
+        "wrong": "O valor que já foi guardado",
+        "why": "O saldo existente permanece, mas há menos depósitos.",
+        "a": "Valor restante",
+        "b": "Depósitos possíveis",
+        "label": "Provisão"
+      },
+      {
+        "title": "Save for a car insurance renewal midyear",
+        "summary": "Dividing a renewal estimate by twelve can leave a gap when the bill comes sooner. Count remaining deposits before the due date.",
+        "example": "A $1,200 premium estimate with $240 set aside leaves $960. Eight deposits require $120 each. Saving $100 each time would leave a $160 shortage.",
+        "practice": "Check the renewal notice for fees and the effective date. Recalculate the remaining gap when the final quote arrives.",
+        "question": "What changes if the deadline moves up?",
+        "right": "The required deposit",
+        "wrong": "The amount already saved",
+        "why": "Existing cash stays the same while deposit opportunities shrink.",
+        "a": "Remaining bill",
+        "b": "Deposits left",
+        "label": "Required deposit"
+      }
+    ]
+  },
+  {
+    "module": 2,
+    "op": "div",
+    "x": 480,
+    "y": 16,
+    "local": [
+      {
+        "title": "Como ajustar o limite diário de gastos",
+        "summary": "Um teto diário funciona melhor quando as despesas grandes já estão separadas. Recalcule após compras que cobrem vários dias.",
+        "example": "Restam R$ 600 para o mês, mas R$ 120 estão comprometidos com transporte. Os R$ 480 livres cobrem 16 dias a R$ 30. Uma feira de R$ 90 hoje altera a média de amanhã.",
+        "practice": "Feche o dia subtraindo o gasto real e retire o dia transcorrido do divisor. A média é um indicador de ritmo.",
+        "question": "Depois da feira, quanto por dia nos 15 seguintes?",
+        "right": "R$ 26",
+        "wrong": "R$ 30",
+        "why": "R$ 390 divididos por 15 resultam em R$ 26.",
+        "a": "Saldo flexível",
+        "b": "Dias",
+        "label": "Média diária"
+      },
+      {
+        "title": "Reset your daily spending limit after groceries",
+        "summary": "A daily allowance works best after setting aside large bills. Recalculate after purchases that cover multiple days.",
+        "example": "Of $600 remaining, $120 is reserved for transit. The flexible $480 covers 16 days at $30. A $90 grocery trip today changes tomorrow’s average.",
+        "practice": "At day’s end subtract actual spending and remove the elapsed day from the denominator. The average measures pace across the remaining period.",
+        "question": "After groceries, how much for each of 15 days?",
+        "right": "$26",
+        "wrong": "$30",
+        "why": "Dividing the remaining $390 by 15 gives $26.",
+        "a": "Flexible cash",
+        "b": "Days",
+        "label": "Daily average"
+      }
+    ]
+  },
+  {
+    "module": 2,
+    "op": "sub",
+    "x": 680,
+    "y": 520,
+    "local": [
+      {
+        "title": "Como explicar um gasto acima do orçamento",
+        "summary": "Separe o efeito do preço do efeito da quantidade antes de cortar uma categoria. O total sozinho esconde a causa.",
+        "example": "A previsão era de 40 unidades a R$ 13. A compra real foi de 40 a R$ 17. O excesso de R$ 160 vem inteiro do preço. Se o volume também variar, calcule primeiro o custo da nova quantidade pelo preço antigo.",
+        "practice": "Escolha uma categoria com unidades comparáveis e confira o tamanho da embalagem. Redução de peso pode elevar o preço por quilo.",
+        "question": "Qual medida detecta uma embalagem menor?",
+        "right": "Preço por quilo",
+        "wrong": "Preço da embalagem isolado",
+        "why": "Uma base de peso comum revela o custo efetivo.",
+        "a": "Gasto real",
+        "b": "Previsto",
+        "label": "Excesso"
+      },
+      {
+        "title": "Why your grocery budget ran over",
+        "summary": "Separate price changes from quantity changes before adjusting a category. A single total conceals the driver.",
+        "example": "You planned 40 units at $13 and bought 40 at $17. All $160 of the overrun comes from price. If volume also changes, price the new quantity at the old rate first.",
+        "practice": "Pick comparable items and check package sizes. A smaller pack can raise the cost per pound even at the same shelf price.",
+        "question": "Which measure catches a shrinking pack?",
+        "right": "Price per pound",
+        "wrong": "Sticker price alone",
+        "why": "A common weight makes the comparison meaningful.",
+        "a": "Actual",
+        "b": "Planned",
+        "label": "Overrun"
+      }
+    ]
+  },
+  {
+    "module": 3,
+    "op": "simple",
+    "x": 1000,
+    "y": 12,
+    "local": [
+      {
+        "title": "Juros simples de 1% ao mês na prática",
+        "summary": "A taxa simples incide sempre sobre o principal original. Verifique se o contrato usa meses ou dias antes de multiplicar o prazo.",
+        "example": "Em R$ 1.000 a 1% simples ao mês, cada mês soma R$ 10. Após 12 meses, o montante é R$ 1.120. O acréscimo do último mês é idêntico ao do primeiro.",
+        "practice": "Desenhe uma linha para cada mês sem pagamentos. Se houver amortização, refaça o cálculo sobre o principal em aberto em cada intervalo.",
+        "question": "Quanto se acumula em seis meses incluindo o principal?",
+        "right": "R$ 1.060",
+        "wrong": "R$ 60",
+        "why": "R$ 60 representam só os juros.",
+        "a": "Principal",
+        "b": "Meses a 1% simples",
+        "label": "Montante"
+      },
+      {
+        "title": "Simple interest at 1% per month",
+        "summary": "A simple rate applies to the original principal while it remains outstanding. Match the time unit to the quoted rate.",
+        "example": "On $1,000 at a hypothetical 1% simple monthly rate, each month adds $10. After twelve months the balance is $1,120. The last month adds exactly as much as the first.",
+        "practice": "Sketch a row for each month without payments. If principal is repaid, split the timeline and use the outstanding balance for each interval.",
+        "question": "What is the six-month balance including principal?",
+        "right": "$1,060",
+        "wrong": "$60",
+        "why": "The $60 is interest alone.",
+        "a": "Principal",
+        "b": "Months at 1% simple",
+        "label": "Balance"
+      }
+    ]
+  },
+  {
+    "module": 3,
+    "op": "compound",
+    "x": 1000,
+    "y": 12,
+    "local": [
+      {
+        "title": "Por que 1% ao mês supera 12% ao ano?",
+        "summary": "Na capitalização mensal o rendimento incorporado passa a integrar a base seguinte. Compare taxas efetivas no mesmo prazo.",
+        "example": "R$ 1.000 viram R$ 1.010 no primeiro mês e R$ 1.020,10 no segundo. Após doze meses a 1% constante, o saldo bruto é R$ 1.126,83 com arredondamento apenas no fim.",
+        "practice": "Compare com retirar os juros todo mês sem reinvestir. Nesse caso, some os saques ao saldo para comparar a riqueza total.",
+        "question": "De onde vêm os dez centavos extras no segundo mês?",
+        "right": "Dos juros do primeiro mês",
+        "wrong": "De um novo depósito",
+        "why": "O segundo cálculo usa R$ 1.010 como base.",
+        "a": "Principal",
+        "b": "Meses a 1% composto",
+        "label": "Montante"
+      },
+      {
+        "title": "Why 1% monthly beats 12% annually",
+        "summary": "Monthly compounding adds interest to the next period’s starting balance. Compare effective returns over equal terms.",
+        "example": "$1,000 becomes $1,010 in month one and $1,020.10 in month two. Twelve months at a constant 1% monthly rate produce $1,126.83 before costs when rounding only at the end.",
+        "practice": "Compare withdrawing each month’s interest without reinvesting it. Include the withdrawals alongside the ending balance when measuring total wealth.",
+        "question": "Where did the extra ten cents come from?",
+        "right": "Interest earned on first-month interest",
+        "wrong": "A new deposit",
+        "why": "Month two starts with $1,010.",
+        "a": "Principal",
+        "b": "Months at 1% compounded",
+        "label": "Balance"
+      }
+    ]
+  },
+  {
+    "module": 3,
+    "op": "compound",
+    "x": 500,
+    "y": 24,
+    "local": [
+      {
+        "title": "Quanto custa adiar um aporte único?",
+        "summary": "Para isolar o efeito da espera, mantenha iguais a data final, o depósito e a hipótese de rendimento. Mude somente o prazo aplicado.",
+        "example": "R$ 500 por 24 meses a 1% composto ao mês chegam a R$ 634,87. Começar um ano depois deixa 12 meses e R$ 563,41. A diferença de R$ 71,46 pressupõe dinheiro parado antes do depósito.",
+        "practice": "Teste uma espera de seis meses. Se o dinheiro já rende em outra conta, inclua esse retorno antes de atribuir toda a diferença ao atraso.",
+        "question": "Quantos meses restam após esperar seis?",
+        "right": "18",
+        "wrong": "30",
+        "why": "A data final não se desloca.",
+        "a": "Depósito",
+        "b": "Meses investidos a 1% ao mês",
+        "label": "Saldo bruto"
+      },
+      {
+        "title": "What does delaying a lump sum cost?",
+        "summary": "Hold the deadline, deposit and assumed rate constant to isolate the effect of waiting. Only time invested should change.",
+        "example": "$500 compounded monthly at a hypothetical 1% for 24 months becomes $634.87. Waiting one year leaves 12 months and $563.41. The $71.46 gap assumes idle cash earns nothing before deposit.",
+        "practice": "Try a six-month delay. Include any interest from a separate savings account before attributing the entire difference to waiting.",
+        "question": "How many months remain after waiting six?",
+        "right": "18",
+        "wrong": "30",
+        "why": "The deadline stays fixed.",
+        "a": "Deposit",
+        "b": "Months invested at 1% monthly",
+        "label": "Gross balance"
+      }
+    ]
+  },
+  {
+    "module": 3,
+    "op": "discount",
+    "x": 1100,
+    "y": 10,
+    "local": [
+      {
+        "title": "Valor presente de uma promessa de pagamento",
+        "summary": "Para trazer um pagamento futuro a hoje, divida pelo fator de crescimento do prazo. Subtrair a taxa do valor final usa a base errada.",
+        "example": "Receber R$ 1.100 daqui a um ano equivale matematicamente a R$ 1.000 hoje sob uma taxa de 10% no período. Tirar 10% de R$ 1.100 daria R$ 990, que cresceriam para apenas R$ 1.089.",
+        "practice": "Faça a prova multiplicando o valor presente pelo fator. Compare alternativas com risco, custos e prazo semelhantes.",
+        "question": "Se a taxa de desconto aumenta, o valor hoje…",
+        "right": "Diminui",
+        "wrong": "Aumenta",
+        "why": "O mesmo pagamento é dividido por um fator maior.",
+        "a": "Pagamento futuro",
+        "b": "Taxa no período (%)",
+        "label": "Valor presente"
+      },
+      {
+        "title": "Present value of a future payment",
+        "summary": "Discount a future payment by dividing by the growth factor for the full term. Subtracting a percentage from the final amount uses the wrong base.",
+        "example": "$1,100 due in a year is equivalent to $1,000 today at a 10% annual discount rate. Taking 10% off $1,100 gives $990, which would grow to just $1,089.",
+        "practice": "Check by multiplying today’s value by the growth factor. Match risk, costs and timing when comparing alternatives.",
+        "question": "What happens as the discount rate rises?",
+        "right": "Present value falls",
+        "wrong": "Present value rises",
+        "why": "The same payment is divided by a larger factor.",
+        "a": "Future payment",
+        "b": "Rate for term (%)",
+        "label": "Present value"
+      }
+    ]
+  },
+  {
+    "module": 4,
+    "op": "discount",
+    "x": 1100,
+    "y": 10,
+    "local": [
+      {
+        "title": "Por que um prefixado pode cair antes do vencimento?",
+        "summary": "Um título sem cupons promete um fluxo futuro. O preço de saída hoje depende da taxa exigida pelos compradores e da capacidade de pagamento do emissor.",
+        "example": "Com R$ 1.100 a receber em um ano e taxa de mercado de 10%, o preço teórico é R$ 1.000. Se a taxa passa a 12% no mesmo instante, cai para R$ 982,14 antes de custos.",
+        "practice": "Compare a venda antecipada ao fluxo contratado no vencimento. Em títulos com cupons, desconte separadamente cada pagamento.",
+        "question": "O que mudou no exemplo?",
+        "right": "O preço de negociação",
+        "wrong": "O pagamento contratado",
+        "why": "O fluxo permaneceu fixo enquanto a taxa de mercado variou.",
+        "a": "Resgate em um ano",
+        "b": "Taxa de mercado (%)",
+        "label": "Preço teórico"
+      },
+      {
+        "title": "Why fixed-rate bond prices can fall",
+        "summary": "A zero-coupon bond promises one future payment. Its resale price reflects the yield buyers require and the issuer’s ability to pay.",
+        "example": "With $1,100 due in a year at a 10% market yield, theoretical value is $1,000. If yield immediately rises to 12%, value falls to $982.14 before costs.",
+        "practice": "Compare selling early with waiting for the contractual payment. For a coupon bond discount each payment using its own time to maturity.",
+        "question": "What changed in this scenario?",
+        "right": "Trading price",
+        "wrong": "Contractual payment",
+        "why": "The cash flow stayed fixed as the market yield changed.",
+        "a": "One-year payoff",
+        "b": "Market yield (%)",
+        "label": "Theoretical price"
+      }
+    ]
+  },
+  {
+    "module": 4,
+    "op": "sub",
+    "x": 1050,
+    "y": 1000,
+    "local": [
+      {
+        "title": "Como somar rendimentos e variação de preço",
+        "summary": "Compare a riqueza final com o aporte inicial. Inclua distribuições recebidas em dinheiro uma única vez.",
+        "example": "Uma posição de R$ 1.000 termina valendo R$ 970 após distribuir R$ 80. Sem reinvestimento, o patrimônio soma R$ 1.050. O ganho bruto é R$ 50 apesar da queda de preço.",
+        "practice": "Confira se o gráfico já é ajustado por proventos. Se houve reinvestimento, use o valor de todas as cotas finais sem somar o mesmo dinheiro novamente.",
+        "question": "Qual o retorno bruto sobre o aporte?",
+        "right": "5%",
+        "wrong": "8%",
+        "why": "A queda de R$ 30 absorveu parte da distribuição.",
+        "a": "Posição mais dinheiro",
+        "b": "Aporte",
+        "label": "Resultado"
+      },
+      {
+        "title": "Total return when share prices fall",
+        "summary": "Compare ending wealth with the original investment. Include cash distributions once and account for price changes.",
+        "example": "A $1,000 holding ends at $970 after paying $80 in cash. With no reinvestment, combined wealth is $1,050. Gross profit is $50 despite a lower share price.",
+        "practice": "Check whether a chart already adjusts for distributions. With dividend reinvestment use the value of all ending shares without adding the same dividend again.",
+        "question": "What was the gross return?",
+        "right": "5%",
+        "wrong": "8%",
+        "why": "A $30 price decline offset part of the distribution.",
+        "a": "Position plus cash",
+        "b": "Investment",
+        "label": "Profit or loss"
+      }
+    ]
+  },
+  {
+    "module": 4,
+    "op": "pct",
+    "x": 5000,
+    "y": 30,
+    "local": [
+      {
+        "title": "Liquidez e carência de um CDB",
+        "summary": "A data de vencimento informa quando o contrato termina. A regra de resgate indica o que você consegue usar antes disso.",
+        "example": "De R$ 5 mil, 30% estão em conta disponível e o restante em CDB sem resgate antecipado. Só R$ 1.500 atendem uma despesa de amanhã. O patrimônio total não resolve a diferença de prazo.",
+        "practice": "Consulte a carência, o horário limite e o prazo de crédito do resgate. Simule uma emergência em fim de semana.",
+        "question": "Quanto fica indisponível no exemplo?",
+        "right": "R$ 3.500",
+        "wrong": "R$ 1.500",
+        "why": "A parcela bloqueada é 70% do total.",
+        "a": "Total",
+        "b": "Parcela acessível (%)",
+        "label": "Disponível"
+      },
+      {
+        "title": "CD maturity and emergency liquidity",
+        "summary": "A certificate of deposit has a maturity date. Early withdrawal terms determine how much you can actually use before then.",
+        "example": "Of $5,000, 30% is in checking and the rest in a CD assumed unavailable tomorrow. Only $1,500 can cover an immediate expense. A larger account total cannot close a timing gap.",
+        "practice": "Check the bank’s withdrawal restrictions, penalties and settlement window. Repeat the test for a weekend emergency.",
+        "question": "How much is unavailable in this case?",
+        "right": "$3,500",
+        "wrong": "$1,500",
+        "why": "The inaccessible portion is 70% of the total.",
+        "a": "Total",
+        "b": "Accessible share (%)",
+        "label": "Available"
+      }
+    ]
+  },
+  {
+    "module": 4,
+    "op": "recovery",
+    "x": 1000,
+    "y": 20,
+    "local": [
+      {
+        "title": "Quanto precisa subir após uma queda?",
+        "summary": "Perda e recuperação usam bases diferentes. A alta necessária cresce mais depressa conforme aumenta a queda inicial.",
+        "example": "R$ 1.000 caem 20% para R$ 800. Uma alta de 20% leva a R$ 960. Para recuperar R$ 200 sobre R$ 800, a alta precisa ser de 25%, sem custos.",
+        "practice": "Divida a perda pelo saldo remanescente. Evite interpretar a taxa necessária como previsão de que haverá recuperação.",
+        "question": "Qual alta recompõe uma queda de 50%?",
+        "right": "100%",
+        "wrong": "50%",
+        "why": "Metade do capital precisa dobrar para voltar ao ponto inicial.",
+        "a": "Capital inicial",
+        "b": "Queda (%)",
+        "label": "Alta necessária (%)"
+      },
+      {
+        "title": "How much gain offsets a market loss?",
+        "summary": "Losses and recoveries use different starting values. The gain required accelerates as the initial loss grows.",
+        "example": "$1,000 drops 20% to $800. A 20% rebound reaches $960. Recovering $200 on $800 requires a 25% gain before costs.",
+        "practice": "Divide the dollar loss by remaining capital. A break-even rate describes a threshold without predicting a rebound.",
+        "question": "What offsets a 50% loss?",
+        "right": "100% gain",
+        "wrong": "50% gain",
+        "why": "Half the original balance must double.",
+        "a": "Starting balance",
+        "b": "Loss (%)",
+        "label": "Required gain (%)"
+      }
+    ]
+  },
+  {
+    "module": 5,
+    "op": "div",
+    "x": 48,
+    "y": 4,
+    "local": [
+      {
+        "title": "Como interpretar o P/L de uma ação",
+        "summary": "O preço sobre lucro compara a cotação com o lucro por ação do mesmo período de referência. Um ganho extraordinário pode distorcer a leitura.",
+        "example": "Uma ação custa R$ 48 e lucrou R$ 4 por ação em doze meses. O P/L é 12. Se metade veio de vender um imóvel, usar R$ 2 recorrentes como cenário eleva o múltiplo para 24.",
+        "practice": "Leia o resultado e separe eventos pontuais. Com prejuízo, interpretar o múltiplo como anos de retorno perde sentido.",
+        "question": "P/L de 12 garante recuperar o preço em 12 anos?",
+        "right": "Não",
+        "wrong": "Sim",
+        "why": "Lucros mudam e podem ser retidos pela empresa.",
+        "a": "Preço",
+        "b": "Lucro positivo por ação",
+        "label": "P/L em vezes"
+      },
+      {
+        "title": "How one-time gains affect a P/E ratio",
+        "summary": "Price to earnings compares stock price with earnings per share for a stated period. One-time gains can distort the multiple.",
+        "example": "A $48 stock earned $4 per share over twelve months, giving a P/E of 12. If half came from a property sale, a $2 recurring earnings scenario implies 24 times earnings.",
+        "practice": "Read the income statement for unusual items. Negative earnings make a payback interpretation especially misleading.",
+        "question": "Does a P/E of 12 guarantee a twelve-year payback?",
+        "right": "No",
+        "wrong": "Yes",
+        "why": "Future earnings can change and may be retained.",
+        "a": "Price",
+        "b": "Positive earnings per share",
+        "label": "P/E multiple"
+      }
+    ]
+  },
+  {
+    "module": 5,
+    "op": "pct",
+    "x": 80000,
+    "y": 15,
+    "local": [
+      {
+        "title": "Vacância física e financeira em FIIs",
+        "summary": "Área vazia e aluguel perdido podem ter pesos diferentes. Compare o potencial de aluguel de cada espaço com a receita total possível.",
+        "example": "Um galpão tem 10% da área vaga, mas esse espaço geraria 15% dos R$ 80 mil de aluguel potencial. A lacuna mensal é R$ 12 mil antes de despesas e carências.",
+        "practice": "Leia o relatório gerencial. Confira vencimentos dos contratos e concentração por locatário antes de extrapolar a distribuição passada.",
+        "question": "Que percentual mede a lacuna de receita aqui?",
+        "right": "15%",
+        "wrong": "10%",
+        "why": "Os metros quadrados vagos têm aluguel acima da média.",
+        "a": "Aluguel potencial",
+        "b": "Vacância financeira (%)",
+        "label": "Receita ausente"
+      },
+      {
+        "title": "REIT vacancy by space and rental income",
+        "summary": "Empty floor area and lost rent can carry different weights. Compare potential rent from vacant units with total potential rent in an equity REIT property.",
+        "example": "A warehouse has 10% vacant space representing 15% of $80,000 potential rent. The gap is $12,000 per month before expenses and concessions.",
+        "practice": "Read the leasing schedule for tenant concentration and expirations before extrapolating payouts. Property occupancy alone says little about mortgage REIT loan risk.",
+        "question": "Which percentage measures the rent gap here?",
+        "right": "15%",
+        "wrong": "10%",
+        "why": "The vacant space commands above-average rent.",
+        "a": "Potential rent",
+        "b": "Rent vacancy (%)",
+        "label": "Missing rent"
+      }
+    ]
+  },
+  {
+    "module": 5,
+    "op": "pct",
+    "x": 10000,
+    "y": 8,
+    "local": [
+      {
+        "title": "Como detectar sobreposição entre ETFs",
+        "summary": "Dois ETFs podem carregar a mesma ação. Multiplique o peso dela em cada carteira pelo valor aplicado no respectivo fundo.",
+        "example": "R$ 10 mil num ETF com 8% na empresa A dão R$ 800 de exposição indireta. Outro ETF de R$ 5 mil com 4% na mesma empresa acrescenta R$ 200. Juntos são R$ 1.000 em R$ 15 mil.",
+        "practice": "Use carteiras da mesma data. Some também ações detidas diretamente e divida pelo patrimônio total comparável.",
+        "question": "Quanto representa A nos dois fundos juntos?",
+        "right": "Cerca de 6,67%",
+        "wrong": "12%",
+        "why": "Somar percentuais ignora o tamanho diferente das posições.",
+        "a": "Aplicação no fundo",
+        "b": "Peso da ação (%)",
+        "label": "Exposição indireta"
+      },
+      {
+        "title": "Measure overlapping holdings in two ETFs",
+        "summary": "Two ETFs may hold the same stock. Multiply its portfolio weight by your dollar position in each fund.",
+        "example": "$10,000 in an ETF with 8% in company A gives $800 of indirect exposure. A $5,000 ETF holding 4% in A adds $200. Together that is $1,000 of $15,000.",
+        "practice": "Use holdings from the same date. Include directly held shares and divide by the comparable portfolio total.",
+        "question": "What is A’s combined weight?",
+        "right": "About 6.67%",
+        "wrong": "12%",
+        "why": "Adding percentages ignores different position sizes.",
+        "a": "Fund position",
+        "b": "Stock weight (%)",
+        "label": "Indirect exposure"
+      }
+    ]
+  },
+  {
+    "module": 5,
+    "op": "yield",
+    "x": 100,
+    "y": 8,
+    "local": [
+      {
+        "title": "Por que o dividend yield aumentou?",
+        "summary": "O rendimento distribuído dividido pelo preço atual pode subir sem que entre um centavo a mais na conta.",
+        "example": "Uma cota que distribuiu R$ 8 em doze meses tem yield passado de 8% a R$ 100. Se cair para R$ 80, os mesmos R$ 8 equivalem a 10%. O investidor também enfrenta a desvalorização.",
+        "practice": "Confira se houve pagamento extraordinário e anote o período das distribuições. Compare o retorno total antes de interpretar o percentual.",
+        "question": "O que aumentou quando o preço caiu?",
+        "right": "A razão entre distribuição e preço",
+        "wrong": "O dinheiro já recebido",
+        "why": "O denominador diminuiu e o numerador ficou constante.",
+        "a": "Preço atual",
+        "b": "Distribuição em 12 meses",
+        "label": "Yield passado (%)"
+      },
+      {
+        "title": "Why dividend yield can rise on bad news",
+        "summary": "Trailing dividends divided by current price can rise even when cash received stays flat.",
+        "example": "A share that paid $8 over twelve months yields 8% at $100. At $80 the same $8 implies a 10% trailing yield. The holder also absorbed a capital loss.",
+        "practice": "Check for special dividends and record the distribution period. Compare total return before treating the higher ratio as evidence of growth.",
+        "question": "What increased as price fell?",
+        "right": "The dividend-to-price ratio",
+        "wrong": "Cash already received",
+        "why": "The denominator shrank while the numerator stayed constant.",
+        "a": "Current price",
+        "b": "Trailing dividends",
+        "label": "Trailing yield (%)"
+      }
+    ]
+  },
+  {
+    "module": 6,
+    "op": "real",
+    "x": 10,
+    "y": 6,
+    "local": [
+      {
+        "title": "Quanto sobrou acima da inflação?",
+        "summary": "Compare o crescimento do saldo com o da cesta de consumo no mesmo intervalo. Para medir poder de compra, divida um fator pelo outro.",
+        "example": "Com rendimento líquido de 10% e inflação de 6%, R$ 110 no fim compram o equivalente a R$ 103,77 do início. A diferença simples de quatro pontos é uma aproximação.",
+        "practice": "Use a inflação acumulada entre as datas do investimento. Compare também com o preço do objetivo específico, como uma mensalidade.",
+        "question": "Se ambos subirem 6%, qual o ganho real?",
+        "right": "Zero",
+        "wrong": "6%",
+        "why": "A quantidade de bens comprada permanece igual.",
+        "a": "Retorno líquido (%)",
+        "b": "Inflação (%)",
+        "label": "Ganho real (%)"
+      },
+      {
+        "title": "What did your savings earn after inflation?",
+        "summary": "Compare account growth with changes in the cost of a basket over the same dates. Divide growth factors to measure purchasing power.",
+        "example": "At 10% net growth and 6% inflation, $110 at year-end buys what $103.77 bought initially. The four-point difference is only an approximation.",
+        "practice": "Match cumulative CPI changes to your holding period. Compare the price of a specific goal such as tuition separately.",
+        "question": "If both rise 6%, what is the real gain?",
+        "right": "Zero",
+        "wrong": "6%",
+        "why": "The same quantity of goods remains affordable.",
+        "a": "Net return (%)",
+        "b": "Inflation (%)",
+        "label": "Real gain (%)"
+      }
+    ]
+  },
+  {
+    "module": 6,
+    "op": "pct",
+    "x": 35,
+    "y": 12,
+    "local": [
+      {
+        "title": "Por que a inflação da família difere do IPCA?",
+        "summary": "O orçamento doméstico pode dar pesos diferentes dos usados no índice. Estime quanto uma categoria contribui para a variação do custo total.",
+        "example": "Se alimentação ocupa 35% do orçamento inicial e sobe 12%, o impacto direto é de 4,2 pontos percentuais com quantidades fixas. Mantidos os demais preços, essa é a alta da cesta.",
+        "practice": "Use a participação antes da alta. Trocas de marca e mudanças de consumo exigem separar variação de preço de mudança de quantidade.",
+        "question": "Se a participação cair pela metade, o impacto calculado…",
+        "right": "Cai pela metade",
+        "wrong": "Fica igual",
+        "why": "O peso multiplica a variação da categoria.",
+        "a": "Peso inicial (%)",
+        "b": "Alta dos preços (%)",
+        "label": "Contribuição em pontos percentuais"
+      },
+      {
+        "title": "Why your household inflation differs from CPI",
+        "summary": "Your spending weights may differ from the CPI basket. Estimate how much one category contributes to a fixed basket’s cost change.",
+        "example": "If food takes 35% of initial spending and prices rise 12%, the direct contribution is 4.2 percentage points with quantities fixed. With all other prices unchanged this is the basket increase.",
+        "practice": "Use the weight before the increase. Switching brands or changing quantity requires separating spending choices from price movements.",
+        "question": "What if the starting weight is halved?",
+        "right": "The contribution halves",
+        "wrong": "It stays the same",
+        "why": "The weight multiplies the category change.",
+        "a": "Initial weight (%)",
+        "b": "Price rise (%)",
+        "label": "Percentage point contribution"
+      }
+    ]
+  },
+  {
+    "module": 6,
+    "op": "growth",
+    "x": 200,
+    "y": 8,
+    "local": [
+      {
+        "title": "Inflação menor faz o preço voltar ao normal?",
+        "summary": "Desinflação descreve alta mais lenta. Para reverter a alta anterior, o nível de preços precisaria cair.",
+        "example": "Uma cesta de R$ 200 sobe 8% para R$ 216. No ano seguinte sobe apenas 2%, chegando a R$ 220,32. A taxa caiu e o desembolso aumentou.",
+        "practice": "Troque a segunda taxa por zero e compare com a primeira etiqueta. Uma queda isolada em combustível também não prova deflação geral.",
+        "question": "Com taxa zero no segundo ano, quanto custa a cesta?",
+        "right": "R$ 216",
+        "wrong": "R$ 200",
+        "why": "Taxa zero preserva o nível já atingido.",
+        "a": "Preço inicial",
+        "b": "Alta no primeiro ano (%)",
+        "label": "Preço após um ano"
+      },
+      {
+        "title": "Does lower inflation reverse a price increase?",
+        "summary": "Disinflation means prices rise more slowly. Undoing an earlier increase would require a decline in the price level.",
+        "example": "A $200 basket rises 8% to $216. A slower 2% rise the next year brings it to $220.32. The rate fell while the bill grew.",
+        "practice": "Set second-year growth to zero and compare with the original receipt. A price drop at one gas station also cannot establish economy-wide deflation.",
+        "question": "At zero inflation in year two, what does the basket cost?",
+        "right": "$216",
+        "wrong": "$200",
+        "why": "Zero growth preserves the new price level.",
+        "a": "Initial price",
+        "b": "First-year rise (%)",
+        "label": "Price after one year"
+      }
+    ]
+  },
+  {
+    "module": 7,
+    "op": "mul",
+    "x": 240,
+    "y": 18,
+    "local": [
+      {
+        "title": "CET e total pago em um empréstimo",
+        "summary": "Compare o custo efetivo total de propostas com o mesmo valor líquido liberado. Some também os desembolsos para visualizar o peso do prazo.",
+        "example": "Para receber R$ 3.600, uma proposta cobra 18 parcelas de R$ 240 e outra 12 de R$ 345. Sem outros pagamentos, os totais são R$ 4.320 e R$ 4.140. A primeira alivia o mês e custa mais no total.",
+        "practice": "Confira tarifas, seguros, datas e o CET informado. Só a soma das parcelas ignora quando cada pagamento acontece.",
+        "question": "Quanto a mais custa a opção longa em reais?",
+        "right": "R$ 180",
+        "wrong": "R$ 105",
+        "why": "A diferença das parcelas mensais não mede a diferença dos totais.",
+        "a": "Parcela",
+        "b": "Quantidade",
+        "label": "Soma das parcelas"
+      },
+      {
+        "title": "APR versus total loan payments",
+        "summary": "Compare annual percentage rates for offers delivering equal net cash. Add payments separately to see the effect of extending the term.",
+        "example": "For $3,600 one offer requires 18 payments of $240 and another 12 of $345. With no other payments the totals are $4,320 and $4,140. A lower monthly bill can cost more overall.",
+        "practice": "Review fees, payment dates and the disclosed APR, which includes interest and certain fees. A simple sum ignores timing.",
+        "question": "How much more does the longer offer cost in dollars?",
+        "right": "$180",
+        "wrong": "$105",
+        "why": "The monthly payment gap differs from the total cost gap.",
+        "a": "Payment",
+        "b": "Count",
+        "label": "Total payments"
+      }
+    ]
+  },
+  {
+    "module": 7,
+    "op": "sub",
+    "x": 950,
+    "y": 750,
+    "local": [
+      {
+        "title": "Por que o saldo do cartão quase não caiu?",
+        "summary": "Separe os encargos e as compras novas da redução efetiva da dívida. Confira o intervalo de fechamento antes de comparar faturas.",
+        "example": "Um saldo inicial de R$ 900 recebe R$ 50 em encargos e um pagamento de R$ 750. Sem novas compras, ficam R$ 200. Se houver R$ 400 em compras, o saldo final sobe para R$ 600.",
+        "practice": "Reconstitua a fatura linha por linha incluindo estornos. Use o valor de encargos efetivamente cobrado em vez de supor uma taxa mensal fixa.",
+        "question": "Sem novas compras, quanto caiu a dívida inicial?",
+        "right": "R$ 700",
+        "wrong": "R$ 750",
+        "why": "Parte do pagamento absorveu os encargos.",
+        "a": "Saldo com encargos",
+        "b": "Pagamento",
+        "label": "Saldo sem compras novas"
+      },
+      {
+        "title": "Why your credit card balance barely changed",
+        "summary": "Separate interest and new charges from debt reduction. Match statement closing dates before comparing balances.",
+        "example": "An opening $900 plus $50 in finance charges minus a $750 payment leaves $200 without purchases. Adding $400 in purchases brings the statement balance to $600.",
+        "practice": "Reconcile line by line including credits and refunds. Use posted interest because daily balances may change throughout the cycle.",
+        "question": "Without new purchases how much did opening debt fall?",
+        "right": "$700",
+        "wrong": "$750",
+        "why": "Finance charges absorbed part of the payment.",
+        "a": "Balance plus charges",
+        "b": "Payment",
+        "label": "Balance before purchases"
+      }
+    ]
+  },
+  {
+    "module": 7,
+    "op": "sub",
+    "x": 1600,
+    "y": 1100,
+    "local": [
+      {
+        "title": "Quanto da prestação reduz o financiamento?",
+        "summary": "Decomponha a parcela em juros e amortização depois de separar seguros e tarifas. Só o principal amortizado reduz diretamente o saldo.",
+        "example": "De R$ 1.700 pagos, R$ 100 cobrem encargos acessórios. Sobram R$ 1.600 para juros e principal. Com R$ 1.100 em juros, a amortização é R$ 500.",
+        "practice": "Confira o demonstrativo do financiamento. Se houver atualização monetária, concilie também a correção antes de comparar saldos devedores.",
+        "question": "Quanto cai um saldo sem correção nesse mês?",
+        "right": "R$ 500",
+        "wrong": "R$ 600",
+        "why": "Os R$ 100 acessórios não amortizam principal.",
+        "a": "Principal mais juros",
+        "b": "Juros",
+        "label": "Amortização"
+      },
+      {
+        "title": "How much of a mortgage payment builds equity?",
+        "summary": "Separate escrow for taxes and insurance from principal and interest. The principal portion directly reduces debt.",
+        "example": "A $1,700 payment includes $100 in escrow, leaving $1,600 for principal and interest. With $1,100 interest, principal falls by $500.",
+        "practice": "Check the servicer statement and any extra principal credits. Equity also depends on property value, so measure debt reduction separately.",
+        "question": "With no other adjustments how much does debt fall?",
+        "right": "$500",
+        "wrong": "$600",
+        "why": "Escrow funds pay future bills rather than principal.",
+        "a": "Principal plus interest",
+        "b": "Interest",
+        "label": "Principal paid"
+      }
+    ]
+  },
+  {
+    "module": 7,
+    "op": "div",
+    "x": 1800,
+    "y": 150,
+    "local": [
+      {
+        "title": "Quando a economia da troca paga os custos?",
+        "summary": "Calcule o prazo de recuperação de uma despesa inicial ao renegociar uma dívida. Essa conta simples exige uma economia mensal estável.",
+        "example": "Com custo inicial de R$ 1.800 e redução de R$ 150 por mês, são necessários 12 meses para empatar. Se a dívida acabar em oito meses, a economia bruta alcança só R$ 1.200.",
+        "practice": "Compare saldos de quitação na mesma data. Alongar o contrato pode reduzir a parcela e manter pagamentos depois do prazo antigo.",
+        "question": "Qual a diferença após oito meses antes de juros de oportunidade?",
+        "right": "Faltam R$ 600",
+        "wrong": "Sobram R$ 600",
+        "why": "O custo inicial ainda supera os oito descontos.",
+        "a": "Custo inicial",
+        "b": "Economia mensal",
+        "label": "Meses até empatar"
+      },
+      {
+        "title": "Refinance break-even before moving",
+        "summary": "Calculate how long steady monthly savings take to offset upfront closing costs. Check remaining balances separately.",
+        "example": "With $1,800 in upfront costs and $150 saved each month, simple break-even takes 12 months. Moving after eight months captures only $1,200 in payments saved.",
+        "practice": "Compare payoff balances on the same sale date. Resetting a mortgage term may lower payments while leaving more principal outstanding.",
+        "question": "What is the cash difference after eight months ignoring opportunity cost?",
+        "right": "$600 short",
+        "wrong": "$600 ahead",
+        "why": "Upfront costs still exceed eight months of savings.",
+        "a": "Closing costs",
+        "b": "Monthly savings",
+        "label": "Break-even months"
+      }
+    ]
+  },
+  {
+    "module": 8,
+    "op": "sub",
+    "x": 4500,
+    "y": 2800,
+    "local": [
+      {
+        "title": "Como estimar a lacuna de renda na aposentadoria",
+        "summary": "Expresse despesas e renda prevista em dinheiro de hoje. Separe benefícios estimados de valores já confirmados.",
+        "example": "Um orçamento mensal de R$ 4.500 e uma hipótese de benefício líquido de R$ 2.800 deixam R$ 1.700 por mês para outras fontes. O valor anual de doze lacunas é R$ 20.400.",
+        "practice": "Consulte a simulação no Meu INSS e revise as datas. Trate pagamentos extras e despesas anuais em linhas próprias.",
+        "question": "Se a despesa aumentar R$ 300, qual a lacuna mensal?",
+        "right": "R$ 2.000",
+        "wrong": "R$ 1.400",
+        "why": "A renda prevista permaneceu constante.",
+        "a": "Custo mensal",
+        "b": "Renda prevista",
+        "label": "Lacuna mensal"
+      },
+      {
+        "title": "Estimate your retirement income gap",
+        "summary": "Use today’s dollars for both expected spending and income. Separate benefit estimates from confirmed payments.",
+        "example": "A $4,500 monthly budget and an assumed $2,800 net Social Security benefit leave $1,700 a month for other sources. Twelve monthly gaps total $20,400.",
+        "practice": "Check your Social Security estimate against the assumed claiming date. Model annual insurance and irregular expenses separately.",
+        "question": "If costs rise by $300 what is the monthly gap?",
+        "right": "$2,000",
+        "wrong": "$1,400",
+        "why": "Expected income stayed constant.",
+        "a": "Monthly costs",
+        "b": "Expected income",
+        "label": "Monthly gap"
+      }
+    ]
+  },
+  {
+    "module": 8,
+    "op": "mul",
+    "x": 1400,
+    "y": 18,
+    "local": [
+      {
+        "title": "Reserva de transição até o primeiro benefício",
+        "summary": "O intervalo entre parar de trabalhar e começar a receber exige caixa próprio. Modele esse trecho separado da fase com benefício.",
+        "example": "Durante 18 meses faltariam R$ 1.400 por mês após outras rendas. A ponte sem rendimentos nem inflação exige R$ 25.200. Três meses adicionais somam R$ 4.200.",
+        "practice": "Marque a última remuneração e o primeiro crédito estimado. Acrescente pagamentos únicos que vencem no intervalo.",
+        "question": "Com 21 meses, quanto exige a ponte?",
+        "right": "R$ 29.400",
+        "wrong": "R$ 25.200",
+        "why": "O gasto mensal continua durante o atraso.",
+        "a": "Necessidade mensal",
+        "b": "Meses",
+        "label": "Caixa de transição"
+      },
+      {
+        "title": "Build a bridge to the first benefit check",
+        "summary": "The gap between a final paycheck and the first benefit check has its own cash needs. Model it separately from later retirement.",
+        "example": "An 18-month gap needing $1,400 monthly after other income requires $25,200 ignoring inflation and returns. Three extra months add $4,200.",
+        "practice": "Mark the final paycheck and projected first benefit deposit. Include one-time bills and temporary health coverage costs during the gap.",
+        "question": "How much covers 21 months?",
+        "right": "$29,400",
+        "wrong": "$25,200",
+        "why": "Monthly spending continues during the delay.",
+        "a": "Monthly need",
+        "b": "Months",
+        "label": "Bridge cash"
+      }
+    ]
+  },
+  {
+    "module": 8,
+    "op": "sequence",
+    "x": 10000,
+    "y": 1000,
+    "local": [
+      {
+        "title": "Como a ordem dos retornos afeta os saques",
+        "summary": "Saques retiram capital que participaria da recuperação. Compare dois anos com os mesmos retornos em ordem inversa.",
+        "example": "R$ 10 mil caem 20% e sofrem saque de R$ 1 mil. Os R$ 7 mil sobem 25% e há novo saque de R$ 1 mil. Restam R$ 7.750. Com alta primeiro e queda depois, restam R$ 8.200.",
+        "practice": "Calcule os dois caminhos sem saques. Depois repita com o dobro do saque anual e observe a diferença dos saldos.",
+        "question": "Sem saques, qual caminho termina maior?",
+        "right": "Empatam",
+        "wrong": "A alta primeiro",
+        "why": "Os fatores 0,8 e 1,25 multiplicados dão 1 em qualquer ordem.",
+        "a": "Saldo inicial",
+        "b": "Saque ao fim de cada ano",
+        "label": "Saldo com queda primeiro"
+      },
+      {
+        "title": "Sequence risk during retirement withdrawals",
+        "summary": "Withdrawals remove capital that could participate in a rebound. Compare two years with identical returns in reverse order.",
+        "example": "$10,000 falls 20% followed by a $1,000 withdrawal. The remaining $7,000 rises 25% before another $1,000 withdrawal. That leaves $7,750. Reversing the returns leaves $8,200.",
+        "practice": "Calculate both paths with no withdrawals. Then double the annual draw and compare ending balances again.",
+        "question": "Without withdrawals which path finishes higher?",
+        "right": "They tie",
+        "wrong": "The gain first",
+        "why": "The factors 0.8 and 1.25 multiply to one in either order.",
+        "a": "Starting balance",
+        "b": "Year-end withdrawal",
+        "label": "Loss-first ending balance"
+      }
+    ]
+  },
+  {
+    "module": 9,
+    "op": "sub",
+    "x": 1290,
+    "y": 1010,
+    "local": [
+      {
+        "title": "Custos de negociação e ganho em ações",
+        "summary": "Separe o valor bruto da venda, os custos admitidos e o custo de aquisição. O ganho apurado é uma etapa anterior à análise do imposto.",
+        "example": "Uma única compra de R$ 1.000 com R$ 10 de corretagem custa R$ 1.010. Uma venda integral de R$ 1.300 com R$ 10 de despesas admitidas deixa R$ 1.290. O ganho é R$ 280.",
+        "practice": "Guarde as notas e confira com a Receita Federal quais despesas se aplicam à operação. Verifique a modalidade e o período antes de apurar tributos.",
+        "question": "O ganho de R$ 280 é o imposto devido?",
+        "right": "Não",
+        "wrong": "Sim",
+        "why": "A incidência depende das regras aplicáveis ao tipo de operação.",
+        "a": "Venda líquida",
+        "b": "Custo de aquisição",
+        "label": "Ganho ou perda"
+      },
+      {
+        "title": "Stock cost basis and selling expenses",
+        "summary": "Separate sale proceeds from adjusted basis in a taxable brokerage account. A realized gain is one step in computing federal tax.",
+        "example": "One $1,000 lot with a $10 purchase commission costs $1,010. Selling the entire lot for $1,300 less $10 in selling expenses realizes $1,290. The gain is $280.",
+        "practice": "Check Form 1099-B and trade confirmations before adjusting anything. If fees are already reflected, subtracting them again understates gain.",
+        "question": "Is the $280 gain the tax owed?",
+        "right": "No",
+        "wrong": "Yes",
+        "why": "Tax treatment also depends on holding period and other circumstances.",
+        "a": "Net proceeds",
+        "b": "Adjusted basis",
+        "label": "Gain or loss"
+      }
+    ]
+  },
+  {
+    "module": 9,
+    "op": "div",
+    "x": 2400,
+    "y": 150,
+    "local": [
+      {
+        "title": "Custo médio após duas compras de ações",
+        "summary": "Para ações da mesma espécie calcule o custo ponderado pela quantidade. A média simples dos preços só funciona com lotes iguais.",
+        "example": "Sem despesas, 100 ações a R$ 14 e 50 a R$ 20 custam R$ 2.400. Dividir por 150 resulta em R$ 16 por ação. Usar R$ 17 daria peso excessivo ao lote menor.",
+        "practice": "Reconcilie quantidades após eventos societários e confira as regras fiscais. Numa venda parcial de 30 unidades neste exemplo, o custo atribuído é R$ 480.",
+        "question": "Qual lote tem maior influência no custo médio?",
+        "right": "O de 100 ações",
+        "wrong": "O de 50 ações",
+        "why": "Cada unidade tem o mesmo peso no cálculo.",
+        "a": "Custo total",
+        "b": "Unidades",
+        "label": "Custo médio"
+      },
+      {
+        "title": "Tax lots versus average portfolio cost",
+        "summary": "An average purchase price helps track a portfolio. The tax basis of individual US stock shares sold can depend on which lot was identified.",
+        "example": "Buying 100 shares at $14 and 50 at $20 costs $2,400. The portfolio average is $16. Selling 30 shares specifically identified from the $14 lot uses $420 before adjustments, versus $480 at the portfolio average.",
+        "practice": "Keep broker confirmation of lot identification. Check IRS basis rules when shares cannot be identified and avoid assuming ordinary stocks qualify for average basis.",
+        "question": "What is the identified $14 lot cost for 30 shares?",
+        "right": "$420",
+        "wrong": "$480",
+        "why": "The overall average includes shares from the other lot.",
+        "a": "Total cost",
+        "b": "Shares",
+        "label": "Portfolio average"
+      }
+    ]
+  },
+  {
+    "module": 9,
+    "op": "sub",
+    "x": 350,
+    "y": 70,
+    "local": [
+      {
+        "title": "Como conferir o rendimento líquido no informe",
+        "summary": "Separe o principal devolvido do rendimento. Confira retenções no informe antes de comparar o ganho com o extrato bancário.",
+        "example": "Num resgate hipotético de R$ 5.350 antes da retenção, R$ 5.000 são principal. Com R$ 70 retidos sobre R$ 350 de rendimento, entram R$ 5.280 e o ganho de caixa é R$ 280.",
+        "practice": "Compare as rubricas por produto e ano. O valor retido é ilustrativo e o tratamento na declaração depende da natureza do rendimento.",
+        "question": "Qual valor representa o ganho antes da retenção?",
+        "right": "R$ 350",
+        "wrong": "R$ 5.350",
+        "why": "O capital devolvido já pertencia ao investidor.",
+        "a": "Rendimento bruto",
+        "b": "Retenção informada",
+        "label": "Ganho de caixa"
+      },
+      {
+        "title": "Interest income and tax withholding",
+        "summary": "Separate returned principal from earnings. Reconcile withholding with the annual statement before comparing cash received to reportable income.",
+        "example": "A hypothetical $5,350 payout before withholding includes $5,000 of principal. With $70 withheld from $350 interest, cash received is $5,280 and cash gain is $280.",
+        "practice": "Check the income and federal withholding boxes on Form 1099-INT when applicable. The example assumes withholding for illustration. Final tax depends on the return.",
+        "question": "How much interest was earned before withholding?",
+        "right": "$350",
+        "wrong": "$5,350",
+        "why": "Most of the payment was principal already owned.",
+        "a": "Gross interest",
+        "b": "Reported withholding",
+        "label": "Cash gain"
+      }
+    ]
+  },
+  {
+    "module": 10,
+    "op": "pct",
+    "x": 20000,
+    "y": 65,
+    "local": [
+      {
+        "title": "Quanto depende de um único emissor?",
+        "summary": "Somar produtos por instituição distribuidora pode esconder exposição ao mesmo emissor. Identifique quem deve o dinheiro em cada contrato.",
+        "example": "Dois CDBs vendidos por canais diferentes representam 65% de uma carteira de R$ 20 mil e têm o mesmo banco emissor. São R$ 13 mil expostos antes de considerar garantias ou recuperação.",
+        "practice": "Agrupe os documentos pelo emissor e confira separadamente as condições de cobertura. Exposição bruta não estima a perda provável.",
+        "question": "Trocar apenas a corretora elimina a concentração?",
+        "right": "Não",
+        "wrong": "Sim",
+        "why": "O devedor continua sendo o mesmo.",
+        "a": "Carteira",
+        "b": "Peso do emissor (%)",
+        "label": "Exposição bruta"
+      },
+      {
+        "title": "Hidden issuer concentration across brokers",
+        "summary": "Grouping holdings by brokerage can hide exposure to one borrower. Identify the legal issuer behind each security.",
+        "example": "Two corporate bonds sold through different brokers make up 65% of a $20,000 portfolio and share one issuer. That exposes $13,000 before any recovery assumptions.",
+        "practice": "Group confirmations by issuer and review seniority separately. Gross exposure measures the amount tied to that name without predicting a loss.",
+        "question": "Does switching brokers alone diversify the issuer?",
+        "right": "No",
+        "wrong": "Yes",
+        "why": "Both securities still depend on one borrower.",
+        "a": "Portfolio",
+        "b": "Issuer weight (%)",
+        "label": "Gross exposure"
+      }
+    ]
+  },
+  {
+    "module": 10,
+    "op": "mul",
+    "x": 250,
+    "y": 4,
+    "local": [
+      {
+        "title": "Taxa para liberar saque é sinal de golpe?",
+        "summary": "Uma plataforma que exige novos depósitos para liberar um lucro exibido merece verificação independente. O número na tela pode ser inventado.",
+        "example": "Uma vítima vê R$ 8 mil de suposto lucro e recebe quatro pedidos de R$ 250 por Pix. O prejuízo adicional chega a R$ 1 mil se todos forem pagos. O saldo exibido não comprova custódia.",
+        "practice": "Interrompa os pagamentos, preserve mensagens e comprovantes e procure o banco pelo canal oficial. Verifique a instituição sem usar o link enviado pelo contato.",
+        "question": "Que evidência mostra dinheiro efetivamente enviado?",
+        "right": "Comprovante do banco",
+        "wrong": "Imagem do lucro no aplicativo",
+        "why": "O extrato documenta o desembolso. A imagem pode ser manipulada.",
+        "a": "Pedido por vez",
+        "b": "Pedidos pagos",
+        "label": "Total enviado"
+      },
+      {
+        "title": "When a withdrawal requires another fee",
+        "summary": "Repeated deposits demanded to release displayed profits are a warning sign. A convincing account screen can show a fabricated balance.",
+        "example": "A victim sees $8,000 in supposed profit and four $250 wire requests. Paying all four sends another $1,000 away. The displayed profit does not prove assets exist.",
+        "practice": "Stop payments, preserve messages and contact the bank through a verified channel. Check registrations independently of links in the pitch.",
+        "question": "Which record documents actual money sent?",
+        "right": "Bank confirmation",
+        "wrong": "A screenshot of profits",
+        "why": "Account records show the outgoing transfer. A screen can be fabricated.",
+        "a": "Fee request",
+        "b": "Requests paid",
+        "label": "Cash sent"
+      }
+    ]
+  },
+  {
+    "module": 10,
+    "op": "growth",
+    "x": 1000,
+    "y": 30,
+    "local": [
+      {
+        "title": "Como avaliar uma promessa de lucro garantido",
+        "summary": "Teste a coerência de uma oferta convertendo a taxa anunciada em dinheiro. A conta revela o tamanho da promessa sem comprovar que ela é verdadeira.",
+        "example": "Um anúncio promete 30% em um mês sem risco. Para cada R$ 1.000 teria de devolver R$ 1.300. Repetir a promessa por dois meses com reinvestimento exigiria R$ 1.690. Um primeiro pagamento não valida o negócio.",
+        "practice": "Peça documentos sobre origem da receita, custódia e riscos. Desconfie de urgência e confirme a identidade do ofertante pelos canais da CVM.",
+        "question": "Um depósito inicial recebido prova segurança?",
+        "right": "Não",
+        "wrong": "Sim",
+        "why": "Esquemas podem financiar pagamentos iniciais com dinheiro de novos participantes.",
+        "a": "Capital solicitado",
+        "b": "Promessa mensal (%)",
+        "label": "Valor prometido em um mês"
+      },
+      {
+        "title": "How to test a guaranteed return pitch",
+        "summary": "Translate a promised percentage into dollars. The arithmetic shows what the promoter claims without establishing that it can happen.",
+        "example": "A pitch promises a risk-free 30% in a month. Each $1,000 would have to become $1,300. Repeating with reinvestment requires $1,690 after two months. An early payout cannot validate the business.",
+        "practice": "Ask how revenues arise and who holds assets. Check the seller independently through Investor.gov and resist pressure to act immediately.",
+        "question": "Does receiving an initial payout prove safety?",
+        "right": "No",
+        "wrong": "Yes",
+        "why": "A scheme can fund early withdrawals with new participants’ deposits.",
+        "a": "Requested capital",
+        "b": "Promised monthly rate (%)",
+        "label": "Claimed one-month value"
+      }
+    ]
+  }
+]

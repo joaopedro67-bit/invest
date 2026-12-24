@@ -7,7 +7,9 @@ import { economyPaths, economyEnglishPaths } from "../data/economy.ts";
 
 import { investorPaths, investorEnglishPaths } from "../data/investor.ts";
 import { marketPaths, marketEnglishPaths } from "../data/world-markets.ts";
+import { academyPairs } from "../data/academy-paths.ts";
 export const localizedPairs = [
+  ...academyPairs,
   ...marketPaths.map((p, i) => [p, marketEnglishPaths[i]] as const),
   ...investorPaths.map((p, i) => [p, investorEnglishPaths[i]] as const),
   ["", "en/"],
@@ -81,6 +83,7 @@ export const localizedPairs = [
 ] as const;
 
 export const englishPaths = [
+  ...academyPairs.map((p) => p[1]),
   ...marketEnglishPaths,
   ...investorEnglishPaths.filter(
     (p) => !p.match(/\/(hglg11|knri11|bova11|ivvb11|spy|voo)\/$/),

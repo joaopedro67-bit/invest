@@ -1,5 +1,7 @@
 # Registro de decisões
 
+24/12/2026 — Aprovado pelo proprietário. Academia estática com aulas em pares PT/EN, cálculos locais e progresso por idioma para manter as diferenças fiscais e de produto. Certificado simbólico impresso no navegador.
+
 Widgets oficiais do TradingView em português e inglês, carregados só por clique em iframe externo, com atribuição e link de privacidade. Ibovespa habilitado após confirmação de preços no Chrome. Os cinco demais índices têm consulta externa enquanto a exibição dos dados no widget gratuito não for confirmada. Os arquivos de séries locais continuam disponíveis.
 
 23/12/2026 — Revisão de D-1. Aplicar permissões gerais conforme origem e formato, sem exigir autorização individual adicional. Seis notas editoriais bilíngues em src/data/market-milestones.json, separadas das séries numéricas. Critérios em docs/ATUALIZACAO-FINANCEIRA.md.

@@ -19,6 +19,10 @@ const marketsHref =
   home + (english ? "en/stock-exchanges/" : "bolsas-de-valores/");
 const menu = [
   ...links,
+  {
+    href: home + (english ? "en/financial-academy/" : "academia-financeira/"),
+    label: english ? "Academy" : "Academia",
+  },
   { href: marketsHref, label: english ? "Markets" : "Bolsas mundiais" },
   { href: financesHref, label: english ? "My Finances" : "Minhas Finanças" },
 ];
@@ -257,7 +261,7 @@ const menu = [
     font-weight: 700;
     box-shadow: inset 0 -2px var(--accent);
   }
-  @media (max-width: 70rem) {
+  @media (max-width: 92rem) {
     .header-inner {
       gap: 0.3rem 0.6rem;
     }

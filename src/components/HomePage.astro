@@ -571,6 +571,18 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       <p class="meta" role="status"></p>
     </search>
     <nav class="quick-links" aria-label={t("Acessos rápidos", "Quick links")}>
+      <a href={base + t("academia-financeira/", "en/financial-academy/")}>
+        <Icon name="guias" tile />
+        <span>
+          <strong>{t("Academia Financeira", "Financial Academy")}</strong>
+          <small>
+            {t(
+              "40 aulas grátis com simuladores e desafios",
+              "40 free lessons with simulations and quizzes",
+            )}
+          </small>
+        </span>
+      </a>
       <a href={base + toolPath("painel/")}>
         <Icon name="orcamento-mensal" tile />
         <span>

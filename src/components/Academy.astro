@@ -1,0 +1,534 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "./Icon.astro";
+import lessons from "../data/academy.json";
+import { modules, levels, sources } from "../data/academy-modules";
+import { academyPairs } from "../data/academy-paths";
+import { calculate } from "../lib/academy";
+interface Props {
+  index: number;
+  en: boolean;
+}
+const { index, en } = Astro.props;
+const lang = en ? 1 : 0;
+const t = (a: string, b: string) => (en ? b : a);
+const base = import.meta.env.BASE_URL;
+const url = (i: number) => base + academyPairs[i][lang];
+const name = t("Academia Financeira", "Financial Academy");
+const row = lessons[index - 1];
+const lesson = row?.local[lang];
+const monetary =
+  !!row &&
+  !["real", "yield", "recovery"].includes(row.op) &&
+  ![7, 21, 26].includes(index);
+const unit = monetary ? t(" (R$)", " ($)") : "";
+const module = modules[row?.module ?? 0];
+const label = (i: number) => modules[i][en ? 3 : 2];
+const source = sources[index]?.[lang] ?? module[en ? 7 : 6];
+const title =
+  lesson?.title ??
+  t(
+    "Academia Financeira grátis em 40 aulas",
+    "Financial Academy • 40 free money lessons",
+  );
+const description =
+  lesson?.summary ??
+  t(
+    "Aprenda a organizar as contas, comparar crédito e entender investimentos com casos práticos, gráficos, desafios e certificado simbólico.",
+    "Learn to budget, compare loans and understand investing with hands-on examples, interactive charts, quizzes and a symbolic certificate.",
+  );
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const order = levels.flatMap((_, level) =>
+  lessons.flatMap((item, i) =>
+    modules[item.module][0] === level ? [i + 1] : [],
+  ),
+);
+const next = order[order.indexOf(index) + 1] ?? 0;
+const formulas: Record<string, string> = {
+  sub: "A − B",
+  mul: "A × B",
+  div: "A ÷ B",
+  simple: "A × (1 + 1% × B)",
+  compound: "A × (1 + 1%)ᴮ",
+  discount: "A ÷ (1 + B/100)",
+  pct: "A × B/100",
+  yield: "100 × B ÷ A",
+  growth: "A × (1 + B/100)",
+  real: "100 × (A − B) ÷ (100 + B)",
+  sequence: "(A × 80% − B) × 125% − B",
+  recovery: "100 × B ÷ (100 − B)",
+};
+const altTools: Record<number, string[]> = {
+  7: ["ferramentas/reserva-de-emergencia/", "en/emergency-fund-calculator/"],
+  29: [
+    "ferramentas/calculo/juros-cartao/",
+    "en/credit-card-payoff-calculator/",
+  ],
+  30: ["ferramentas/quitacao-de-dividas/", "en/mortgage-calculator/"],
+  31: ["ferramentas/quitacao-de-dividas/", "en/mortgage-refinance-calculator/"],
+};
+const answers = lesson ? [lesson.right, lesson.wrong] : [];
+if (row && row.x % 7 < 3) answers.reverse();
+const number = (v: number) =>
+  v.toLocaleString(en ? "en-US" : "pt-BR", { maximumFractionDigits: 2 });
+const schema = {
+  "@type": lesson ? "LearningResource" : "CollectionPage",
+  name: lesson?.title ?? name,
+  description,
+  url: canonical?.href,
+  inLanguage: t("pt-BR", "en-US"),
+  isAccessibleForFree: true,
+  ...(lesson
+    ? {
+        learningResourceType: t("Aula", "Lesson"),
+        educationalLevel: levels[module[0]][lang],
+        isPartOf: {
+          "@type": "CollectionPage",
+          name,
+          url: Astro.site && new URL(url(0), Astro.site).href,
+        },
+      }
+    : {}),
+};
+---
+
+<BaseLayout
+  title={title + " | Simula e Poupa"}
+  description={description}
+  canonical={canonical}
+  schema={schema}
+>
+  <div
+    class="academy"
+    data-lesson={index ? academyPairs[index][lang] : ""}
+    data-total={lessons.length}
+  >
+    {lesson && <a href={url(0)}>← {name}</a>}
+    <div class="intro">
+      <div>
+        <strong>
+          {lesson
+            ? levels[module[0]][lang] + " · " + label(row.module)
+            : t(
+                "3 trilhas • 11 módulos • 40 aulas",
+                "3 tracks • 11 modules • 40 lessons",
+              )}
+        </strong>
+        <h1>{lesson ? title : name}</h1>
+        <p>{description}</p>
+      </div>
+      {!lesson && (
+        <svg
+          viewBox="0 0 230 140"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M10 112Q60 96 111 124Q160 96 220 112V38Q162 20 111 48Q60 20 10 38Z"
+            fill="var(--surface)"
+          />
+          <path
+            d="M111 48V124M25 55l65 12m-65 4 48 9m-48 8 64 10M132 89V75m22 8V59m22 21V48m22 33V33"
+            stroke-linecap="round"
+          />
+          <path d="M133 53l24-24 11 3 26-25m-19 0h19v19" />
+        </svg>
+      )}
+    </div>
+    <div class="status">
+      <strong data-score>0 / {lessons.length}</strong>
+      <progress
+        value="0"
+        max={lessons.length}
+        aria-label={t("Aulas concluídas", "Lessons completed")}
+      ></progress>
+      {!lesson && (
+        <a data-resume href={url(1)}>
+          {t("Começar", "Start")} →
+        </a>
+      )}
+    </div>
+    <small data-save>
+      {t(
+        "Acerte a pergunta de cada aula para avançar. O progresso fica neste navegador e se perde ao limpar os dados.",
+        "Answer each lesson correctly to record progress. Progress stays in this browser and is lost if you clear site data.",
+      )}
+    </small>
+    {lesson ? (
+      <article>
+        <div class="columns">
+          <section class="panel">
+            <h2>{t("Exemplo prático", "Worked example")}</h2>
+            <p>{lesson.example}</p>
+            <h3>{t("Experimente", "Try it yourself")}</h3>
+            <p>{lesson.practice}</p>
+            <small>
+              {t(
+                "Valores fictícios para estudo. Sem recomendação individual.",
+                "Illustrative figures for learning. No personalized advice.",
+              )}
+            </small>
+          </section>
+          <section
+            class="panel lab"
+            data-operation={row.op}
+            data-start={row.y}
+            data-fixed={row.x}
+          >
+            <h2>
+              <Icon name="cdi" />{" "}
+              {t("Simule uma mudança", "Change one assumption")}
+            </h2>
+            <p>
+              A · {lesson.a} <b>{number(row.x)}</b>
+            </p>
+            <label>
+              B · {lesson.b} <output>{number(row.y)}</output>
+              <input
+                type="range"
+                min={row.op === "div" ? 1 : 0}
+                max={
+                  row.op === "recovery"
+                    ? 95
+                    : row.op === "sequence"
+                      ? 3000
+                      : row.op === "pct"
+                        ? Math.min(100, row.y * 2)
+                        : row.y * 2
+                }
+                value={row.y}
+              />
+            </label>
+            <h3>
+              {lesson.label}
+              {unit}
+            </h3>
+            {[t("Exemplo", "Example"), t("Seu cenário", "Your scenario")].map(
+              (s, i) => (
+                <div class="bar">
+                  <span>{s}</span>
+                  <b aria-live={i ? "polite" : "off"}>
+                    {number(calculate(row.op, row.x, row.y))}
+                  </b>
+                  <i aria-hidden="true"></i>
+                </div>
+              ),
+            )}
+            <small>
+              {formulas[row.op]} ·{" "}
+              {t("Barras em valor absoluto", "Bar length shows magnitude")}
+            </small>
+            <button data-reset>
+              {t("Restaurar exemplo", "Reset example")}
+            </button>
+          </section>
+        </div>
+        <section class="panel quiz">
+          <h2>{t("Teste o que aprendeu", "Check your understanding")}</h2>
+          <p>{lesson.question}</p>
+          {answers.map((answer) => (
+            <button data-answer={answer === lesson.right ? "yes" : "no"}>
+              {answer}
+            </button>
+          ))}
+          <p role="status" data-feedback data-why={lesson.why}></p>
+        </section>
+        <div class="links">
+          <a href={base + (altTools[index]?.[lang] ?? module[en ? 5 : 4])}>
+            {t("Abrir ferramenta relacionada", "Open related tool")} ↗
+          </a>
+          <a href={source} target="_blank" rel="noopener noreferrer">
+            {t("Referência", "Reference")} · {new URL(source).hostname}{" "}
+            {t("(nova aba)", "(new tab)")}
+          </a>
+        </div>
+        <div class="links">
+          <a href={url(order[order.indexOf(index) - 1] ?? 0)}>
+            ← {t("Voltar", "Back")}
+          </a>
+          <a href={url(next)}>
+            {next ? lessons[next - 1].local[lang].title : name} →
+          </a>
+        </div>
+      </article>
+    ) : (
+      <>
+        <section class="panel diploma" hidden>
+          <strong>Simula e Poupa</strong>
+          <h2>
+            {t(
+              "Certificado simbólico de conclusão",
+              "Symbolic certificate of completion",
+            )}
+          </h2>
+          <label>
+            {t(
+              "Nome para impressão (opcional)",
+              "Name for printing (optional)",
+            )}
+            <input maxlength="65" autocomplete="off" />
+          </label>
+          <h3 data-person></h3>
+          <p>
+            {t(
+              "Concluiu as 40 aulas da Academia Financeira. Sem reconhecimento oficial ou habilitação profissional.",
+              "Completed all 40 Financial Academy lessons. No official recognition or professional qualification.",
+            )}
+          </p>
+          <button data-print>
+            {t(
+              "Imprimir certificado ou salvar em PDF",
+              "Print certificate or save PDF",
+            )}
+          </button>
+        </section>
+        <div class="filters">
+          <label>
+            {t("Buscar aulas", "Find a lesson")}
+            <input
+              type="search"
+              placeholder={t(
+                "Ex. juros, cartão, FIIs",
+                "Try interest, credit, REITs",
+              )}
+            />
+          </label>
+          <label>
+            {t("Trilha", "Track")}
+            <select>
+              <option value="">{t("Todos os níveis", "All levels")}</option>
+              {levels.map((level, i) => (
+                <option value={i}>{level[lang]}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <p role="status" data-empty hidden>
+          {t(
+            "Nenhuma aula encontrada. Tente outro assunto ou nível.",
+            "No lessons found. Try another topic or level.",
+          )}
+        </p>
+        {levels.map((level, l) => (
+          <section data-track={l}>
+            <h2>{level[lang]}</h2>
+            <div class="columns">
+              {modules.map(
+                ([track, icon], m) =>
+                  track === l && (
+                    <section class="panel unit">
+                      <h3>
+                        <Icon name={icon} tile /> {label(m)}
+                      </h3>
+                      {lessons.map(
+                        (item, i) =>
+                          item.module === m && (
+                            <a
+                              data-item={academyPairs[i + 1][lang]}
+                              data-terms={item.local[lang].summary}
+                              href={url(i + 1)}
+                            >
+                              <span>{item.local[lang].title}</span>
+                              <b>→</b>
+                            </a>
+                          ),
+                      )}
+                    </section>
+                  ),
+              )}
+            </div>
+          </section>
+        ))}
+      </>
+    )}
+  </div>
+</BaseLayout>
+<script src="../scripts/academy.ts"></script>
+<style>
+  .academy {
+    margin: auto;
+    max-width: 65rem;
+    overflow-wrap: anywhere;
+  }
+  .intro,
+  .status,
+  .links,
+  .filters,
+  .unit a,
+  h3,
+  .lab h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .intro {
+    background: var(--accent-soft);
+    border-radius: 1.3rem;
+    padding: clamp(1.1rem, 4vw, 2.4rem);
+    margin-block: 1rem;
+  }
+  .intro strong,
+  output,
+  .bar b,
+  .diploma strong {
+    color: var(--accent);
+  }
+  .intro svg {
+    width: 24%;
+    color: var(--accent);
+    flex: none;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 3.25rem);
+    margin-block: 0.6rem;
+  }
+  h2 {
+    font-size: 1.42rem;
+    margin-block: 1.6rem 0.8rem;
+  }
+  h3,
+  .lab h2 {
+    justify-content: flex-start;
+    gap: 0.6rem;
+  }
+  .panel h2,
+  .unit h3 {
+    margin-top: 0;
+  }
+  .status,
+  .links,
+  .filters {
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+  }
+  progress {
+    flex: 1;
+    min-width: 4rem;
+    accent-color: var(--accent);
+  }
+  small {
+    display: block;
+    color: var(--ink-muted);
+    margin-top: 0.6rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: 1rem;
+  }
+  article,
+  .quiz,
+  .diploma {
+    margin-top: 1.3rem;
+  }
+  .panel {
+    min-width: 0;
+  }
+  .unit a {
+    border-top: 1px solid var(--border);
+    min-height: 3rem;
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+  .unit a:hover {
+    text-decoration: underline;
+  }
+  label {
+    display: block;
+    flex: 1 1 12rem;
+    font-weight: 600;
+  }
+  .filters label:first-child {
+    flex-grow: 3;
+  }
+  input,
+  select,
+  button {
+    font: inherit;
+    min-height: 44px;
+    color: var(--ink);
+    background: var(--surface);
+    border-radius: 0.65rem;
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.8rem;
+  }
+  input,
+  select {
+    width: 100%;
+    display: block;
+  }
+  input[type="range"] {
+    accent-color: var(--accent);
+    padding: 0;
+    cursor: pointer;
+  }
+  button {
+    margin: 0.6rem 0.6rem 0 0;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover,
+  button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .bar {
+    margin-block: 0.75rem;
+  }
+  .bar b,
+  output {
+    float: right;
+  }
+  .bar i {
+    display: block;
+    background: var(--accent);
+    border-radius: 1rem;
+    height: 0.65rem;
+    clear: both;
+  }
+  .bar:first-of-type i {
+    opacity: 0.5;
+  }
+  .diploma {
+    text-align: center;
+    border: 3px double var(--accent);
+  }
+  .diploma h3 {
+    display: block;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 40rem) {
+    .intro svg {
+      display: none;
+    }
+    .links {
+      display: grid;
+    }
+  }
+  @media print {
+    :global(body:has(.diploma:not([hidden])) *) {
+      visibility: hidden;
+    }
+    .diploma:not([hidden]),
+    .diploma:not([hidden]) :is(strong, h2, h3, p) {
+      visibility: visible;
+      color: black;
+      background: white;
+    }
+    .diploma {
+      position: absolute;
+      inset: 2rem 0 auto;
+      padding: 3rem;
+    }
+    .diploma :is(label, button),
+    .academy:has(.diploma:not([hidden])) > :not(.diploma) {
+      display: none;
+    }
+  }
+</style>
