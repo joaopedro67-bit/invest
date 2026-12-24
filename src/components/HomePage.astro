@@ -246,10 +246,10 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
         </ul>
         <div class="hero-actions">
           <ActionLink
-            href={base + toolPath(tools.compoundInterest.path)}
-            icon="juros-compostos"
+            href={base + toolPath("ferramentas/calculo/salario-liquido/")}
+            icon="orcamento-mensal"
           >
-            {t("Calcular juros compostos", "Calculate compound interest")}
+            {t("Ver meu salário líquido", "Check my take-home pay")}
           </ActionLink>
           <ActionLink href="#calculadoras" variant="secondary">
             {t("Todas as calculadoras", "All calculators")}
@@ -525,15 +525,8 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       <a href={base + toolPath("ferramentas/calculo/producao-leiteira/")}>
         {t("Calcular custo do leite", "Calculate milk production costs")}
       </a>
-      <a
-        href={
-          base +
-          (english
-            ? "en/take-home-pay-calculator/"
-            : "ferramentas/calculo/salario-liquido/")
-        }
-      >
-        {t("Calcular salário líquido", "Calculate take-home pay")}
+      <a href={base + toolPath(tools.compoundInterest.path)}>
+        {t("Calcular juros compostos", "Calculate compound interest")}
       </a>
       <a
         href={
