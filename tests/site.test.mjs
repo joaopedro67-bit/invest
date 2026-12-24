@@ -1,3 +1,4 @@
+import { searchTitle } from "../src/data/search-titles.ts";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import {
@@ -36,7 +37,11 @@ test("cada ferramenta tem metadados exclusivos no HTML estático", async () => {
       "utf8",
     );
     const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
-    assert.ok(title?.startsWith(metadata.title), href);
+    assert.equal(
+      title,
+      searchTitle(href.slice(base.length), metadata.title),
+      href,
+    );
     assert.ok(title.length <= 62, href);
     assert.ok(
       html.includes(
@@ -349,7 +354,7 @@ test("a página inicial é gerada como HTML em português", async () => {
   const description =
     "Calcule juros compostos com aportes mensais, estime seu salário líquido e simule a quitação de dívidas. Calculadoras gratuitas e sem cadastro.";
   assert.equal(html.match(/<title>/g)?.length, 1);
-  assert.ok(html.includes(`<title>${title}</title>`));
+  assert.ok(html.includes(`<title>${searchTitle("", title)}</title>`));
   assert.ok(html.includes(`name="description" content="${description}"`));
   if (siteOrigin) {
     assert.ok(html.includes('"og:site_name" content="Simula e Poupa"'));

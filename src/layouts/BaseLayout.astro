@@ -8,6 +8,7 @@ import StructuredData from "../components/StructuredData.astro";
 import InstallApp from "../components/InstallApp.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
+import { searchTitle } from "../data/search-titles";
 import { toolSeo } from "../data/tool-seo";
 import { publicEditorialPathExists } from "../lib/editorial-content";
 import { alternates } from "../lib/locales";
@@ -33,12 +34,10 @@ const pair =
 const toolMetadata = Astro.url.pathname.startsWith(base + "ferramentas/")
   ? toolSeo[Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""]
   : undefined;
-const brandedTitle = toolMetadata && toolMetadata.title + " | Simula e Poupa";
 const title = toolMetadata
-  ? brandedTitle && brandedTitle.length <= 62
-    ? brandedTitle
-    : toolMetadata.title
+  ? searchTitle("internal/", toolMetadata.title)
   : Astro.props.title;
+const resultTitle = searchTitle(path, toolMetadata?.title ?? title);
 const description = toolMetadata?.description ?? Astro.props.description;
 const indexable = indexablePage(canonical);
 const publisher =
@@ -120,7 +119,7 @@ const identity = (path === "" || path === "en/") &&
       href={base + (english ? "en/" : "") + "app.webmanifest"}
     />
     <meta name="theme-color" content="#102218" />
-    <title>{title}</title>
+    <title>{resultTitle}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical.href} />}
     {canonical &&
