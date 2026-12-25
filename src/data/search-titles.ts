@@ -4,7 +4,7 @@ const titles: Record<string, string> = {
   "ferramentas/calculo/salario-liquido/":
     "Salário líquido: calcule quanto cai na conta",
   "en/take-home-pay-calculator/":
-    "Brazil Take-Home Pay Calculator: Pay After Deductions",
+    "Take-Home Pay Calculator: Net Pay After Deductions",
   "ferramentas/calculo/ltv/":
     "Calculadora de LTV: quanto do imóvel você financia?",
   "en/loan-to-value-calculator/":

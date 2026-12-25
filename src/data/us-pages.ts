@@ -242,6 +242,10 @@ export const usPages: Record<
         "Example",
         "A $2,500 paycheck and a $300 freelance payment give you $2,800 in cash income that month.",
       ],
+      [
+        "Which income belongs in a cash budget?",
+        "Start with the amount deposited after payroll deductions. If your employer splits a paycheck between two accounts, count each deposit once. Moving money between those accounts later does not increase your income.",
+      ],
     ],
     links: [["Build your first budget", "first-budget-learning-path/"]],
   },
@@ -254,6 +258,10 @@ export const usPages: Record<
         "Example",
         "An emergency fund can help cover an urgent car repair or essential bills while your income is interrupted.",
       ],
+      [
+        "How much time would your savings cover?",
+        "Divide accessible savings by essential monthly expenses. For example, $4,500 divided by $1,800 covers two and a half months. Recalculate after a rent change or a new insurance premium.",
+      ],
     ],
     links: [["Read the emergency fund guide", "emergency-fund-guide/"]],
   },
@@ -264,6 +272,10 @@ export const usPages: Record<
       [
         "Example",
         "With $2,800 in income and $2,500 in expenses, the balance is $300. When spending exceeds income, the balance is negative.",
+      ],
+      [
+        "Why can a positive budget still leave a cash shortage?",
+        "A monthly total hides payment dates. If rent of $1,200 is due on the first and you have $900 before payday, the gap is $300 even if the month ends with a surplus. Check the balance before each large bill.",
       ],
     ],
     links: [["Calculate a monthly budget", "monthly-budget-calculator/"]],

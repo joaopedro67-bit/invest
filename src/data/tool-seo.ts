@@ -60,7 +60,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   consorcio: {
     title: "Simulador de Consórcio: parcela e custo da carta",
     description:
-      "Veja quanto pode custar um consórcio de carro ou imóvel. Informe o valor da carta, o prazo e as taxas para estimar a parcela média e o total.",
+      "Simule uma carta de carro ou imóvel. Veja quanto a taxa de administração, o fundo de reserva e o seguro acrescentam à parcela e ao total pago.",
   },
   "custo-silagem": {
     title: "Calculadora de custo da silagem por tonelada",
@@ -243,9 +243,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Calcule grátis o volume de leite, receita, custo por litro e resultado do lote usando vacas em lactação, produção diária e gastos.",
   },
   "produtividade-graos": {
-    title: "Calculadora de sacas por hectare",
+    title: "Sacas por hectare: calcule a produtividade em sc/ha",
     description:
-      "Calcule a produtividade de soja, milho ou trigo em sacas por hectare usando a colheita líquida, área e peso da saca.",
+      "Converta a colheita de soja, milho ou trigo em kg/ha e sacas por hectare. Ajuste o peso da saca e confira um exemplo com 12 hectares.",
   },
   poupanca: {
     title: "Simulador de rendimento da poupança",

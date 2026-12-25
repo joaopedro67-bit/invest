@@ -354,6 +354,47 @@ const answer = answers[tool.slug];
     </p>
     <h2>Método e limites</h2>
     <p>{tool.method}</p>
+    {tool.slug === "produtividade-graos" && (
+      <p>
+        Com o rendimento em mãos, compare o{" "}
+        <a href={base + "ferramentas/calculo/plantio-hectare/"}>
+          custo de plantio por hectare
+        </a>{" "}
+        com a receita para estimar o{" "}
+        <a href={base + "ferramentas/calculo/lucro-hectare/"}>
+          lucro por hectare
+        </a>
+        .
+      </p>
+    )}
+    {tool.slug === "plantio-hectare" && (
+      <p>
+        Depois da colheita,{" "}
+        <a href={base + "ferramentas/calculo/produtividade-graos/"}>
+          converta o peso líquido em sacas por hectare
+        </a>{" "}
+        para comparar talhões.
+      </p>
+    )}
+    {tool.slug === "consorcio" && (
+      <p>
+        Para comparar uma carta de carro com crédito imediato, use o mesmo prazo
+        no{" "}
+        <a href={base + "ferramentas/calculo/financiamento-veiculos/"}>
+          simulador de financiamento de veículos
+        </a>
+        . Leve em conta a entrada e a data em que precisará do carro.
+      </p>
+    )}
+    {tool.slug === "tesouro-direto" && (
+      <p>
+        Para avaliar outra aplicação no mesmo prazo,{" "}
+        <a href={base + "ferramentas/calculo/cdb-lci-lca/"}>
+          simule o saldo líquido de CDB, LCI ou LCA
+        </a>{" "}
+        usando o mesmo valor inicial e a taxa de cada produto.
+      </p>
+    )}
     <ExampleRange slug={tool.slug} />
     {tool.slug === "area-por-orcamento" && (
       <p>

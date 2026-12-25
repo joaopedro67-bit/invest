@@ -80,26 +80,37 @@ const months = index
   : undefined;
 const end = annual?.at(-1);
 const prev = annual?.at(-2);
+const isDow = index?.id === "dow-jones";
+const dowTitle = t(
+  "Dow Jones (DJIA): gráfico histórico e fechamentos",
+  "Dow Jones (DJIA): Historical Chart and Closing Levels",
+);
+const dowDescription = t(
+  "Compare os fechamentos mensais e anuais do Dow Jones, veja a variação em pontos e entenda por que o índice se move de forma diferente do S&P 500.",
+  "Explore monthly and year-end Dow Jones Industrial Average levels, compare changes in points and see how the Dow differs from the S&P 500.",
+);
 const quoteLabel = t("Consultar cotação oficial", "View official quote");
 const change = (days: number) => marketChange(rows, days);
 ---
 
 <BaseLayout
   title={
-    name +
-    (index
-      ? annual || last
-        ? t(" – Histórico e variações", " – History and changes")
-        : t(
-            " – Como funciona e onde consultar",
-            " – Overview and official quote",
-          )
-      : market
-        ? t(" – Horários e empresas", " – Trading hours and listings")
-        : "") +
-    " | Simula e Poupa"
+    isDow
+      ? dowTitle
+      : name +
+        (index
+          ? annual || last
+            ? t(" – Histórico e variações", " – History and changes")
+            : t(
+                " – Como funciona e onde consultar",
+                " – Overview and official quote",
+              )
+          : market
+            ? t(" – Horários e empresas", " – Trading hours and listings")
+            : "") +
+        " | Simula e Poupa"
   }
-  description={desc}
+  description={isDow ? dowDescription : desc}
   canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
 >
   <p>
@@ -116,6 +127,27 @@ const change = (days: number) => marketChange(rows, days);
   {(market || index) && <Identity id={(market ?? index)!.id} />}
   <h1>{name}</h1>
   <p>{desc}</p>
+  {isDow && end && prev && (
+    <p>
+      {t("De dezembro de ", "From December ")}
+      {prev[0].slice(0, 4)}
+      {t(" a dezembro de ", " to December ")}
+      {end[0].slice(0, 4)}
+      {t(", o DJIA passou de ", ", the DJIA moved from ")}
+      <strong>{fmt(prev[1])}</strong>
+      {t(" para ", " to ")}
+      <strong>{fmt(end[1])}</strong>
+      {t(
+        " pontos. Diferença aproximada de ",
+        " points. Approximate change of ",
+      )}
+      {fmt(end[1] - prev[1])}
+      {t(" pontos.", " points.")}{" "}
+      <a href="#annual">
+        {t("Ver gráficos e fonte dos dados", "See charts and data source")}
+      </a>
+    </p>
+  )}
   <p class="panel notice">
     {t(
       "Dados de referência, sem cotações em tempo real. Fechamentos e históricos só são publicados quando a redistribuição é autorizada. Horários locais são indicativos e podem mudar em feriados e sessões especiais.",
@@ -560,6 +592,41 @@ const change = (days: number) => marketChange(rows, days);
             <Identity slot="identity" id={index.id} />
           </HistoricalChart>
         </>
+      )}
+      {isDow && (
+        <section class="panel">
+          <h2>
+            {t(
+              "Por que o Dow Jones e o S&P 500 podem seguir direções diferentes?",
+              "Why can the Dow and S&P 500 move in opposite directions?",
+            )}
+          </h2>
+          <p>
+            {t(
+              "O Dow dá mais peso às ações de maior preço. Imagine duas ações a US$ 200 e US$ 50. Com alta de 1% em cada uma, elas sobem US$ 2 e US$ 0,50. Mantido o divisor do índice, a primeira contribui quatro vezes mais para a alta do Dow.",
+              "The Dow weights stocks by share price. Consider two stocks priced at $200 and $50. A 1% gain adds $2 to the first and $0.50 to the second. With the same index divisor, the first contributes four times as much to the Dow’s gain.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Já o S&P 500 pondera pelo valor de mercado das ações em circulação livre. Uma empresa com ações mais baratas pode ter mais peso se tiver muito mais ações disponíveis para negociação.",
+              "The S&P 500 uses float-adjusted market capitalization. A lower-priced stock can carry more weight if many more shares are available for public trading.",
+            )}
+          </p>
+          <a href={link("sp-500", true)}>
+            {t("Como funciona o S&P 500", "How the S&P 500 works")}
+          </a>
+        </section>
+      )}
+      {(index.id === "sp-500" || index.id === "nasdaq-composite") && (
+        <p>
+          <a href={link("dow-jones", true)}>
+            {t(
+              "Dow Jones: gráficos e diferença entre os índices",
+              "Dow Jones charts and index weighting explained",
+            )}
+          </a>
+        </p>
       )}
       <ManualMarketHistory
         ticker={"index-" + index.id}

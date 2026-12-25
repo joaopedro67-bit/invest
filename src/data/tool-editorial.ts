@@ -1,5 +1,15 @@
 // Exemplos ilustrativos e dúvidas específicas das ferramentas prioritárias.
 export const priorityFaq: Record<string, [string, string][]> = {
+  "produtividade-graos": [
+    [
+      "Como calcular sacas por hectare a partir dos quilos colhidos?",
+      "Imagine uma colheita líquida de 43.200 kg em 12 hectares. Divida 43.200 por 12 para obter 3.600 kg/ha. Com sacas de 60 kg, o rendimento é de 60 sc/ha. Se o romaneio estiver em toneladas, multiplique por mil antes de preencher o peso.",
+    ],
+    [
+      "Como comparar talhões de tamanhos diferentes?",
+      "Some o peso líquido dos lotes e divida pela área total. Em 4 ha com 50 sc/ha e 8 ha com 65 sc/ha, são 720 sacas em 12 ha. A média ponderada é 60 sc/ha. A média simples de 57,5 daria o mesmo peso aos dois talhões.",
+    ],
+  ],
   "producao-leiteira": [
     [
       "Qual é o preço mínimo para cobrir os gastos?",

@@ -71,7 +71,7 @@ O recorte, as evidências de aceite e o ambiente candidato estão em [ARCHITECTU
 
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregáveis |
 | --- | --- | --- | --- | --- |
-| 9.1 | Auditar indexação, confiança e conectividade editorial | 1.2, 5.1 e 8.1 | Canônicas, sitemap, Search Console, dados estruturados e interligações validados | Auditoria SEO, correções e indicadores |
+| 9.1 | **Em andamento — crescimento orgânico.** Expansão encerrada em 600 URLs. Acompanhar posição, CTR e cliques por consulta, página, país e dispositivo em janelas iguais. Priorizar Dow Jones, sacas por hectare, consórcio e Tesouro Prefixado. | 1.2, 5.1 e 8.1 | Canônicas, sitemap, Search Console, dados estruturados e interligações validados | Auditoria SEO, correções e indicadores |
 | 9.2 | Medir desempenho e remover gargalos | 9.1 e páginas representativas | Orçamentos aprovados e medições repetíveis. Métricas de campo registradas quando disponíveis | Relatório de desempenho e correções |
 
 ## Fase 10 — Auditoria geral, precisão matemática, qualidade e acessibilidade

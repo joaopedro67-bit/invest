@@ -92,7 +92,10 @@ const value = (n: number) =>
       {t("Explorar observação", "Explore observation")}{" "}
       <input type="range" min="0" max="0" value="0" data-point />
     </label>
-    <p role="status" data-reading></p>
+    <p role="status" data-reading>
+      {period(rows[rows.length - 1][0])} · {value(rows[rows.length - 1][1])}{" "}
+      {unit}
+    </p>
     <details>
       <summary>{t("Consultar tabela de dados", "View data table")}</summary>
       <table>

@@ -8,7 +8,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
 <BaseLayout
-  title="Topics | Simula e Poupa"
+  title="Personal Finance Topics: Budgeting, Savings and Investing"
   description="Find guides, learning paths, and glossary terms for financial planning."
   {canonical}
 >
@@ -24,6 +24,27 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     description="Budgets, irregular expenses, and emergency savings."
     heading="h2"
   />
+  <h2>Choose a starting point</h2>
+  <ul>
+    <li>
+      Compare your income with upcoming bills in the{" "}
+      <a href={base + "monthly-budget-calculator/"}>
+        monthly budget calculator
+      </a>
+      .
+    </li>
+    <li>
+      Estimate how long your savings could last with the{" "}
+      <a href={base + "emergency-fund-guide/"}>emergency fund guide</a>.
+    </li>
+    <li>
+      Explore how regular contributions affect savings with the{" "}
+      <a href={base + "compound-interest-calculator/"}>
+        compound interest calculator
+      </a>
+      .
+    </li>
+  </ul>
   <nav aria-label="Browse by resource type">
     {Object.entries(englishEditorial).map(([id, content]) => (
       <a href={base + id + "/"}>{content.title}</a>
