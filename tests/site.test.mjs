@@ -111,6 +111,50 @@ const indexable =
   (env.PAGES_INDEXABLE ?? (productionWorker ? "true" : "false")) === "true" &&
   siteOrigin?.startsWith("https://");
 
+test(
+  "sitemap e HTML concordam sobre indexação, canonical e idiomas",
+  { skip: !indexable },
+  async () => {
+    const xml = await readFile(new URL("sitemap.xml", output), "utf8");
+    const entries = new Map();
+    function languages(markup) {
+      return [...markup.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)]
+        .map(([, lang, href]) => [lang, href])
+        .sort();
+    }
+    for (const [, loc, body] of xml.matchAll(
+      /<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g,
+    )) {
+      assert.ok(!entries.has(loc), loc);
+      entries.set(loc, languages(body));
+    }
+    assert.ok(entries.size);
+    const included = new Set();
+    for (const file of await readdir(output, { recursive: true })) {
+      const path = file.replaceAll("\\", "/");
+      if (!/(^|\/)index\.html$/.test(path)) continue;
+      const loc = new URL(
+        base + path.slice(0, -"index.html".length),
+        siteOrigin,
+      ).href;
+      const html = await readFile(new URL(path, output), "utf8");
+      const head = html.split("</head>")[0];
+      const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      const excluded =
+        /<meta name="(?:robots|googlebot)" content="[^"]*noindex|http-equiv="refresh"/i.test(
+          head,
+        );
+      if (excluded || canonical !== loc) continue;
+      included.add(loc);
+      const links = languages(head);
+      assert.deepEqual(links, entries.get(loc), loc);
+      for (const [, target] of links)
+        assert.deepEqual(entries.get(target), links, target);
+    }
+    assert.deepEqual(included, new Set(entries.keys()));
+  },
+);
+
 test("English routes keep U.S. metadata and reciprocal discovery links", async () => {
   const pt = await readFile(
     new URL("ferramentas/juros-compostos/index.html", output),
