@@ -60,7 +60,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   consorcio: {
     title: "Simulador de Consórcio: parcela e custo da carta",
     description:
-      "Simule uma carta de carro ou imóvel. Veja quanto a taxa de administração, o fundo de reserva e o seguro acrescentam à parcela e ao total pago.",
+      "Calcule a parcela média de uma carta de carro ou imóvel com administração, reserva e seguro. Compare prazos antes dos reajustes.",
   },
   "custo-silagem": {
     title: "Calculadora de custo da silagem por tonelada",
@@ -205,7 +205,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "lucro-hectare": {
     title: "Calculadora de lucro por hectare",
     description:
-      "Compare receita e custos agrícolas para descobrir o resultado estimado de cada hectare da safra.",
+      "Calcule o lucro por hectare da safra e descubra quantas sacas cobrem os custos de plantio, colheita e transporte.",
   },
   "lucro-bovinos": {
     title: "Calculadora de lucro na criação de bovinos",
@@ -285,7 +285,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "tesouro-direto": {
     title: "Tesouro Direto Prefixado: simulador de rendimento líquido",
     description:
-      "Quanto rende o Tesouro Prefixado até o vencimento? Informe valor, taxa e prazo para estimar o rendimento bruto, o IR e o saldo líquido.",
+      "Simule R$ 10 mil ou outro valor no Tesouro Prefixado sem cupons. Compare o rendimento bruto com o saldo após IR e custos até o vencimento.",
   },
   "salario-liquido": {
     title: "Calculadora de salário líquido (INSS e IRRF)",

@@ -8,6 +8,7 @@ import StructuredData from "../components/StructuredData.astro";
 import InstallApp from "../components/InstallApp.astro";
 import { adsensePublisher } from "../lib/adsense";
 import { indexablePage } from "../lib/seo";
+import { guides } from "../data/practical-guides";
 import { searchTitle } from "../data/search-titles";
 import { toolSeo } from "../data/tool-seo";
 import { publicEditorialPathExists } from "../lib/editorial-content";
@@ -38,7 +39,9 @@ const title = toolMetadata
   ? searchTitle("internal/", toolMetadata.title)
   : Astro.props.title;
 const resultTitle = searchTitle(path, toolMetadata?.title ?? title);
-const description = toolMetadata?.description ?? Astro.props.description;
+const guide = guides[path];
+const description =
+  guide?.description ?? toolMetadata?.description ?? Astro.props.description;
 const indexable = indexablePage(canonical);
 const publisher =
   path === "" || path === "en/" ? adsensePublisher(Astro.site) : undefined;
@@ -229,6 +232,42 @@ const identity = (path === "" || path === "en/") &&
 
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
+      {guide && (
+        <section class="panel" data-practical-guide>
+          <h2>{guide.heading}</h2>
+          <p>{guide.example}</p>
+          {guide.conversion && (
+            <label>
+              {guide.conversion[0]}
+              <input
+                type="number"
+                step="any"
+                inputmode="decimal"
+                data-unit-factor={guide.conversion[2]}
+              />
+              <output aria-live="polite"></output> {guide.conversion[1]}
+              <script is:inline>
+                {
+                  const field =
+                    document.currentScript.parentElement.querySelector("input");
+                  field.addEventListener("input", () => {
+                    const result =
+                      field.valueAsNumber * Number(field.dataset.unitFactor);
+                    field.nextElementSibling.textContent = Number.isFinite(
+                      result,
+                    )
+                      ? result.toLocaleString("en-US", {
+                          maximumSignificantDigits: 8,
+                        })
+                      : "";
+                  });
+                }
+              </script>
+            </label>
+          )}
+          <a href={base + guide.target}>{guide.label}</a>
+        </section>
+      )}
 
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
       {Astro.url.pathname.startsWith(base + "ferramentas/") && (

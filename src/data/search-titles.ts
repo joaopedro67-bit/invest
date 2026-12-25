@@ -1,4 +1,23 @@
 const titles: Record<string, string> = {
+  "bolsas-de-valores/indice-dow-jones/":
+    "Dow Jones (DJIA): histórico mensal e variação anual",
+  "en/stock-exchanges/taiwan/":
+    "Taiwan Stock Exchange Hours in Taipei and New York",
+  "en/profit-per-hectare-calculator/":
+    "Farm Profit per Acre and Hectare Calculator",
+  "en/indicators/us-cpi/":
+    "US CPI History: Monthly Index and Inflation Changes",
+  "en/farm-diesel-cost-calculator/":
+    "Farm Diesel Cost Calculator: Fuel Cost per Acre",
+  "en/silage-cost-calculator/":
+    "Silage Cost Calculator: Cost per Ton After Shrink",
+  "ferramentas/calculo/tesouro-direto/":
+    "Simulador Tesouro Prefixado: quanto rende líquido?",
+  "en/indicators/cdi/": "Brazil CDI Rate History: Annualized CDI vs. Selic",
+  "indicadores/selic/":
+    "Taxa Selic histórica: meta do Copom e diferença em pontos",
+  "en/indicators/fed-funds/":
+    "Effective Federal Funds Rate History: Monthly Averages",
   "": "Calculadoras financeiras grátis para seu dia a dia",
   "en/": "Free Calculators for Money, Work and Everyday Costs",
   "ferramentas/calculo/salario-liquido/":
@@ -12,7 +31,7 @@ const titles: Record<string, string> = {
   "ferramentas/calculo/producao-leiteira/":
     "Produção leiteira: calcule receita e custo por litro",
   "ferramentas/calculo/consorcio/":
-    "Simulador de consórcio: estime parcelas e custo total",
+    "Simulador de consórcio: parcela, taxas e custo total",
   "academia-financeira/":
     "Academia Financeira: aprenda com exemplos e exercícios",
   "en/financial-academy/": "Financial Academy: Learn with Examples and Quizzes",
