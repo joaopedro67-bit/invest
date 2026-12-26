@@ -4,8 +4,8 @@ const t = (pt: string, en: string) => (english ? en : pt);
 ---
 
 <details data-reading-preferences hidden>
-  <summary aria-label={t("Opções de leitura", "Reading preferences")}>
-    <strong aria-hidden="true">Aa</strong>
+  <summary>
+    <strong>Aa</strong>
     <span>{t("Leitura", "Reading")}</span>
   </summary>
   <div class="controls">
@@ -156,9 +156,6 @@ const t = (pt: string, en: string) => (english ? en : pt);
     margin-bottom: 0;
   }
   @media (max-width: 25rem) {
-    summary span {
-      display: none;
-    }
     summary {
       padding: 0 0.5rem;
     }
@@ -255,7 +252,11 @@ const t = (pt: string, en: string) => (english ? en : pt);
       right: 5vw;
     }
     summary span {
-      display: none;
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
     summary {
       padding-inline: 0.5rem;

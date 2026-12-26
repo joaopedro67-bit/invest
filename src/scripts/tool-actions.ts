@@ -503,14 +503,16 @@ function setup(box: HTMLElement) {
             (s) =>
               '"' + s.replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"',
           )
-          .join(";"),
+          .join(english ? "," : ";"),
       )
       .join("\r\n");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(
       new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }),
     );
-    link.download = "simulacao.csv";
+    link.download =
+      (location.pathname.split("/").filter(Boolean).at(-1) ??
+        "simula-e-poupa") + ".csv";
     track("file_download", { file_extension: "csv" });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);

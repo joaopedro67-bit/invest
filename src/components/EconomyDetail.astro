@@ -1,7 +1,8 @@
 ---
+import { annualPriceChange } from "../lib/market-series";
 import HistoricalChart from "./HistoricalChart.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { indicatorSource, type indicators } from "../data/economy";
+import { indicatorSource, indicators } from "../data/economy";
 import data from "../../public/data/economy.json";
 const { item } = Astro.props as { item: (typeof indicators)[number] };
 const base = import.meta.env.BASE_URL;
@@ -19,8 +20,18 @@ const title = en ? item.en : item.pt;
 const desc = en ? item.explanationEn : item.explanation;
 const unit = en ? item.unitEn : item.unit;
 const locale = en ? "en-US" : "pt-BR";
-const period = (day: string) =>
-  new Date(day + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC" });
+const monthly = !["selic", "cdi"].includes(item.id);
+const isCpi = item.id === "us-cpi";
+const annual = isCpi
+  ? annualPriceChange(rows, "index")
+  : ["ipca", "inpc", "igpm"].includes(item.id)
+    ? annualPriceChange(rows, "monthly-rate")
+    : undefined;
+const period = (day: string, month = false) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
+    timeZone: "UTC",
+    ...(month ? { year: "numeric" as const, month: "long" as const } : {}),
+  });
 const value = (n: number) =>
   n.toLocaleString(locale, { maximumFractionDigits: 5 });
 ---
@@ -33,7 +44,19 @@ const value = (n: number) =>
       ": Historical Data | Simula e Poupa",
     )
   }
-  description={desc}
+  description={
+    annual
+      ? isCpi
+        ? t(
+            "Compare o CPI-U dos EUA com o mesmo mês do ano anterior, veja o gráfico com ajuste sazonal e baixe os níveis mensais em CSV.",
+            "See the 12-month change in US CPI-U, explore seasonally adjusted monthly index levels and download a CSV for your chosen period.",
+          )
+        : t(
+            `Consulte o ${title} mensal e o acumulado em 12 meses. Veja como o cálculo é feito e baixe a série de variações mensais em CSV.`,
+            `Explore ${title} by month and see how 12 monthly rates compound. Check the reference dates and download the chart data as CSV.`,
+          )
+      : desc
+  }
   canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
 >
   <p>
@@ -50,7 +73,7 @@ const value = (n: number) =>
           {value(last[1])} {unit}
         </p>
         <p>
-          {t("Referência", "Reference")}: {period(last[0])} ·{" "}
+          {t("Referência", "Reference")}: {period(last[0], monthly)} ·{" "}
           {t("Consulta", "Retrieved")}:{" "}
           {period(snapshot.checkedAt.slice(0, 10))}
         </p>
@@ -67,7 +90,52 @@ const value = (n: number) =>
       </a>
     </p>
   </section>
-  <HistoricalChart rows={rows} title={title} unit={unit} />
+  {annual && last && (
+    <section class="panel" data-inflation>
+      <h2>
+        {title} · {t("variação em 12 meses", "12-month change")}
+      </h2>
+      <p class="latest">
+        {annual.percent.toLocaleString(locale, {
+          maximumFractionDigits: 2,
+          minimumFractionDigits: 2,
+        })}
+        %
+      </p>
+      <p>
+        {period(annual.from, true)} – {period(last[0], true)}
+      </p>
+      <p>
+        {isCpi
+          ? t(
+              "Dividimos o nível do CPI-U pelo do mesmo mês do ano anterior e subtraímos 1. Esta série tem ajuste sazonal e pode diferir da inflação divulgada sem ajuste.",
+              "We divide the CPI-U level by its level in the same month one year earlier and subtract 1. This seasonally adjusted series can differ from unadjusted headline inflation.",
+            )
+          : t(
+              "Multiplicamos os 12 fatores mensais (1 + taxa ÷ 100), incluindo os dois meses indicados. Subtraímos 1 e convertemos em porcentagem. O arredondamento das taxas pode afetar a última casa decimal.",
+              "We multiply the 12 monthly factors (1 + rate ÷ 100), including both months shown, subtract 1 and convert to a percentage. Rounding of monthly rates may affect the last decimal.",
+            )}
+      </p>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={
+          isCpi
+            ? "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm"
+            : "https://www3.bcb.gov.br/CALCIDADAO/publico/corrigirPorIndice.do?method=corrigirPorIndice"
+        }
+      >
+        {t("Método de cálculo", "Calculation method")} · {isCpi ? "BLS" : "BCB"}
+      </a>
+    </section>
+  )}
+  <HistoricalChart
+    monthly={monthly}
+    rows={rows}
+    title={title}
+    unit={unit}
+    credit={indicatorSource(item) + " · " + snapshot?.checkedAt.slice(0, 10)}
+  />
   <section class="panel">
     <h2>
       {t("O que significa este indicador?", "What does this indicator mean?")}
@@ -86,6 +154,25 @@ const value = (n: number) =>
       )}
     </a>
   </section>
+  <nav class="panel" aria-label={t("Séries relacionadas", "Related series")}>
+    <h2>
+      {t(
+        "Outros indicadores do mesmo mercado",
+        "More indicators for this market",
+      )}
+    </h2>
+    <ul>
+      {indicators
+        .filter((x) => x.market === item.market && x.id !== item.id)
+        .map((x) => (
+          <li>
+            <a href={base + t("indicadores/", "en/indicators/") + x.id + "/"}>
+              {t(x.pt, x.en)}
+            </a>
+          </li>
+        ))}
+    </ul>
+  </nav>
 </BaseLayout>
 <style>
   section {

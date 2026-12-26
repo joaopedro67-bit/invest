@@ -1,4 +1,5 @@
 ---
+import MarketComparison from "./MarketComparison.astro";
 import GlobalMarketMap from "./GlobalMarketMap.astro";
 import { marketChange } from "../lib/market-series";
 import ManualMarketHistory from "./ManualMarketHistory.astro";
@@ -63,6 +64,15 @@ const attribution = (series: Series) =>
   [series.provider, series.checkedAt.slice(0, 4), series.dataset]
     .filter(Boolean)
     .join(" · ");
+const credit = (
+  s: Pick<
+    Series,
+    "provider" | "dataset" | "source" | "license" | "licenseUrl" | "checkedAt"
+  >,
+) =>
+  [s.provider, s.dataset, s.source, s.license, s.licenseUrl, s.checkedAt]
+    .filter(Boolean)
+    .join(" · ");
 const fmt = (v: number) =>
   v.toLocaleString(en ? "en-US" : "pt-BR", { maximumFractionDigits: 2 });
 const periods = [
@@ -87,7 +97,7 @@ const dowTitle = t(
 );
 const dowDescription = t(
   "Compare os fechamentos mensais e anuais do Dow Jones, veja a variação em pontos e entenda por que o índice se move de forma diferente do S&P 500.",
-  "Choose two months to calculate the DJIA change in points and percent. Explore historical closes and learn how the Dow differs from the S&P 500.",
+  "Compare Dow Jones and Nasdaq monthly closes, percentage changes and declines from peak. Download historical DJIA comparisons as CSV.",
 );
 const quoteLabel = t("Consultar cotação oficial", "View official quote");
 const change = (days: number) => marketChange(rows, days);
@@ -99,18 +109,32 @@ const change = (days: number) => marketChange(rows, days);
       ? dowTitle
       : name +
         (index
-          ? annual || last
-            ? t(" – Histórico e variações", " – History and changes")
-            : t(
-                " – Como funciona e onde consultar",
-                " – Overview and official quote",
+          ? months
+            ? t(
+                " – gráfico e comparação mensal",
+                " – Monthly Chart and Comparison",
               )
+            : annual || last
+              ? t(" – Histórico e variações", " – History and changes")
+              : t(
+                  " – Como funciona e onde consultar",
+                  " – Overview and official quote",
+                )
           : market
             ? t(" – Horários e empresas", " – Trading hours and listings")
             : "") +
         " | Simula e Poupa"
   }
-  description={isDow ? dowDescription : desc}
+  description={
+    isDow
+      ? dowDescription
+      : months
+        ? t(
+            `Compare o ${name} com outros índices em meses iguais. Veja a variação, a maior queda desde o pico e baixe a série histórica em CSV.`,
+            `Compare the ${name} with other indexes over matching months. Check percentage changes and peak declines, then download historical data as CSV.`,
+          )
+        : desc
+  }
   canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
 >
   <p>
@@ -127,73 +151,19 @@ const change = (days: number) => marketChange(rows, days);
   {(market || index) && <Identity id={(market ?? index)!.id} />}
   <h1>{name}</h1>
   <p>{desc}</p>
-  {isDow && months && months.length > 1 && (
-    <section class="panel dow" data-dow-compare>
-      <h2>
-        {t(
-          "Quanto o Dow Jones variou entre dois meses?",
-          "How much did the Dow change between two months?",
-        )}
-      </h2>
+  {index && months && months.length > 1 && (
+    <>
       <p>
-        {t(
-          "Fechamentos históricos arredondados, sem dividendos. Sem cotação em tempo real.",
-          "Rounded historical closes, excluding dividends. No live quotes.",
-        )}{" "}
-        <a href="#annual">{t("Gráficos e fonte", "Charts and source")}</a>
+        <a
+          href={index.quote ?? index.source}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {quoteLabel} ↗
+        </a>
       </p>
-      <div class="dates">
-        {[t("De", "From"), t("Até", "To")].map((label, i) => (
-          <label>
-            {label}
-            <select>
-              {months.map(([date, value], j) => (
-                <option value={value} selected={j === months.length - 2 + i}>
-                  {new Date(date + "T12:00:00Z").toLocaleDateString(
-                    en ? "en-US" : "pt-BR",
-                    { month: "short", year: "numeric", timeZone: "UTC" },
-                  )}{" "}
-                  · {fmt(value)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
-      <output
-        aria-live="polite"
-        data-points={t("pontos", "points")}
-        data-invalid={t(
-          "Escolha um mês final posterior ao inicial.",
-          "Choose an end month after the start month.",
-        )}
-      ></output>
-      <script is:inline>
-        {
-          const panel = document.currentScript.parentElement;
-          const [start, end] = panel.querySelectorAll("select");
-          const result = panel.querySelector("output");
-          const fmt = new Intl.NumberFormat(document.documentElement.lang, {
-            maximumFractionDigits: 2,
-            signDisplay: "exceptZero",
-          });
-          function update() {
-            const diff = Number(end.value) - Number(start.value);
-            result.textContent =
-              end.selectedIndex <= start.selectedIndex
-                ? result.dataset.invalid
-                : fmt.format(diff) +
-                  " " +
-                  result.dataset.points +
-                  " · " +
-                  fmt.format((100 * diff) / Number(start.value)) +
-                  "%";
-          }
-          panel.addEventListener("change", update);
-          update();
-        }
-      </script>
-    </section>
+      <MarketComparison id={index.id} en={en} />
+    </>
   )}
   {isDow && end && prev && (
     <p>
@@ -424,21 +394,32 @@ const change = (days: number) => marketChange(rows, days);
         <p>
           {last
             ? fmt(last[1]) + " " + t("pontos", "points") + " · " + last[0]
-            : t(
-                "Cotação pública indisponível nesta base.",
-                "Public quote unavailable in this dataset.",
-              )}
+            : months?.length
+              ? t(
+                  "Último mês disponível na série histórica: ",
+                  "Last available month in the archive: ",
+                ) +
+                months.at(-1)![0].slice(0, 7) +
+                " · " +
+                fmt(months.at(-1)![1]) +
+                t(" pontos", " points")
+              : t(
+                  "Cotação pública indisponível nesta base.",
+                  "Public quote unavailable in this dataset.",
+                )}
         </p>
-        <p>
-          <a
-            class="button"
-            href={index.quote ?? index.source}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {quoteLabel} ↗
-          </a>
-        </p>
+        {(!months || months.length < 2) && (
+          <p>
+            <a
+              class="button"
+              href={index.quote ?? index.source}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {quoteLabel} ↗
+            </a>
+          </p>
+        )}
         {last && (
           <>
             <div class="filters">
@@ -545,6 +526,7 @@ const change = (days: number) => marketChange(rows, days);
             <HistoricalChart
               monthly
               rows={months}
+              credit={credit(archive)}
               title={index.name}
               heading={t(
                 "Fim de mês · pontos arredondados",
@@ -558,6 +540,7 @@ const change = (days: number) => marketChange(rows, days);
           <HistoricalChart
             annual
             rows={annual}
+            credit={credit(archive)}
             title={index.name}
             heading={t("Histórico anual", "Year-end history")}
             unit={t("pontos", "points")}
@@ -569,6 +552,7 @@ const change = (days: number) => marketChange(rows, days);
       {rows.length > 1 ? (
         <HistoricalChart
           rows={rows}
+          credit={credit(snapshot!)}
           title={index.name}
           unit={t("pontos", "points")}
         >
@@ -652,6 +636,7 @@ const change = (days: number) => marketChange(rows, days);
           </section>
           <HistoricalChart
             rows={monthly.rows}
+            credit={credit(monthly)}
             title={index.name + t(" – médias mensais", " – monthly averages")}
             heading={t("Histórico mensal", "Monthly history")}
             unit={t("pontos", "points")}
@@ -854,25 +839,6 @@ const change = (days: number) => marketChange(rows, days);
     }).format(new Date());
 </script>
 <style>
-  .dow {
-    display: grid;
-    gap: 1rem;
-    margin-block: 1rem;
-  }
-  .dates {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
-  }
-  .dates select {
-    width: 100%;
-  }
-  .dow output {
-    font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--accent);
-  }
-
   section {
     margin-block: 1rem;
   }

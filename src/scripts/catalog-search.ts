@@ -38,8 +38,13 @@ if (page) {
       level: level?.value,
     });
     const shown = new Set(matches.map(({ card }) => card));
-    for (const card of cards) card.hidden = !shown.has(card);
-    for (const { card } of matches) results.append(card);
+    for (const card of cards)
+      if (card.hidden === shown.has(card)) card.hidden = !card.hidden;
+    let cursor = results.firstElementChild;
+    for (const { card } of matches) {
+      if (cursor !== card) results.insertBefore(card, cursor);
+      cursor = card.nextElementSibling;
+    }
 
     const count = matches.length;
     const message = english

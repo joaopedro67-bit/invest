@@ -1,6 +1,7 @@
 ---
 const {
   rows,
+  credit,
   title,
   unit,
   heading,
@@ -8,6 +9,7 @@ const {
   annual = false,
 } = Astro.props as {
   rows: [string, number][];
+  credit: string;
   title: string;
   unit: string;
   heading?: string;
@@ -36,6 +38,7 @@ const value = (n: number) =>
     data-economy-chart
     data-observations={JSON.stringify(rows)}
     data-unit={unit}
+    data-credit={credit}
     data-annual={annual ? "true" : undefined}
     data-monthly={monthly ? "true" : undefined}
   >
@@ -46,14 +49,14 @@ const value = (n: number) =>
         {annual ? (
           <>
             <option value="0">{t("Todos os anos", "All years")}</option>
-            <option value="3653">{t("10 anos", "10 years")}</option>
-            <option value="1827">{t("5 anos", "5 years")}</option>
+            <option value="120">{t("10 anos", "10 years")}</option>
+            <option value="60">{t("5 anos", "5 years")}</option>
           </>
         ) : (
           <>
-            <option value="365">{t("12 meses", "12 months")}</option>
-            <option value="180">{t("6 meses", "6 months")}</option>
-            <option value="90">{t("3 meses", "3 months")}</option>
+            <option value="12">{t("12 meses", "12 months")}</option>
+            <option value="6">{t("6 meses", "6 months")}</option>
+            <option value="3">{t("3 meses", "3 months")}</option>
             <option value="0">
               {t("Todo o histórico", "All available history")}
             </option>
@@ -61,6 +64,20 @@ const value = (n: number) =>
         )}
       </select>
     </label>
+    <dl class="stats">
+      {[
+        t("Mínimo", "Low"),
+        t("Máximo", "High"),
+        unit.includes("%")
+          ? t("Diferença (p.p.)", "Change (pp)")
+          : t("Variação", "Change"),
+      ].map((label) => (
+        <div>
+          <dt>{label}</dt>
+          <dd data-stat>—</dd>
+        </div>
+      ))}
+    </dl>
     <svg viewBox="0 0 640 240" role="img" aria-label={title} data-plot>
       {[20, 70, 120, 170, 220].map((y) => (
         <line
@@ -88,6 +105,10 @@ const value = (n: number) =>
         stroke-width="3"
       />
     </svg>
+    <div class="axis" aria-hidden="true">
+      <span data-first></span>
+      <span data-last></span>
+    </div>
     <label>
       {t("Explorar observação", "Explore observation")}{" "}
       <input type="range" min="0" max="0" value="0" data-point />
@@ -96,6 +117,9 @@ const value = (n: number) =>
       {period(rows[rows.length - 1][0])} · {value(rows[rows.length - 1][1])}{" "}
       {unit}
     </p>
+    <button type="button" class="action" data-download>
+      {t("Exportar período em CSV", "Export period as CSV")}
+    </button>
     <details>
       <summary>{t("Consultar tabela de dados", "View data table")}</summary>
       <table>
@@ -127,6 +151,8 @@ const value = (n: number) =>
   </section>
 )}
 <script>
+  import { periodStart } from "../lib/market-series";
+  import { track } from "../scripts/analytics";
   for (const host of document.querySelectorAll<HTMLElement>(
     "[data-economy-chart]",
   )) {
@@ -139,6 +165,67 @@ const value = (n: number) =>
     const reading = host.querySelector("[data-reading]")!;
     let visible = source;
     const locale = document.documentElement.lang;
+    const isRate = host.dataset.unit!.includes("%");
+    const en = locale === "en-US";
+    const dateLabel = (day: string) =>
+      new Date(day + "T12:00:00Z").toLocaleDateString(locale, {
+        timeZone: "UTC",
+        year: "numeric",
+        ...(!host.dataset.annual ? { month: "short" as const } : {}),
+        ...(!host.dataset.annual && !host.dataset.monthly
+          ? { day: "numeric" as const }
+          : {}),
+      });
+    host
+      .querySelector("button[data-download]")!
+      .addEventListener("click", () => {
+        const sep = en ? "," : ";";
+        const heading = host.querySelector("svg")!.getAttribute("aria-label")!;
+        const lines = visible.map(
+          ([d, v], i) =>
+            d.slice(
+              0,
+              host.dataset.annual ? 4 : host.dataset.monthly ? 7 : 10,
+            ) +
+            sep +
+            v.toLocaleString(locale, {
+              useGrouping: false,
+              maximumFractionDigits: 10,
+            }) +
+            sep +
+            (i === 0
+              ? '"' + host.dataset.credit!.replaceAll('"', '""') + '"'
+              : ""),
+        );
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob(
+            [
+              "\uFEFF" +
+                (en ? "Date" : "Data") +
+                sep +
+                '"' +
+                (heading + " · " + host.dataset.unit).replaceAll('"', '""') +
+                '"' +
+                sep +
+                (en ? "Source" : "Fonte") +
+                "\r\n" +
+                lines.join("\r\n"),
+            ],
+            { type: "text/csv;charset=utf-8" },
+          ),
+        );
+        link.download =
+          location.pathname.split("/").filter(Boolean).at(-1) +
+          "-" +
+          visible[0][0] +
+          "-" +
+          visible.at(-1)![0] +
+          ".csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        track("file_download", { file_extension: "csv" });
+      });
     function read() {
       const [day, number] = visible[Number(slider.value)];
       const [x, y] = points[Number(slider.value)];
@@ -157,17 +244,40 @@ const value = (n: number) =>
         number.toLocaleString(locale, { maximumFractionDigits: 5 }) +
         " " +
         host!.dataset.unit;
+      slider.setAttribute("aria-valuetext", reading.textContent);
     }
     function draw() {
-      const days = Number(select.value);
       const end = Date.parse(source.at(-1)![0]);
-      visible = days
-        ? source.filter(([day]) => Date.parse(day) >= end - days * 86400000)
+      const months = Number(select.value);
+      const cutoff = periodStart(end, months);
+      visible = months
+        ? source.filter(([day]) => Date.parse(day) >= cutoff)
         : source;
       const values = visible.map(([, v]) => v);
       const min = Math.min(...values),
         max = Math.max(...values);
       const start = Date.parse(visible[0][0]);
+      const diff = values.at(-1)! - values[0];
+      const [low, high, variation] = host.querySelectorAll("[data-stat]");
+      const fmt = (n: number) =>
+        n.toLocaleString(locale, { maximumFractionDigits: 5 });
+      low.textContent = fmt(min);
+      high.textContent = fmt(max);
+      variation.textContent =
+        values.length < 2
+          ? "—"
+          : isRate
+            ? fmt(diff)
+            : values[0] > 0
+              ? fmt((diff * 100) / values[0]) + "%"
+              : "—";
+      host.querySelector("[data-first]")!.textContent = dateLabel(
+        visible[0][0],
+      );
+      host.querySelector("[data-last]")!.textContent = dateLabel(
+        visible.at(-1)![0],
+      );
+      slider.disabled = values.length < 2;
       points = visible.map(([day, v]) => [
         20 + (600 * (Date.parse(day) - start)) / Math.max(1, end - start),
         max === min ? 120 : 220 - (200 * (v - min)) / (max - min),
@@ -177,55 +287,127 @@ const value = (n: number) =>
       slider.value = slider.max;
       read();
     }
+    const svg = host.querySelector("svg")!;
+    svg.addEventListener("click", (event) => {
+      const rect = svg.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) * 640) / rect.width;
+      slider.value = String(
+        points.reduce(
+          (best, p, i) =>
+            Math.abs(p[0] - x) < Math.abs(points[best][0] - x) ? i : best,
+          0,
+        ),
+      );
+      read();
+    });
     slider.addEventListener("input", read);
     select.addEventListener("change", draw);
     draw();
   }
 </script>
-<style>
-  section {
+<style is:global>
+  [data-economy-chart] .stats,
+  [data-economy-chart] .axis {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-economy-chart] .stats {
+    margin-top: 1rem;
+    border-block: 1px solid var(--border);
+    padding-block: 0.75rem;
+  }
+  [data-economy-chart] .stats dt,
+  [data-economy-chart] .axis {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+  [data-economy-chart] .stats dd {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  [data-economy-chart] .axis {
+    margin: -0.7rem 0 1rem;
+  }
+  [data-economy-chart] svg {
+    cursor: crosshair;
+  }
+  [data-economy-chart] [data-download] {
+    margin-block: 0.75rem;
+  }
+  [data-economy-chart] {
     margin-block: 1rem;
   }
-  svg {
+  [data-economy-chart] svg {
     width: 100%;
     color: var(--accent);
     display: block;
   }
-  input[type="range"] {
+  [data-economy-chart] input[type="range"] {
     width: 100%;
   }
-  caption {
+  [data-economy-chart] caption {
     text-align: left;
     padding-block: 0.75rem;
     font-weight: 700;
   }
-  table {
+  [data-economy-chart] table {
     width: 100%;
     text-align: left;
   }
-  svg {
+  [data-economy-chart] svg {
     margin-block: 1.2rem;
     background: var(--surface-muted);
     border-radius: 0.8rem;
   }
-  [data-reading] {
+  [data-economy-chart] [data-reading] {
     font-size: 1.15rem;
     font-weight: 700;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
   }
-  select {
-    border: 1px solid var(--border);
+  [data-economy-chart] select {
+    min-height: 44px;
+    max-width: 100%;
+    border-radius: 0.65rem;
+    border: 1px solid var(--control-border);
     padding-inline: 0.8rem;
     color: var(--ink);
     background: var(--surface-muted);
   }
-  input {
+  [data-economy-chart] input {
     accent-color: var(--accent);
     min-height: 44px;
   }
-  summary {
+  [data-economy-chart] summary {
     cursor: pointer;
     min-height: 44px;
+  }
+  :is([data-economy-chart], [data-comparison][data-series]) button.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--control-border);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  :is([data-economy-chart], [data-comparison][data-series])
+    button.action:hover {
+    text-decoration: underline;
+  }
+  :is([data-economy-chart], [data-comparison][data-series])
+    button.action::before {
+    content: "↓";
+    font-size: 1.15em;
   }
 </style>

@@ -2,7 +2,7 @@ const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 
 const targets = [
   ":scope > .breadcrumb",
-  ":scope > .panel",
+  ":scope > .panel:not([data-economy-chart], [data-comparison], :has(form, select, input, button))",
   ":scope > .goal-section > h2",
   ":scope > .goal-section > search",
   ":scope > .goal-section > .shortcuts",

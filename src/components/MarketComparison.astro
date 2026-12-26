@@ -1,0 +1,315 @@
+---
+import { indices } from "../data/world-markets";
+import archive from "../../public/data/market-year-end.json";
+import {
+  compareCloses,
+  formatComparison,
+  type Observation,
+} from "../lib/market-comparison";
+const { id, en } = Astro.props as { id: string; en: boolean };
+const t = (pt: string, us: string) => (en ? us : pt);
+const locale = en ? "en-US" : "pt-BR";
+const data = archive.monthEnd as unknown as Record<string, Observation[]>;
+const rows = data[id];
+const peers = indices
+  .filter((i) => data[i.id] && i.id !== id)
+  .sort(
+    (a, b) =>
+      Number(b.id === "dow-jones" || b.id === "nasdaq-composite") -
+      Number(a.id === "dow-jones" || a.id === "nasdaq-composite"),
+  );
+const current = indices.find((i) => i.id === id)!;
+const name = id === "dow-jones" ? "Dow Jones" : current.name;
+const initial = formatComparison(
+  compareCloses(
+    rows,
+    data[peers[0].id],
+    rows[Math.max(0, rows.length - 13)][0],
+    rows.at(-1)![0],
+  )!,
+  name,
+  peers[0].name,
+  en,
+);
+const month = (d: string) =>
+  new Date(d + "T12:00:00Z").toLocaleDateString(locale, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const base =
+  import.meta.env.BASE_URL +
+  t("bolsas-de-valores/indice-", "en/stock-exchanges/index-");
+---
+
+<section
+  class="panel compare"
+  data-comparison
+  data-dow-compare={id === "dow-jones" ? "" : undefined}
+  data-series={JSON.stringify(data)}
+  data-credit={[
+    archive.provider,
+    archive.dataset,
+    archive.source,
+    archive.license,
+    archive.licenseUrl,
+    archive.checkedAt,
+  ].join(" · ")}
+  data-current={id}
+  data-name={name}
+>
+  <h2>
+    {name} · {t("Comparação mensal", "Monthly comparison")}
+  </h2>
+  <p>
+    {t(
+      "Fechamentos mensais arredondados até ",
+      "Rounded monthly closes through ",
+    )}
+    <strong>{month(rows.at(-1)![0])}</strong>.{" "}
+    {t("Sem cotação em tempo real.", "No real-time quotes.")}{" "}
+    <a href="#annual">{t("Gráficos e fonte", "Charts and source")}</a>
+  </p>
+  <div class="dates">
+    {[t("De", "From"), t("Até", "To")].map((label, i) => (
+      <label>
+        {label}
+        <select>
+          {rows.map(([date, value], j) => (
+            <option
+              value={date}
+              selected={
+                j === (i ? rows.length - 1 : Math.max(0, rows.length - 13))
+              }
+            >
+              {month(date)} · {value.toLocaleString(locale)}
+            </option>
+          ))}
+        </select>
+      </label>
+    ))}
+    <label>
+      {t("Comparar com", "Compare with")}
+      <select>
+        {peers.map((i) => (
+          <option data-path={base + i.id + "/"} value={i.id}>
+            {i.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  </div>
+  <output aria-live="polite">{initial.summary}</output>
+  <div data-visual>
+    <svg
+      viewBox="0 0 520 128"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={t(
+        "Evolução relativa, base 100 no início",
+        "Relative performance, starting at 100",
+      )}
+    >
+      <line
+        y1={initial.axis}
+        y2={initial.axis}
+        x1="10"
+        x2="510"
+        stroke="currentColor"
+        opacity=".35"
+      />
+      <path d={initial.paths[0]} stroke="var(--accent)" />
+      <path d={initial.paths[1]} stroke="currentColor" stroke-dasharray="8 5" />
+    </svg>
+    <div class="scale" aria-hidden="true">
+      <span data-since>{month(rows[Math.max(0, rows.length - 13)][0])}</span>
+      <span>{t("Base 100", "Start = 100")}</span>
+      <span data-until>{month(rows.at(-1)![0])}</span>
+    </div>
+    <div class="legend">
+      <strong>{name}</strong>
+      <a data-peer href={base + peers[0].id + "/"}>
+        {peers[0].name}
+      </a>
+    </div>
+    <p data-loss>{initial.loss}</p>
+    <button class="action" type="button">
+      {t("Baixar comparação CSV", "Download comparison CSV")}
+    </button>
+  </div>
+  <details>
+    <summary>
+      {t("Como interpretar o gráfico", "How to read this chart")}
+    </summary>
+    <p>
+      {t(
+        "Cada série começa em 100. Um nível de 108 representa alta de 8% desde o início. A maior queda mede a perda desde o maior fechamento anterior no intervalo, usando apenas meses comuns. Uma queda dentro do mês pode ser maior. A comparação usa níveis dos índices, sem ajuste adicional por câmbio, custos ou dividendos.",
+        "Each series starts at 100. A level of 108 means an 8% gain. The largest drop measures the decline from a prior peak in the selected period using shared month-end closes only. Intramonth losses may be larger. No additional currency, fee or dividend adjustments are applied.",
+      )}
+    </p>
+  </details>
+</section>
+<script>
+  import { formatComparison } from "../lib/market-comparison";
+  import { compareCloses, type Observation } from "../lib/market-comparison";
+  import { track } from "../scripts/analytics";
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    "[data-comparison][data-series]",
+  )) {
+    const [start, end, peer] = panel.querySelectorAll("select");
+    const out = panel.querySelector("output")!,
+      visual = panel.querySelector<HTMLElement>("[data-visual]")!;
+    const data: Record<string, Observation[]> = JSON.parse(
+      panel.dataset.series!,
+    );
+    const locale = document.documentElement.lang,
+      en = locale === "en-US";
+    const name = panel.dataset.name!;
+    const draw = () => {
+      const result = compareCloses(
+        data[panel.dataset.current!],
+        data[peer.value],
+        start.value,
+        end.value,
+      );
+      visual.hidden = !result;
+      if (!result) {
+        out.textContent = en
+          ? "Choose two shared months in chronological order."
+          : "Escolha dois meses comuns em ordem cronológica.";
+        return;
+      }
+      const { rows, first, second } = result;
+      const option = peer.selectedOptions[0];
+      const other = option.text;
+      const view = formatComparison(result, name, other, en);
+      out.textContent = view.summary;
+      visual.querySelector("[data-since]")!.textContent =
+        start.selectedOptions[0].text.split(" · ")[0];
+      visual.querySelector("[data-until]")!.textContent =
+        end.selectedOptions[0].text.split(" · ")[0];
+      const link = panel.querySelector<HTMLAnchorElement>("[data-peer]")!;
+      link.href = option.dataset.path!;
+      link.textContent = other;
+      const axis = visual.querySelector("line")!;
+      for (const attr of ["y1", "y2"])
+        axis.setAttribute(attr, String(view.axis));
+      visual
+        .querySelectorAll("path")
+        .forEach((p, i) => p.setAttribute("d", view.paths[i]));
+      visual.querySelector("[data-loss]")!.textContent = view.loss;
+      visual.querySelector("button")!.onclick = () => {
+        const sep = en ? "," : ";";
+        const csv = [
+          [
+            en ? "Month" : "Mês",
+            name,
+            other,
+            name + " (100)",
+            other + " (100)",
+            en ? "Source" : "Fonte",
+          ],
+          ...rows.map(([day, x, y], j) => [
+            day.slice(0, 7),
+            x,
+            y,
+            first.normalized[j].toLocaleString(locale, {
+              useGrouping: false,
+              maximumFractionDigits: 5,
+            }),
+            second.normalized[j].toLocaleString(locale, {
+              useGrouping: false,
+              maximumFractionDigits: 5,
+            }),
+            j === 0
+              ? '"' + panel.dataset.credit!.replaceAll('"', '""') + '"'
+              : "",
+          ]),
+        ]
+          .map((row) => row.join(sep))
+          .join("\r\n");
+        const a = document.createElement("a");
+        a.download = panel.dataset.current + "-" + peer.value + ".csv";
+        a.href = URL.createObjectURL(
+          new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        track("file_download", { file_extension: "csv" });
+      };
+    };
+    panel.addEventListener("change", draw);
+    draw();
+  }
+</script>
+<style is:global>
+  [data-comparison][data-series] {
+    display: grid;
+    gap: 0.85rem;
+    margin-block: 1rem;
+  }
+  [data-comparison][data-series] .dates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.85rem;
+  }
+  [data-comparison][data-series] select {
+    width: 100%;
+    min-height: 44px;
+    color: var(--ink);
+    background: var(--surface-muted);
+    border: 1px solid var(--control-border);
+    border-radius: 0.65rem;
+    padding: 0.5rem;
+  }
+  [data-comparison][data-series] output {
+    font-size: 1.14rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-comparison][data-series] svg {
+    display: block;
+    width: 100%;
+    height: clamp(8.5rem, 21vw, 14rem);
+    background: var(--surface-muted);
+    border-radius: 1rem;
+  }
+  [data-comparison][data-series] path {
+    fill: none;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  [data-comparison][data-series] .scale {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+  [data-comparison][data-series] .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    margin-block: 0.7rem;
+  }
+  [data-comparison][data-series] .legend > *:before {
+    content: "";
+    display: inline-block;
+    border-top: 3px solid var(--accent);
+    width: 1.6rem;
+    margin: 0 0.5rem 0.25rem 0;
+  }
+  [data-comparison][data-series] .legend a:before {
+    border-top: 3px dashed var(--ink);
+  }
+  [data-comparison][data-series] button {
+    margin-top: 0.75rem;
+  }
+  [data-comparison][data-series] summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+  }
+</style>

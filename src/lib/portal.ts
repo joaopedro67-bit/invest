@@ -533,13 +533,15 @@ add(
     money("Venda por cabeça", 3100),
     money("Custeio total do lote, incluindo perdas", 28000),
   ],
-  "Receita do lote menos compras e custeio. Considere o mesmo número de animais na compra e na venda e inclua os custos indiretos.",
+  "Receita do lote menos compras e custeio. Considere o mesmo número de animais na compra e na venda e inclua os custos indiretos. No cenário de pressão, a compra fica fixa, a venda cai 5% e o custeio aumenta 10%. É uma hipótese, não uma previsão.",
   (n, c, v, t) => ({
     Receita: n * v,
     Custo: n * c + t,
     Resultado: n * (v - c) - t,
     "Por cabeça": v - c - t / n,
     "Preço de equilíbrio por cabeça": c + t / n,
+    "Resultado se a venda cair 5% e o custeio subir 10%":
+      n * (v * 0.95 - c) - t * 1.1,
   }),
 );
 add(
@@ -571,13 +573,16 @@ add(
     field("Preço por litro (R$)", 2.3),
     cost,
   ],
-  "Vacas × litros diários × dias. Considere apenas o leite comercializado e inclua alimentação e manejo no custo.",
+  "Vacas × litros diários × dias. Considere apenas o leite comercializado e inclua alimentação e manejo no custo. A simulação adicional mantém o volume e combina preço 5% menor com custo 10% maior para testar a margem.",
   (n, l, d, p, c) => ({
     "Volume (L)": n * l * d,
     Receita: n * l * d * p,
     "Custo por litro": c / (n * l * d),
     Resultado: n * l * d * p - c,
     "Margem por litro": p - c / (n * l * d),
+    "Resultado por vaca no período": l * d * p - c / n,
+    "Resultado com preço 5% menor e custo 10% maior":
+      n * l * d * p * 0.95 - c * 1.1,
   }),
 );
 add(
@@ -628,6 +633,8 @@ add(
     [["Soja", "Milho", "Trigo"][k] + " (kg/ha)"]: q / a,
     "Sacas (sc)": q / w,
     "Produtividade (sc/ha)": q / w / a,
+    "Colheita em toneladas (t)": q / 1000,
+    "Rendimento por acre (lb/ac)": ((q / a) * 0.40468564224) / 0.45359237,
   }),
 );
 add(
@@ -722,12 +729,14 @@ add(
   "Lucro por hectare",
   "Compare receita e custos totais da safra por unidade de área.",
   [area, money("Receita total da safra", 95000), cost],
-  "Subtraia todos os custos da receita e divida pela área. Inclua arrendamento e depreciação quando aplicáveis.",
+  "Subtraia todos os custos da receita e divida pela área. Inclua arrendamento e depreciação quando aplicáveis. O cenário alternativo reduz a receita total em 5% e aumenta o custo total em 10%, mantendo a área.",
   (a, r, c) => ({
     "Receita por hectare": r / a,
     "Resultado total": r - c,
     "Lucro por hectare": (r - c) / a,
     "Custo por hectare": c / a,
+    "Resultado por hectare com receita 5% menor e custos 10% maiores":
+      (r * 0.95 - c * 1.1) / a,
   }),
 );
 add(

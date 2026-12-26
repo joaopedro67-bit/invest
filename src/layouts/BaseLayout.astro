@@ -71,13 +71,15 @@ const organization = {
   url: canonical && new URL(base, canonical).href,
   logo: brandLogo,
 };
-const schemaWithBrand =
+const branded =
   schema?.publisher &&
   typeof schema.publisher === "object" &&
   "name" in schema.publisher &&
   schema.publisher.name === organization.name
     ? { ...schema, publisher: { ...schema.publisher, ...organization } }
     : schema;
+const schemaWithBrand =
+  schema && branded ? { inLanguage: locale, ...branded } : undefined;
 const applicationSchema = toolMetadata && {
   ...schemaWithBrand,
   "@type": "WebApplication",
@@ -112,6 +114,7 @@ const identity = (path === "" || path === "en/") &&
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href={`${base}styles/base.css`} />
     <meta name="referrer" content="no-referrer" />
     <meta name="application-name" content="Simula e Poupa" />
     <meta name="apple-mobile-web-app-title" content="Simula e Poupa" />
@@ -187,6 +190,8 @@ const identity = (path === "" || path === "en/") &&
           data={{
             "@type": "WebApplication",
             name: title.split(" | ")[0],
+            inLanguage: locale,
+            publisher: organization,
             url: canonical?.href,
             description,
             applicationCategory: "UtilitiesApplication",
@@ -204,6 +209,7 @@ const identity = (path === "" || path === "en/") &&
           data={{
             "@type": "WebPage",
             name: title,
+            publisher: organization,
             description,
             url: canonical?.href,
             inLanguage: locale,
@@ -222,7 +228,6 @@ const identity = (path === "" || path === "en/") &&
       sizes="180x180"
       href={base + "apple-touch-icon.png"}
     />
-    <link rel="stylesheet" href={`${base}styles/base.css`} />
   </head>
   <body>
     <a href="#conteudo" class="skip-link">

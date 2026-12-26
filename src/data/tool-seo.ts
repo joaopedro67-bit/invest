@@ -210,7 +210,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "lucro-bovinos": {
     title: "Calculadora de lucro na criação de bovinos",
     description:
-      "Descubra por quanto vender cada boi para cobrir compra e custeio. Calcule o lucro por cabeça e o resultado total do lote.",
+      "Descubra por quanto vender cada boi para cobrir compra e custeio. Compare o lucro do lote com uma queda de 5% no preço de venda e alta de 10% no custeio.",
   },
   "maquinas-agricolas": {
     title: "Calculadora de custo de máquinas agrícolas",
@@ -240,7 +240,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "producao-leiteira": {
     title: "Calculadora de produção leiteira e custo por litro",
     description:
-      "Calcule custo, margem por litro e resultado do rebanho. Informe vacas em lactação, litros por dia, preço e gastos para testar outro preço de venda.",
+      "Calcule custo por litro, margem e lucro por vaca. Veja como muda o resultado do rebanho se o laticínio pagar 5% menos e os gastos subirem 10%.",
   },
   "produtividade-graos": {
     title: "Sacas por hectare: calcule a produtividade em sc/ha",

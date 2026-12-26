@@ -15,7 +15,7 @@ export const guides: Partial<Record<string, Guide>> = {
     target: "bolsas-de-valores/indice-sp-500/",
     label: "Comparar com o índice S&P 500",
     description:
-      "Escolha dois meses e veja quanto o Dow Jones subiu ou caiu em pontos e em %. Consulte o gráfico do DJIA e compare a metodologia com o S&P 500.",
+      "Compare Dow Jones e Nasdaq no mesmo período. Veja quanto o DJIA variou em pontos e em %, confira a maior queda entre fechamentos e baixe o histórico em CSV.",
   },
   "ferramentas/calculo/producao-leiteira/": {
     extra: [

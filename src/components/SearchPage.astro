@@ -1,4 +1,5 @@
 ---
+import { indicators } from "../data/economy";
 import { markets, indices } from "../data/world-markets";
 import { localizedPortalTools } from "../data/portal-tools.en";
 import { usTools } from "../data/us-tools";
@@ -27,6 +28,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const catalog = await getEditorialPageEntries();
 const { categories, subcategories, tags } = getEditorialRegistry();
 const kindLabels = {
+  indicador: t("Indicador", "Indicator"),
   objetivo: t("Objetivo", "Goal"),
   artigo: t("Artigo", "Article"),
   guia: t("Guia", "Guide"),
@@ -104,7 +106,11 @@ const brazilianEntries: Result[] = [
   ...newTools.map((tool) => ({
     title: tool.title,
     description: tool.description,
-    terms: "category" in tool ? String(tool.category) : tool.title,
+    terms: [
+      "calculadora simulador",
+      "category" in tool ? String(tool.category) : tool.title,
+      tool.path.split("/").at(-2),
+    ].join(" "),
     kind: "ferramenta" as const,
     href: `${base}${tool.path}`,
   })),
@@ -143,7 +149,7 @@ const englishEntries: Result[] = [
   ...Object.entries(usTools).map(([slug, tool]): Result => ({
     title: tool.title,
     description: tool.description,
-    terms: tool.fields.map(([label]) => label).join(" "),
+    terms: [slug, ...tool.fields.map(([label]) => label)].join(" "),
     kind: "ferramenta",
     href: base + "en/" + slug + "/",
     category:
@@ -237,7 +243,14 @@ const marketEntries: Result[] = [
   ...indices.map((i) => ({
     title: i.name,
     description: i.description[english ? 1 : 0],
-    terms: t("índice bolsa", "stock market index"),
+    terms: [
+      i.id,
+      i.id === "dow-jones" ? "DJIA Dow 30" : "",
+      t(
+        "índice bolsa histórico gráfico",
+        "stock market index historical chart",
+      ),
+    ].join(" "),
     kind: "guia" as const,
     href: marketFolder + t("indice-", "index-") + i.id + "/",
   })),
@@ -245,6 +258,19 @@ const marketEntries: Result[] = [
 const entries = [
   ...(english ? englishEntries : brazilianEntries),
   ...marketEntries,
+  ...indicators.map((item): Result => ({
+    title: english ? item.en : item.pt,
+    description: english ? item.explanationEn : item.explanation,
+    kind: "indicador",
+    terms: [
+      item.id,
+      item.series,
+      item.market,
+      item.market === "BR" ? "BCB SGS" : "FRED",
+      t("histórico gráfico taxa ano", "historical chart rate history"),
+    ].join(" "),
+    href: base + t("indicadores/", "en/indicators/") + item.id + "/",
+  })),
   ...dictionaryTerms.map((item, i): Result => ({
     title: item.name[english ? 1 : 0],
     description: item.definition[english ? 1 : 0],
