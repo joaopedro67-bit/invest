@@ -199,6 +199,11 @@ test("a verificação do AdSense usa somente a raiz indexável e não carrega an
     new URL("privacidade/index.html", output),
     "utf8",
   );
+  const englishHome = await readFile(new URL("en/index.html", output), "utf8");
+  const englishPrivacy = await readFile(
+    new URL("en/privacy/index.html", output),
+    "utf8",
+  );
   const publisher =
     env.ADSENSE_PUBLISHER_ID?.trim() ??
     (productionWorker &&
@@ -208,10 +213,23 @@ test("a verificação do AdSense usa somente a raiz indexável e não carrega an
   const enabled = publisher && base === "/" && indexable;
   const file = new URL("ads.txt", output);
   assert.doesNotMatch(
-    home + privacy,
+    home + privacy + englishHome + englishPrivacy,
     /<script\b[^>]*(?:adsbygoogle|googlesyndication|doubleclick)/i,
   );
-  assert.doesNotMatch(privacy, /name="google-adsense-account"/);
+  assert.doesNotMatch(
+    privacy + englishPrivacy,
+    /name="google-adsense-account"/,
+  );
+  for (const html of [home, englishHome]) {
+    assert.equal(
+      (html.match(/name="google-adsense-account"/g) ?? []).length,
+      enabled ? 1 : 0,
+    );
+    if (enabled)
+      assert.ok(
+        html.includes(`name="google-adsense-account" content="${publisher}"`),
+      );
+  }
   if (enabled) {
     assert.ok(
       home.includes(`name="google-adsense-account" content="${publisher}"`),

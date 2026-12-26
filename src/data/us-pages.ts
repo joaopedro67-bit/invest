@@ -32,6 +32,10 @@ export const usPages: Record<
         "Simula e Poupa publishes educational tools for making budgets and comparing financial scenarios. The U.S. calculators use dollars and explain the assumptions beside each result.",
       ],
       [
+        "Publishing and funding",
+        "Simula e Poupa publishes these tools and is responsible for their editorial content. Cited institutions provide reference data. They do not review our calculations. Calculators are free. Optional spreadsheet purchases use Kiwify, and labeled affiliate links may earn the site a commission.",
+      ],
+      [
         "How to use an estimate",
         "Try more than one scenario, check the inputs, and use the terms of an actual offer before making a decision. Report a calculation or wording issue through the contact page.",
       ],
@@ -63,7 +67,7 @@ export const usPages: Record<
       ],
       [
         "Browser storage",
-        "Language choices are saved in local storage on this device when available. The site may cache pages and static assets for offline use. Clear this site's browser data to reset local choices and cached files.",
+        "Language, favorites, saved scenarios and My Finances records can be stored in this browser. Anyone using the same browser profile may see them. Export a backup before clearing site data. If you choose to share a link with values, the recipient and your browser history may retain those values. The site may cache pages and static assets for offline use. Clear this site's browser data to reset local choices and cached files.",
       ],
       [
         "Hosting and email",
@@ -71,11 +75,11 @@ export const usPages: Record<
       ],
       [
         "Optional usage analytics",
-        "When configured, Google Analytics loads only if you allow usage analytics in the privacy settings. It measures actions such as completing a calculation, sharing a tool address, or opening a checkout. These events omit the values you enter and calculate. You can turn analytics off in the same settings.",
+        "When configured, Google Analytics loads only if you allow usage analytics in the privacy settings. It may use measurement cookies and receives the page path and referring origin when available. It measures actions such as completing a calculation, sharing a tool address, or opening a checkout. These events omit the values you enter and calculate. You can turn analytics off in the same settings.",
       ],
       [
         "Advertising and external links",
-        "The English edition includes the site's publisher verification where configured. The English calculators do not load an advertising script. External services apply their own privacy policies.",
+        "The homepage includes a Google AdSense publisher verification tag. It does not display ads or set advertising cookies. Opening a source, affiliate link or Kiwify checkout connects you to a separate provider with its own privacy policy.",
       ],
     ],
   },
@@ -94,7 +98,7 @@ export const usPages: Record<
       ],
       [
         "Questions and corrections",
-        "Use the contact page to report an error. The English edition uses U.S. dollars. Products sold through the Brazilian store have the terms shown at the Brazilian checkout.",
+        "Use the contact page to report an error. US calculators use dollars. For optional digital spreadsheets, check the product, currency, final price and delivery terms at Kiwify before paying. A calculator result is not a purchase or an offer.",
       ],
     ],
   },

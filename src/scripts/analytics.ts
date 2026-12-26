@@ -51,7 +51,10 @@ function loadTag() {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: location.origin + location.pathname,
-    page_referrer: location.origin + "/",
+    // Keep attribution without sending referring paths, queries or fragments.
+    page_referrer: /^https?:\/\//i.test(document.referrer)
+      ? new URL(document.referrer).origin + "/"
+      : "",
   });
   const tag = document.createElement("script");
   tag.async = true;
