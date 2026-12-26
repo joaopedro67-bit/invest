@@ -1,6 +1,7 @@
 type Guide = {
   heading: string;
   example: string;
+  extra?: [string, string];
   target: string;
   label: string;
   description?: string;
@@ -14,9 +15,13 @@ export const guides: Partial<Record<string, Guide>> = {
     target: "bolsas-de-valores/indice-sp-500/",
     label: "Comparar com o índice S&P 500",
     description:
-      "Consulte fechamentos históricos do Dow Jones, compare meses e veja como calcular a variação percentual do DJIA sem confundir pontos e retorno.",
+      "Escolha dois meses e veja quanto o Dow Jones subiu ou caiu em pontos e em %. Consulte o gráfico do DJIA e compare a metodologia com o S&P 500.",
   },
   "ferramentas/calculo/producao-leiteira/": {
+    extra: [
+      "ferramentas/calculo/custo-silagem/",
+      "Estimar o custo da silagem após perdas",
+    ],
     heading: "Quanto uma queda de R$ 0,10 por litro muda no mês?",
     example:
       "Com 20 vacas produzindo 15 litros por dia durante 30 dias, são 9.000 litros. Se todo o leite for vendido, a queda reduz a receita em R$ 900. Para descobrir se o preço cobre os gastos, divida os custos do mesmo mês pelos litros vendidos. Desconte o leite descartado ao estimar a receita.",
@@ -54,16 +59,24 @@ export const guides: Partial<Record<string, Guide>> = {
       "Check when the TWSE opens and closes in Eastern Time during EST and EDT, including the previous-day start for US investors.",
   },
   "en/dairy-production-calculator/": {
+    extra: [
+      "en/milk-feed-breakeven-calculator/",
+      "Check the milk yield needed to cover feed",
+    ],
     heading: "How much does a gallon of milk cost to produce?",
     example:
       "If the herd produces 10,000 liters for $4,000, each liter costs $0.40. Multiply by 3.7854 for about $1.51 per US gallon. Divide a price per gallon by the same factor before entering it as a price per liter. A price per hundredweight requires a weight measurement.",
     target: "en/farm-diesel-cost-calculator/",
     label: "Estimate fuel expenses for your dairy",
     description:
-      "Estimate milk revenue and profit for your herd. Convert US gallons to liters and compare your milk price with the cost per liter.",
+      "Calculate profit per liter, total milk revenue and herd costs. Convert US gallons to liters and see how a price change affects your dairy margin.",
     conversion: ["US gallons", "liters", 3.785411784],
   },
   "en/profit-per-hectare-calculator/": {
+    extra: [
+      "en/grain-yield-calculator/",
+      "Check grain yield before estimating revenue",
+    ],
     heading: "How do I calculate profit per acre?",
     example:
       "Subtract $48,000 in costs from $60,000 in crop sales and divide by 80 harvested acres. That gives $150 per acre. For the main calculation, convert the area to hectares first. Keep the dollar totals unchanged.",
@@ -74,15 +87,23 @@ export const guides: Partial<Record<string, Guide>> = {
     conversion: ["Profit per hectare ($)", "USD per acre", 0.40468564224],
   },
   "en/cattle-profit-calculator/": {
+    extra: [
+      "en/cattle-carcass-cost-calculator/",
+      "Calculate carcass cost per pound",
+    ],
     heading: "What sale price covers the cost of each steer?",
     example:
       "For 25 steers bought at $1,200 each, $7,500 in feeding and other expenses adds $300 per head. Selling all 25 at $1,550 leaves $50 per head, or $1,250 total. If fewer animals reach sale, spread total costs over the survivors.",
     target: "en/livestock-loss-calculator/",
     label: "Check how losses affect cost per survivor",
     description:
-      "Estimate cattle profit per head and for the whole herd. Work back from the purchase price and lot expenses to find your break-even sale price.",
+      "Estimate cattle profit per head and for the whole herd. Get the break-even sale price from your purchase price and operating costs.",
   },
   "ferramentas/calculo/lucro-hectare/": {
+    extra: [
+      "ferramentas/calculo/plantio-hectare/",
+      "Detalhar o custo de plantio por hectare",
+    ],
     heading: "Quantas sacas por hectare pagam a safra?",
     example:
       "Com custo de R$ 4.800/ha e preço líquido de R$ 120 por saca, são necessárias 40 sc/ha. Se a lavoura entregar 46 sc/ha, sobram R$ 720/ha após os custos informados. Use o preço já descontado do frete apenas se o transporte não entrou nas despesas.",

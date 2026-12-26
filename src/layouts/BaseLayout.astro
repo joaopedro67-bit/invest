@@ -266,6 +266,11 @@ const identity = (path === "" || path === "en/") &&
             </label>
           )}
           <a href={base + guide.target}>{guide.label}</a>
+          {guide.extra && (
+            <p>
+              <a href={base + guide.extra[0]}>{guide.extra[1]}</a>
+            </p>
+          )}
         </section>
       )}
 

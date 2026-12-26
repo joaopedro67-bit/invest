@@ -128,6 +128,17 @@ test("financiamentos, orçamento e deslocamento", () => {
   assert.equal(run("descontos-porcentagens", 100, 25)["Com desconto"], 75);
 });
 test("produção, custos e conversões rurais", () => {
+  assert.equal(
+    run("lucro-bovinos", 25, 1200, 1550, 7500)[
+      "Preço de equilíbrio por cabeça"
+    ],
+    1500,
+  );
+  assert.equal(
+    run("producao-leiteira", 5, 10, 2, 3, 50)["Margem por litro"],
+    2.5,
+  );
+  assert.equal(run("lucro-hectare", 5, 4000, 4500)["Custo por hectare"], 900);
   assert.equal(run("lucro-bovinos", 2, 100, 150, 20).Resultado, 80);
   assert.equal(run("custo-arroba", 300, 50, 100)["Custo por arroba"], 10);
   assert.equal(run("producao-leiteira", 5, 10, 2, 3, 50).Resultado, 250);

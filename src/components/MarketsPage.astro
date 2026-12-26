@@ -87,7 +87,7 @@ const dowTitle = t(
 );
 const dowDescription = t(
   "Compare os fechamentos mensais e anuais do Dow Jones, veja a variação em pontos e entenda por que o índice se move de forma diferente do S&P 500.",
-  "Explore monthly and year-end Dow Jones Industrial Average levels, compare changes in points and see how the Dow differs from the S&P 500.",
+  "Choose two months to calculate the DJIA change in points and percent. Explore historical closes and learn how the Dow differs from the S&P 500.",
 );
 const quoteLabel = t("Consultar cotação oficial", "View official quote");
 const change = (days: number) => marketChange(rows, days);
@@ -127,6 +127,74 @@ const change = (days: number) => marketChange(rows, days);
   {(market || index) && <Identity id={(market ?? index)!.id} />}
   <h1>{name}</h1>
   <p>{desc}</p>
+  {isDow && months && months.length > 1 && (
+    <section class="panel dow" data-dow-compare>
+      <h2>
+        {t(
+          "Quanto o Dow Jones variou entre dois meses?",
+          "How much did the Dow change between two months?",
+        )}
+      </h2>
+      <p>
+        {t(
+          "Fechamentos históricos arredondados, sem dividendos. Sem cotação em tempo real.",
+          "Rounded historical closes, excluding dividends. No live quotes.",
+        )}{" "}
+        <a href="#annual">{t("Gráficos e fonte", "Charts and source")}</a>
+      </p>
+      <div class="dates">
+        {[t("De", "From"), t("Até", "To")].map((label, i) => (
+          <label>
+            {label}
+            <select>
+              {months.map(([date, value], j) => (
+                <option value={value} selected={j === months.length - 2 + i}>
+                  {new Date(date + "T12:00:00Z").toLocaleDateString(
+                    en ? "en-US" : "pt-BR",
+                    { month: "short", year: "numeric", timeZone: "UTC" },
+                  )}{" "}
+                  · {fmt(value)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <output
+        aria-live="polite"
+        data-points={t("pontos", "points")}
+        data-invalid={t(
+          "Escolha um mês final posterior ao inicial.",
+          "Choose an end month after the start month.",
+        )}
+      ></output>
+      <script is:inline>
+        {
+          const panel = document.currentScript.parentElement;
+          const [start, end] = panel.querySelectorAll("select");
+          const result = panel.querySelector("output");
+          const fmt = new Intl.NumberFormat(document.documentElement.lang, {
+            maximumFractionDigits: 2,
+            signDisplay: "exceptZero",
+          });
+          function update() {
+            const diff = Number(end.value) - Number(start.value);
+            result.textContent =
+              end.selectedIndex <= start.selectedIndex
+                ? result.dataset.invalid
+                : fmt.format(diff) +
+                  " " +
+                  result.dataset.points +
+                  " · " +
+                  fmt.format((100 * diff) / Number(start.value)) +
+                  "%";
+          }
+          panel.addEventListener("change", update);
+          update();
+        }
+      </script>
+    </section>
+  )}
   {isDow && end && prev && (
     <p>
       {t("De dezembro de ", "From December ")}
@@ -786,6 +854,25 @@ const change = (days: number) => marketChange(rows, days);
     }).format(new Date());
 </script>
 <style>
+  .dow {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .dates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  .dates select {
+    width: 100%;
+  }
+  .dow output {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
   section {
     margin-block: 1rem;
   }

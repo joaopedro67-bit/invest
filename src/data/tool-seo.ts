@@ -45,7 +45,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-arroba": {
     title: "Calculadora de custo da arroba do boi",
     description:
-      "Calcule o custo por arroba de carcaça usando peso vivo, rendimento e gastos acumulados. Simule gratuitamente com os dados do lote.",
+      "Calcule as arrobas de carcaça e o custo em R$/@ com peso vivo e rendimento. Veja o efeito de passar de 54% para 50% no mesmo lote.",
   },
   "aluguel-ou-compra": {
     title: "Simulador de aluguel ou compra de imóvel",
@@ -205,12 +205,12 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "lucro-hectare": {
     title: "Calculadora de lucro por hectare",
     description:
-      "Calcule o lucro por hectare da safra e descubra quantas sacas cobrem os custos de plantio, colheita e transporte.",
+      "Veja custo, receita e lucro por hectare com os totais da safra. Confira um exemplo de quantas sacas por hectare cobrem os gastos.",
   },
   "lucro-bovinos": {
     title: "Calculadora de lucro na criação de bovinos",
     description:
-      "Simule gratuitamente o lucro por boi e por lote. Informe compra, venda por cabeça e gastos da criação para estimar o resultado.",
+      "Descubra por quanto vender cada boi para cobrir compra e custeio. Calcule o lucro por cabeça e o resultado total do lote.",
   },
   "maquinas-agricolas": {
     title: "Calculadora de custo de máquinas agrícolas",
@@ -240,7 +240,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "producao-leiteira": {
     title: "Calculadora de produção leiteira e custo por litro",
     description:
-      "Calcule grátis o volume de leite, receita, custo por litro e resultado do lote usando vacas em lactação, produção diária e gastos.",
+      "Calcule custo, margem por litro e resultado do rebanho. Informe vacas em lactação, litros por dia, preço e gastos para testar outro preço de venda.",
   },
   "produtividade-graos": {
     title: "Sacas por hectare: calcule a produtividade em sc/ha",

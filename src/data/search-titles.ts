@@ -1,6 +1,18 @@
 const titles: Record<string, string> = {
+  "en/stock-exchanges/index-dow-jones/":
+    "Dow Jones Historical Chart: Compare Monthly Closes",
+  "ferramentas/calculo/lucro-bovinos/":
+    "Lucro por cabeça de gado: calcule o preço de equilíbrio",
+  "ferramentas/calculo/custo-arroba/":
+    "Custo da arroba do boi: calcule pelo peso vivo",
+  "ferramentas/calculo/lucro-hectare/":
+    "Lucro por hectare: calcule custo e resultado da safra",
+  "en/cattle-profit-calculator/":
+    "Cattle Profit Calculator: Break-Even Price per Head",
+  "en/dairy-production-calculator/":
+    "Dairy Profit Calculator: Milk Cost and Margin per Liter",
   "bolsas-de-valores/indice-dow-jones/":
-    "Dow Jones (DJIA): histórico mensal e variação anual",
+    "Dow Jones: gráfico histórico e variação entre meses",
   "en/stock-exchanges/taiwan/":
     "Taiwan Stock Exchange Hours in Taipei and New York",
   "en/profit-per-hectare-calculator/":
@@ -29,7 +41,7 @@ const titles: Record<string, string> = {
   "en/loan-to-value-calculator/":
     "Loan-to-Value Calculator: Find Your LTV and Equity",
   "ferramentas/calculo/producao-leiteira/":
-    "Produção leiteira: calcule receita e custo por litro",
+    "Calculadora de leite: custo e margem por litro",
   "ferramentas/calculo/consorcio/":
     "Simulador de consórcio: parcela, taxas e custo total",
   "academia-financeira/":

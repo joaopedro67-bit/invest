@@ -146,7 +146,7 @@ const translations: Translation[] = [
     "cattle-profit",
     "Cattle Profit Calculator",
     "Animals;Purchase price per head ($);Sale price per head ($);Total operating costs including losses ($)",
-    "$Revenue;$Total cost;$Estimated profit;$Profit per head",
+    "$Revenue;$Total cost;$Estimated profit;$Profit per head;$Break-even price per head",
     "Compare sale proceeds with animal purchases and operating costs. Divide the difference by the number of animals.",
   ],
   [
@@ -154,7 +154,7 @@ const translations: Translation[] = [
     "dairy-production",
     "Dairy Production and Cost Calculator",
     "Lactating cows;Liters per cow per day;Days;Sale price per liter ($);Total costs for the period ($)",
-    "Milk volume (L);$Revenue;$Cost per liter;$Estimated profit",
+    "Milk volume (L);$Revenue;$Cost per liter;$Estimated profit;$Margin per liter",
     "Multiply cows, production per cow, and days to estimate volume. Compare revenue at the entered price with total costs.",
   ],
   [
@@ -210,7 +210,7 @@ const translations: Translation[] = [
     "profit-per-hectare",
     "Farm Profit per Hectare Calculator",
     "Area (ha);Total crop revenue ($);Total crop costs ($)",
-    "$Revenue per hectare;$Profit for the period;$Profit per hectare",
+    "$Revenue per hectare;$Profit for the period;$Profit per hectare;$Cost per hectare",
     "Subtract costs from revenue and divide the resulting profit by area.",
   ],
   [

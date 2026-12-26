@@ -539,6 +539,7 @@ add(
     Custo: n * c + t,
     Resultado: n * (v - c) - t,
     "Por cabeça": v - c - t / n,
+    "Preço de equilíbrio por cabeça": c + t / n,
   }),
 );
 add(
@@ -576,6 +577,7 @@ add(
     Receita: n * l * d * p,
     "Custo por litro": c / (n * l * d),
     Resultado: n * l * d * p - c,
+    "Margem por litro": p - c / (n * l * d),
   }),
 );
 add(
@@ -725,6 +727,7 @@ add(
     "Receita por hectare": r / a,
     "Resultado total": r - c,
     "Lucro por hectare": (r - c) / a,
+    "Custo por hectare": c / a,
   }),
 );
 add(
