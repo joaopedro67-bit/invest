@@ -51,6 +51,10 @@ jobs:
           ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
         run: |
           test -n "$PAGES_ORIGIN"
+          # Pages can report HTTP when TLS terminates at the public proxy.
+          if [ "$PAGES_INDEXABLE" = true ] && [ "$PAGES_ORIGIN" = "http://simulaepoupa.com" ]; then
+            export PAGES_ORIGIN=https://simulaepoupa.com
+          fi
           npm run verify
       - name: Empacotar o site estático
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

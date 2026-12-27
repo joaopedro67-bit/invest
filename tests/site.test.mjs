@@ -780,7 +780,11 @@ test("widgets PT e EN isolam entradas e permitem crédito editorial opcional", a
         new URL(page + "index.html", output),
         "utf8",
       );
-      assert.match(source, /data-preview/);
+      if (!indexable) {
+        assert.doesNotMatch(source, /data-credit-choice|data-widget=/);
+        continue;
+      }
+      assert.match(source, /<details data-preview/);
       assert.match(source, /data-credit-choice/);
       assert.doesNotMatch(source, /<input[^>]*data-credit-choice[^>]*checked/);
       assert.ok(source.includes("incorporar/" + slug + "/"));
