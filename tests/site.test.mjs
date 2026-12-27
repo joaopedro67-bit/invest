@@ -755,6 +755,39 @@ test("incorporações usam páginas isoladas e os modelos agro podem ser baixado
   }
 });
 
+test("widgets PT e EN isolam entradas e permitem crédito editorial opcional", async () => {
+  for (const [br, en] of [
+    ["lucro-bovinos", "cattle-profit"],
+    ["lucro-hectare", "profit-per-hectare"],
+    ["reajuste-salarial", "salary-raise"],
+    ["producao-leiteira", "dairy-production"],
+    ["plantio-hectare", "planting-cost-per-hectare"],
+  ]) {
+    for (const slug of [br, en + "-calculator"]) {
+      const page = (slug === br ? "ferramentas/calculo/" : "en/") + slug + "/";
+      const widget = await readFile(
+        new URL("incorporar/" + slug + "/index.html", output),
+        "utf8",
+      );
+      assert.match(widget, /name="robots" content="noindex"/);
+      assert.doesNotMatch(
+        widget,
+        /<input[^>]+name=|google-adsense-account|googletagmanager/,
+      );
+      assert.match(widget, /<button[^>]+disabled/);
+      assert.ok(widget.includes(base + page));
+      const source = await readFile(
+        new URL(page + "index.html", output),
+        "utf8",
+      );
+      assert.match(source, /data-preview/);
+      assert.match(source, /data-credit-choice/);
+      assert.doesNotMatch(source, /<input[^>]*data-credit-choice[^>]*checked/);
+      assert.ok(source.includes("incorporar/" + slug + "/"));
+    }
+  }
+});
+
 test("o diretório reúne as sete novas centrais e cada uma abre no build", async () => {
   const directory = await readFile(
     new URL("centrais/index.html", output),

@@ -347,6 +347,12 @@ const identity = (path === "" || path === "en/") &&
                 <button type="button" data-html>
                   {english ? "Copy HTML" : "Copiar HTML"}
                 </button>
+                <details data-preview>
+                  <summary>
+                    {english ? "Preview embed" : "Pré-visualizar incorporação"}
+                  </summary>
+                  <div></div>
+                </details>
               </details>
             )}
             <p role="status"></p>
@@ -365,6 +371,9 @@ const identity = (path === "" || path === "en/") &&
         const code = panel.querySelector("textarea"),
           choice = panel.querySelector("input");
         if (code && choice) {
+          const preview =
+            panel.querySelector<HTMLDetailsElement>("[data-preview]")!;
+          const container = preview.querySelector("div")!;
           const update = () => {
             const frame = document.createElement("iframe");
             frame.title = a.textContent!.trim();
@@ -380,8 +389,14 @@ const identity = (path === "" || path === "en/") &&
               (en ? "Source" : "Fonte") + " · Simula e Poupa";
             code.value =
               frame.outerHTML + (choice.checked ? "\n" + credit.outerHTML : "");
+            if (preview.open) {
+              if (!container.querySelector("iframe")) container.append(frame);
+              container.querySelector("a")?.remove();
+              if (choice.checked) container.append(credit);
+            }
             status.textContent = "";
           };
+          preview.addEventListener("toggle", update);
           choice.addEventListener("change", update);
           update();
         }

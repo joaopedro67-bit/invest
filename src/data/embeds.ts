@@ -14,4 +14,14 @@ export const embedTools = [
     en: "salary-raise-calculator",
     title: "Reajuste salarial",
   },
+  {
+    slug: "lucro-hectare",
+    en: "profit-per-hectare-calculator",
+    title: "Lucro por hectare",
+  },
+  {
+    slug: "lucro-bovinos",
+    en: "cattle-profit-calculator",
+    title: "Lucro por cabeça",
+  },
 ] as const;
