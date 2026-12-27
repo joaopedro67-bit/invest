@@ -1,55 +1,74 @@
 ---
 import { embedTools } from "../../data/embeds";
+import { localizedPortalTools } from "../../data/portal-tools.en";
 import { portal } from "../../lib/portal";
 
 export function getStaticPaths() {
-  return embedTools.map(({ slug }) => ({
-    params: { slug },
-    props: { tool: portal.find((item) => item.slug === slug)! },
-  }));
+  return embedTools.flatMap(({ slug, en }) =>
+    [slug, en].map((route) => ({
+      params: { slug: route },
+      props: {
+        us: route === en ? localizedPortalTools[en] : null,
+        tool: portal.find((item) => item.slug === slug)!,
+      },
+    })),
+  );
 }
-const { tool } = Astro.props;
+const { tool, us } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={us ? "en-US" : "pt-BR"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{tool.title} | Simula e Poupa</title>
+    <title>{us?.title??tool.title} | Simula e Poupa</title>
     <link rel="stylesheet" href={base + "styles/base.css"} />
   </head>
   <body>
     <main class="container">
-      <h1>{tool.title}</h1>
-      <p>{tool.description}</p>
+      <h1>{us?.title ?? tool.title}</h1>
+      <p>{us?.method ?? tool.description}</p>
       <form data-embed={tool.slug}>
         {tool.fields.map((field, index) => (
           <label>
-            {field.label}
+            {us?.labels[index] ?? field.label}
             <input
               name={String(index)}
               inputmode={field.integer ? "numeric" : "decimal"}
-              placeholder={field.example.toLocaleString("pt-BR")}
+              placeholder={field.example.toLocaleString(
+                us ? "en-US" : "pt-BR",
+                { useGrouping: false },
+              )}
               maxlength="24"
               required
             />
           </label>
         ))}
-        <button type="submit">Calcular</button>
+        <button type="submit">{us ? "Calculate" : "Calcular"}</button>
       </form>
-      <noscript>Ative o JavaScript para calcular no navegador.</noscript>
+      <noscript>
+        {us
+          ? "Enable JavaScript to calculate locally."
+          : "Ative o JavaScript para calcular no navegador."}
+      </noscript>
       <p role="status"></p>
-      <dl></dl>
+      <dl data-labels={us ? JSON.stringify(us.results) : undefined}></dl>
       <p>
         <a
-          href={base + "ferramentas/calculo/" + tool.slug + "/"}
+          href={
+            us
+              ? base + "en/" + Astro.params.slug + "/"
+              : base + "ferramentas/calculo/" + tool.slug + "/"
+          }
           target="_blank"
           rel="noopener"
         >
-          Simula e Poupa · Metodologia e versão completa (nova aba)
+          {us
+            ? "Method and full calculator (new tab)"
+            : "Metodologia e versão completa (nova aba)"}
         </a>
       </p>
     </main>
@@ -64,25 +83,54 @@ const base = import.meta.env.BASE_URL;
       const result = document.querySelector("dl")!;
       const status = document.querySelector<HTMLElement>("[role=status]")!;
       const tool = portal.find((item) => item.slug === form.dataset.embed)!;
+      const labels: string[] | null = result.dataset.labels
+        ? JSON.parse(result.dataset.labels)
+        : null;
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         result.replaceChildren();
         const inputs = new FormData(form);
         try {
           const values = tool.fields.map((field, i) =>
-            parsePortalInput(String(inputs.get(String(i)) ?? ""), field),
+            parsePortalInput(
+              labels
+                ? String(inputs.get(String(i)))
+                    .replace(/^(\d{1,3}(?:,\d{3})+)(?=\.|$)/, (m) =>
+                      m.replaceAll(",", ""),
+                    )
+                    .replace(".", ",")
+                : String(inputs.get(String(i)) ?? ""),
+              field,
+            ),
           );
           for (const [key, value] of Object.entries(evaluate(tool, values))) {
             const label = document.createElement("dt");
             const amount = document.createElement("dd");
-            label.textContent = key;
-            amount.textContent = display(key, value);
+            const name = labels?.[result.childElementCount / 2];
+            label.textContent = name?.replace(/^\$/, "") ?? key;
+            amount.textContent = name
+              ? value.toLocaleString(
+                  "en-US",
+                  name.startsWith("$")
+                    ? {
+                        style: "currency",
+                        currency: "USD",
+                        maximumFractionDigits: Math.abs(value) < 0.01 ? 6 : 2,
+                      }
+                    : { maximumFractionDigits: 6 },
+                ) + (name.endsWith("(%)") ? "%" : "")
+              : display(key, value);
             result.append(label, amount);
           }
-          status.textContent = "Resultado calculado.";
+          status.textContent = labels
+            ? "Calculation complete."
+            : "Resultado calculado.";
         } catch (error) {
-          status.textContent =
-            error instanceof Error ? error.message : "Confira os valores.";
+          status.textContent = labels
+            ? "Check the values and use a decimal point."
+            : error instanceof Error
+              ? error.message
+              : "Confira os valores.";
         }
       });
     </script>
@@ -103,6 +151,11 @@ const base = import.meta.env.BASE_URL;
   }
   label {
     display: grid;
+  }
+  input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
   input,
   button {

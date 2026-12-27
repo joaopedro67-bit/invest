@@ -1,4 +1,5 @@
 ---
+import { embedTools } from "../data/embeds";
 import ToolActions from "../components/ToolActions.astro";
 import Icon from "../components/Icon.astro";
 import PrivacyNotice from "../components/PrivacyNotice.astro";
@@ -39,6 +40,11 @@ const title = toolMetadata
   ? searchTitle("internal/", toolMetadata.title)
   : Astro.props.title;
 const resultTitle = searchTitle(path, toolMetadata?.title ?? title);
+const widget = embedTools.find(
+  (x) =>
+    path ===
+    (english ? "en/" + x.en + "/" : "ferramentas/calculo/" + x.slug + "/"),
+);
 const guide = guides[path];
 const description =
   guide?.description ?? toolMetadata?.description ?? Astro.props.description;
@@ -280,38 +286,125 @@ const identity = (path === "" || path === "en/") &&
       )}
 
       {Astro.url.pathname.startsWith(base + "ferramentas/") && <ToolActions />}
-      {Astro.url.pathname.startsWith(base + "ferramentas/") && (
-        <details class="panel cite">
-          <summary>Compartilhar ou citar esta ferramenta</summary>
-          <p>
-            Use este link em um artigo, aula ou mensagem. Ele não inclui os
-            valores da simulação.
-          </p>
-          <a href={canonical?.href ?? Astro.url.pathname}>{title}</a>
-          <button type="button" data-copy-tool>
-            <Icon name="copiar" />
-            Copiar link
-          </button>
-          <span role="status"></span>
-        </details>
-      )}
+      {canonical &&
+        indexable &&
+        (path.startsWith("ferramentas/") ||
+          path.endsWith("-calculator/") ||
+          /^(en\/)?(indicadores|indicators|bolsas-de-valores|stock-exchanges|academia-financeira|financial-academy|glossario|glossary)\//.test(
+            path,
+          )) && (
+          <details class="panel cite" data-citation>
+            <summary>
+              {english
+                ? "Share or cite this page"
+                : "Compartilhar ou citar esta página"}
+            </summary>
+            <p>
+              {english
+                ? "The public link excludes your inputs and results."
+                : "O link público não inclui valores nem resultados pessoais."}
+            </p>
+            <a href={canonical.href}>{resultTitle}</a>
+            <button type="button" data-copy-tool>
+              <Icon name="copiar" />
+              {english ? "Copy link" : "Copiar link"}
+            </button>
+            <button type="button" data-reference>
+              {english ? "Copy citation" : "Copiar referência"}
+            </button>
+            {widget && (
+              <details>
+                <summary>
+                  {english
+                    ? "Embed this calculator"
+                    : "Incorporar esta calculadora"}
+                </summary>
+                <label>
+                  <input type="checkbox" data-credit-choice />{" "}
+                  {english
+                    ? "Include optional source link"
+                    : "Incluir link opcional da fonte"}
+                </label>
+                <p>
+                  {english
+                    ? "Paste this HTML in your page. Results stay in the browser."
+                    : "Cole este HTML na sua página. O cálculo ocorre no navegador."}
+                </p>
+                <textarea
+                  readonly
+                  rows="5"
+                  aria-label="HTML"
+                  data-widget={
+                    new URL(
+                      base +
+                        "incorporar/" +
+                        (english ? widget.en : widget.slug) +
+                        "/",
+                      canonical,
+                    ).href
+                  }
+                ></textarea>
+                <button type="button" data-html>
+                  {english ? "Copy HTML" : "Copiar HTML"}
+                </button>
+              </details>
+            )}
+            <p role="status"></p>
+          </details>
+        )}
     </main>
     <script>
       import "../scripts/scroll-motion";
     </script>
     <script>
-      const copy =
-        document.querySelector<HTMLButtonElement>("[data-copy-tool]");
-      copy?.addEventListener("click", async () => {
-        const url = copy.parentElement!.querySelector("a")!.href;
-        const status = copy.nextElementSibling!;
-        try {
-          await navigator.clipboard.writeText(url);
-          status.textContent = "Link copiado.";
-        } catch {
-          status.textContent = "Copie o endereço do link acima.";
+      const panel = document.querySelector<HTMLElement>("[data-citation]");
+      if (panel) {
+        const en = document.documentElement.lang === "en-US",
+          a = panel.querySelector("a")!,
+          status = panel.querySelector("[role=status]")!;
+        const code = panel.querySelector("textarea"),
+          choice = panel.querySelector("input");
+        if (code && choice) {
+          const update = () => {
+            const frame = document.createElement("iframe");
+            frame.title = a.textContent!.trim();
+            frame.src = code.dataset.widget!;
+            frame.width = "100%";
+            frame.height = "820";
+            frame.loading = "lazy";
+            frame.referrerPolicy = "no-referrer";
+            const credit = document.createElement("a");
+            credit.href = a.href;
+            credit.rel = "nofollow noopener";
+            credit.textContent =
+              (en ? "Source" : "Fonte") + " · Simula e Poupa";
+            code.value =
+              frame.outerHTML + (choice.checked ? "\n" + credit.outerHTML : "");
+            status.textContent = "";
+          };
+          choice.addEventListener("change", update);
+          update();
         }
-      });
+        panel.querySelectorAll("button").forEach((btn) =>
+          btn.addEventListener("click", async () => {
+            const text = btn.hasAttribute("data-html")
+              ? code!.value
+              : btn.hasAttribute("data-reference")
+                ? "Simula e Poupa. " +
+                  a.textContent!.replace(/ \| Simula e Poupa$/, "") +
+                  ". " +
+                  a.href
+                : a.href;
+            try {
+              await navigator.clipboard.writeText(text);
+              status.textContent = en ? "Copied." : "Copiado.";
+            } catch {
+              status.textContent = text;
+              if (text === code?.value) code.select();
+            }
+          }),
+        );
+      }
     </script>
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -387,7 +480,18 @@ const identity = (path === "" || path === "en/") &&
 </html>
 
 <style>
+  .cite textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--surface-muted);
+  }
+  .cite details {
+    margin-top: 1rem;
+  }
   .cite {
+    overflow-wrap: anywhere;
     margin-top: var(--space-5);
   }
   .cite summary {
