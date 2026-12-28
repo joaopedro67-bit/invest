@@ -48,7 +48,7 @@ body {
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
   :root:not([data-high-contrast]):not([data-light]) body {
     background:
-      radial-gradient(ellipse at top center, #11291f 0, transparent 38rem),
+      radial-gradient(ellipse at top center, #041109 0, transparent 38rem),
       var(--surface-muted);
   }
 }
@@ -619,11 +619,11 @@ summary:focus-visible {
     --nav-active: var(--accent);
   }
   :root:not([data-high-contrast]):not([data-light]) {
-    --surface-muted: #071510;
-    --surface: #10261e;
+    --surface-muted: #000000;
+    --surface: #0c100e;
     --accent: #a6f2a0;
-    --accent-soft: #193d2d;
-    --border: #2a483a;
+    --accent-soft: #103c29;
+    --border: #34483b;
   }
   :root[data-light]:not([data-high-contrast]) {
     --surface-muted: #f3f6f1;

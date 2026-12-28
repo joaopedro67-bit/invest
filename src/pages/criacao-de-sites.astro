@@ -28,9 +28,9 @@ const body = encodeURIComponent(
         pelo celular.
       </p>
       <a class="action primary" href="#projeto">
-        Escolher meu tipo de site ↓
+        Descobrir meu preço ↓
       </a>
-      <small>Orçamento gratuito e sem compromisso. Desenvolvimento pago.</small>
+      <small>Site simples por R$ 200 ou com várias páginas por R$ 300.</small>
     </div>
     <figure>
       <div class="browser" aria-hidden="true">
@@ -60,44 +60,119 @@ const body = encodeURIComponent(
       <figcaption>Exemplo ilustrativo de site para uma pousada</figcaption>
     </figure>
   </section>
-  <section id="projeto">
-    <h2>O que você quer que o visitante faça?</h2>
+  <section id="projeto" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">Quanto vai custar meu site?</h2>
     <p>
-      Escolha uma opção para abrir um pedido de orçamento no seu aplicativo de
-      e-mail. Você pode editar tudo antes de enviar.
+      Responda duas perguntas para montar seu pedido. Você pode mudar as
+      respostas a qualquer momento.
     </p>
-    {[
-      [
-        "Site institucional",
-        "Conhecer minha empresa",
-        "Mostre serviços, projetos, localização e formas de contato.",
-      ],
-      [
-        "Página de campanha",
-        "Pedir uma proposta",
-        "Apresente uma oferta, responda dúvidas e direcione o cliente para uma conversa.",
-      ],
-      [
-        "Catálogo digital",
-        "Explorar meus produtos",
-        "Organize fotos e detalhes por categoria e receba consultas sobre cada item.",
-      ],
-    ].map(([type, goal, detail], i) => (
-      <a
-        class="choice"
-        href={`mailto:${email}?subject=${subject}%20-%20${encodeURIComponent(type)}&body=${body}`}
-      >
-        <strong>
-          0{i + 1} / {type}
-        </strong>
-        <div>
-          <h3>{goal}</h3>
-          {detail}
+    <div class="quiz">
+      <div>
+        {[
+          [
+            "Qual é o objetivo principal?",
+            "Apresentar minha empresa",
+            "Divulgar um serviço",
+            "Mostrar meus produtos",
+          ],
+          [
+            "Como quer organizar o conteúdo?",
+            "Tudo em uma página",
+            "Várias páginas com menu",
+          ],
+        ].map(([question, ...options], i) => (
+          <fieldset>
+            <legend>
+              <strong>0{i + 1}</strong> {question}
+            </legend>
+            {options.map((option, j) => (
+              <label>
+                <input
+                  type="radio"
+                  name={i ? "layout" : "goal"}
+                  value={option}
+                />
+                {option} {i === 1 && <b>{j ? "R$ 300" : "R$ 200"}</b>}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <aside class="panel quote">
+        <strong>SEU PROJETO</strong>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="plan">Escolha seu formato</h3>
+          <b id="price">R$ 200 ou R$ 300</b>
+          <p id="summary">
+            Os dois formatos incluem um botão que leva seus clientes direto ao
+            WhatsApp.
+          </p>
         </div>
-        <span>Pedir orçamento ↗</span>
-      </a>
-    ))}
+        <a
+          id="request"
+          class="action primary"
+          href={`mailto:${email}?subject=${subject}&body=${body}`}
+        >
+          Pedir orçamento por e-mail
+        </a>
+        <small>
+          O pedido abre no seu aplicativo de e-mail. Você revisa antes de
+          enviar, sem compromisso.
+        </small>
+      </aside>
+    </div>
   </section>
+  <script>
+    const quiz = document.querySelector<HTMLElement>("#projeto")!;
+    const request = quiz.querySelector<HTMLAnchorElement>("#request")!;
+    const original = new URL(request.href);
+    function updateQuote() {
+      const goal = quiz.querySelector<HTMLInputElement>(
+        "input[name=goal]:checked",
+      )?.value;
+      const formats =
+        quiz.querySelectorAll<HTMLInputElement>("input[name=layout]");
+      const selected = Array.from(formats).findIndex((input) => input.checked);
+      const multiple = selected === 1;
+      const plan = multiple ? "Site com várias páginas" : "Site simples";
+      const price = multiple ? "R$ 300" : "R$ 200";
+      const details = multiple
+        ? "Menu com páginas separadas para apresentar seu negócio, serviços e contato."
+        : "Uma página com apresentação, serviços e contato.";
+      quiz.querySelector("#plan")!.textContent =
+        selected < 0 ? "Escolha seu formato" : plan;
+      quiz.querySelector("#price")!.textContent =
+        selected < 0 ? "R$ 200 ou R$ 300" : price;
+      quiz.querySelector("#summary")!.textContent =
+        (goal ? goal + ". " : "") +
+        (selected < 0
+          ? "Os dois formatos incluem um botão para o WhatsApp."
+          : details + " Inclui botão para o WhatsApp.");
+      const link = new URL(original);
+      const brief = [
+        goal,
+        selected < 0
+          ? null
+          : plan + " — " + price + " com botão para o WhatsApp",
+      ]
+        .filter(Boolean)
+        .join(" • ");
+      if (brief)
+        link.searchParams.set(
+          "body",
+          original.searchParams
+            .get("body")!
+            .replace(
+              "O que o site precisa fazer:",
+              "Objetivo e formato: " + brief,
+            ),
+        );
+      request.href = link.href.replaceAll("+", "%20");
+    }
+    quiz.addEventListener("change", updateQuote);
+    window.addEventListener("pageshow", updateQuote);
+    updateQuote();
+  </script>
   <section class="panel closing">
     <h2>Como funciona a contratação?</h2>
     <p>
@@ -128,7 +203,7 @@ const body = encodeURIComponent(
   }
   em,
   strong,
-  .choice span {
+  #price {
     color: var(--accent);
   }
   strong {
@@ -200,36 +275,77 @@ const body = encodeURIComponent(
     margin: 3rem auto;
     scroll-margin-top: 7rem;
   }
-  .choice {
+  .quiz {
     display: grid;
-    grid-template-columns: 1fr 2fr auto;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  fieldset {
+    padding: 0;
+    margin: 0 0 1.5rem;
+    border: 0;
+    min-width: 0;
+  }
+  legend {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  legend strong {
+    margin-right: 0.5rem;
+  }
+  label {
+    display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1.5rem 0.5rem;
-    border-top: 1px solid var(--border);
-    color: var(--ink);
-    text-decoration: none;
+    gap: 0.75rem;
+    padding: 1rem;
+    margin: 0.45rem 0;
+    border: 1px solid var(--control-border);
+    border-radius: 0.85rem;
+    cursor: pointer;
+    background: var(--surface);
   }
-  .choice h3 {
-    margin: 0 0 0.3rem;
-  }
-  .choice span {
-    font-weight: bold;
-    text-decoration: underline;
-  }
-  .choice:is(:hover, :focus-visible) {
+  label:has(:checked) {
     background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: inset 4px 0 var(--accent);
+  }
+  label:focus-within {
+    outline: 2px solid var(--focus);
+  }
+  input[type="radio"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    min-height: 0;
+    flex: none;
+    accent-color: var(--accent);
+  }
+  label b {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .quote {
+    background: var(--accent-soft);
+    min-width: 0;
+  }
+  .quote h3 {
+    margin: 1rem 0 0.3rem;
+  }
+  #price {
+    font:
+      600 clamp(1.65rem, 3vw, 3rem)/1.2 Georgia,
+      serif;
+    color: var(--accent);
   }
   .closing {
     overflow-wrap: anywhere;
   }
   @media (max-width: 960px) {
     .studio,
-    .choice {
+    .quiz {
       grid-template-columns: 1fr;
-    }
-    .choice {
-      gap: 0.5rem;
+      gap: 1rem;
     }
     figure {
       width: min(95%, 420px);
