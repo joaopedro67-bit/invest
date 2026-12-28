@@ -31,6 +31,7 @@ export const coreIndexablePaths = [
   ...newTools.map(({ path }) => path),
   "sobre/",
   "contato/",
+  "criacao-de-sites/",
   "privacidade/",
   "termos-de-uso/",
   "direitos-autorais/",

@@ -449,6 +449,18 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       ))}
     </nav>
   </section>
+  {!english && (
+    <section class="panel" aria-labelledby="home-web-services">
+      <h2 id="home-web-services">Precisa de um site para o seu negócio?</h2>
+      <p>
+        Contrate João Pedro, criador do Simula e Poupa, para desenvolver seu
+        site.
+      </p>
+      <a class="action secondary" href={base + "criacao-de-sites/"}>
+        Ver serviço e pedir orçamento
+      </a>
+    </section>
+  )}
   {!english && <DesafioFinanceiro showSecondOffer />}
   {english && usCommerce.affiliateOffers.length > 0 && (
     <aside class="panel" aria-label="Affiliate offers">

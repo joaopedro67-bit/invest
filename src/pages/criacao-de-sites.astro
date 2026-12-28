@@ -1,0 +1,59 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Criação de sites para negócios";
+const description =
+  "Contrate João Pedro, criador do Simula e Poupa, para desenvolver o site do seu negócio. Peça um orçamento e conte o que precisa.";
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const email = "simulaepoupa@gmail.com";
+const subject = encodeURIComponent("Pedido de orçamento para criação de site");
+const body = encodeURIComponent(
+  "Olá, João Pedro! Gostaria de um orçamento para criar um site.\n\nNome do negócio:\nO que o site precisa fazer:\nJá tem site ou domínio?\nPrazo desejado:\n",
+);
+---
+
+<BaseLayout title={`${title} | Simula e Poupa`} {description} {canonical}>
+  <Breadcrumb items={[{ label: "Início", href: base }, { label: title }]} />
+  <section class="panel service-intro" aria-labelledby="service-title">
+    <h1 id="service-title">{title}</h1>
+    <p>
+      Sou João Pedro, desenvolvedor e criador do Simula e Poupa. Faço sites para
+      empresas e profissionais que querem apresentar seus serviços e receber
+      contatos pela internet.
+    </p>
+    <p>
+      Pedir um orçamento é gratuito e sem compromisso. O desenvolvimento do site
+      é pago, com valor e prazo combinados antes de começar.
+    </p>
+    <a
+      class="action primary"
+      href={`mailto:${email}?subject=${subject}&body=${body}`}
+    >
+      Pedir orçamento por e-mail
+    </a>
+  </section>
+  <section class="panel" aria-labelledby="service-options">
+    <h2 id="service-options">O que posso desenvolver</h2>
+    <ul>
+      <li>Site institucional com serviços, endereço e canais de contato.</li>
+      <li>Página para divulgar um produto, serviço ou campanha.</li>
+      <li>Catálogo para apresentar produtos e receber pedidos de orçamento.</li>
+    </ul>
+    <p>
+      O botão abre seu aplicativo de e-mail com um modelo de pedido. Se
+      preferir, escreva diretamente para <a href={`mailto:${email}`}>{email}</a>
+      .
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .service-intro {
+    margin-block-end: 1rem;
+  }
+  .service-intro p {
+    max-inline-size: 65ch;
+  }
+</style>

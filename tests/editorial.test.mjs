@@ -325,6 +325,7 @@ export async function GET() {
         "ferramentas/planejamento/perdas-na-criacao/",
         "sobre/",
         "contato/",
+        "criacao-de-sites/",
         "privacidade/",
         "termos-de-uso/",
         "direitos-autorais/",
