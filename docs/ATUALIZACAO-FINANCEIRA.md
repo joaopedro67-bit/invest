@@ -51,3 +51,10 @@ Identificação textual em src/data/market-labels.json. Somente trocar por image
 ### Widgets oficiais do TradingView
 
 A documentação oferece o widget gratuito para incorporação em sites com atribuição. Os termos gerais restringem outros usos comerciais. Sem anuência específica sobre AdSense, a implementação aplica a oferta pública de incorporação ao gráfico informativo gratuito da página, sem cobrar acesso nem replicar os dados. https://www.tradingview.com/widget/ e https://www.tradingview.com/policies/ (seções 3 e 4). A cobertura por símbolo fica em src/data/tradingview-markets.json. Conferir https://www.tradingview.com/widget-docs/faq/data/ antes de ampliar a lista. O iframe não integra o fluxo de importação financeira.
+
+### Alternativas para os cinco índices sem incorporação
+
+- Investing.com oferece código de incorporação, mas não foi possível confirmar permissão comercial e cobertura dos símbolos exatos em conjunto. https://www.investing.com/webmaster-tools/technical-charts e https://www.investing.com/about-us/terms-and-conditions.
+- Vunelix anuncia widgets gratuitos. A página do gráfico avançado também orienta cadastrar o domínio, e os termos não esclarecem a exibição comercial dessas séries. https://vunelix.com/widgets/advanced-chart e https://vunelix.com/terms.
+- GuruFocus oferece widgets para sites, incluindo um mapa dos componentes do S&P 500. Esse mapa não é o gráfico da pontuação oficial do índice. https://www.gurufocus.com/news/2067652/elevate-your-website-with-gurufocus-widgets-a-new-feature-for-our-community.
+- Os símbolos SP500, DE30 e AU200 da IFC Markets são CFDs. Stockdio exige chave de aplicativo e Trading Economics orienta contratar um plano. https://www.ifcmarkets.com/en/company-news/margins-changes-indices-10042025, https://services.stockdio.com/howtouse e https://widgets.tradingeconomics.com/getting-started.

@@ -13,6 +13,10 @@ O Simula e Poupa é uma plataforma brasileira de educação financeira. A memór
 7. Identifique a etapa autorizada, seus critérios de conclusão e as alterações preexistentes antes de editar.
 8. Respeite as decisões já aprovadas. Mudanças nessas decisões exigem justificativa e autorização.
 
+## Retomada da missão de backlinks
+
+Quando a tarefa ativa for aquisição de backlinks, leia a [missão original](BACKLINKS_MISSION.md) e o [checkpoint de retomada](BACKLINKS_RESUME.md). Confira a base, o painel e o histórico antes de repetir qualquer pesquisa ou ação externa. Os arquivos BACKLINKS ficam no projeto local e são ignorados pelo Git. Se estiverem ausentes, recupere-os de um backup privado autorizado.
+
 ## Regras de trabalho
 
 - Avance de etapa ou fase somente com autorização expressa. As ideias do backlog são propostas.
@@ -44,6 +48,14 @@ O Simula e Poupa é uma plataforma brasileira de educação financeira. A memór
 9. Indique a próxima etapa recomendada e aguarde autorização para começar outra etapa.
 
 ## Economia de contexto
+
+### Skills sob demanda
+
+Use a descrição para decidir. Abra apenas o SKILL.md diretamente aplicável em .agents/skills ou no perfil do usuário. Leia referências só quando o passo exigir. Combine skills apenas para etapas distintas. Se uma skill pessoal faltar, use os comandos do projeto. Não liste nem carregue o catálogo inteiro.
+
+- Dados financeiros diários sob solicitação → sep-financeiro. SEO e CTR → sep-seo. Rotas PT/EN → sep-bilingue. Sitemap e alternâncias → sep-sitemap. Publicação expressamente autorizada → sep-publicar.
+- Para revisão, interface, acessibilidade, testes, PWA, CI e desempenho, selecione somente a especialidade pertinente. Prefira os recursos nativos já disponíveis para planilhas, PDFs, documentos e criação de skills.
+- Comece com rg e saídas curtas. RTK para logs extensos, CodeGraph para dependências complexas e Context Mode para textos longos sem segredos, somente sob demanda. Nunca habilite hooks globais ou envie arquivos privados. Caveman e Cavecrew só por pedido explícito. A skill não autoriza delegação, publicação nem ação externa.
 
 Execute npm run context no início. Use npm run context -- tema para consultar roadmap e decisões por assunto. Consulte históricos em docs/archive somente quando necessário. Mantenha STATUS e HANDOFF curtos, atualizando o estado vigente. Pesquise com rg antes de abrir arquivos extensos. Preserve as verificações necessárias.
 

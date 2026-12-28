@@ -29,3 +29,7 @@ coverage/
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
+
+# Checkpoints privados da aquisição de backlinks
+/BACKLINKS_*.md
+/BACKLINKS_DATABASE.csv

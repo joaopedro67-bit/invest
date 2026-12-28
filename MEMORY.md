@@ -1,5 +1,7 @@
 # Memória oficial
 
+24/12/2026 — As rotinas sep-financeiro, sep-seo, sep-bilingue, sep-sitemap e sep-publicar ficam em .agents/skills. No Windows as skills gerais ficam em ~/.agents/skills e os programas auxiliares em ~/.agents/tools. Não há dependência deles no site.
+
 24/12/2026 — Academia Financeira usa src/data/academy.json, academy-modules.ts e academy-paths.ts na mesma ordem. Chaves de progresso sep:academy:v1 por idioma guardam apenas rotas concluídas. Ao expandir, revisar índices de referências, ferramentas e resultados de tests/academy.test.mjs.
 
 O catálogo de bolsas contém TAIEX e Formosa com dados licenciados pelo portal governamental de Taiwan; a atualização manual lê CSVs oficiais e preserva as séries diárias e mensais separadas.

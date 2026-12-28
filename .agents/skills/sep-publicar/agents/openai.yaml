@@ -1,0 +1,5 @@
+interface:
+  display_name: "Simula e Poupa · Publicar"
+  short_description: "Validar e publicar no GitHub Pages com autorização"
+policy:
+  allow_implicit_invocation: false

@@ -1,5 +1,59 @@
 # Contexto para a próxima sessão
 
+28/12/2026 · Criação de sites. Página comercial em /criacao-de-sites/, acesso na home PT-BR, orçamento por e-mail e inclusão no sitemap. Prévia local com canonical e link conferidos. Publicação pendente.
+
+27/12/2026 · Backlinks: 259 fichas, 57 novas. DevElif confirmado em Chrome nativo e HTTP, sem nofollow. Zearches agendado para 16/01/2027 às 02h45 BRT. EdTechDir aguarda verificação. Painel e CSV privados sincronizados. A retomada está em BACKLINKS_RESUME.md, ignorado pelo Git.
+
+27/12/2026 · Zearches (202). O titular confirmou o e-mail e o diretório confirmou a primeira vaga gratuita, para 16/01/2027 às 05:45 UTC. Abrir a ficha sem login após a publicação e testar o link. DevElif (201) foi confirmado sem login, com `rel="noopener noreferrer"`.
+
+27/12/2026 · Redação Agro (2). Acompanhar resposta ao e-mail editorial enviado após autorização do titular. O Gmail confirmou o envio e o painel privado registra a data e a situação Pendente.
+
+27/12/2026 · Acompanhar a análise das fichas 3 e 5. No EdTechDir (8), o titular precisa confirmar o e-mail e comprovar o controle do domínio. Os três recebimentos foram validados no painel privado, assim como a preservação das fichas 4, 6 e 7.
+
+27/12/2026 · As propostas das fichas 4, 6 e 7 foram confirmadas em Enviados e registradas no painel privado. Acompanhar respostas e verificar a página externa antes de registrar um backlink como conquistado.
+
+27/12/2026 · Parcerias editoriais. 200 páginas externas verificadas e 37 destinos HTTP 200. Painel privado Backlinks/Pronto validado com Playwright 360 e 1440 px. Open Agriculture Technology confirmou a única sugestão autorizada (Cattle Profit Calculator), pendente de análise, sem link confirmado. Não reenviar nem contatar outros canais sem aprovação. Sem alteração no site.
+
+27/12/2026 · b7e51b0 e 0bf4b52 — 5 ferramentas PT/EN com prévia, atribuição opcional e entradas isoladas. 124 testes locais, CI e Pages aprovados. 600 URLs. Playwright validou os 10 widgets de produção em outra origem a 360 px. Relatório privado com 36 oportunidades. Sem envios ou inscrições. Aguardar autorização para contato.
+
+f0a3548 — Divulgação PT/EN publicada. Seis incorporações noindex com crédito opcional, 123 testes e 600 URLs. Aguardar autorização antes de contatos externos.
+
+8ee8ecb — 26/12/2026. Acompanhar CTR por consulta/URL, país, posição e dispositivo após novo rastreamento. Lighthouse local no Dow PT com acessibilidade 100, LCP móvel de 1,82 para 2,12 s. Validar dados de campo e CSS bloqueante antes de nova intervenção. Séries mensais de bolsas até fev/2026.
+
+f25a8af — Comparador mensal DJIA e resultados agro PT/EN publicados. 118 testes, Chrome 360 e 1366 px, 600 URLs verificadas. Comparar CTR por URL, país e dispositivo após rastreamento.
+
+f0722db — Transparência PT/EN e GA4 publicados. 118 testes, 600 HTTP 200, ads.txt e verificação nas duas homes conferidos. Motivo exato da recusa e cadastro dependem da conta AdSense.
+
+ae49d3e — 20 páginas PT/EN com exemplos e links, 4 conversores agrícolas, 118 testes aprovados. Pages confirmado com 600 URLs válidas (302 PT, 298 EN). Acompanhar CTR por mercado após rastreamento.
+
+9a236da — GitHub Pages publicado. 118 testes aprovados. Teste de cobertura do sitemap e hreflang em tests/site.test.mjs. 600 URLs válidas, 302 PT-BR e 298 EN.
+
+Acompanhar Dow Jones por consulta e URL em períodos equivalentes. O lote 286198b priorizou as páginas existentes. Evitar ampliar o catálogo sem nova autorização.
+
+Os títulos de busca ficam em src/data/search-titles.ts e são aplicados por BaseLayout.astro. Publicar somente com autorização expressa.
+
+Lote 6aba242 do roadmap 6.2. Cadastro em src/data/expansion.ts, gráficos em src/components/ExampleRange.astro e referências em tests/expansion.test.mjs. Acompanhar consultas por URL no Search Console após o rastreamento.
+
+24/12/2026 — Versão móvel PT/EN publicada em 9350d92 (HomePage, SiteHeader e CenterNavigation). 116 testes passaram. Playwright validou toque em 320, 360, 390 e 430 px. CI e Pages aprovados. Cinco controles inferiores, atalhos de salário e PWA conferidos em produção. Sitemap com 512 URLs.
+
+24/12/2026 — HomePage.astro publicada em d88c890 com salário líquido em destaque e juros compostos nos atalhos. 116 testes, CI e Pages aprovados. Links PT/EN, destinos e PWA responderam HTTP 200. Sitemap com 512 URLs.
+
+24/12/2026 — Identidade verde PT/EN publicada em 2292e1f. Barra lateral, ilustração vetorial, faixa de indicadores e tipografia. 116 testes aprovados, 10 páginas em três larguras. CI e Pages concluídos. Domínio público verificado em PT/EN, PWA acessível e sitemap com 512 URLs.
+
+24/12/2026 — Interface PT/EN publicada em 783bdc9. Menu compacto, prévias econômicas com dados locais, gráficos, formulários e correção do seletor de progresso da Academia. Verificação local e CI aprovadas (116 testes). Playwright em 360, 768 e 1440 px. Sitemap público com as mesmas 512 URLs. Core Web Vitals de campo ainda sem medição.
+
+24/12/2026 — Dicionário Financeiro publicado em /glossario/ e /en/glossary/ (7d1c232, 0e913c6). 60 novos pares e cinco existentes, busca e filtros em seis categorias. 116 testes aprovados, Chrome a 360 e 1366 px, 120 novos verbetes verificados no domínio e 512 URLs no sitemap público.
+
+24/12/2026 — A Academia ganhou acesso direto no menu, chamada na home, links para aulas nas calculadoras relacionadas e acesso no rodapé em PT/EN (4b1bbe2). Verificação completa com 115 testes e navegação real no Chrome a 360, 768 e 1440 px.
+
+24/12/2026 — Use AGENTS.md para escolher a skill sob demanda. RTK, CodeGraph e Context Mode testados localmente sem hooks. Nenhuma publicação nesta tarefa.
+
+24/12/2026 — Academia Financeira publicada em 0fb670d. 40 aulas por idioma em 11 módulos e 3 trilhas. npm run verify passou com 115 testes. Chrome validou os 80 exercícios, progresso e certificados. Sitemap público com 392 URLs únicas, incluindo 82 da Academia com canonical e alternâncias conferidos. Indexação pelo Google ainda sem medição.
+
+24/12/2026 — SEO baseado no GSC de 16 a 22/12. Três ferramentas BR com metadados e exemplos revisados. Links agrícolas mais relevantes na ferramenta de diesel EN. Auditoria e números em docs/SEO.md.
+
+Pesquisa de widgets alternativos registrada em docs/ATUALIZACAO-FINANCEIRA.md. Nenhuma opção confirmou cobertura do índice exato e uso gratuito em página monetizada. Sem alteração no site.
+
 Widgets oficiais do TradingView em português e inglês, carregados só por clique em iframe externo, com atribuição e link de privacidade. Ibovespa habilitado após confirmação de preços no Chrome. Os cinco demais índices têm consulta externa enquanto a exibição dos dados no widget gratuito não for confirmada. Os arquivos de séries locais continuam disponíveis.
 
 23/12/2026 — Revisão de D-1. Aplicar permissões gerais conforme origem e formato, sem exigir autorização individual adicional. Seis notas editoriais bilíngues em src/data/market-milestones.json, separadas das séries numéricas. Critérios em docs/ATUALIZACAO-FINANCEIRA.md.
@@ -170,3 +224,5 @@ Prévia de expansão: sete centrais novas no diretório, registros estruturados 
 Prévia com entrada da Home em sequência, cartões das centrais que se encaixam, gráfico decorativo breve e botão para rever. Efeitos desativados para movimento reduzido. Chrome confirmou sequência, repetição, navegação e larguras de 360 e 1280 px.
 
 16/12/2026 — Publicado o commit `7d2c257` no GitHub Pages com indexação mantida. Home e diretório `/centrais/` verificados em HTTPS; 13 centrais publicadas e 68 ferramentas na Home. Entrada da Home: 1,35 s; revelação na rolagem: 720 ms. `npm run verify`: 82 testes aprovados.
+
+- 2026-12-27T04:55-03:00 · Missão original recuperada do anexo com igualdade byte a byte e vinculada ao AGENTS.md e ao arquivo de retomada. Cinco arquivos verificados. Base e painel possuem 284 fichas, 9 pendentes e 1 backlink confirmado. Goal ativo, retomada após o lote 12.

@@ -1,5 +1,7 @@
 # Registro de decisões
 
+24/12/2026 — Aprovado pelo proprietário. Separar skills pessoais das rotinas do repositório. Usar ferramentas locais sob demanda para evitar contexto permanente, telemetria e alteração de hooks globais.
+
 24/12/2026 — Aprovado pelo proprietário. Academia estática com aulas em pares PT/EN, cálculos locais e progresso por idioma para manter as diferenças fiscais e de produto. Certificado simbólico impresso no navegador.
 
 Widgets oficiais do TradingView em português e inglês, carregados só por clique em iframe externo, com atribuição e link de privacidade. Ibovespa habilitado após confirmação de preços no Chrome. Os cinco demais índices têm consulta externa enquanto a exibição dos dados no widget gratuito não for confirmada. Os arquivos de séries locais continuam disponíveis.
