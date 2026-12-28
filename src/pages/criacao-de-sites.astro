@@ -16,44 +16,224 @@ const body = encodeURIComponent(
 
 <BaseLayout title={`${title} | Simula e Poupa`} {description} {canonical}>
   <Breadcrumb items={[{ label: "Início", href: base }, { label: title }]} />
-  <section class="panel service-intro" aria-labelledby="service-title">
-    <h1 id="service-title">{title}</h1>
-    <p>
-      Sou João Pedro, desenvolvedor e criador do Simula e Poupa. Faço sites para
-      empresas e profissionais que querem apresentar seus serviços e receber
-      contatos pela internet.
-    </p>
-    <p>
-      Pedir um orçamento é gratuito e sem compromisso. O desenvolvimento do site
-      é pago, com valor e prazo combinados antes de começar.
-    </p>
-    <a
-      class="action primary"
-      href={`mailto:${email}?subject=${subject}&body=${body}`}
-    >
-      Pedir orçamento por e-mail
-    </a>
+  <section class="panel studio">
+    <div>
+      <strong>JOÃO PEDRO · DESENVOLVIMENTO WEB</strong>
+      <h1>
+        Criação de sites <em>para o seu negócio</em>
+      </h1>
+      <p>
+        Eu criei o Simula e Poupa. Posso criar um site para seus clientes
+        conhecerem seu trabalho, consultarem produtos e pedirem um orçamento
+        pelo celular.
+      </p>
+      <a class="action primary" href="#projeto">
+        Escolher meu tipo de site ↓
+      </a>
+      <small>Orçamento gratuito e sem compromisso. Desenvolvimento pago.</small>
+    </div>
+    <figure>
+      <div class="browser" aria-hidden="true">
+        <div class="bar">● ● ●</div>
+        <div class="cover">
+          <svg viewBox="0 0 360 250" width="360" height="250">
+            <rect width="360" height="250" fill="#dfebd6" />
+            <circle cx="269" cy="83" r="52" fill="#efae72" />
+            <path fill="#92b299" d="M0 125 Q80 60 210 140 T360 80V250H0Z" />
+            <path fill="#356655" d="M0 170 Q70 215 230 135 T360 142V250H0Z" />
+            <path fill="#103d32" d="M0 186 Q92 145 210 201 T360 166V250H0Z" />
+            <path
+              fill="#ffefd4"
+              d="M100 250Q335 191 185 176Q90 166 212 151Q112 167 200 172Q365 186 177 250Z"
+            />
+          </svg>
+          <b>
+            Serra
+            <br />
+            Verde
+          </b>
+        </div>
+        <div class="strip">
+          Refúgios na natureza <span>Ver cabanas ↗</span>
+        </div>
+      </div>
+      <figcaption>Exemplo ilustrativo de site para uma pousada</figcaption>
+    </figure>
   </section>
-  <section class="panel" aria-labelledby="service-options">
-    <h2 id="service-options">O que posso desenvolver</h2>
-    <ul>
-      <li>Site institucional com serviços, endereço e canais de contato.</li>
-      <li>Página para divulgar um produto, serviço ou campanha.</li>
-      <li>Catálogo para apresentar produtos e receber pedidos de orçamento.</li>
-    </ul>
+  <section id="projeto">
+    <h2>O que você quer que o visitante faça?</h2>
     <p>
-      O botão abre seu aplicativo de e-mail com um modelo de pedido. Se
-      preferir, escreva diretamente para <a href={`mailto:${email}`}>{email}</a>
-      .
+      Escolha uma opção para abrir um pedido de orçamento no seu aplicativo de
+      e-mail. Você pode editar tudo antes de enviar.
+    </p>
+    {[
+      [
+        "Site institucional",
+        "Conhecer minha empresa",
+        "Mostre serviços, projetos, localização e formas de contato.",
+      ],
+      [
+        "Página de campanha",
+        "Pedir uma proposta",
+        "Apresente uma oferta, responda dúvidas e direcione o cliente para uma conversa.",
+      ],
+      [
+        "Catálogo digital",
+        "Explorar meus produtos",
+        "Organize fotos e detalhes por categoria e receba consultas sobre cada item.",
+      ],
+    ].map(([type, goal, detail], i) => (
+      <a
+        class="choice"
+        href={`mailto:${email}?subject=${subject}%20-%20${encodeURIComponent(type)}&body=${body}`}
+      >
+        <strong>
+          0{i + 1} / {type}
+        </strong>
+        <div>
+          <h3>{goal}</h3>
+          {detail}
+        </div>
+        <span>Pedir orçamento ↗</span>
+      </a>
+    ))}
+  </section>
+  <section class="panel closing">
+    <h2>Como funciona a contratação?</h2>
+    <p>
+      Conte o que sua empresa faz, se já tem domínio e quando gostaria de
+      colocar o site no ar. Com essas informações, combinamos o que será
+      entregue, o valor e o prazo antes de começar.
+    </p>
+    <p>
+      Prefere escrever direto? <a href={`mailto:${email}`}>{email}</a>
     </p>
   </section>
 </BaseLayout>
-
 <style>
-  .service-intro {
-    margin-block-end: 1rem;
+  .studio {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(1rem, 3vw, 3rem);
+    background: linear-gradient(115deg, var(--surface) 40%, var(--accent-soft));
   }
-  .service-intro p {
-    max-inline-size: 65ch;
+  .studio h1 {
+    font:
+      600 clamp(2.25rem, 4.1vw, 4.6rem)/1.04 Georgia,
+      serif;
+    letter-spacing: -0.045em;
+    margin: 1rem 0;
+  }
+  em,
+  strong,
+  .choice span {
+    color: var(--accent);
+  }
+  strong {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+  }
+  small {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--ink-muted);
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .browser {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #fffaf0;
+    color: #103d32;
+    box-shadow: 0 18px 32px #051e1926;
+    transform: rotate(2deg);
+  }
+  .bar {
+    padding: 0.45rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2rem;
+  }
+  .cover {
+    position: relative;
+    container-type: inline-size;
+  }
+  .cover svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cover b {
+    position: absolute;
+    left: 7%;
+    top: 10%;
+    font:
+      normal 12cqw/0.9 Georgia,
+      serif;
+    letter-spacing: -0.05em;
+  }
+  .strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4%;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .strip span {
+    background: #103d32;
+    color: white;
+    border-radius: 2rem;
+    padding: 0.45rem 0.8rem;
+  }
+  figcaption {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  #projeto {
+    margin: 3rem auto;
+    scroll-margin-top: 7rem;
+  }
+  .choice {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .choice h3 {
+    margin: 0 0 0.3rem;
+  }
+  .choice span {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+  .choice:is(:hover, :focus-visible) {
+    background: var(--accent-soft);
+  }
+  .closing {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 960px) {
+    .studio,
+    .choice {
+      grid-template-columns: 1fr;
+    }
+    .choice {
+      gap: 0.5rem;
+    }
+    figure {
+      width: min(95%, 420px);
+      margin: auto;
+    }
   }
 </style>
