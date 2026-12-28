@@ -2089,4 +2089,14 @@ const goalsHref = base + (english ? "en/goals/" : "objetivos/");
       font-size: 0.76rem;
     }
   }
+  @media screen and (max-width: 73.99rem) {
+    :global(:root:not([data-light]):not([data-high-contrast])) .hero .stage {
+      --surface: #080b0a;
+      --accent-soft: #143226;
+      background:
+        radial-gradient(ellipse 46% 42% at 88% 24%, #09523b, transparent),
+        linear-gradient(145deg, #060807 50%, #0b2018);
+      box-shadow: inset 0 -1px #294639;
+    }
+  }
 </style>

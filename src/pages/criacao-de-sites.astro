@@ -2,9 +2,9 @@
 import Breadcrumb from "../components/Breadcrumb.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Criação de sites para negócios";
+const title = "Criação de sites com WhatsApp a partir de R$ 200";
 const description =
-  "Contrate João Pedro, criador do Simula e Poupa, para desenvolver o site do seu negócio. Peça um orçamento e conte o que precisa.";
+  "Site simples com botão de WhatsApp por R$ 200 ou site com várias páginas por R$ 300. Compare os formatos e peça um orçamento gratuito a João Pedro.";
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const email = "simulaepoupa@gmail.com";
@@ -20,7 +20,7 @@ const body = encodeURIComponent(
     <div>
       <strong>JOÃO PEDRO · DESENVOLVIMENTO WEB</strong>
       <h1>
-        Criação de sites <em>para o seu negócio</em>
+        Criação de sites <em>com WhatsApp</em>
       </h1>
       <p>
         Eu criei o Simula e Poupa. Posso criar um site para seus clientes
@@ -174,6 +174,14 @@ const body = encodeURIComponent(
     updateQuote();
   </script>
   <section class="panel closing">
+    <h2>Site simples ou com várias páginas?</h2>
+    <p>
+      Para uma barbearia que quer mostrar preços, horários e um botão de
+      agendamento pelo WhatsApp, uma página de R$ 200 reúne tudo no mesmo lugar.
+      Se você tem uma empresa de reformas e quer separar serviços, fotos de
+      obras e contato no menu, o site de R$ 300 permite enviar ao cliente o link
+      de cada página.
+    </p>
     <h2>Como funciona a contratação?</h2>
     <p>
       Conte o que sua empresa faz, se já tem domínio e quando gostaria de
@@ -350,6 +358,29 @@ const body = encodeURIComponent(
     figure {
       width: min(95%, 420px);
       margin: auto;
+    }
+  }
+  @media (max-width: 960px) {
+    :global(:root:not([data-light]):not([data-high-contrast])) .studio {
+      background: linear-gradient(165deg, #060807 55%, #103c29);
+    }
+    .quiz fieldset {
+      margin-bottom: 1rem;
+    }
+    .quiz label {
+      padding: 0.85rem;
+      gap: 0.55rem;
+    }
+    .quiz .action,
+    .studio .action {
+      width: 100%;
+      justify-content: center;
+    }
+    .quote {
+      border-top: 3px solid var(--accent);
+    }
+    .browser {
+      transform: none;
     }
   }
 </style>

@@ -655,7 +655,7 @@ const menu = [
 
   @media screen and (max-width: 73.99rem) {
     :global(:root:not([data-high-contrast])) .site-header {
-      background: #062f26;
+      background: var(--mobile-bar, #062f26);
       border: 0;
       color: #effaf4;
     }
@@ -666,7 +666,7 @@ const menu = [
       border-color: #285447;
       --ink-muted: #d9f3e3;
       --accent: #c1ff92;
-      --surface: #062f26;
+      --surface: var(--mobile-bar, #062f26);
       --accent-soft: #1a473a;
     }
     :global(:root:not([data-high-contrast])) .primary-menu a[aria-current] {

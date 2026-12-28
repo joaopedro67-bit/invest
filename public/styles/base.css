@@ -620,6 +620,7 @@ summary:focus-visible {
   }
   :root:not([data-high-contrast]):not([data-light]) {
     --surface-muted: #000000;
+    --mobile-bar: #060807;
     --surface: #0c100e;
     --accent: #a6f2a0;
     --accent-soft: #103c29;
