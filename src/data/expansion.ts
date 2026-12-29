@@ -903,4 +903,41 @@ export const expansion = [
     "Multiplique a diferença em watts pelo uso anual e divida por mil. Compare lâmpadas com luminosidade semelhante.",
     "Multiply watt savings by annual hours and divide by a thousand. Compare bulbs with similar light output.",
   ),
+  define(
+    "Economia doméstica",
+    "caixas-piso",
+    "flooring-boxes",
+    "Caixas de piso para dois cômodos",
+    "Flooring Boxes for Two Rooms",
+    [
+      ["Área do primeiro cômodo (m²)", "First room area (sq ft)", 5, 0, 10000],
+      ["Área do segundo cômodo (m²)", "Second room area (sq ft)", 5, 0, 10000],
+      ["Reserva para cortes (%)", "Waste allowance (%)", 0, 0, 100],
+      ["Cobertura por caixa (m²)", "Coverage per box (sq ft)", 2, 0.01, 1000],
+      ["Preço por caixa (R$)", "Price per box ($)", 100, 0, 100000],
+    ],
+    [
+      ["Caixas na compra conjunta (un.)", "Boxes bought together"],
+      ["Caixas compradas separadamente (un.)", "Boxes bought separately"],
+      ["Custo conjunto", "$Combined cost"],
+      ["Custo separado", "$Separate cost"],
+    ],
+    (first, second, waste, coverage, price) => {
+      const allowance = 1 + waste / 100;
+      const boxes = (area: number) => {
+        const quotient = (area * allowance) / coverage;
+        // Collapse floating-point noise at an exact box boundary.
+        const whole = Math.round(quotient);
+        return Math.abs(quotient - whole) <=
+          Number.EPSILON * Math.max(1, quotient) * 4
+          ? whole
+          : Math.ceil(quotient);
+      };
+      const combined = boxes(first + second);
+      const separate = boxes(first) + boxes(second);
+      return [combined, separate, combined * price, separate * price];
+    },
+    "Some as áreas revestidas, aplique a reserva e divida pela área de cada caixa. Arredonde para cima. Compare com o arredondamento de cada ambiente. A compra conjunta pressupõe o mesmo piso e lote compatível. Digite zero para o segundo cômodo quando não houver.",
+    "Add both floor areas, multiply by the waste allowance, divide by box coverage and round up. Compare with rounding each room individually. Combine only compatible flooring from the same lot. Enter zero when there is no second room.",
+  ),
 ];

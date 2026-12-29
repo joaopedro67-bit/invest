@@ -17,10 +17,15 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "Descubra quantos metros quadrados cabem no orçamento da obra, descontando despesas adicionais.",
   },
+  "caixas-piso": {
+    title: "Calculadora de caixas de piso para dois cômodos",
+    description:
+      "Calcule quantas caixas de piso comprar para dois cômodos, incluindo reserva para cortes. Compare custo da compra conjunta com caixas separadas.",
+  },
   "arrendamento-rural": {
     title: "Calculadora de arrendamento rural por safra",
     description:
-      "Simule o custo do arrendamento rural em sacas e reais para comparar o desembolso ao longo das safras.",
+      "Converta o arrendamento em sacas por hectare para reais por safra. Informe a área, o preço da saca e o número de safras e veja o custo total.",
   },
   aposentadoria: {
     title: "Simulador de aposentadoria complementar",
@@ -100,7 +105,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-viagem": {
     title: "Calculadora de custo de viagem",
     description:
-      "Planeje os gastos de uma viagem e calcule o custo estimado por pessoa com os valores do grupo.",
+      "Some combustível, pedágios e gastos compartilhados para estimar o custo total da viagem e por pessoa. Use sua distância de ida e volta e o pedágio informado.",
   },
   "diesel-rural": {
     title: "Calculadora de diesel por hectare",

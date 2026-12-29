@@ -216,10 +216,10 @@ export const usTools: Record<string, UsTool> = {
       "At $60,000 in pay, a 6% employee contribution, and a 50% match on the first 6%, annual employee contributions are $3,600 and the annual match is $1,800.",
     question: "Does the calculator check contribution limits or vesting?",
     answer:
-      "Use your plan rules and current IRS limits to review the assumptions. Actual plans may match per paycheck, apply vesting rules, or limit eligible compensation.",
+      "The IRS announced a $25,500 base employee deferral limit for 2027. Catch-up amounts and eligibility depend on age and plan rules. This calculator does not apply those limits or check vesting. Review your plan before entering a percentage.",
     source: [
-      "IRS 401(k) plan overview",
-      "https://www.irs.gov/retirement-plans/401k-plans",
+      "IRS 401(k) contribution limits for 2027",
+      "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
     ],
   },
   "roth-ira-calculator": {

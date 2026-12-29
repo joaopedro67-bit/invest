@@ -8,6 +8,94 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/custo-construcao/": {
+    heading:
+      "Separe os materiais vendidos em caixas do orçamento por metro quadrado",
+    example:
+      "Uma estimativa por metro quadrado ajuda a começar o orçamento. Para cotar o piso, use a área que será revestida, a reserva para cortes e a cobertura indicada na embalagem. Confira se esse custo já está contemplado na estimativa da obra antes de somá-lo.",
+    target: "ferramentas/calculo/caixas-piso/",
+    label: "Comparar quantas caixas de piso comprar para dois cômodos",
+  },
+  "en/construction-cost-calculator/": {
+    heading:
+      "Estimate separately priced materials before adding them to your budget",
+    example:
+      "A project estimate based on square feet is useful for a first budget. For a flooring quote, measure only the areas to be covered and use the coverage printed on the box. Check whether the base estimate already includes flooring before adding the material quote.",
+    target: "en/flooring-boxes-calculator/",
+    label: "Compare flooring boxes for two rooms",
+  },
+
+  "ferramentas/calculo/custo-viagem/": {
+    heading: "Como somar gasolina e pedágio na ida e volta?",
+    example:
+      "Em uma viagem de 240 km por trecho, informe 480 km de distância total. Se o carro faz 12 km/L e o litro custa R$ 6, o combustível sai por R$ 240. Some R$ 60 de pedágio dos dois sentidos e divida por três pessoas: R$ 100 por viajante. A ferramenta usa o total de pedágio que você informar e não consulta praças por rota.",
+    target: "ferramentas/calculo/consumo-combustivel/",
+    label: "Calcular o gasto de combustível em um trecho",
+    extra: [
+      "ferramentas/calculo/divisao-despesas/",
+      "Dividir uma despesa em partes iguais",
+    ],
+  },
+  "ferramentas/calculo/reajuste-salarial/": {
+    heading: "Quanto um aumento muda meu salário bruto e meu poder de compra?",
+    example:
+      "Um reajuste de 6% sobre R$ 3.000 acrescenta R$ 180 ao mês. Se a inflação no mesmo período foi de 4%, o ganho real é cerca de 1,92%, pois 1,06 dividido por 1,04 é aproximadamente 1,0192. Informe o percentual do seu acordo ou o percentual que quer simular.",
+    target: "ferramentas/calculo/salario-liquido/",
+    label: "Estimar quanto sobra após os descontos do salário",
+  },
+  "ferramentas/calculo/arrendamento-rural/": {
+    heading: "Que parte da colheita paga o arrendamento?",
+    example:
+      "Com aluguel equivalente a 10 sacas por hectare e preço de R$ 120 por saca, o custo é de R$ 1.200 por hectare na safra. Se a colheita esperada for de 50 sacas por hectare, o aluguel equivale a 20% da produção. Inclua o arrendamento entre as despesas antes de estimar o lucro. Use o preço e a referência de safra do seu contrato para simular.",
+    target: "ferramentas/calculo/lucro-hectare/",
+    label: "Estimar o lucro da safra com o arrendamento nos custos",
+    extra: [
+      "ferramentas/calculo/produtividade-graos/",
+      "Calcular sacas colhidas por hectare",
+    ],
+  },
+  "ferramentas/calculo/divisao-despesas/": {
+    heading: "Como dividir R$ 100 entre três pessoas sem sobrar centavos?",
+    example:
+      "Duas pessoas pagam R$ 33,33 e uma paga R$ 33,34. O centavo extra fica com uma única pessoa para a soma fechar em R$ 100. Esta ferramenta divide um total em partes iguais. Para uma viagem, some primeiro combustível, pedágio e demais gastos compartilhados.",
+    target: "ferramentas/calculo/custo-viagem/",
+    label: "Calcular quanto custa a viagem por pessoa",
+  },
+  "en/trip-cost-calculator/": {
+    heading: "How do I use miles and MPG for a US road trip?",
+    example:
+      "For a 300-mile round trip at 25 US mpg and $3.50 per US gallon, fuel costs $42. To reproduce it in the form, convert to about 482.8 km, 10.63 km/L and $0.925/L. Add manually estimated round-trip tolls and shared expenses before splitting the total.",
+    target: "en/split-expenses-calculator/",
+    label: "Split another shared expense evenly",
+    description:
+      "Estimate total road trip costs and the amount per traveler. Add fuel, tolls, lodging and other shared costs, with a worked US miles and MPG example.",
+  },
+  "en/savings-calculator/": {
+    heading: "How much per month gets me to my savings goal?",
+    example:
+      "For a $2,400 goal, a $600 starting balance and 12 months to save, set aside $150 per month. If you can set aside $100 instead, allow 18 months. The estimate assumes no interest and uses the remaining amount, so there is no need to guess a return for a short-term purchase.",
+    target: "en/emergency-fund-calculator/",
+    label: "Estimate a separate emergency fund target",
+  },
+  "ferramentas/calculo/caixas-piso/": {
+    heading: "Quantas caixas de piso preciso comprar para dois cômodos?",
+    example:
+      "Dois ambientes de 12 e 5 m², com 10% de reserva e caixas de 2,2 m², pedem 9 caixas se o mesmo modelo e lote puderem ser compartilhados. Comprando para cada ambiente separadamente, são 6 caixas para o primeiro e 3 para o segundo. Para ver quando o arredondamento muda a compra, teste dois espaços de 5 m², sem reserva, com caixas de 2 m²: 5 caixas juntas ou 6 separadas.",
+    target: "ferramentas/calculo/custo-construcao/",
+    label: "Planejar o orçamento completo da obra",
+    description:
+      "Calcule quantas caixas de piso comprar para dois cômodos, incluindo reserva para cortes. Compare custo da compra conjunta com caixas separadas.",
+  },
+  "en/flooring-boxes-calculator/": {
+    heading: "Can buying flooring for two rooms together save a box?",
+    example:
+      "Two rooms measuring 105 sq ft each need 210 sq ft before waste. With 10% extra and 25 sq ft per box, buy 10 boxes together or 5 boxes per room. At 100 sq ft per room, zero waste and 24 sq ft per box, the result is 9 boxes together versus 10 separately. Pool leftovers only when both rooms use compatible flooring from the same product lot.",
+    target: "en/construction-cost-calculator/",
+    label: "Estimate the rest of the construction budget",
+    description:
+      "Compare flooring boxes and cost for two rooms together or separately. Enter square feet, waste allowance, box coverage and price per box.",
+  },
+
   "ferramentas/calculo/plantio-hectare/": {
     heading: "Como comparar o custo de plantio entre áreas?",
     example:
@@ -163,9 +251,9 @@ export const guides: Partial<Record<string, Guide>> = {
       "Read the monthly US CPI-U series and calculate inflation over one month or a year using index levels from the same series.",
   },
   "ferramentas/calculo/consorcio/": {
-    heading: "Quanto custa uma carta de R$ 50 mil em 60 meses?",
+    heading: "Quanto custa uma carta de R$ 150 mil em 60 meses?",
     example:
-      "Com administração total de 15% e reserva de 2%, a soma chega a R$ 58.500, ou R$ 975 por mês sem seguro. Um seguro mensal de R$ 25 eleva o desembolso para R$ 60 mil. Confira no contrato os reajustes e as regras de devolução da reserva antes de comparar com um financiamento.",
+      "Com administração total de 15% e reserva de 2%, a soma chega a R$ 175.500, ou R$ 2.925 por mês sem seguro. Um seguro mensal de R$ 25 eleva o desembolso para R$ 177.000. Confira no contrato os reajustes e as regras de devolução da reserva antes de comparar com um financiamento.",
     target: "ferramentas/juros-compostos/",
     label: "Simular aportes mensais para juntar o valor da carta",
   },

@@ -463,7 +463,7 @@ test("os quatro objetivos têm destinos reais sob o caminho base", async () => {
   ];
 
   assert.equal(html.match(/<button\b[^>]*\bdata-filter\b/g)?.length, 5);
-  assert.equal(html.match(/data-group=/g)?.length, 114);
+  assert.equal(html.match(/data-group=/g)?.length, 115);
   assert.doesNotMatch(
     html,
     /Converter dólar e euro|O que você quer fazer agora/,

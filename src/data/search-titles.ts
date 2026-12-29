@@ -1,4 +1,22 @@
 const titles: Record<string, string> = {
+  "en/flooring-boxes-calculator/":
+    "Flooring Box Calculator: Two Rooms, Waste and Cost",
+  "ferramentas/calculo/caixas-piso/":
+    "Calculadora de piso: caixas para dois cômodos e custo",
+  "en/401k-calculator/":
+    "401(k) Calculator: Employer Match and Projected Balance",
+  "en/savings-calculator/":
+    "Savings Goal Calculator: Monthly Savings or Time to Goal",
+  "en/trip-cost-calculator/":
+    "Road Trip Cost Calculator: Fuel, Tolls and Cost per Person",
+  "ferramentas/calculo/divisao-despesas/":
+    "Calculadora para dividir despesas igualmente",
+  "ferramentas/calculo/arrendamento-rural/":
+    "Calculadora de arrendamento rural em sacas por hectare",
+  "ferramentas/calculo/reajuste-salarial/":
+    "Calculadora de aumento salarial: percentual e novo bruto",
+  "ferramentas/calculo/custo-viagem/":
+    "Calculadora de viagem: combustível, pedágio e divisão",
   "ferramentas/custo-de-racao/":
     "Custo de ração na engorda: por animal e kg de ganho",
   "ferramentas/calculo/produtividade-graos/":

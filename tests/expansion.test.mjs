@@ -47,9 +47,10 @@ const expected = {
   "custo-refeicao": 90,
   "latas-tinta": 3,
   "economia-led": 73,
+  "caixas-piso": 5,
 };
-test("44 cenários de referência e limites", () => {
-  assert.equal(expansion.length, 44);
+test("cenários de referência e limites da expansão", () => {
+  assert.equal(expansion.length, Object.keys(expected).length);
   for (const { tool } of expansion) {
     const result = evaluate(
       tool,
@@ -59,10 +60,33 @@ test("44 cenários de referência e limites", () => {
       Math.abs(Object.values(result)[0] - expected[tool.slug]) < 1e-7,
       tool.slug,
     );
-    assert.equal(Object.keys(result).length, 2);
+    assert.equal(
+      Object.keys(result).length,
+      tool.slug === "caixas-piso" ? 4 : 2,
+    );
     evaluate(
       tool,
       tool.fields.map((f) => f.min),
     );
   }
+});
+
+test("caixas inteiras na compra conjunta e separada, com reserva e um único cômodo", () => {
+  const { tool } = expansion.find(({ tool }) => tool.slug === "caixas-piso");
+  assert.deepEqual(
+    Object.values(evaluate(tool, [5, 5, 0, 2, 100])),
+    [5, 6, 500, 600],
+  );
+  assert.deepEqual(
+    Object.values(evaluate(tool, [12, 5, 10, 2.2, 90])),
+    [9, 9, 810, 810],
+  );
+  assert.deepEqual(
+    Object.values(evaluate(tool, [0.3, 0, 0, 0.1, 9])),
+    [3, 3, 27, 27],
+  );
+  assert.deepEqual(
+    Object.values(evaluate(tool, [100, 100, 0, 24, 40])),
+    [9, 10, 360, 400],
+  );
 });
