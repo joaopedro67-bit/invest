@@ -7,6 +7,36 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       { title: tool.title, description: tool.description },
     ]),
   ),
+  "custo-anual-carro": {
+    title: "Quanto custa manter um carro? Seguro, IPVA e custo por km",
+    description:
+      "Some combustível, seguro, IPVA informado e revisão. Estime o gasto anual do carro e quanto cada quilômetro custa sem incluir depreciação.",
+  },
+  "custos-compra-imovel": {
+    title: "Compra de imóvel: quanto falta pagar na assinatura?",
+    description:
+      "Some entrada, ITBI e cartório com os valores que você apurou. Desconte o sinal já pago e veja quanto reservar para fechar a compra do imóvel.",
+  },
+  "hora-freelancer": {
+    title: "Quanto cobrar por hora como freelancer? Calcule sua tarifa",
+    description:
+      "Calcule o valor da hora freelancer com retirada mensal, despesas e horas faturáveis. Veja como o tempo sem cobrança afeta seu orçamento.",
+  },
+  "taxa-marketplace": {
+    title: "Taxas de marketplace: calcule quanto sobra por venda",
+    description:
+      "Desconte comissão, tarifa fixa e frete do vendedor. Veja o repasse líquido de uma venda e o total de taxas com os valores do seu contrato.",
+  },
+  "vazamento-agua": {
+    title: "Vazamento de água: calcule litros perdidos e custo mensal",
+    description:
+      "Meça o vazamento em litros por hora e estime o desperdício em reais por dia ou mês com a tarifa por mil litros da sua conta.",
+  },
+  "latas-tinta": {
+    title: "Quantas latas de tinta comprar para duas demãos?",
+    description:
+      "Calcule latas de tinta e custo da pintura com área líquida das paredes, número de demãos e rendimento por lata. Veja como descontar portas e janelas.",
+  },
   "feno-materia-seca": {
     title: "Custo do feno por kg de matéria seca | Calculadora",
     description:
@@ -150,7 +180,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "energia-eletrica": {
     title: "Calculadora de consumo de energia elétrica",
     description:
-      "Estime o consumo em kWh e o gasto de um aparelho elétrico conforme potência, horas de uso e tarifa.",
+      "Converta watts e horas de uso em kWh por mês. Informe a tarifa da sua conta para estimar quanto um ou mais aparelhos custam em reais.",
   },
   "equilibrio-rural": {
     title: "Calculadora de ponto de equilíbrio rural",
@@ -165,7 +195,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   ferias: {
     title: "Calculadora de férias e adicional de 1/3",
     description:
-      "Simule a remuneração dos dias de férias e o adicional constitucional com as informações do seu salário.",
+      "Calcule as férias proporcionais aos dias de descanso e o terço constitucional. Veja o total bruto antes dos descontos, sem venda de dias.",
   },
   "financiamento-veiculos": {
     title: "Simulador de financiamento de veículos",
@@ -205,7 +235,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   importacao: {
     title: "Calculadora de impostos de importação",
     description:
-      "Estime o custo de uma encomenda importada conforme mercadoria, frete, seguro e hipóteses tributárias.",
+      "Estime o total em reais de uma compra internacional com frete e seguro. Compare Remessa Conforme e fora do programa com o mesmo câmbio e ICMS.",
   },
   "independencia-financeira": {
     title: "Simulador de independência financeira",
@@ -300,7 +330,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "sac-price": {
     title: "Simulador SAC e Price: compare parcelas",
     description:
-      "Compare prestações e juros estimados pelos sistemas SAC e Price usando o mesmo valor, taxa e prazo.",
+      "Compare SAC e Price com a mesma entrada, taxa mensal e prazo. Veja a diferença na primeira prestação e nos juros pagos ao longo do financiamento.",
   },
   "seguro-desemprego": {
     title: "Calculadora de seguro-desemprego",
@@ -315,7 +345,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "salario-liquido": {
     title: "Calculadora de salário líquido (INSS e IRRF)",
     description:
-      "Estime o salário líquido após INSS, IRRF e outros descontos. Confira as premissas e o valor que pode chegar à conta.",
+      "Quanto cai na conta? Informe o salário bruto, os dependentes e outros descontos para estimar o salário líquido mensal e conferir cada dedução.",
   },
   "transporte-producao": {
     title: "Calculadora de custo de transporte da produção",
@@ -365,7 +395,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "reserva-de-emergencia": {
     title: "Calculadora de reserva de emergência",
     description:
-      "Estime o valor de uma reserva de emergência usando despesas essenciais, meses de cobertura e o saldo já guardado.",
+      "Escolha quantos meses de despesas essenciais quer cobrir. Desconte o saldo reservado e calcule quanto guardar por mês para chegar à meta.",
   },
   "perdas-na-criacao": {
     title: "Simulador de perdas e mortalidade animal",

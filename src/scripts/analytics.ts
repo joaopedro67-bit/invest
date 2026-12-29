@@ -69,7 +69,7 @@ export function track(
     | "calculator_use"
     | "simulation_complete"
     | "simulation_share"
-    | "whatsapp_click"
+    | "click_whatsapp"
     | "file_download"
     | "spreadsheet_product_click"
     | "spreadsheet_checkout_click",

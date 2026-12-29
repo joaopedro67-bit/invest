@@ -1,4 +1,42 @@
 const titles: Record<string, string> = {
+  "ferramentas/calculo/importacao/":
+    "Imposto de importação com frete e ICMS | Remessa Conforme",
+  "ferramentas/calculo/ferias/":
+    "Calculadora de férias com 1/3: simule 10, 20 ou 30 dias",
+  "ferramentas/calculo/energia-eletrica/":
+    "Consumo de energia por aparelho: calcule kWh e custo mensal",
+  "ferramentas/calculo/custo-anual-carro/":
+    "Quanto custa manter um carro? Seguro, IPVA e custo por km",
+  "ferramentas/calculo/custos-compra-imovel/":
+    "Compra de imóvel: quanto falta pagar na assinatura?",
+  "ferramentas/calculo/hora-freelancer/":
+    "Quanto cobrar por hora como freelancer? Calcule sua tarifa",
+  "ferramentas/reserva-de-emergencia/":
+    "Reserva de emergência: quanto guardar por mês?",
+  "ferramentas/calculo/taxa-marketplace/":
+    "Taxas de marketplace: calcule quanto sobra por venda",
+  "ferramentas/calculo/vazamento-agua/":
+    "Vazamento de água: calcule litros perdidos e custo mensal",
+  "ferramentas/calculo/sac-price/":
+    "SAC ou Price? Compare primeira parcela e juros totais",
+  "ferramentas/calculo/latas-tinta/":
+    "Quantas latas de tinta comprar para duas demãos?",
+  "en/cash-to-close-calculator/":
+    "Cash to Close Calculator: Subtract Your Earnest Money",
+  "en/emergency-fund-calculator/":
+    "Emergency Fund Calculator: Target and Monthly Savings",
+  "en/mortgage-refinance-calculator/":
+    "Mortgage Refinance Break-Even Calculator with Closing Costs",
+  "en/trade-in-equity-calculator/":
+    "Negative Equity Trade-In Calculator: Offer vs. Payoff",
+  "en/shift-differential-calculator/":
+    "Night Shift Differential Calculator: Extra and Total Pay",
+  "en/split-expenses-calculator/":
+    "Split Expenses Calculator: Divide a Bill to the Cent",
+  "en/home-loan-amortization-calculator/":
+    "Home Loan Amortization: Fixed Payment vs. Fixed Principal",
+  "en/marketplace-fees-calculator/":
+    "Marketplace Fee Calculator: Net Payout After Shipping",
   "ferramentas/calculo/custo-producao-unitario/":
     "Custo de produção unitário: calcule o custo por peça",
   "ferramentas/calculo/maquinas-agricolas/":
@@ -127,7 +165,7 @@ const titles: Record<string, string> = {
   "": "Calculadoras financeiras grátis para seu dia a dia",
   "en/": "Free Calculators for Money, Work and Everyday Costs",
   "ferramentas/calculo/salario-liquido/":
-    "Salário líquido: calcule quanto cai na conta",
+    "Calculadora de salário líquido: INSS, IRRF e descontos",
   "en/take-home-pay-calculator/":
     "Take-Home Pay Calculator: Net Pay After Deductions",
   "ferramentas/calculo/ltv/":

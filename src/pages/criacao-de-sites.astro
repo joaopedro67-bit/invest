@@ -129,7 +129,7 @@ const faq = [
   <Breadcrumb
     items={[{ label: "Início", href: base }, { label: "Criação de sites" }]}
   />
-  <div class="studio">
+  <div class="studio" data-contact-url={phone}>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="wa-icon" viewBox="0 0 24 24">
         <path
@@ -376,7 +376,8 @@ const faq = [
       event.target instanceof Element &&
       event.target.closest<HTMLAnchorElement>("a[data-wa]");
     if (!link || !event.isTrusted) return;
-    track("whatsapp_click", {
+    if (link.origin + link.pathname !== studio.dataset.contactUrl) return;
+    track("click_whatsapp", {
       placement: link.dataset.wa!,
       service: link.dataset.service ?? "geral",
     });

@@ -9,6 +9,162 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/salario-liquido/": {
+    heading: "Como conferir os descontos do holerite?",
+    example:
+      "Faça uma simulação sem outros descontos e anote o líquido. Se houver R$ 120 de plano de saúde e R$ 45 de coparticipação descontados depois dos impostos, repita com R$ 165 nesse campo. O líquido diminui em R$ 165. Não inclua novamente o INSS e o IRRF já calculados.",
+    target: "ferramentas/calculo/bruto-para-liquido-alvo/",
+    label: "Calcular o salário bruto para receber o líquido desejado",
+  },
+  "ferramentas/calculo/importacao/": {
+    heading: "O frete já está no valor da compra?",
+    example:
+      "Se o pedido custou US$ 48 no total, sendo US$ 8 de transporte e seguro, preencha US$ 40 em mercadorias e US$ 8 no campo seguinte. Com câmbio ilustrativo de R$ 5, o valor antes de tributos é R$ 240. Inserir US$ 48 e somar o frete outra vez elevaria essa base para R$ 280.",
+    target: "ferramentas/parcela-ou-a-vista/",
+    label: "Comparar o total da compra à vista e parcelado",
+  },
+  "ferramentas/calculo/ferias/": {
+    heading: "Quanto dão 20 dias de férias com salário de R$ 3.600?",
+    example:
+      "Divida R$ 3.600 por 30 e multiplique pelos 20 dias de descanso. São R$ 2.400 de férias e R$ 800 de adicional, totalizando R$ 3.200 brutos. Para comparar com 30 dias, mude apenas a duração. O total passa a R$ 4.800. Os dias trabalhados fora das férias não entram nessa soma.",
+    target: "ferramentas/calculo/salario-liquido/",
+    label: "Simular o salário líquido de um mês normal",
+  },
+  "ferramentas/calculo/energia-eletrica/": {
+    heading: "Quanto custa usar um aparelho de 1.500 W por meia hora?",
+    example:
+      "Digite 0,5 hora por dia. Em 30 dias, um aparelho de 1.500 W ligado nessa potência consome 22,5 kWh. A R$ 0,90/kWh, são R$ 20,25 no mês. Para equipamentos que desligam automaticamente, use o tempo efetivo de funcionamento.",
+    target: "ferramentas/calculo/energia-solar/",
+    label: "Estimar o retorno de um sistema de energia solar",
+  },
+  "ferramentas/calculo/custo-anual-carro/": {
+    heading: "Como incluir o IPVA sem contar o imposto duas vezes?",
+    example:
+      "Considere R$ 600 mensais de uso, R$ 1.800 de seguro anual, R$ 1.200 de IPVA e R$ 600 de revisão. Informe R$ 1.800 em taxas e revisão e deixe o IPVA fora do gasto mensal. O total é R$ 10.800 por ano. Em 12.000 km, são R$ 0,90/km.",
+    target: "ferramentas/calculo/consumo-combustivel/",
+    label: "Separar o custo de combustível por km",
+  },
+  "ferramentas/calculo/custos-compra-imovel/": {
+    heading: "Como descontar o sinal da entrada?",
+    example:
+      "Se a entrada combinada é R$ 60 mil e o vendedor já recebeu R$ 8 mil dela, mantenha a entrada integral no primeiro campo. Some R$ 5 mil de ITBI e R$ 2 mil de cartório no campo de custos. Com o sinal de R$ 8 mil, faltam R$ 59 mil. Use os valores locais da sua negociação.",
+    target: "ferramentas/calculo/sac-price/",
+    label: "Comparar parcelas SAC e Price para o saldo financiado",
+  },
+  "ferramentas/calculo/hora-freelancer/": {
+    heading: "E se só metade do mês for faturável?",
+    example:
+      "De 160 horas disponíveis, suponha que 80 sejam dedicadas a projetos pagos e as outras a propostas, administração e prospecção. Para cobrir R$ 4.000 de retirada e R$ 800 de despesas, divida R$ 4.800 por 80. A hora sai por R$ 60. Um trabalho de 12 horas nessa base custa R$ 720.",
+    target: "ferramentas/orcamento-mensal/",
+    label: "Estimar a retirada necessária no orçamento",
+  },
+  "ferramentas/reserva-de-emergencia/": {
+    heading: "Qual a diferença entre meses de cobertura e prazo para juntar?",
+    example:
+      "Para cobrir quatro meses com despesas essenciais de R$ 2.100, a meta é R$ 8.400. Com R$ 2.400 guardados, faltam R$ 6.000. Se você escolher um prazo de 12 meses para completar a reserva, o aporte será de R$ 500. Alterar o prazo muda o aporte, mas preserva os quatro meses de cobertura.",
+    target: "ferramentas/orcamento-mensal/",
+    label: "Conferir quanto sobra por mês",
+  },
+  "ferramentas/calculo/taxa-marketplace/": {
+    heading: "Repasse líquido é igual ao lucro da venda?",
+    example:
+      "Em uma venda de R$ 120 com comissão de 15%, tarifa fixa de R$ 6 e frete de R$ 12, a plataforma cobra R$ 24 em taxas e o repasse fica em R$ 84. Se a mercadoria custou R$ 55, restam R$ 29 antes de embalagem, tributos e outras despesas.",
+    target: "ferramentas/calculo/preco-venda/",
+    label: "Calcular o preço para uma margem desejada",
+  },
+  "ferramentas/calculo/vazamento-agua/": {
+    heading: "Como medir a vazão com uma garrafa e um relógio?",
+    example:
+      "Se uma garrafa de 1 litro enche em 20 minutos, são 3 litros por hora. Em 30 dias de vazamento contínuo, o desperdício chega a 2.160 litros. A R$ 10 por mil litros, o custo variável estimado é R$ 21,60. Uma tarifa por faixa pode mudar o efeito na conta.",
+    target: "ferramentas/calculo/energia-eletrica/",
+    label: "Estimar também o consumo de energia dos aparelhos",
+  },
+  "ferramentas/calculo/sac-price/": {
+    heading: "Como comparar as parcelas sem mudar a taxa?",
+    example:
+      "Para um bem de R$ 150 mil com R$ 30 mil de entrada, o saldo é R$ 120 mil. Em 120 meses pelo SAC, a amortização mensal é R$ 1.000. A 1% ao mês, os primeiros juros são R$ 1.200 e a prestação inicial é R$ 2.200. Compare esse valor com a primeira Price e confira os juros totais de cada opção.",
+    target: "ferramentas/calculo/custos-compra-imovel/",
+    label: "Somar entrada e despesas da assinatura",
+  },
+  "ferramentas/calculo/latas-tinta/": {
+    heading: "Como descontar as aberturas antes de arredondar as latas?",
+    example:
+      "De 54 m² de paredes, retire 2 m² de porta e 4 m² de janelas. Informe 48 m² e duas demãos. Se cada lata cobre 40 m² por demão, são 96 ÷ 40 = 2,4 latas. Compre três latas inteiras. Se o rótulo já indicar rendimento acabado para duas demãos, use uma aplicação desse rendimento.",
+    target: "ferramentas/calculo/custo-construcao/",
+    label: "Estimar o orçamento da obra por metro quadrado",
+  },
+  "en/cash-to-close-calculator/": {
+    heading: "Does earnest money count toward cash to close?",
+    example:
+      "Suppose your down payment is $40,000 and estimated closing costs are $8,500. If a $5,000 deposit has already been credited, you still need $43,500. For a $2,000 seller credit already reflected in the $8,500 estimate, leave that figure alone. Subtracting it again would understate the cash due. Check the final amount on your closing disclosure.",
+    target: "en/mortgage-calculator/",
+    label: "Estimate your monthly mortgage payment",
+    description:
+      "Add your down payment and closing costs, then subtract the deposit already credited. See how much cash you still need on closing day.",
+  },
+  "en/emergency-fund-calculator/": {
+    heading: "How much would it take to add one more month of coverage?",
+    example:
+      "If essentials cost $2,500 per month, moving from three months of coverage to four raises the target from $7,500 to $10,000. With $7,500 saved and ten months to build the extra cushion, the difference is $250 per month. Try a longer timeline to see how the deposit changes.",
+    target: "en/savings-calculator/",
+    label: "Compare savings timelines",
+    description:
+      "Choose how many months of essential expenses to cover. Subtract your existing savings and calculate a monthly deposit to close the gap.",
+  },
+  "en/mortgage-refinance-calculator/": {
+    heading: "What if you move before the refinance breaks even?",
+    example:
+      "If a new loan cuts your monthly payment by $150 and costs $4,500 upfront, simple break-even takes 30 months. Moving after 24 months would leave $900 of those fees unrecovered through payment savings. Compare remaining loan balances too, especially if the new term runs longer.",
+    target: "en/home-loan-amortization-calculator/",
+    label: "Compare principal payments and total interest",
+    description:
+      "Compare your current mortgage with a new fixed-rate loan. Estimate monthly savings and how long it takes to recover upfront closing costs.",
+  },
+  "en/trade-in-equity-calculator/": {
+    heading: "What happens when the payoff exceeds the trade-in offer?",
+    example:
+      "A dealer offers $14,000 and your payoff quote is $17,500. That leaves $3,500 in negative equity. With a $24,000 replacement car, the combined cost is $27,500 before taxes, fees or cash down. Check the payoff date on the quote before comparing offers.",
+    target: "en/auto-loan-calculator/",
+    label: "Estimate payments on the replacement vehicle",
+    description:
+      "Enter your trade-in offer, loan payoff quote and replacement price. See whether you have equity or a shortfall and what remains before fees.",
+  },
+  "en/shift-differential-calculator/": {
+    heading: "How do you count a shift that crosses the premium start time?",
+    example:
+      "For an eight-hour shift with six eligible hours, enter six hours at $20 per hour with a 15% premium. The extra pay is $18 and the eligible hours pay $138 in total. Add $40 for the two regular hours to get $178 before deductions. This example assumes no overtime.",
+    target: "en/hourly-to-annual-calculator/",
+    label: "Convert base hourly pay to yearly earnings",
+    description:
+      "Calculate a percentage shift premium for eligible hours. See the extra pay and gross shift total separately before payroll deductions.",
+  },
+  "en/split-expenses-calculator/": {
+    heading: "What if one person already paid the entire bill?",
+    example:
+      "For a $100 bill split three ways, one person owes $33.34 and two owe $33.33 each. If the person who paid takes the larger share, the other two each send that person $33.33. For multiple payers, subtract each person’s contribution from their share. A negative balance means they should receive money.",
+    target: "en/trip-cost-calculator/",
+    label: "Total up fuel and tolls before splitting a trip",
+    description:
+      "Split a group bill equally and see who needs to add a penny so the shares match the total. Account for amounts already paid in the example.",
+  },
+  "en/home-loan-amortization-calculator/": {
+    heading: "Why does the first fixed-principal payment start higher?",
+    example:
+      "For a $300,000 home with $60,000 down, the loan is $240,000. Over 240 months, fixed principal repays $1,000 each month. At 0.5% monthly interest the first payment is $2,200 and the last is $1,005. Switch to fixed payments to compare interest totals. Enter the monthly rate, not the annual rate.",
+    target: "en/mortgage-refinance-calculator/",
+    label: "Estimate the break-even point for refinancing",
+    description:
+      "Compare first and last mortgage payments and total interest. Use the same loan amount, effective monthly rate and term for both repayment methods.",
+  },
+  "en/marketplace-fees-calculator/": {
+    heading: "How much can a shipping discount change your payout?",
+    example:
+      "On an $80 sale with a 12% commission and a $2 flat fee, platform fees total $11.60. With $9 shipping, your payout is $59.40. Reducing shipping to $6 raises it to $62.40. Subtract inventory and packaging costs separately to estimate what remains.",
+    target: "en/inventory-turnover-calculator/",
+    label: "Check how long inventory sits before a sale",
+    description:
+      "Enter a sale price, percentage commission, flat fee and seller-paid shipping. See platform fees and your net payout before product costs.",
+  },
   "ferramentas/calculo/custo-producao-unitario/": {
     heading: "Como descontar peças com defeito do lote?",
     example:
