@@ -2,10 +2,10 @@
 import Breadcrumb from "../components/Breadcrumb.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title =
-  "Criação de sites profissionais com WhatsApp a partir de R$ 149,90";
-const description =
-  "Contrate João Pedro para criar seu site institucional, catálogo ou painel administrativo. A partir de R$ 149,90. Peça uma demonstração gratuita pelo WhatsApp.";
+const price = 100;
+const offer = `R$ ${price}`;
+const title = `Criação de sites por ${offer} | Demonstração grátis`;
+const description = `Site institucional, com catálogo ou painel administrativo por ${offer} cada. Pagamento único. Domínio e infraestrutura à parte. Peça uma prévia grátis no WhatsApp.`;
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const phone = "https://wa.me/5555999637645";
@@ -15,14 +15,13 @@ const message = (service: string) =>
   encodeURIComponent(
     "Olá, João Pedro! Vi o Simula e Poupa e gostaria de uma demonstração gratuita de " +
       service +
-      " para o meu negócio. Podemos conversar sobre o orçamento?",
+      ` para o meu negócio. Tenho interesse na oferta de ${offer} pelo desenvolvimento. Podemos conversar?`,
   );
 const general = message("um site profissional");
 const plans = [
   {
     id: "institucional",
     name: "Site institucional",
-    price: "149,90",
     goal: "Apresentar meu negócio",
     example:
       "Uma barbearia pode mostrar cortes, horários e localização. O cliente escolhe o serviço e chama para agendar.",
@@ -31,7 +30,6 @@ const plans = [
   {
     id: "catalogo",
     name: "Site com catálogo",
-    price: "249,90",
     goal: "Receber pedidos de produtos",
     example:
       "Uma confeitaria pode organizar bolos por tamanho e sabor. A conversa começa com o produto que o cliente escolheu.",
@@ -40,7 +38,6 @@ const plans = [
   {
     id: "painel",
     name: "Site com painel administrativo",
-    price: "299,90",
     goal: "Atualizar meu próprio conteúdo",
     example:
       "Uma imobiliária pode cadastrar imóveis, trocar fotos e atualizar a disponibilidade pelo painel.",
@@ -91,8 +88,8 @@ const faq = [
     "Não. O desenvolvimento tem pagamento único, sem mensalidade obrigatória de manutenção. Domínio, hospedagem e outros custos de infraestrutura são cobrados à parte e podem ter renovação periódica.",
   ],
   [
-    "O que pode mudar o valor final?",
-    "Quantidade de páginas e produtos, integrações e funções do painel podem mudar o orçamento. Você recebe o valor do projeto antes de contratar.",
+    `O site com painel também custa ${offer}?`,
+    `Sim. Na oferta de lançamento, o desenvolvimento de um site em qualquer um dos três formatos custa ${offer}. Antes de contratar, definimos as páginas, os produtos e os campos que você poderá editar.`,
   ],
   [
     "Meu site vai aparecer no Google?",
@@ -121,6 +118,12 @@ const faq = [
     url: canonical?.href,
     provider: { "@type": "Person", name: "João Pedro" },
     areaServed: "BR",
+    offers: plans.map(({ name }) => ({
+      "@type": "Offer",
+      name,
+      price,
+      priceCurrency: "BRL",
+    })),
   }}
 >
   <Breadcrumb
@@ -151,6 +154,9 @@ const faq = [
           Ajude novos clientes a encontrar sua empresa no Google, conhecer seu
           trabalho e pedir um orçamento pelo WhatsApp.
         </p>
+        <a class="promo" href="#projeto">
+          Oferta de lançamento · Qualquer formato por <b>{offer}</b>
+        </a>
         <a
           class="cta"
           href={general}
@@ -164,8 +170,8 @@ const faq = [
           Pedir demonstração grátis
         </a>
         <small>
-          Sem compromisso. Site definitivo pago{" "}
-          <a href="#projeto">a partir de R$ 149,90</a>.
+          Prévia sem compromisso. Pagamento único pelo site definitivo. Domínio
+          e infraestrutura à parte.
         </small>
       </div>
       <a
@@ -213,8 +219,8 @@ const faq = [
         {plans.map((p) => (
           <div class="offer" data-plan={p.id}>
             <h3>{p.name}</h3>
-            <span>A partir de</span>
-            <strong>R$ {p.price}</strong>
+            <span>Oferta de lançamento</span>
+            <strong>{offer}</strong>
             <ul>
               {p.features.map((f) => (
                 <li>{f}</li>
@@ -351,7 +357,7 @@ const faq = [
     studio.querySelector("#suggestion")!.textContent =
       "Sugestão: " +
       card.querySelector("h3")!.textContent +
-      " a partir de " +
+      " por " +
       card.querySelector("strong")!.textContent;
     const selected = card.querySelector<HTMLAnchorElement>("a")!;
     cards.forEach((el) => el.classList.toggle("chosen", el === card));
@@ -455,6 +461,20 @@ const faq = [
     color: #d8e9df;
     font-size: clamp(1rem, 1.68cqw, 1.2rem);
     margin-bottom: 1.55rem;
+  }
+  .showcase .promo {
+    display: block;
+    color: var(--lime);
+    margin-bottom: 1rem;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .promo b {
+    font-size: 1.6rem;
+    white-space: nowrap;
+  }
+  .promo:hover {
+    text-decoration: underline;
   }
   .showcase small {
     display: block;
