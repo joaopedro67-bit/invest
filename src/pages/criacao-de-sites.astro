@@ -217,7 +217,7 @@ const faq = [
       <p id="suggestion" aria-live="polite"></p>
       <div class="plans">
         {plans.map((p) => (
-          <div class="offer" data-plan={p.id}>
+          <div class="offer" id={p.id} data-plan={p.id}>
             <h3>{p.name}</h3>
             <span>Oferta de lançamento</span>
             <strong>{offer}</strong>
@@ -366,11 +366,19 @@ const faq = [
       link.dataset.service = card.dataset.plan;
     }
   }
-  studio
-    .querySelectorAll<HTMLInputElement>("input[name=goal]")
-    .forEach((radio, i) => {
-      radio.addEventListener("change", () => selectPlan(i));
-    });
+  const goals = studio.querySelectorAll<HTMLInputElement>("input[name=goal]");
+  goals.forEach((radio, i) => {
+    radio.addEventListener("change", () => selectPlan(i));
+  });
+  function selectLinkedPlan() {
+    const index = cards.findIndex((card) => "#" + card.id === location.hash);
+    if (index < 0) return;
+    goals[index].checked = true;
+    selectPlan(index);
+    cards[index].scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  selectLinkedPlan();
+  window.addEventListener("hashchange", selectLinkedPlan);
   studio.addEventListener("click", (event) => {
     const link =
       event.target instanceof Element &&
@@ -643,6 +651,7 @@ const faq = [
     margin-top: 1.5rem;
   }
   .offer {
+    scroll-margin-top: 10rem;
     display: flex;
     flex-direction: column;
     padding: clamp(1rem, 2cqw, 1.8rem);
