@@ -389,6 +389,20 @@ const faq = [
       placement: link.dataset.wa!,
       service: link.dataset.service ?? "geral",
     });
+    // Keep the native WhatsApp link in its own tab. Only this tab gets the receipt.
+    try {
+      sessionStorage.setItem(
+        "sep:wa:site",
+        JSON.stringify([Date.now(), link.href]),
+      );
+      window.setTimeout(() => {
+        location.assign(
+          import.meta.env.BASE_URL + "criacao-de-sites/whatsapp/",
+        );
+      }, 150);
+    } catch {
+      // Storage restrictions must never prevent contact.
+    }
   });
 </script>
 <style>

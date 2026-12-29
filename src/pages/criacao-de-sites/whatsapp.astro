@@ -1,0 +1,91 @@
+---
+const back = import.meta.env.BASE_URL + "criacao-de-sites/";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Contato pelo WhatsApp | Simula e Poupa</title>
+  </head>
+  <body>
+    <main>
+      <strong>Simula e Poupa</strong>
+      <h1>Contato pelo WhatsApp</h1>
+      <section hidden>
+        <p>
+          Para falar com João Pedro, envie a mensagem no WhatsApp. Se a conversa
+          não abriu, tente novamente.
+        </p>
+        <a id="retry" target="_blank" rel="noopener noreferrer">
+          Abrir WhatsApp
+        </a>
+      </section>
+      <a href={back}>Voltar aos modelos de site</a>
+    </main>
+    <script>
+      function receipt() {
+        try {
+          const key = "sep:wa:site";
+          const raw = sessionStorage.getItem(key);
+          sessionStorage.removeItem(key);
+          if (!raw) return;
+          const [time, href] = JSON.parse(raw);
+          const age = Date.now() - time;
+          if (
+            !Number.isFinite(age) ||
+            age < 0 ||
+            age > 60000 ||
+            !href.startsWith("https://wa.me/5555999637645?text=")
+          )
+            return;
+          return href;
+        } catch {
+          return;
+        }
+      }
+      const href = receipt();
+      if (href) {
+        document.querySelector<HTMLAnchorElement>("#retry")!.href = href;
+        document.querySelector("section")!.hidden = false;
+        void import("../../scripts/analytics");
+      } else {
+        location.replace(import.meta.env.BASE_URL + "criacao-de-sites/");
+      }
+    </script>
+  </body>
+</html>
+<style>
+  body {
+    margin: 0;
+    padding: 1.5rem;
+    background: #061b15;
+    color: white;
+    font: 1.1rem/1.6 system-ui;
+  }
+  main {
+    max-width: 30rem;
+    margin: 12vh auto;
+  }
+  strong,
+  a {
+    color: #bcfa98;
+  }
+  h1 {
+    line-height: 1.15;
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+  #retry {
+    display: block;
+    width: fit-content;
+    padding: 0.8rem 1.4rem;
+    background: #bcfa98;
+    color: #06271b;
+    font-weight: bold;
+    border-radius: 2rem;
+    margin: 1.5rem 0;
+    text-decoration: none;
+  }
+</style>
