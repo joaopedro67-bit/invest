@@ -2,385 +2,858 @@
 import Breadcrumb from "../components/Breadcrumb.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Criação de sites com WhatsApp a partir de R$ 200";
+const title =
+  "Criação de sites profissionais com WhatsApp a partir de R$ 149,90";
 const description =
-  "Site simples com botão de WhatsApp por R$ 200 ou site com várias páginas por R$ 300. Compare os formatos e peça um orçamento gratuito a João Pedro.";
+  "Contrate João Pedro para criar seu site institucional, catálogo ou painel administrativo. A partir de R$ 149,90. Peça uma demonstração gratuita pelo WhatsApp.";
 const base = import.meta.env.BASE_URL;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const email = "simulaepoupa@gmail.com";
-const subject = encodeURIComponent("Pedido de orçamento para criação de site");
-const body = encodeURIComponent(
-  "Olá, João Pedro! Gostaria de um orçamento para criar um site.\n\nNome do negócio:\nO que o site precisa fazer:\nJá tem site ou domínio?\nPrazo desejado:\n",
-);
+const phone = "https://wa.me/5555999637645";
+const message = (service: string) =>
+  phone +
+  "?text=" +
+  encodeURIComponent(
+    "Olá, João Pedro! Vi o Simula e Poupa e gostaria de uma demonstração gratuita de " +
+      service +
+      " para o meu negócio. Podemos conversar sobre o orçamento?",
+  );
+const general = message("um site profissional");
+const plans = [
+  {
+    id: "institucional",
+    name: "Site institucional",
+    price: "149,90",
+    goal: "Apresentar meu negócio",
+    example:
+      "Uma barbearia pode mostrar cortes, horários e localização. O cliente escolhe o serviço e chama para agendar.",
+    features: ["Apresentação e serviços", "Contato pelo WhatsApp"],
+  },
+  {
+    id: "catalogo",
+    name: "Site com catálogo",
+    price: "249,90",
+    goal: "Receber pedidos de produtos",
+    example:
+      "Uma confeitaria pode organizar bolos por tamanho e sabor. A conversa começa com o produto que o cliente escolheu.",
+    features: ["Produtos com fotos e descrição", "Pedido por WhatsApp"],
+  },
+  {
+    id: "painel",
+    name: "Site com painel administrativo",
+    price: "299,90",
+    goal: "Atualizar meu próprio conteúdo",
+    example:
+      "Uma imobiliária pode cadastrar imóveis, trocar fotos e atualizar a disponibilidade pelo painel.",
+    features: ["Acesso administrativo", "Edição dos conteúdos combinados"],
+  },
+];
+const projects = [
+  [
+    "catalogo",
+    "Loja de planilhas",
+    "Catálogo com preços, prévias e páginas de produto.",
+    "planilhas/",
+  ],
+  [
+    "mapa",
+    "Bolsas mundiais",
+    "Mapa interativo e filtros para explorar mercados.",
+    "bolsas-de-valores/",
+  ],
+  [
+    "aulas",
+    "Academia Financeira",
+    "Aulas por nível, questionários e progresso local.",
+    "academia-financeira/",
+  ],
+];
+const steps = [
+  [
+    "Conte o que precisa",
+    "Pelo WhatsApp, diga o que você vende, em que cidade atende e o que quer que o cliente faça no site.",
+  ],
+  [
+    "Veja a demonstração",
+    "Preparo uma prévia personalizada. Você avalia a proposta sem custo e sem compromisso.",
+  ],
+  [
+    "Aprove o orçamento",
+    "Combinamos o escopo, o preço e o prazo. Só depois da aprovação começo a desenvolver o site pago e preparo a publicação.",
+  ],
+];
+const faq = [
+  [
+    "A demonstração é gratuita mesmo?",
+    "Sim. É uma prévia personalizada para avaliar a ideia. Se decidir não contratar, você não paga pela demonstração. O desenvolvimento e a entrega do site definitivo são pagos.",
+  ],
+  [
+    "O preço inclui domínio e hospedagem?",
+    "Não. O desenvolvimento tem pagamento único, sem mensalidade obrigatória de manutenção. Domínio, hospedagem e outros custos de infraestrutura são cobrados à parte e podem ter renovação periódica.",
+  ],
+  [
+    "O que pode mudar o valor final?",
+    "Quantidade de páginas e produtos, integrações e funções do painel podem mudar o orçamento. Você recebe o valor do projeto antes de contratar.",
+  ],
+  [
+    "Meu site vai aparecer no Google?",
+    "Preparo títulos, descrições e páginas acessíveis à busca. O Google decide quando indexar e como ordenar os resultados. Não há garantia de posição, visitas ou vendas.",
+  ],
+  [
+    "Posso atualizar o site depois?",
+    "No plano com painel, você edita os campos definidos no orçamento. Alterações adicionais podem ser contratadas separadamente.",
+  ],
+  [
+    "Qual é o prazo de entrega?",
+    "Depende das funções e do material disponível. Antes da contratação, definimos o prazo e quais fotos, textos e informações serão necessários.",
+  ],
+];
 ---
 
-<BaseLayout title={`${title} | Simula e Poupa`} {description} {canonical}>
-  <Breadcrumb items={[{ label: "Início", href: base }, { label: title }]} />
-  <section class="panel studio">
-    <div>
-      <strong>JOÃO PEDRO · DESENVOLVIMENTO WEB</strong>
-      <h1>
-        Criação de sites <em>com WhatsApp</em>
-      </h1>
-      <p>
-        Eu criei o Simula e Poupa. Posso criar um site para seus clientes
-        conhecerem seu trabalho, consultarem produtos e pedirem um orçamento
-        pelo celular.
-      </p>
-      <a class="action primary" href="#projeto">
-        Descobrir meu preço ↓
-      </a>
-      <small>Site simples por R$ 200 ou com várias páginas por R$ 300.</small>
-    </div>
-    <figure>
-      <div class="browser" aria-hidden="true">
-        <div class="bar">● ● ●</div>
-        <div class="cover">
-          <svg viewBox="0 0 360 250" width="360" height="250">
-            <rect width="360" height="250" fill="#dfebd6" />
-            <circle cx="269" cy="83" r="52" fill="#efae72" />
-            <path fill="#92b299" d="M0 125 Q80 60 210 140 T360 80V250H0Z" />
-            <path fill="#356655" d="M0 170 Q70 215 230 135 T360 142V250H0Z" />
-            <path fill="#103d32" d="M0 186 Q92 145 210 201 T360 166V250H0Z" />
-            <path
-              fill="#ffefd4"
-              d="M100 250Q335 191 185 176Q90 166 212 151Q112 167 200 172Q365 186 177 250Z"
-            />
-          </svg>
-          <b>
-            Serra
-            <br />
-            Verde
-          </b>
-        </div>
-        <div class="strip">
-          Refúgios na natureza <span>Ver cabanas ↗</span>
-        </div>
-      </div>
-      <figcaption>Exemplo ilustrativo de site para uma pousada</figcaption>
-    </figure>
-  </section>
-  <section id="projeto" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Quanto vai custar meu site?</h2>
-    <p>
-      Responda duas perguntas para montar seu pedido. Você pode mudar as
-      respostas a qualquer momento.
-    </p>
-    <div class="quiz">
-      <div>
-        {[
-          [
-            "Qual é o objetivo principal?",
-            "Apresentar minha empresa",
-            "Divulgar um serviço",
-            "Mostrar meus produtos",
-          ],
-          [
-            "Como quer organizar o conteúdo?",
-            "Tudo em uma página",
-            "Várias páginas com menu",
-          ],
-        ].map(([question, ...options], i) => (
-          <fieldset>
-            <legend>
-              <strong>0{i + 1}</strong> {question}
-            </legend>
-            {options.map((option, j) => (
-              <label>
-                <input
-                  type="radio"
-                  name={i ? "layout" : "goal"}
-                  value={option}
-                />
-                {option} {i === 1 && <b>{j ? "R$ 300" : "R$ 200"}</b>}
-              </label>
-            ))}
-          </fieldset>
-        ))}
-      </div>
-      <aside class="panel quote">
-        <strong>SEU PROJETO</strong>
-        <div aria-live="polite" aria-atomic="true">
-          <h3 id="plan">Escolha seu formato</h3>
-          <b id="price">R$ 200 ou R$ 300</b>
-          <p id="summary">
-            Os dois formatos incluem um botão que leva seus clientes direto ao
-            WhatsApp.
-          </p>
-        </div>
+<BaseLayout
+  {title}
+  {description}
+  {canonical}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Criação de sites profissionais",
+    description,
+    url: canonical?.href,
+    provider: { "@type": "Person", name: "João Pedro" },
+    areaServed: "BR",
+  }}
+>
+  <Breadcrumb
+    items={[{ label: "Início", href: base }, { label: "Criação de sites" }]}
+  />
+  <div class="studio">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="wa-icon" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          d="M4 17a9.5 9.5 0 1 1 3.5 3L2.5 21.5Z"
+        />
+        <path
+          fill="currentColor"
+          d="M8 6.7c-2.6 1.6-.8 5.3 1.7 7.7 2.1 2 5.8 3.6 7.4 1.2.4-.8.4-1.3 0-1.5l-2.6-1.2c-.6-.2-1.2 1.6-1.8 1.3a8 8 0 0 1-3.1-3c-.3-.6 1.3-1.3 1-2L9.5 7c-.2-.5-1-.5-1.5-.3Z"
+        />
+      </symbol>
+    </svg>
+    <header class="showcase">
+      <div class="copy">
+        <span class="eyebrow">João Pedro · Desenvolvimento web</span>
+        <h1>
+          Seu negócio merece um <em>site profissional</em>
+        </h1>
+        <p>
+          Ajude novos clientes a encontrar sua empresa no Google, conhecer seu
+          trabalho e pedir um orçamento pelo WhatsApp.
+        </p>
         <a
-          id="request"
-          class="action primary"
-          href={`mailto:${email}?subject=${subject}&body=${body}`}
+          class="cta"
+          href={general}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa="topo"
         >
-          Pedir orçamento por e-mail
+          <svg aria-hidden="true">
+            <use href="#wa-icon" />
+          </svg>
+          Pedir demonstração grátis
         </a>
         <small>
-          O pedido abre no seu aplicativo de e-mail. Você revisa antes de
-          enviar, sem compromisso.
+          Sem compromisso. Site definitivo pago{" "}
+          <a href="#projeto">a partir de R$ 149,90</a>.
         </small>
-      </aside>
-    </div>
-  </section>
-  <script>
-    const quiz = document.querySelector<HTMLElement>("#projeto")!;
-    const request = quiz.querySelector<HTMLAnchorElement>("#request")!;
-    const original = new URL(request.href);
-    function updateQuote() {
-      const goal = quiz.querySelector<HTMLInputElement>(
-        "input[name=goal]:checked",
-      )?.value;
-      const formats =
-        quiz.querySelectorAll<HTMLInputElement>("input[name=layout]");
-      const selected = Array.from(formats).findIndex((input) => input.checked);
-      const multiple = selected === 1;
-      const plan = multiple ? "Site com várias páginas" : "Site simples";
-      const price = multiple ? "R$ 300" : "R$ 200";
-      const details = multiple
-        ? "Menu com páginas separadas para apresentar seu negócio, serviços e contato."
-        : "Uma página com apresentação, serviços e contato.";
-      quiz.querySelector("#plan")!.textContent =
-        selected < 0 ? "Escolha seu formato" : plan;
-      quiz.querySelector("#price")!.textContent =
-        selected < 0 ? "R$ 200 ou R$ 300" : price;
-      quiz.querySelector("#summary")!.textContent =
-        (goal ? goal + ". " : "") +
-        (selected < 0
-          ? "Os dois formatos incluem um botão para o WhatsApp."
-          : details + " Inclui botão para o WhatsApp.");
-      const link = new URL(original);
-      const brief = [
-        goal,
-        selected < 0
-          ? null
-          : plan + " — " + price + " com botão para o WhatsApp",
-      ]
-        .filter(Boolean)
-        .join(" • ");
-      if (brief)
-        link.searchParams.set(
-          "body",
-          original.searchParams
-            .get("body")!
-            .replace(
-              "O que o site precisa fazer:",
-              "Objetivo e formato: " + brief,
-            ),
-        );
-      request.href = link.href.replaceAll("+", "%20");
-    }
-    quiz.addEventListener("change", updateQuote);
-    window.addEventListener("pageshow", updateQuote);
-    updateQuote();
-  </script>
-  <section class="panel closing">
-    <h2>Site simples ou com várias páginas?</h2>
-    <p>
-      Para uma barbearia que quer mostrar preços, horários e um botão de
-      agendamento pelo WhatsApp, uma página de R$ 200 reúne tudo no mesmo lugar.
-      Se você tem uma empresa de reformas e quer separar serviços, fotos de
-      obras e contato no menu, o site de R$ 300 permite enviar ao cliente o link
-      de cada página.
-    </p>
-    <h2>Como funciona a contratação?</h2>
-    <p>
-      Conte o que sua empresa faz, se já tem domínio e quando gostaria de
-      colocar o site no ar. Com essas informações, combinamos o que será
-      entregue, o valor e o prazo antes de começar.
-    </p>
-    <p>
-      Prefere escrever direto? <a href={`mailto:${email}`}>{email}</a>
-    </p>
-  </section>
+      </div>
+      <a
+        href="#portfolio"
+        class="devices"
+        aria-label="Ver portfólio de João Pedro"
+      >
+        <div class="laptop">
+          <img
+            src={base + "sites/desktop.jpg"}
+            width="1440"
+            height="880"
+            fetchpriority="high"
+            alt="Simula e Poupa no computador"
+          />
+        </div>
+        <div class="phone">
+          <img
+            src={base + "sites/mobile.jpg"}
+            width="390"
+            height="805"
+            alt="Página inicial no celular"
+          />
+        </div>
+      </a>
+    </header>
+    <section id="projeto">
+      <span class="eyebrow">01 / Orçamento</span>
+      <h2>Qual site combina com o seu negócio?</h2>
+      <p>
+        Escolha o objetivo e o formato. Você pode mudar de ideia antes de
+        enviar.
+      </p>
+      <fieldset class="brief">
+        <legend>O que você quer fazer?</legend>
+        {plans.map((p) => (
+          <label>
+            <input type="radio" name="goal" value={p.goal} />
+            {p.goal}
+          </label>
+        ))}
+      </fieldset>
+      <p id="suggestion" aria-live="polite"></p>
+      <div class="plans">
+        {plans.map((p) => (
+          <div class="offer" data-plan={p.id}>
+            <h3>{p.name}</h3>
+            <span>A partir de</span>
+            <strong>R$ {p.price}</strong>
+            <ul>
+              {p.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            <p>{p.example}</p>
+            <a
+              href={message("um " + p.name.toLowerCase())}
+              class="cta"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa="plano"
+              data-service={p.id}
+              aria-label={"Pedir demonstração de " + p.name + " no WhatsApp"}
+            >
+              Pedir demonstração <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="terms">
+        <b>Pagamento único pelo desenvolvimento.</b> Sem mensalidade obrigatória
+        de manutenção. Domínio e eventuais custos de infraestrutura são cobrados
+        separadamente.
+      </div>
+    </section>
+    <section id="portfolio">
+      <span class="eyebrow">02 / Portfólio</span>
+      <h2>Veja meu trabalho em funcionamento</h2>
+      <p>
+        Criei o Simula e Poupa. Explore três partes do próprio site para
+        conhecer meu trabalho no celular ou no computador.
+      </p>
+      <div class="work">
+        {projects.map(([img, name, text, path]) => (
+          <a href={base + path}>
+            <img
+              loading="lazy"
+              src={base + "sites/" + img + ".jpg"}
+              width={img === "catalogo" ? 1320 : 1330}
+              height={img === "mapa" ? 760 : 820}
+              alt=""
+            />
+            <h3>{name} ↗</h3>
+            <p>{text}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="contrast">
+      <span class="eyebrow">03 / Presença digital</span>
+      <h2>Do Google à primeira conversa</h2>
+      <div class="compare">
+        <h3>Sem site próprio</h3>
+        <h3>Com site próprio</h3>
+        {[
+          [
+            "Informações espalhadas entre posts e perfis.",
+            "Uma página que pode aparecer no Google com seus serviços e região.",
+          ],
+          [
+            "O cliente precisa perguntar como você trabalha.",
+            "Fotos, exemplos e informações de contato ajudam a transmitir credibilidade.",
+          ],
+          [
+            "A conversa começa com “O que vocês vendem?”",
+            "O cliente chega ao WhatsApp com um produto em mente, criando uma oportunidade de venda.",
+          ],
+        ].map((row) => row.map((item) => <p>{item}</p>))}
+      </div>
+    </section>
+    <section>
+      <span class="eyebrow">04 / Contratação</span>
+      <h2>Como funciona?</h2>
+      <ol class="steps">
+        {steps.map(([name, text]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <span class="eyebrow">05 / Dúvidas</span>
+      <h2>Antes de contratar</h2>
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </section>
+    <section class="end">
+      <h2>Vamos falar do seu negócio?</h2>
+      <p>Converse comigo e peça sua demonstração gratuita e sem compromisso.</p>
+      <a
+        class="cta"
+        href={general}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa="rodape"
+      >
+        <svg aria-hidden="true">
+          <use href="#wa-icon" />
+        </svg>
+        WhatsApp · (55) 99963-7645
+      </a>
+    </section>
+    <a
+      href={general}
+      class="float"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa="flutuante"
+      aria-label="Conversar com João Pedro no WhatsApp"
+    >
+      <svg aria-hidden="true">
+        <use href="#wa-icon" />
+      </svg>
+    </a>
+  </div>
 </BaseLayout>
+<script>
+  import { track } from "../scripts/analytics";
+  const studio = document.querySelector<HTMLElement>(".studio")!;
+  const cards = Array.from(studio.querySelectorAll<HTMLElement>("[data-plan]"));
+  const buttons = Array.from(
+    studio.querySelectorAll<HTMLAnchorElement>("[data-wa]"),
+  );
+
+  function selectPlan(index: number) {
+    const card = cards[index];
+    studio.querySelector("#suggestion")!.textContent =
+      "Sugestão: " +
+      card.querySelector("h3")!.textContent +
+      " a partir de " +
+      card.querySelector("strong")!.textContent;
+    const selected = card.querySelector<HTMLAnchorElement>("a")!;
+    cards.forEach((el) => el.classList.toggle("chosen", el === card));
+    for (const link of buttons.filter((a) => a.dataset.wa !== "plano")) {
+      link.href = selected.href;
+      link.dataset.service = card.dataset.plan;
+    }
+  }
+  studio
+    .querySelectorAll<HTMLInputElement>("input[name=goal]")
+    .forEach((radio, i) => {
+      radio.addEventListener("change", () => selectPlan(i));
+    });
+  studio.addEventListener("click", (event) => {
+    const link =
+      event.target instanceof Element &&
+      event.target.closest<HTMLAnchorElement>("a[data-wa]");
+    if (!link || !event.isTrusted) return;
+    track("whatsapp_click", {
+      placement: link.dataset.wa!,
+      service: link.dataset.service ?? "geral",
+    });
+  });
+</script>
 <style>
   .studio {
+    container-type: inline-size;
+    --lime: #bcff91;
+    --night: #061b14;
+    line-height: 1.55;
+    min-width: 0;
+  }
+  .studio :is(h1, h2, h3, p) {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .studio :is(h1, h2) {
+    letter-spacing: -0.043em;
+    line-height: 1.07;
+    text-wrap: balance;
+  }
+  .studio h2 {
+    font-size: clamp(1.8rem, 4cqw, 2.85rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .studio h3 {
+    font-size: 1.23rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .studio p {
+    color: var(--ink-muted);
+    max-width: 63ch;
+  }
+  .showcase,
+  .end {
+    position: relative;
+    isolation: isolate;
+    background: #061b14;
+    color: #fff;
+    border: 1px solid #24523f;
+    border-radius: 1.6rem;
+    padding: clamp(1.2rem, 4cqw, 3.7rem);
+    overflow: hidden;
+  }
+  .showcase {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    padding: clamp(1rem, 3vw, 3rem);
-    background: linear-gradient(115deg, var(--surface) 40%, var(--accent-soft));
+    gap: 3%;
+    padding-block: 6cqw;
+    background:
+      radial-gradient(ellipse at 80% 50%, #13553a, transparent 52%), #041611;
   }
-  .studio h1 {
-    font:
-      600 clamp(2.25rem, 4.1vw, 4.6rem)/1.04 Georgia,
-      serif;
-    letter-spacing: -0.045em;
-    margin: 1rem 0;
-  }
-  em,
-  strong,
-  #price {
+  .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.12em;
     color: var(--accent);
   }
-  strong {
-    font-size: 0.78rem;
-    letter-spacing: 0.07em;
+  .showcase .eyebrow,
+  .showcase small a {
+    color: var(--lime);
   }
-  small {
+  .showcase h1 {
+    color: white;
+    font-size: clamp(2.3rem, 5.25cqw, 4.7rem);
+    margin: 1rem 0 1.25rem;
+    font-family: inherit;
+    font-weight: 800;
+  }
+  .showcase em {
+    color: var(--lime);
+    font-family: Georgia, serif;
+    font-weight: 400;
     display: block;
-    margin-top: 0.75rem;
-    color: var(--ink-muted);
   }
-  figure {
-    margin: 0;
-    min-width: 0;
+  .showcase p,
+  .end p {
+    color: #d8e9df;
+    font-size: clamp(1rem, 1.68cqw, 1.2rem);
+    margin-bottom: 1.55rem;
   }
-  .browser {
-    border-radius: 1rem;
-    overflow: hidden;
-    background: #fffaf0;
-    color: #103d32;
-    box-shadow: 0 18px 32px #051e1926;
-    transform: rotate(2deg);
+  .showcase small {
+    display: block;
+    margin-top: 0.9rem;
+    color: #d8e9df;
   }
-  .bar {
-    padding: 0.45rem 1rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.2rem;
+  .studio .cta,
+  .studio .float {
+    background: var(--lime);
+    color: var(--night);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-weight: 800;
+    text-align: center;
+    border-radius: 2rem;
+    min-height: 50px;
+    padding: 0.85rem 1.15rem;
+    line-height: 1.25;
+    transition:
+      transform 0.2s,
+      background 0.2s;
   }
-  .cover {
+  .studio .cta:hover,
+  .studio .float:hover {
+    background: #d7ffc0;
+    transform: translateY(-2px);
+  }
+  .studio svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    flex: none;
+  }
+  .studio .float {
+    position: fixed;
+    right: 1.1rem;
+    bottom: calc(1.4rem + env(safe-area-inset-bottom));
+    background: #52ee91;
+    box-shadow: 0 5px 24px #001c1850;
+    border: 2px solid #fff;
+    width: 58px;
+    height: 58px;
+    z-index: 3;
+    padding: 0;
+  }
+  .studio .float svg {
+    width: 32px;
+    height: 32px;
+  }
+  :global(body:has([data-privacy-notice]:not([hidden]))) .float {
+    visibility: hidden;
+  }
+  .devices {
+    display: block;
     position: relative;
-    container-type: inline-size;
+    aspect-ratio: 1.26;
+    isolation: isolate;
+    align-self: center;
   }
-  .cover svg {
-    display: block;
+  .devices:before,
+  .devices:after {
+    content: "";
+    position: absolute;
+    inset: -13% 0;
+    border: 1px solid #9dffad45;
+    border-radius: 50%;
+    z-index: -1;
+  }
+  .devices:after {
+    inset: -26% -10%;
+    opacity: 0.55;
+  }
+  .laptop,
+  .phone {
+    position: absolute;
+    border: 2px solid #99b6ae;
+    background: #020605;
+    padding: 1.2%;
+    box-shadow: 0 28px 38px #0007;
+  }
+  .laptop {
+    inset: 11% 4% auto 5%;
+    border-radius: 4% / 6%;
+    transform: rotate(-3deg);
+  }
+  .laptop:after {
+    content: "";
+    position: absolute;
+    left: -6%;
+    bottom: -4%;
+    width: 112%;
+    height: 4%;
+    border-radius: 0 0 5% 5%/0 0 100% 100%;
+    background: linear-gradient(
+      90deg,
+      #75908b,
+      #e1eeeb 12%,
+      #77948e 47%,
+      #d2e4db 92%,
+      #647970
+    );
+  }
+  .devices img {
     width: 100%;
     height: auto;
+    display: block;
+    border-radius: inherit;
   }
-  .cover b {
-    position: absolute;
-    left: 7%;
-    top: 10%;
-    font:
-      normal 12cqw/0.9 Georgia,
-      serif;
-    letter-spacing: -0.05em;
+  .phone {
+    width: 26%;
+    bottom: -1%;
+    right: 0;
+    border-radius: 16% / 8%;
+    padding: 0.8%;
+    transform: rotate(4deg);
+    box-shadow: -10px 8px 23px #0009;
   }
-  .strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4%;
-    gap: 0.5rem;
-    font-size: 0.8rem;
-    flex-wrap: wrap;
+  .studio section {
+    margin-top: clamp(2.5rem, 6cqw, 5rem);
+    scroll-margin-top: 10rem;
   }
-  .strip span {
-    background: #103d32;
-    color: white;
-    border-radius: 2rem;
-    padding: 0.45rem 0.8rem;
-  }
-  figcaption {
-    text-align: center;
-    margin-top: 1.5rem;
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-  }
-  #projeto {
-    margin: 3rem auto;
-    scroll-margin-top: 7rem;
-  }
-  .quiz {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-  fieldset {
-    padding: 0;
-    margin: 0 0 1.5rem;
+  .brief {
     border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 1.5rem 0 1rem;
     min-width: 0;
   }
-  legend {
-    font-size: 1.1rem;
+  .brief legend {
     font-weight: 700;
     margin-bottom: 0.5rem;
   }
-  legend strong {
-    margin-right: 0.5rem;
-  }
-  label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    margin: 0.45rem 0;
-    border: 1px solid var(--control-border);
-    border-radius: 0.85rem;
+  .brief label {
     cursor: pointer;
-    background: var(--surface);
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 0.6rem 1rem;
+    min-height: 44px;
+    font-size: 0.95rem;
   }
-  label:has(:checked) {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    box-shadow: inset 4px 0 var(--accent);
-  }
-  label:focus-within {
-    outline: 2px solid var(--focus);
-  }
-  input[type="radio"] {
-    width: 1.2rem;
-    height: 1.2rem;
+  .brief input {
+    width: 1rem;
+    height: 1rem;
     min-height: 0;
-    flex: none;
+    margin: 0;
     accent-color: var(--accent);
   }
-  label b {
-    margin-left: auto;
-    white-space: nowrap;
-  }
-  .quote {
+  .brief label:has(:checked) {
     background: var(--accent-soft);
-    min-width: 0;
+    border-color: var(--accent);
   }
-  .quote h3 {
-    margin: 1rem 0 0.3rem;
+  .plans,
+  .work,
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
   }
-  #price {
-    font:
-      600 clamp(1.65rem, 3vw, 3rem)/1.2 Georgia,
-      serif;
+  .offer {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 2cqw, 1.8rem);
+    border: 1px solid var(--border);
+    border-radius: 1.2rem;
+    background: var(--surface);
+  }
+  .offer.chosen {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .offer h3 {
+    min-height: 3.5em;
+  }
+  .offer strong {
+    font-size: clamp(1.65rem, 3cqw, 2.4rem);
+    letter-spacing: -0.04em;
     color: var(--accent);
   }
-  .closing {
-    overflow-wrap: anywhere;
+  .offer ul {
+    padding: 0 0 1rem;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
   }
-  @media (max-width: 960px) {
-    .studio,
-    .quiz {
+  .offer li:before {
+    content: "✓ ";
+    color: var(--accent);
+  }
+  .offer p {
+    font-size: 0.96rem;
+    margin-bottom: 1.4rem;
+  }
+  .offer .cta {
+    margin-top: auto;
+    background: var(--accent);
+    color: var(--surface-muted);
+    font-size: 0.97rem;
+  }
+  .offer .cta:hover {
+    color: var(--night);
+  }
+  .terms {
+    border-left: 3px solid var(--accent);
+    padding: 0.3rem 1rem;
+    margin-top: 1.5rem;
+  }
+  .work a {
+    text-decoration: none;
+  }
+  .work img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.62;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.8rem;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    transition: transform 0.25s;
+  }
+  .work a:hover img {
+    transform: translateY(-4px);
+  }
+  .work h3 {
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-top: 1.6rem;
+  }
+  .compare > * {
+    padding: clamp(0.75rem, 2cqw, 1.5rem);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    max-width: none !important;
+  }
+  .compare > :nth-child(even) {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .compare h3:nth-child(even) {
+    color: var(--accent);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    gap: 2rem;
+  }
+  .steps li:before {
+    counter-increment: step;
+    content: "0" counter(step);
+    display: block;
+    font:
+      italic 2.3rem Georgia,
+      serif;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+  }
+  .steps p {
+    margin-top: 0.65rem;
+  }
+  .studio details {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .studio summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.08rem;
+  }
+  .studio details p {
+    margin-top: 0.8rem;
+  }
+  .end {
+    text-align: center;
+  }
+  .end h2 {
+    color: #fff;
+  }
+  .end p {
+    margin-inline: auto;
+  }
+  @container (max-width:850px) {
+    .showcase {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 1.5rem;
     }
-    figure {
-      width: min(95%, 420px);
+    .devices {
+      width: min(94%, 440px);
       margin: auto;
+      aspect-ratio: 1.34;
     }
-  }
-  @media (max-width: 960px) {
-    :global(:root:not([data-light]):not([data-high-contrast])) .studio {
-      background: linear-gradient(165deg, #060807 55%, #103c29);
+    .showcase h1 {
+      font-size: clamp(2.18rem, 8cqw, 3.65rem);
     }
-    .quiz fieldset {
+    .plans,
+    .work,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .offer h3 {
+      min-height: 0;
       margin-bottom: 1rem;
     }
-    .quiz label {
-      padding: 0.85rem;
-      gap: 0.55rem;
+    .work {
+      gap: 2rem;
     }
-    .quiz .action,
-    .studio .action {
+    .brief label {
       width: 100%;
-      justify-content: center;
     }
-    .quote {
-      border-top: 3px solid var(--accent);
+    .showcase {
+      padding-block: 2rem;
     }
-    .browser {
+    .showcase .cta {
+      width: 100%;
+    }
+    .offer.chosen {
+      order: -1;
+    }
+    .compare {
+      font-size: 0.935rem;
+    }
+    .compare h3 {
+      font-size: 1.03rem;
+    }
+    .devices:before,
+    .devices:after {
+      inset: 0 5%;
+    }
+    .devices:after {
+      inset: -5% 0;
+    }
+    .end {
+      padding-bottom: 4rem;
+    }
+  }
+  @media (max-width: 44rem) {
+    :global(body:has(.studio)) {
+      padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+    }
+    :global(html:has(.studio)) {
+      scroll-padding-bottom: 8rem;
+    }
+    .studio .float {
+      bottom: calc(3.8rem + env(safe-area-inset-bottom));
+      right: 0;
+      width: 100%;
+      height: 48px;
+      min-height: 48px;
+      border: 0;
+      border-radius: 0;
       transform: none;
+    }
+    .studio .float::after {
+      content: "Conversar pelo WhatsApp";
+    }
+    .studio .float svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .devices {
+      animation: reveal 0.75s ease-out both;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .studio * {
+      transition: none !important;
+    }
+  }
+  @media print {
+    .studio .float {
+      display: none;
     }
   }
 </style>

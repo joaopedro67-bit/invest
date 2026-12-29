@@ -69,11 +69,13 @@ export function track(
     | "calculator_use"
     | "simulation_complete"
     | "simulation_share"
+    | "whatsapp_click"
     | "file_download"
     | "spreadsheet_product_click"
     | "spreadsheet_checkout_click",
   detail?:
     | { method: "copy_link" | "whatsapp" }
+    | { placement: string; service: string }
     | { product: string }
     | { file_extension: "csv" | "png" | "pdf" | "json" | "other" },
 ) {
