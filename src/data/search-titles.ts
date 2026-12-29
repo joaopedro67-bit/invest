@@ -1,4 +1,44 @@
 const titles: Record<string, string> = {
+  "ferramentas/calculo/custo-producao-unitario/":
+    "Custo de produção unitário: calcule o custo por peça",
+  "ferramentas/calculo/maquinas-agricolas/":
+    "Quanto custa a hora do trator? Calcule a hora-máquina",
+  "ferramentas/calculo/mei/":
+    "Calculadora DAS MEI 2026 e contribuição do INSS em 2027",
+  "ferramentas/calculo/transporte-producao/":
+    "Frete agrícola: calcule viagens e custo por tonelada",
+  "en/rent-vs-buy-calculator/":
+    "Rent vs. Buy Calculator: Cash Purchase vs. Renting",
+  "ferramentas/calculo/funcionario-clt/":
+    "Custo mensal de um funcionário CLT com encargos",
+  "ferramentas/calculo/horas-extras/":
+    "Calculadora de horas extras 50% e 100% com divisor mensal",
+  "ferramentas/calculo/preco-venda/":
+    "Preço de venda com margem de lucro e taxas | Calculadora",
+  "ferramentas/calculo/feno-materia-seca/":
+    "Custo do feno por kg de matéria seca | Calculadora",
+  "en/hay-dry-matter-cost-calculator/":
+    "Hay Cost Calculator per Ton of Dry Matter and per Pound",
+  "ferramentas/calculo/secagem-graos/":
+    "Secagem de grãos: calcule peso final e perda de água",
+  "en/grain-shrink-calculator/":
+    "Grain Shrink Calculator: Weight After Moisture Loss",
+  "ferramentas/calculo/tempo-irrigacao/":
+    "Tempo de irrigação por vazão, lâmina e área em hectares",
+  "en/water-leak-cost-calculator/":
+    "Water Leak Cost Calculator: Gallons and Monthly Cost",
+  "ferramentas/calculo/equilibrio-rural/":
+    "Ponto de equilíbrio rural: quantas sacas por hectare?",
+  "en/crop-transport-cost-calculator/":
+    "Grain Hauling Cost Calculator per Bushel and Metric Ton",
+  "ferramentas/calculo/consumo-combustivel/":
+    "Combustível por km: calcule o gasto em reais e litros",
+  "en/pasture-stocking-rate-calculator/":
+    "Pasture Stocking Rate Calculator: Acres per Cow and AU/ha",
+  "en/seed-bags-calculator/":
+    "Seed Bags per Acre Calculator with Germination Rate",
+  "ferramentas/calculo/capacidade-silo/":
+    "Capacidade de silo cilíndrico em toneladas e m³",
   "ferramentas/calculo/duracao-estoque-racao/":
     "Quanto tempo dura o estoque de ração do lote?",
   "ferramentas/calculo/custo-silagem/":

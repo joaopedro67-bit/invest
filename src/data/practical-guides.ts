@@ -1,4 +1,5 @@
 type Guide = {
+  pair?: [string, string, string, number, "*" | "/"];
   heading: string;
   example: string;
   extra?: [string, string];
@@ -8,6 +9,171 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/custo-producao-unitario/": {
+    heading: "Como descontar peças com defeito do lote?",
+    example:
+      "Uma oficina gastou R$ 600 em custos fixos e R$ 1.200 em materiais para fabricar 100 peças. Se dez ficaram inutilizáveis, informe 90 unidades. O custo passa de R$ 18 por peça produzida para R$ 20 por peça vendável. Mantenha no lote os materiais gastos nas peças descartadas.",
+    target: "ferramentas/calculo/preco-venda/",
+    label: "Usar o custo por peça na formação do preço",
+  },
+  "ferramentas/calculo/maquinas-agricolas/": {
+    heading: "Quanto reservar por hora para substituir o trator?",
+    example:
+      "Um trator de R$ 180 mil com revenda estimada em R$ 36 mil perde R$ 144 mil em 6.000 horas de uso. A depreciação linear é R$ 24/h. Com R$ 96/h de operação e manutenção, um serviço de 8 horas custa R$ 960. Se já incluiu diesel nos R$ 96, evite somá-lo de novo.",
+    target: "ferramentas/calculo/diesel-rural/",
+    label: "Estimar o consumo de diesel por hectare",
+  },
+  "ferramentas/calculo/mei/": {
+    heading: "Quanto muda a parte do INSS no DAS do MEI em 2027?",
+    example:
+      "Para o MEI comum, 5% do salário mínimo de R$ 1.743 equivalem a R$ 87,15 por competência a partir de janeiro de 2027. São R$ 6,10 a mais que os R$ 81,05 de 2026. Essa parcela não inclui os tributos da atividade. A calculadora acima usa as competências de 2026, inclusive dezembro, mesmo com pagamento em janeiro. Consulte o PGMEI para emitir a guia do período correto.",
+    target: "ferramentas/orcamento-mensal/",
+    label: "Reservar o pagamento mensal no orçamento",
+  },
+  "ferramentas/calculo/transporte-producao/": {
+    heading: "Quanto custa a última viagem com carga parcial?",
+    example:
+      "Para escoar 65 t em um caminhão de 30 t, são três viagens. Com 100 km cobrados por viagem, tarifa de R$ 5/km e R$ 20 de extras por saída, o frete soma R$ 1.560, ou R$ 24/t. Informe 100 km no campo de distância. A calculadora já multiplica o trajeto pelas três viagens.",
+    target: "ferramentas/calculo/equilibrio-rural/",
+    label: "Avaliar o impacto do frete no ponto de equilíbrio",
+  },
+  "en/rent-vs-buy-calculator/": {
+    heading: "What changes over five years if home prices stay flat?",
+    example:
+      "Try a $250,000 home, $1,600 in monthly rent and $600 in monthly owner costs. Set both annual rates to zero and enter 60 months. The buyer saves $1,000 a month, a $60,000 advantage before transaction costs. Raise the investment return to test how much the renter gains from keeping the cash invested. Use a separate calculation for a mortgage.",
+    target: "en/mortgage-calculator/",
+    label: "Estimate payments for a financed purchase",
+    description:
+      "Compare buying a home outright with renting and investing the cash. Set a five-year horizon or choose your own, then test rent and owner costs.",
+  },
+  "ferramentas/calculo/funcionario-clt/": {
+    heading: "Como incluir benefícios mensais no custo anual?",
+    example:
+      "Se a empresa paga R$ 400 líquidos em benefícios por mês durante 12 meses, informe R$ 4.800 no campo anual. Com salário de R$ 3.000, a remuneração anual do modelo é R$ 40.000. Somando R$ 3.200 de FGTS e os benefícios, a média fica em R$ 4.000 por mês antes dos demais encargos. Informe a alíquota aplicável à empresa sem repetir o FGTS.",
+    target: "ferramentas/calculo/horas-extras/",
+    label: "Calcular o valor bruto de horas extras",
+  },
+  "ferramentas/calculo/horas-extras/": {
+    heading: "Como somar horas extras de 50% e 100% no mesmo mês?",
+    example:
+      "Com salário de R$ 2.200 e divisor de 220 horas, a hora normal vale R$ 10. Simule quatro horas a 50% para obter R$ 60. Depois simule duas horas a 100% para obter R$ 40. Juntas, as seis horas somam R$ 100 brutos, antes de reflexos e descontos. Use o divisor e os adicionais aplicáveis ao seu contrato.",
+    target: "ferramentas/calculo/funcionario-clt/",
+    label: "Estimar o custo mensal do funcionário",
+  },
+  "ferramentas/calculo/preco-venda/": {
+    heading: "Quanto cobrar para ter margem de 30%?",
+    example:
+      "Com custo de R$ 60 e taxas de 10% sobre a venda, sobram 60% do preço para cobrir o custo depois de reservar os 30% de margem. Divida R$ 60 por 0,60. O preço é R$ 100, dos quais R$ 10 pagam taxas e R$ 30 ficam como margem. Acrescentar 30% ao custo daria apenas R$ 78.",
+    target: "ferramentas/calculo/custo-producao-unitario/",
+    label: "Calcular o custo unitário incluindo perdas",
+  },
+  "ferramentas/calculo/feno-materia-seca/": {
+    heading: "O fardo mais barato custa menos por kg seco?",
+    example:
+      "Um fardo de R$ 72 com 40 kg e 80% de matéria seca entrega 32 kg secos por R$ 2,25/kg. Outro de R$ 80 com 50 kg e 80% entrega 40 kg secos por R$ 2/kg. O segundo custa mais por fardo, mas menos por kg seco. Compare separadamente a composição nutricional.",
+    target: "ferramentas/calculo/custo-silagem/",
+    label: "Calcular o custo da silagem após perdas",
+  },
+  "en/hay-dry-matter-cost-calculator/": {
+    heading: "Which bale costs less per dry ton?",
+    example:
+      "A $96 bale weighing 1,200 lb at 80% dry matter contains 960 dry pounds. That works out to $200 per dry US ton. A $90 bale weighing 1,000 lb at 80% costs $225 per dry ton. Use the dry weight before rounding the price per pound. If the lab reports 20% moisture, enter 80% dry matter.",
+    target: "en/feed-inventory-calculator/",
+    label: "Check how many days your feed will last",
+    description:
+      "Compare hay quotes on a dry matter basis. Use bale weight, price and dry matter percentage to calculate cost per dry pound and US short ton.",
+    pair: [
+      "Bale price ($)",
+      "Dry weight per bale (lb)",
+      "USD per dry US ton",
+      2000,
+      "/",
+    ],
+  },
+  "ferramentas/calculo/secagem-graos/": {
+    heading: "Por que baixar de 20% para 12% não tira só 8% do peso?",
+    example:
+      "Em 11.000 kg a 20% de umidade há 8.800 kg de matéria seca. Ao final, essa massa representa 88% do lote. Dividindo 8.800 por 0,88, restam 10.000 kg. A diferença de 1.000 kg corresponde à água retirada. Descontos por impurezas ou quebra mecânica exigem outro ajuste.",
+    target: "ferramentas/calculo/capacidade-silo/",
+    label: "Estimar a capacidade disponível no silo",
+  },
+  "en/grain-shrink-calculator/": {
+    heading: "How much corn weight is lost drying from 20% to 15%?",
+    example:
+      "Start with 17,000 lb at 20% moisture. The dry portion weighs 13,600 lb. At 15% moisture, divide that dry weight by 0.85 to get 16,000 lb. The load loses 1,000 lb, about 5.88% of its original weight. An elevator settlement may also include handling shrink or drying charges.",
+    target: "en/grain-bin-volume-calculator/",
+    label: "Estimate grain bin capacity from fill height",
+    description:
+      "Enter grain weight and starting and target moisture percentages. Calculate pounds lost to drying and the remaining weight before handling losses.",
+  },
+  "ferramentas/calculo/tempo-irrigacao/": {
+    heading: "Como converter a lâmina em litros por setor?",
+    example:
+      "Cada milímetro sobre um hectare equivale a 10.000 litros. Para aplicar 3 mm em 0,5 ha, use 15.000 L. Com vazão conjunta de 250 L/min, a duração é de 60 minutos. Se apenas um setor funciona de cada vez, use a área e a vazão desse setor. O exemplo não inclui perdas de aplicação.",
+    target: "ferramentas/calculo/maquinas-agricolas/",
+    label: "Calcular o custo por hora de equipamento",
+    pair: ["Área irrigada (ha)", "Lâmina aplicada (mm)", "litros", 10000, "*"],
+  },
+  "en/water-leak-cost-calculator/": {
+    heading: "How much does a 2 gallon per hour leak cost in 30 days?",
+    example:
+      "A steady 2 gal/h leak wastes 48 gallons a day or 1,440 gallons in 30 days. At $6 per 1,000 gallons, the added charge is $8.64. For a meter test, divide the gallons recorded while all fixtures are off by the elapsed hours. Leave fixed fees out of the rate.",
+    target: "en/savings-calculator/",
+    label: "Set a savings goal for a repair",
+    description:
+      "Estimate gallons wasted and the added water bill for a continuous leak. Use your hourly leak rate, billing days and price per 1,000 gallons.",
+  },
+  "ferramentas/calculo/equilibrio-rural/": {
+    heading: "Como calcular o mínimo de sacas por hectare?",
+    example:
+      "Informe custos fixos de um único hectare, por exemplo R$ 3.000. A R$ 100 por saca e R$ 25 de custo variável por saca, cada venda contribui com R$ 75. São necessárias 40 sacas por hectare. Com mais R$ 5 de frete por saca, o mínimo sobe para 43 sacas inteiras.",
+    target: "ferramentas/calculo/transporte-producao/",
+    label: "Calcular o frete da produção por tonelada",
+  },
+  "en/crop-transport-cost-calculator/": {
+    heading: "How do you compare a flat hauling quote with a per-bushel rate?",
+    example:
+      "A 75 metric ton shipment needs three trips with a 25 metric ton truck. At 80 billable km per trip, $2/km and $40 extra per trip, the total is $600. If the scale ticket lists 3,000 bushels, the rate is $0.20 per bushel. Use the actual bushel count because weight per bushel varies by commodity.",
+    target: "en/grain-shrink-calculator/",
+    label: "Estimate weight after grain drying",
+    description:
+      "Estimate grain hauling trips and total freight. Divide the quote by shipped bushels to compare trucking costs per bushel across carriers.",
+    pair: ["Total freight ($)", "Bushels shipped", "USD per bushel", 1, "/"],
+  },
+  "ferramentas/calculo/consumo-combustivel/": {
+    heading: "Como calcular o custo de combustível por km?",
+    example:
+      "Com gasolina a R$ 6/L e consumo de 12 km/L, cada quilômetro custa R$ 0,50. Em 180 km, são 15 litros e R$ 90. Se o rendimento cair para 10 km/L no trânsito, o mesmo percurso passa a custar R$ 108. Pedágio e estacionamento ficam fora desse valor.",
+    target: "ferramentas/calculo/custo-viagem/",
+    label: "Somar pedágios e dividir a viagem",
+  },
+  "en/pasture-stocking-rate-calculator/": {
+    heading: "How many acres per cow are you using?",
+    example:
+      "With 80 grazeable acres and 32 cows, the herd occupies 2.5 acres per cow. For the weight-based calculation above, convert 80 acres to about 32.37 hectares and enter both weights in kilograms. This measures current stocking density. Grazing duration and forage supply are needed to estimate carrying capacity.",
+    target: "en/livestock-water-use-calculator/",
+    label: "Estimate water use for the herd",
+    description:
+      "Calculate acres per cow from usable pasture and head count. Compare animal units per hectare using herd weight and your chosen reference weight.",
+    pair: ["Usable pasture (acres)", "Number of cows", "acres per cow", 1, "/"],
+  },
+  "en/seed-bags-calculator/": {
+    heading: "Should you round up for every acre?",
+    example:
+      "For 10 acres at 27,000 plants per acre and 90% germination, allow 30,000 seeds per acre. With 80,000 seeds per bag, that is 0.375 bag per acre. The field needs 3.75 bags, so buy four whole bags if you have no seed on hand. Field emergence can differ from the lab germination rate.",
+    target: "en/grain-yield-calculator/",
+    label: "Estimate grain yield from field counts",
+    description:
+      "Estimate seed bags for a field using acres, target plants per acre, germination percentage and seeds per bag. Round up once for the whole field.",
+  },
+  "ferramentas/calculo/capacidade-silo/": {
+    heading: "Quantas toneladas cabem na parte cilíndrica do silo?",
+    example:
+      "Com 6 m de diâmetro e 4 m de altura preenchida, o volume é π × 3² × 4, cerca de 113,10 m³. Com densidade ilustrativa de 750 kg/m³, são aproximadamente 84.823 kg ou 84,82 t. Use a densidade do lote e exclua o cone da altura medida.",
+    target: "ferramentas/calculo/secagem-graos/",
+    label: "Estimar o peso do lote após a secagem",
+    conversion: ["Massa de grãos (kg)", "toneladas", 0.001],
+  },
   "ferramentas/calculo/duracao-estoque-racao/": {
     heading: "Como contar sacas abertas de pesos diferentes?",
     example:

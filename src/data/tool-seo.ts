@@ -7,6 +7,26 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       { title: tool.title, description: tool.description },
     ]),
   ),
+  "feno-materia-seca": {
+    title: "Custo do feno por kg de matéria seca | Calculadora",
+    description:
+      "Compare o custo real de dois fardos de feno com pesos e umidades diferentes. Calcule os quilos de matéria seca e o preço por kg seco.",
+  },
+  "secagem-graos": {
+    title: "Secagem de grãos: calcule peso final e perda de água",
+    description:
+      "Informe o peso e as umidades inicial e final para estimar quantos quilos restam após a secagem dos grãos, mantendo a matéria seca.",
+  },
+  "tempo-irrigacao": {
+    title: "Tempo de irrigação por vazão, lâmina e área em hectares",
+    description:
+      "Converta hectares e milímetros em litros e calcule o tempo de irrigação em minutos e horas pela vazão total do setor.",
+  },
+  "capacidade-silo": {
+    title: "Capacidade de silo cilíndrico em toneladas e m³",
+    description:
+      "Estime o volume e o peso de grãos em silo cilíndrico com diâmetro, altura preenchida e densidade. Converta o resultado de kg para toneladas.",
+  },
   "agua-animais": {
     title: "Consumo de água dos animais por dia",
     description:
@@ -45,7 +65,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "consumo-combustivel": {
     title: "Calculadora de consumo de combustível",
     description:
-      "Estime os litros para um trajeto e o gasto por quilômetro usando distância, rendimento em km/L e preço do combustível.",
+      "Calcule quanto custa cada quilômetro rodado e o gasto total com gasolina, etanol ou diesel usando distância, km por litro e preço na bomba.",
   },
   "custo-arroba": {
     title: "Calculadora de custo da arroba do boi",
@@ -75,7 +95,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-producao-unitario": {
     title: "Calculadora de custo de produção unitário",
     description:
-      "Descubra o custo por unidade vendável de um lote, considerando gastos de produção e unidades descartadas.",
+      "Some custos fixos e variáveis do lote e divida só pelas unidades aproveitáveis. Veja como os refugos alteram o custo de cada peça vendável.",
   },
   "custo-construcao": {
     title: "Calculadora de custo de construção por m²",
@@ -135,7 +155,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "equilibrio-rural": {
     title: "Calculadora de ponto de equilíbrio rural",
     description:
-      "Estime o volume mínimo de vendas para cobrir os custos da produção rural usando preço e despesas.",
+      "Calcule quantas sacas por hectare cobrem os custos fixos usando preço de venda e custo variável por saca. Veja como o frete altera o resultado.",
   },
   "energia-solar": {
     title: "Simulador de energia solar e retorno",
@@ -160,7 +180,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "funcionario-clt": {
     title: "Calculadora de custo de funcionário CLT",
     description:
-      "Estime o custo de um funcionário para a empresa a partir do salário, encargos e provisões informados.",
+      "Estime o custo anual e a média mensal por funcionário com salário, 13º, adicional de férias, FGTS, benefícios e encargos informados.",
   },
   fgts: {
     title: "Calculadora de depósito do FGTS",
@@ -180,7 +200,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "horas-extras": {
     title: "Calculadora de horas extras de 50% e 100%",
     description:
-      "Calcule o valor bruto de horas extras com salário, divisor, quantidade de horas e adicional aplicável.",
+      "Informe salário, divisor mensal, horas e adicional para calcular a hora normal, a hora extra e o total bruto. Veja como somar dois adicionais.",
   },
   importacao: {
     title: "Calculadora de impostos de importação",
@@ -220,7 +240,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "maquinas-agricolas": {
     title: "Calculadora de custo de máquinas agrícolas",
     description:
-      "Estime o custo da operação de máquinas agrícolas a partir do tempo de uso e das despesas informadas.",
+      "Estime o custo por hora do trator e o total do serviço com depreciação, operação e manutenção. Compare máquinas com vidas úteis diferentes.",
   },
   "margem-lucro": {
     title: "Calculadora de margem de lucro",
@@ -230,7 +250,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   mei: {
     title: "Calculadora de DAS do MEI",
     description:
-      "Consulte o valor mensal estimado do DAS conforme a atividade do MEI e a referência utilizada pela ferramenta.",
+      "Simule o DAS de 2026 por atividade e meses ativos. Confira a parcela previdenciária do MEI comum em 2027 e saiba onde consultar a guia completa.",
   },
   "mudanca-cidade": {
     title: "Calculadora de custo de mudança de cidade",
@@ -260,7 +280,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "preco-venda": {
     title: "Calculadora de preço de venda com margem",
     description:
-      "Calcule o preço de venda necessário para cobrir o custo, as taxas e a margem de lucro desejada.",
+      "Descubra quanto cobrar para obter 30% de margem ou outro percentual. Inclua o custo unitário, as taxas e os tributos que incidem sobre a venda.",
   },
   "reajuste-salarial": {
     title: "Calculadora de reajuste salarial",
@@ -300,7 +320,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "transporte-producao": {
     title: "Calculadora de custo de transporte da produção",
     description:
-      "Estime o custo de transportar sua produção e distribua o gasto pela quantidade transportada.",
+      "Calcule quantas viagens a safra exige, o valor total do frete e o custo por tonelada com capacidade do caminhão, distância e extras.",
   },
   "corte-de-gastos": {
     title: "Calculadora de economia com corte de gastos",

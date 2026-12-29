@@ -247,6 +247,46 @@ const identity = (path === "" || path === "en/") &&
         <section class="panel" data-practical-guide>
           <h2>{guide.heading}</h2>
           <p>{guide.example}</p>
+          {guide.pair && (
+            <fieldset
+              data-guide-pair
+              data-factor={guide.pair[3]}
+              data-operation={guide.pair[4]}
+            >
+              <legend>{guide.pair[2]}</legend>
+              {guide.pair.slice(0, 2).map((name) => (
+                <label>
+                  {name}
+                  <input type="number" min="0" step="any" inputmode="decimal" />
+                </label>
+              ))}
+              <output aria-live="polite"></output> {guide.pair[2]}
+              <script is:inline>
+                {
+                  const box = document.currentScript.parentElement;
+                  const [first, second] = box.querySelectorAll("input");
+                  box.addEventListener("input", () => {
+                    const a = first.valueAsNumber,
+                      b = second.valueAsNumber;
+                    const value =
+                      a *
+                      Number(box.dataset.factor) *
+                      (box.dataset.operation === "/" ? 1 / b : b);
+                    box.querySelector("output").textContent =
+                      a >= 0 && b > 0 && Number.isFinite(value)
+                        ? value.toLocaleString(document.documentElement.lang, {
+                            maximumSignificantDigits: 8,
+                          })
+                        : second.value && b <= 0
+                          ? document.documentElement.lang.startsWith("pt")
+                            ? "Informe um valor positivo."
+                            : "Enter a positive value."
+                          : "";
+                  });
+                }
+              </script>
+            </fieldset>
+          )}
           {guide.conversion && (
             <label>
               {guide.conversion[0]}
@@ -267,7 +307,7 @@ const identity = (path === "" || path === "en/") &&
                     field.nextElementSibling.textContent = Number.isFinite(
                       result,
                     )
-                      ? result.toLocaleString("en-US", {
+                      ? result.toLocaleString(document.documentElement.lang, {
                           maximumSignificantDigits: 8,
                         })
                       : "";
