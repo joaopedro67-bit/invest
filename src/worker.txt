@@ -44,6 +44,14 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const saved = allowed.has(asset) && await caches.match(asset, { cacheName: key, ignoreVary: true });
+    if (saved && navigation && ["criacao-de-sites/", "busca/"].some(path => new URL(path, scope).href === asset)) {
+      try {
+        const fresh = await fetch(asset, { cache: "no-cache", credentials: "omit", mode: "same-origin", signal: AbortSignal.timeout(4000) });
+        if (fresh.ok && !fresh.redirected && fresh.headers.get("content-type")?.includes("text/html")) return fresh;
+      } catch {
+        // Keep the installed version available offline.
+      }
+    }
     if (saved) return saved;
     try {
       return await fetch(request);

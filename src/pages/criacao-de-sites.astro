@@ -2,7 +2,7 @@
 import Breadcrumb from "../components/Breadcrumb.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const price = 100;
+import { sitePrice as price } from "../data/site-price";
 const offer = `R$ ${price}`;
 const title = `Criação de sites por ${offer} | Demonstração grátis`;
 const description = `Site institucional, com catálogo ou painel administrativo por ${offer} cada. Pagamento único. Domínio e infraestrutura à parte. Peça uma prévia grátis no WhatsApp.`;

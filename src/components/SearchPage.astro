@@ -49,7 +49,17 @@ type Result = SearchItem & {
   caption?: string;
 };
 
+import { sitePrice } from "../data/site-price";
 const brazilianEntries: Result[] = [
+  {
+    title: `Criação de sites por R$ ${sitePrice}`,
+    description:
+      "Site institucional, catálogo ou painel administrativo. Peça uma demonstração grátis pelo WhatsApp. Domínio e infraestrutura à parte.",
+    terms:
+      "criar site desenvolvimento de sites site profissional contratar orçamento",
+    kind: "produto" as const,
+    href: base + "criacao-de-sites/",
+  },
   ...centers.map((center): Result => ({
     title: "Central " + center.name,
     description: center.description,
