@@ -235,12 +235,12 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "plantio-hectare": {
     title: "Calculadora de custo de plantio por hectare",
     description:
-      "Some sementes, adubos, máquinas e mão de obra para descobrir quanto custa plantar cada hectare. Ferramenta gratuita para o orçamento rural.",
+      "Calcule o custo de plantio total e em R$/ha com sementes, adubo, máquinas e mão de obra. Compare áreas e leve o resultado para o orçamento da safra.",
   },
   "producao-leiteira": {
     title: "Calculadora de produção leiteira e custo por litro",
     description:
-      "Calcule custo por litro, margem e lucro por vaca. Veja como muda o resultado do rebanho se o laticínio pagar 5% menos e os gastos subirem 10%.",
+      "Estime o volume mensal de leite, o custo por litro e a margem do rebanho. Compare como mudanças no preço do leite e nas despesas afetam o resultado.",
   },
   "produtividade-graos": {
     title: "Sacas por hectare: calcule a produtividade em sc/ha",
@@ -305,7 +305,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-de-racao": {
     title: "Calculadora de custo de ração por animal e lote",
     description:
-      "Calcule grátis o consumo em kg e sacas, custo por animal e por lote, além do custo por quilo de ganho e da conversão alimentar.",
+      "Calcule consumo de ração em kg e sacas, custo por animal e por lote e gasto por kg de ganho. Compare o custo da alimentação do seu lote.",
   },
   "juros-compostos": {
     title: "Calculadora de juros compostos com aportes",

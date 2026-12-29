@@ -1,16 +1,22 @@
 const titles: Record<string, string> = {
+  "ferramentas/custo-de-racao/":
+    "Custo de ração na engorda: por animal e kg de ganho",
+  "ferramentas/calculo/produtividade-graos/":
+    "Calculadora de produtividade: sacas por hectare",
+  "ferramentas/calculo/plantio-hectare/":
+    "Custo de plantio por hectare: calculadora da safra",
   "en/stock-exchanges/index-dow-jones/":
     "Dow Jones vs. Nasdaq: Monthly Chart and Historical Data",
   "ferramentas/calculo/lucro-bovinos/":
-    "Lucro por cabeça de gado: calcule o preço de equilíbrio",
+    "Calculadora de lucro de bovinos por cabeça e lote",
   "ferramentas/calculo/custo-arroba/":
-    "Custo da arroba do boi: calcule pelo peso vivo",
+    "Calculadora de custo da arroba de carcaça",
   "ferramentas/calculo/lucro-hectare/":
-    "Lucro por hectare: calcule custo e resultado da safra",
+    "Calculadora de lucro por hectare da safra",
   "en/cattle-profit-calculator/":
-    "Cattle Profit Calculator: Break-Even Price per Head",
+    "Cattle Profit Calculator: Profit and Break-Even per Head",
   "en/dairy-production-calculator/":
-    "Dairy Profit Calculator: Milk Cost and Margin per Liter",
+    "Dairy Production Calculator: Milk Yield and Cost per Liter",
   "bolsas-de-valores/indice-dow-jones/":
     "Dow Jones: gráfico histórico e comparação com Nasdaq",
   "en/stock-exchanges/taiwan/":
@@ -22,7 +28,7 @@ const titles: Record<string, string> = {
   "en/silage-cost-calculator/":
     "Silage Cost Calculator: Cost per Ton After Shrink",
   "ferramentas/calculo/tesouro-direto/":
-    "Simulador Tesouro Prefixado: quanto rende líquido?",
+    "Simulador Tesouro Direto: rendimento líquido do Prefixado",
   "en/indicators/cdi/": "Brazil CDI Rate History: Annualized CDI vs. Selic",
   "indicadores/selic/":
     "Taxa Selic histórica: meta do Copom e diferença em pontos",
@@ -49,7 +55,7 @@ const titles: Record<string, string> = {
   "en/loan-to-value-calculator/":
     "Loan-to-Value Calculator: Find Your LTV and Equity",
   "ferramentas/calculo/producao-leiteira/":
-    "Calculadora de leite: custo e margem por litro",
+    "Calculadora de produção leiteira e custo por litro",
   "ferramentas/calculo/consorcio/":
     "Simulador de consórcio: parcela, taxas e custo total",
   "academia-financeira/":

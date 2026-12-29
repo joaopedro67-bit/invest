@@ -8,6 +8,40 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/plantio-hectare/": {
+    heading: "Como comparar o custo de plantio entre áreas?",
+    example:
+      "Se sementes, adubo, máquinas e mão de obra somarem R$ 36.000 em 20 ha, o custo informado é de R$ 1.800/ha. Compare talhões usando a mesma lista de despesas. Esse orçamento mede o plantio. Para saber o lucro da safra, inclua as demais despesas e a receita no cálculo de margem.",
+    target: "ferramentas/calculo/lucro-hectare/",
+    label: "Estimar o lucro da safra por hectare",
+    extra: [
+      "ferramentas/calculo/produtividade-graos/",
+      "Calcular sacas colhidas por hectare",
+    ],
+  },
+  "ferramentas/custo-de-racao/": {
+    heading: "Quanto a ração custou por quilo de ganho?",
+    example:
+      "Se um lote consumiu 900 kg a R$ 2 por kg e ganhou 300 kg de peso no mesmo período, o custo de ração foi de R$ 6 por kg de ganho. A conversão foi de 3 kg de ração por kg de ganho. Use consumo e ganho do mesmo lote e período. O indicador cobre apenas alimentação.",
+    target: "ferramentas/calculo/duracao-estoque-racao/",
+    label: "Descobrir quantos dias dura o estoque de ração",
+    extra: [
+      "ferramentas/planejamento/criacao-e-engorda/",
+      "Simular o ciclo de criação e engorda",
+    ],
+  },
+  "ferramentas/planejamento/criacao-e-engorda/": {
+    heading: "Da previsão de ganho ao custo de venda",
+    example:
+      "Se 20 animais ganharem 50 kg cada, o lote ganhou 1.000 kg de peso vivo. Com R$ 4.000 em gastos de ração, a alimentação custou R$ 4 por kg de ganho. Compare peso vivo e rendimento de carcaça separadamente ao testar um preço em arrobas.",
+    target: "ferramentas/calculo/custo-arroba/",
+    label: "Calcular o custo por arroba de carcaça",
+    extra: [
+      "ferramentas/calculo/lucro-bovinos/",
+      "Estimar o lucro do lote e o preço de equilíbrio",
+    ],
+  },
+
   "bolsas-de-valores/indice-dow-jones/": {
     heading: "Quanto vale uma alta de 500 pontos no Dow Jones?",
     example:
@@ -25,8 +59,8 @@ export const guides: Partial<Record<string, Guide>> = {
     heading: "Quanto uma queda de R$ 0,10 por litro muda no mês?",
     example:
       "Com 20 vacas produzindo 15 litros por dia durante 30 dias, são 9.000 litros. Se todo o leite for vendido, a queda reduz a receita em R$ 900. Para descobrir se o preço cobre os gastos, divida os custos do mesmo mês pelos litros vendidos. Desconte o leite descartado ao estimar a receita.",
-    target: "ferramentas/calculo/leite-por-racao/",
-    label: "Medir litros de leite por quilo de ração",
+    target: "ferramentas/custo-de-racao/",
+    label: "Calcular o gasto com ração por animal",
   },
   "ferramentas/calculo/lucro-bovinos/": {
     heading: "Qual é o preço mínimo de venda por cabeça?",
@@ -69,7 +103,7 @@ export const guides: Partial<Record<string, Guide>> = {
     target: "en/farm-diesel-cost-calculator/",
     label: "Estimate fuel expenses for your dairy",
     description:
-      "Calculate profit per liter, total milk revenue and herd costs. Convert US gallons to liters and see how a price change affects your dairy margin.",
+      "Estimate milk yield, revenue and cost per liter using your herd and expenses. Convert US gallons to liters and test changes in milk price.",
     conversion: ["US gallons", "liters", 3.785411784],
   },
   "en/profit-per-hectare-calculator/": {
@@ -83,7 +117,7 @@ export const guides: Partial<Record<string, Guide>> = {
     target: "en/land-area-converter-calculator/",
     label: "Convert field area in both directions",
     description:
-      "Convert acres to hectares, enter total crop revenue and costs, and compare net income across fields on a per-acre basis.",
+      "Find net crop income per hectare from harvest revenue and total costs. Convert the result to USD per acre to compare fields of different sizes.",
     conversion: ["Profit per hectare ($)", "USD per acre", 0.40468564224],
   },
   "en/cattle-profit-calculator/": {
@@ -97,7 +131,7 @@ export const guides: Partial<Record<string, Guide>> = {
     target: "en/livestock-loss-calculator/",
     label: "Check how losses affect cost per survivor",
     description:
-      "Estimate cattle profit per head and for the whole herd. Get the break-even sale price from your purchase price and operating costs.",
+      "Estimate profit per head, whole-herd profit and the break-even sale price. See how lower sale prices and higher operating costs affect the result.",
   },
   "ferramentas/calculo/lucro-hectare/": {
     extra: [
