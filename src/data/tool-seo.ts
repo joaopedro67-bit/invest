@@ -10,7 +10,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "agua-animais": {
     title: "Consumo de água dos animais por dia",
     description:
-      "Estime a demanda de água do rebanho por dia e por período. Informe número de animais e consumo por cabeça.",
+      "Informe o consumo observado por cabeça e estime quantos litros de água o rebanho usa por dia e no período escolhido.",
   },
   "area-por-orcamento": {
     title: "Quantos m² posso construir com meu orçamento?",
@@ -40,7 +40,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "comparador-renda-fixa": {
     title: "Comparador de renda fixa líquida",
     description:
-      "Compare duas aplicações de renda fixa no mesmo prazo e veja a diferença de saldo líquido após impostos.",
+      "Compare duas aplicações de renda fixa com o mesmo aporte e prazo. Informe as taxas anuais e veja a diferença entre os saldos após impostos.",
   },
   "consumo-combustivel": {
     title: "Calculadora de consumo de combustível",
@@ -70,7 +70,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-silagem": {
     title: "Calculadora de custo da silagem por tonelada",
     description:
-      "Estime o custo da tonelada de silagem aproveitável após perdas, usando o custo total e a produção informada.",
+      "Calcule o custo por tonelada de silagem aproveitável. Compare o efeito de diferentes perdas sobre a quantidade disponível e o custo por tonelada.",
   },
   "custo-producao-unitario": {
     title: "Calculadora de custo de produção unitário",
@@ -110,7 +110,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "diesel-rural": {
     title: "Calculadora de diesel por hectare",
     description:
-      "Estime o consumo e o custo de diesel por hectare a partir das horas de operação e dos dados da máquina.",
+      "Use horas de operação, litros por hora, área trabalhada e preço do diesel para estimar o gasto do trator em R$/ha.",
   },
   "descontos-porcentagens": {
     title: "Calculadora de porcentagem e desconto",
@@ -120,7 +120,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "duracao-estoque-racao": {
     title: "Calculadora de duração do estoque de ração",
     description:
-      "Descubra quantos dias uma quantidade de ração dura no lote e calcule a necessidade para o próximo abastecimento.",
+      "Calcule quantos dias a ração vai durar e quanto falta até a entrega. Inclua sacas abertas, peso por saca e consumo diário por animal.",
   },
   "emprestimo-pessoal": {
     title: "Simulador de empréstimo pessoal",
@@ -225,7 +225,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "margem-lucro": {
     title: "Calculadora de margem de lucro",
     description:
-      "Calcule quanto sobra da receita após descontar os custos e veja a margem de lucro em percentual.",
+      "Calcule a margem sobre a receita líquida após custos e despesas. Entenda por que adicionar 25% ao custo não dá 25% de margem.",
   },
   mei: {
     title: "Calculadora de DAS do MEI",
@@ -235,7 +235,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "mudanca-cidade": {
     title: "Calculadora de custo de mudança de cidade",
     description:
-      "Some frete, instalação, moradia temporária e reserva para imprevistos para estimar o desembolso de uma mudança.",
+      "Some frete, instalação, estadia temporária e imprevistos. Estime quanto separar para mudar de cidade e planeje quanto guardar por mês.",
   },
   "plantio-hectare": {
     title: "Calculadora de custo de plantio por hectare",
@@ -320,7 +320,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "meta-financeira": {
     title: "Calculadora de meta financeira mensal",
     description:
-      "Descubra quanto guardar por mês ou por quanto tempo poupar para atingir um objetivo financeiro. Simulação gratuita sem rendimentos.",
+      "Informe sua meta, o saldo já guardado e o prazo. Calcule o aporte mensal ou descubra quantos meses faltam com um valor fixo, sem juros.",
   },
   "orcamento-mensal": {
     title: "Calculadora de orçamento mensal pessoal",
@@ -330,7 +330,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "parcela-ou-a-vista": {
     title: "Calculadora de compra à vista ou parcelada",
     description:
-      "Compare o preço à vista com o total parcelado e veja a diferença em reais e percentual antes de decidir.",
+      "Compare o preço à vista com a soma das parcelas e veja a diferença em reais. Confira se parcelar sem juros custa mais do que pagar agora.",
   },
   "conversor-de-unidades": {
     title: "Conversor agrícola: sacas para kg, arrobas e dúzias",
@@ -355,7 +355,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "quitacao-de-dividas": {
     title: "Calculadora de quitação de dívidas e amortização",
     description:
-      "Simule pagamentos extras para quitar uma dívida e compare prazo e juros com o cenário sem amortização adicional.",
+      "Simule uma amortização extra mensal e compare juros e prazo com a parcela atual. Veja como o pagamento adicional reduz o saldo devedor.",
   },
   "criacao-e-engorda": {
     title: "Simulador de criação e engorda de animais",

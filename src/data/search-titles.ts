@@ -1,4 +1,26 @@
 const titles: Record<string, string> = {
+  "ferramentas/calculo/duracao-estoque-racao/":
+    "Quanto tempo dura o estoque de ração do lote?",
+  "ferramentas/calculo/custo-silagem/":
+    "Custo da silagem por tonelada após perdas | Calculadora",
+  "ferramentas/calculo/mudanca-cidade/":
+    "Quanto custa mudar de cidade? Calcule o orçamento",
+  "ferramentas/parcela-ou-a-vista/":
+    "À vista ou parcelado? Compare desconto e parcelas",
+  "ferramentas/calculo/agua-animais/":
+    "Consumo de água do gado por dia e por lote | Calculadora",
+  "ferramentas/calculo/diesel-rural/":
+    "Diesel do trator por hectare: calcule litros e custo",
+  "ferramentas/calculo/margem-lucro/":
+    "Calculadora de margem de lucro: compare com markup",
+  "en/feed-inventory-calculator/":
+    "Feed Inventory Calculator: Days Left and Feed Shortfall",
+  "ferramentas/meta-financeira/":
+    "Quanto guardar por mês? Calculadora de meta financeira",
+  "ferramentas/quitacao-de-dividas/":
+    "Quitação antecipada: simule prazo e juros da dívida",
+  "ferramentas/calculo/comparador-renda-fixa/":
+    "CDB ou LCI? Compare o saldo líquido no mesmo prazo",
   "en/flooring-boxes-calculator/":
     "Flooring Box Calculator: Two Rooms, Waste and Cost",
   "ferramentas/calculo/caixas-piso/":

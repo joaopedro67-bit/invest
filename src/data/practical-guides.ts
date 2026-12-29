@@ -8,6 +8,85 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/duracao-estoque-racao/": {
+    heading: "Como contar sacas abertas de pesos diferentes?",
+    example:
+      "Se restam oito sacas de 40 kg e mais 10 kg soltos, informe 8,25 sacas de 40 kg. São 330 kg. Com 15 animais consumindo 2 kg por dia cada, o estoque dura 11 dias. Se a entrega passar para o dia 13, faltam 60 kg para cobrir os 13 dias completos.",
+    target: "ferramentas/custo-de-racao/",
+    label: "Simular o custo da ração do lote",
+  },
+  "ferramentas/calculo/custo-silagem/": {
+    heading: "Por que uma perda de 20% aumenta o custo por tonelada em 25%?",
+    example:
+      "Com 100 t de massa verde e custo total de R$ 12.000, cada tonelada colhida custa R$ 120. Se 20 t se perdem, as 80 t restantes absorvem a despesa inteira. O custo sobe para R$ 150 por tonelada útil. Se você já pesou a silagem após as perdas, evite descontá-las de novo.",
+    target: "ferramentas/calculo/duracao-estoque-racao/",
+    label: "Estimar quantos dias o estoque cobre",
+  },
+  "ferramentas/calculo/mudanca-cidade/": {
+    heading: "Quanto separar antes da mudança?",
+    example:
+      "Um frete de R$ 1.400, instalação de R$ 350 e hospedagem de R$ 750 somam R$ 2.500. Com R$ 500 de reserva, a meta é R$ 3.000. Se você já tem R$ 900 e faltam seis meses, precisa separar R$ 350 por mês, sem contar rendimentos. Planeje o aluguel recorrente no orçamento mensal.",
+    target: "ferramentas/meta-financeira/",
+    label: "Calcular a economia mensal para a mudança",
+  },
+  "ferramentas/parcela-ou-a-vista/": {
+    heading: "O desconto é de 10% ou o parcelamento custa 11,11% a mais?",
+    example:
+      "Uma compra de 12 parcelas de R$ 100 totaliza R$ 1.200. À vista por R$ 1.080, você economiza R$ 120, ou 10% do total parcelado. Já os R$ 120 divididos pelo preço à vista representam 11,11%. Essa diferença não é uma taxa mensal de juros.",
+    target: "ferramentas/juros-compostos/",
+    label: "Simular separadamente o rendimento de uma reserva",
+  },
+  "ferramentas/calculo/agua-animais/": {
+    heading: "Como usar a leitura do hidrômetro do bebedouro?",
+    example:
+      "Se um medidor exclusivo registra 3.600 litros em dois dias para 40 animais, a média é de 45 litros por cabeça ao dia. Nesse exemplo, sete dias representam 12.600 litros. Desconte usos de limpeza e verifique vazamentos. Repita a medição quando mudar o clima ou a composição do lote.",
+    target: "ferramentas/planejamento/criacao-e-engorda/",
+    label: "Planejar o ciclo de criação e engorda",
+  },
+  "ferramentas/calculo/diesel-rural/": {
+    heading: "Como comparar duas operações em áreas diferentes?",
+    example:
+      "Um trator que consome 12 L/h em 5 horas usa 60 L. Em 15 ha, são 4 L/ha. A R$ 6 por litro, a operação custa R$ 24/ha em combustível. Compare com outra passada usando a área realmente trabalhada em cada uma.",
+    target: "ferramentas/calculo/maquinas-agricolas/",
+    label: "Incluir outros custos da máquina agrícola",
+  },
+  "ferramentas/calculo/margem-lucro/": {
+    heading: "Qual a diferença entre margem e markup?",
+    example:
+      "Com custo de R$ 100, receita líquida de R$ 125 e nenhuma outra despesa, sobram R$ 25. A margem divide o lucro pela receita (25 ÷ 125 = 20%). O markup percentual usa o custo (25 ÷ 100 = 25%). Inclua outras despesas na simulação para ver quanto resta.",
+    target: "ferramentas/calculo/preco-venda/",
+    label: "Calcular o preço de venda para a margem desejada",
+  },
+  "en/feed-inventory-calculator/": {
+    description:
+      "Enter full or partial bags, bag weight in kg and daily intake per animal. Check how many days of feed are left and how much you need before delivery.",
+    heading: "Will your feed last through a delivery delay?",
+    example:
+      "With 12 bags at 25 kg each, you have 300 kg on hand. If 20 animals eat 1.5 kg each per day, the feed lasts 10 days. Change the delivery interval to 12 days and the shortfall is 60 kg. If you can only buy full bags, three bags cover the gap with 15 kg left.",
+    target: "en/feed-cost-and-conversion-calculator/",
+    label: "Compare feed costs and feed conversion",
+  },
+  "ferramentas/meta-financeira/": {
+    heading: "Como juntar R$ 10 mil em 12 meses?",
+    example:
+      "Com R$ 1.600 já guardados, faltam R$ 8.400. Divida por 12 para chegar a R$ 700 mensais. Se o orçamento comporta apenas R$ 600, selecione o cálculo de prazo e informe esse aporte. A mesma meta leva 14 meses sem rendimentos.",
+    target: "ferramentas/orcamento-mensal/",
+    label: "Conferir se o aporte cabe no orçamento",
+  },
+  "ferramentas/quitacao-de-dividas/": {
+    heading: "Como a amortização extra muda o segundo mês?",
+    example:
+      "Sobre R$ 5.000 a 2% ao mês, os primeiros juros são R$ 100. Uma parcela de R$ 500 deixa saldo de R$ 4.600. Com mais R$ 200, o saldo cai para R$ 4.400. No mês seguinte os juros passam de R$ 92 para R$ 88. Para liquidar hoje, solicite o valor atualizado ao credor.",
+    target: "ferramentas/orcamento-mensal/",
+    label: "Planejar o valor extra no orçamento mensal",
+  },
+  "ferramentas/calculo/comparador-renda-fixa/": {
+    heading: "Como comparar um CDB e uma LCI em 365 dias?",
+    example:
+      "Simule R$ 10.000 por 365 dias. Selecione CDB no produto A e LCI no B, com taxas anuais ilustrativas de 12% e 10%. Compare os saldos líquidos e depois altere apenas a taxa do CDB até aproximar os resultados. Uma oferta de 95% do CDI não equivale a 95% ao ano.",
+    target: "ferramentas/calculo/cdb-lci-lca/",
+    label: "Simular uma aplicação individual em CDB, LCI ou LCA",
+  },
   "ferramentas/calculo/custo-construcao/": {
     heading:
       "Separe os materiais vendidos em caixas do orçamento por metro quadrado",
