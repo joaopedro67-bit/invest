@@ -111,6 +111,8 @@ const identity = (path === "" || path === "en/") &&
   canonical && {
     "@type": "WebSite",
     name: "Simula e Poupa",
+    alternateName: ["SimulaePoupa", canonical.hostname],
+    description,
     url: canonical.href,
     inLanguage: locale,
     publisher: organization,

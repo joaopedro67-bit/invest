@@ -215,7 +215,6 @@ const titles: Record<string, string> = {
     "US Unemployment Rate: Monthly Chart and CSV",
   "indicadores/cdi/": "Taxa CDI anualizada: consulte o histórico por período",
   "en/indicators/selic/": "Brazil Selic Target Rate: History and Chart",
-  "": "Calculadoras financeiras grátis para seu dia a dia",
   "en/": "Free Calculators for Money, Work and Everyday Costs",
   "ferramentas/calculo/salario-liquido/":
     "Calculadora de salário líquido: INSS, IRRF e descontos",
@@ -241,6 +240,7 @@ const titles: Record<string, string> = {
 };
 
 export function searchTitle(path: string, original: string) {
+  if (path === "") return "Simula e Poupa | Calculadoras e Simuladores Grátis";
   const brand = " | Simula e Poupa";
   const subject =
     titles[path] ?? original.trim().replace(/ \| Simula e Poupa$/, "");

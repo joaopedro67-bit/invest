@@ -417,6 +417,11 @@ test("a página inicial é gerada como HTML em português", async () => {
     "Calcule juros compostos com aportes mensais, estime seu salário líquido e simule a quitação de dívidas. Calculadoras gratuitas e sem cadastro.";
   assert.equal(html.match(/<title>/g)?.length, 1);
   assert.ok(html.includes(`<title>${searchTitle("", title)}</title>`));
+  assert.ok(
+    html.includes(
+      "<title>Simula e Poupa | Calculadoras e Simuladores Grátis</title>",
+    ),
+  );
   assert.ok(html.includes(`name="description" content="${description}"`));
   if (siteOrigin) {
     assert.ok(html.includes('"og:site_name" content="Simula e Poupa"'));
