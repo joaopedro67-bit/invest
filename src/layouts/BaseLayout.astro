@@ -1,6 +1,7 @@
 ---
 import { embedTools } from "../data/embeds";
 import ToolActions from "../components/ToolActions.astro";
+import QuickEstimates from "../components/QuickEstimates.astro";
 import Icon from "../components/Icon.astro";
 import PrivacyNotice from "../components/PrivacyNotice.astro";
 import CenterNavigation from "../components/CenterNavigation.astro";
@@ -247,6 +248,7 @@ const identity = (path === "" || path === "en/") &&
         <section class="panel" data-practical-guide>
           <h2>{guide.heading}</h2>
           <p>{guide.example}</p>
+          <QuickEstimates path={path} />
           {guide.pair && (
             <fieldset
               data-guide-pair

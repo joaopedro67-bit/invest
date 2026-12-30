@@ -1,4 +1,37 @@
 const titles: Record<string, string> = {
+  "ferramentas/calculo/bruto-para-liquido-alvo/":
+    "Salário bruto para receber o líquido desejado: simulador",
+  "ferramentas/calculo/preco-embalagens/":
+    "Qual embalagem compensa? Compare o preço por kg",
+  "en/gross-up-calculator/": "Gross-Up Calculator: Find Gross Pay From Net Pay",
+  "en/hourly-to-annual-calculator/":
+    "Hourly to Annual Salary Calculator With Paid Weeks",
+  "en/debt-to-income-calculator/":
+    "Debt-to-Income Calculator Before and After a New Loan",
+  "en/fertilizer-bags-calculator/":
+    "Fertilizer Bags per Acre and Cost per Pound of Nitrogen",
+  "en/irrigation-runtime-calculator/":
+    "Irrigation Runtime Calculator: Gallons, GPM and Rainfall",
+  "en/grocery-pack-value-calculator/":
+    "Grocery Unit Price Calculator: Compare Cost per Ounce",
+  "en/freelance-hourly-rate-calculator/":
+    "Freelance Hourly Rate Calculator With Nonbillable Time",
+  "en/grain-bin-volume-calculator/":
+    "Round Grain Bin Volume Calculator by Diameter and Depth",
+  "en/inventory-turnover-calculator/":
+    "Inventory Turnover Calculator: Turns and Days on Hand",
+  "en/annual-car-cost-calculator/":
+    "Annual Car Cost Calculator: Running Costs per Mile",
+  "en/propane-tank-duration-calculator/":
+    "Propane Tank Duration Calculator by Pounds and Hours",
+  "en/roth-ira-calculator/":
+    "Roth IRA Growth Calculator With Annual Contributions",
+  "en/tax-set-aside-calculator/":
+    "Tax Set-Aside Calculator: Monthly Savings for a Tax Bill",
+  "ferramentas/calculo/comissao-vendas/":
+    "Comissão de vendas e taxa de maquininha: quanto cobrar?",
+  "ferramentas/calculo/area-por-orcamento/":
+    "Orçamento de obra: área, concreto para laje e blocos",
   "ferramentas/calculo/importacao/":
     "Imposto de importação com frete e ICMS | Remessa Conforme",
   "ferramentas/calculo/ferias/":

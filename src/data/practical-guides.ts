@@ -9,6 +9,151 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "ferramentas/calculo/bruto-para-liquido-alvo/": {
+    heading: "Por que somar 20% ao líquido dá um valor menor?",
+    example:
+      "Para receber R$ 3.200 com retenção fixa de 20%, divida por 0,80. O bruto é R$ 4.000. Somar 20% daria R$ 3.840 e sobrariam apenas R$ 3.072. Para descontos por faixa, use a simulação de folha.",
+    target: "ferramentas/calculo/salario-liquido/",
+    label: "Conferir o salário com descontos de folha",
+  },
+  "ferramentas/calculo/preco-embalagens/": {
+    heading: "Vale levar o pacote de 1 kg?",
+    example:
+      "Por R$ 7,20, o pacote de 400 g custa R$ 18 por kg. O de 1 kg por R$ 16 parece melhor, mas se você usar apenas 800 g antes do vencimento, o custo por quilo aproveitado sobe para R$ 20.",
+    target: "ferramentas/calculo/custo-refeicao/",
+    label: "Calcular o custo dos ingredientes por refeição",
+  },
+  "en/gross-up-calculator/": {
+    heading: "How much gross pay leaves $750?",
+    example:
+      "At a flat 25% withholding rate, you keep 75 cents per dollar. Divide $750 by 0.75 to get $1,000. Adding 25% instead would leave just $703.13 after rounding. This estimate does not calculate tax brackets.",
+    description:
+      "Enter your take-home target and a flat withholding percentage. Find the gross payment needed and check the difference against a simple markup.",
+    target: "en/hourly-to-annual-calculator/",
+    label: "Convert hourly wages to annual pay",
+  },
+  "en/hourly-to-annual-calculator/": {
+    heading: "What does $22 an hour pay at 35 hours a week?",
+    example:
+      "One paid week earns $770 before deductions. Enter 50 paid weeks for $38,500 or 52 for $40,040. Include paid vacation once and leave unpaid weeks out. A separate overtime rate needs its own calculation.",
+    description:
+      "Turn hourly pay into yearly gross income using your actual workweek. Compare full-year pay with a schedule that includes unpaid time off.",
+    target: "en/gross-up-calculator/",
+    label: "Estimate gross pay for a take-home target",
+  },
+  "en/debt-to-income-calculator/": {
+    heading: "What happens if you replace a loan?",
+    example:
+      "With $6,000 in gross income and $900 in debt payments, DTI is 15%. An additional $300 takes it to 20%. If that payment replaces a $200 loan, enter $700 of remaining debts plus $300 instead. The new ratio is 16.67%.",
+    description:
+      "Compare monthly debts with gross income. See how a proposed car or mortgage payment changes your DTI before you apply.",
+    target: "en/cash-to-close-calculator/",
+    label: "Estimate cash needed at mortgage closing",
+  },
+  "en/fertilizer-bags-calculator/": {
+    heading: "Is your rate for product or for nitrogen?",
+    example:
+      "A 50 lb bag labeled 20-0-0 contains 10 lb of nitrogen. At 75 lb of product per acre over 3 acres, you need 225 lb of product. Buy five bags and keep 25 lb in reserve. Use the product rate in the bag calculator.",
+    description:
+      "Estimate whole bags from acres, application rate and bag weight. Compare fertilizer prices by the cost of one pound of actual nitrogen.",
+    target: "en/seed-bags-calculator/",
+    label: "Estimate seed bags for the same acreage",
+  },
+  "en/irrigation-runtime-calculator/": {
+    heading: "Can one tank cover a full watering cycle?",
+    example:
+      "A 900-gallon cycle at 15 gallons per minute takes 60 minutes. A 600-gallon tank covers 40 minutes at that flow. Use measured combined flow for outlets that run together and calculate separate zones individually.",
+    description:
+      "Convert gallons and total flow into irrigation time. Estimate roof runoff from rainfall and compare collected water with your irrigation needs.",
+    target: "en/water-leak-cost-calculator/",
+    label: "Estimate water lost to leaks",
+  },
+  "en/grocery-pack-value-calculator/": {
+    heading: "How do you compare a multipack with a family size?",
+    example:
+      "Four 6 oz cups for $5.40 contain 24 oz at 22.5 cents per ounce. A 32 oz tub for $6.40 costs 20 cents per ounce. Enter total ounces per pack and use net weights rather than fluid ounces.",
+    description:
+      "Compare two grocery sizes in ounces, including multipacks. Find the lower unit cost even when the shelf prices use different pack sizes.",
+    target: "en/split-expenses-calculator/",
+    label: "Split the grocery bill",
+  },
+  "en/freelance-hourly-rate-calculator/": {
+    heading: "Which hours belong in your quote?",
+    example:
+      "With a $4,000 pay target and $500 of expenses, 100 billable hours require $45 per hour. If proposals and revisions reduce paid time to 90 hours, the same target requires $50. Exclude time you cannot invoice.",
+    description:
+      "Set a monthly income target, add overhead and divide by hours you can invoice. Compare rates when admin work reduces client time.",
+    target: "en/tax-set-aside-calculator/",
+    label: "Plan a monthly tax reserve",
+  },
+  "en/grain-bin-volume-calculator/": {
+    heading: "How much does one extra foot of grain add?",
+    example:
+      "A round bin 20 ft across has a floor area of about 314.16 square feet. One level foot adds 314.16 cubic feet, or about 14,137 lb at an illustrative 45 lb per cubic foot. Use grain depth rather than wall height and account separately for a peaked top.",
+    description:
+      "Estimate filled volume and grain weight from bin diameter, fill height and bulk density. Check how a change in depth affects available capacity.",
+    target: "en/grain-shrink-calculator/",
+    label: "Estimate weight after drying grain",
+  },
+  "en/inventory-turnover-calculator/": {
+    heading: "Which inventory value should you enter?",
+    example:
+      "Opening stock of $8,000 and closing stock of $12,000 average $10,000. With $60,000 in annual cost of goods sold, that gives six turns or about 61 days per turn. For seasonal stock, average monthly balances instead.",
+    description:
+      "Use annual cost of goods sold and average inventory at cost to estimate turnover and days of stock. Check how seasonal inventory affects the result.",
+    target: "en/cash-conversion-cycle-calculator/",
+    label: "Calculate days of cash tied up in operations",
+  },
+  "en/annual-car-cost-calculator/": {
+    heading: "How do you add depreciation to a driving budget?",
+    example:
+      "At $200 per month plus $1,600 in yearly insurance and service, annual expenses total $4,000. Over 10,000 miles that is 40 cents per mile. A separate $1,500 decline in resale value adds 15 cents per mile. Do not add loan principal again as depreciation.",
+    description:
+      "Combine monthly expenses, annual insurance and service fees to estimate cost per mile. See how to account separately for depreciation.",
+    target: "en/trade-in-equity-calculator/",
+    label: "Compare car value with the loan payoff",
+  },
+  "en/propane-tank-duration-calculator/": {
+    heading: "Is a 20 lb cylinder still full?",
+    example:
+      "If a cylinder weighs 29 lb and its stamped tare weight is 17 lb, the fuel weighs 12 lb. At 0.6 lb per hour that gives 20 hours, or five days at four hours per day. Use the burn rate for the actual burner setting.",
+    description:
+      "Estimate burner hours and days of use from propane remaining in pounds, fuel consumption per hour and your daily schedule.",
+    target: "en/electricity-cost-calculator/",
+    label: "Estimate appliance electricity costs",
+  },
+  "en/roth-ira-calculator/": {
+    heading: "How much comes from deposits alone?",
+    example:
+      "Start with $2,000 and contribute $3,000 annually for ten years. At zero growth the balance is $32,000. Run the same inputs with an assumed return and compare against that baseline. The calculator does not check eligibility or contribution limits.",
+    description:
+      "Project a Roth IRA balance from your starting savings, yearly contributions and assumed return. Compare growth with a zero-return baseline.",
+    target: "en/401k-calculator/",
+    label: "Compare a workplace plan with employer matching",
+  },
+  "en/tax-set-aside-calculator/": {
+    heading: "What if the deadline moves closer?",
+    example:
+      "For a projected $3,600 bill with $1,200 saved, six monthly deposits require $400 each. With four deposits left, the target rises to $600. Count only deposits available before the payment date. This is a savings schedule, not a tax assessment.",
+    description:
+      "Enter your estimated bill, amount saved and months remaining. Calculate the monthly gap for a 2027 tax reserve or another planning period.",
+    target: "en/freelance-hourly-rate-calculator/",
+    label: "Calculate a rate based on billable hours",
+  },
+  "ferramentas/calculo/comissao-vendas/": {
+    heading: "Como repassar a taxa da maquininha sem perder margem?",
+    example:
+      "Para receber R$ 95 com taxa de 5% sobre a venda, cobre R$ 100. Se houver mais R$ 0,95 fixos por operação, o preço sobe para R$ 101. Separe a tarifa do cartão da comissão de quem vendeu.",
+    target: "ferramentas/calculo/preco-venda/",
+    label: "Revisar o preço de venda e a margem",
+  },
+  "ferramentas/calculo/area-por-orcamento/": {
+    heading: "Como passar dos metros quadrados à compra de materiais?",
+    example:
+      "Uma laje plana de 30 m² com 10 cm de espessura consome 3 m³ antes de perdas. Já para uma parede de 12 m² com porta de 2 m², conte blocos para 10 m². Use as medidas do projeto. As estimativas não dimensionam a estrutura.",
+    target: "ferramentas/calculo/custo-construcao/",
+    label: "Estimar o custo total da construção",
+  },
   "ferramentas/calculo/salario-liquido/": {
     heading: "Como conferir os descontos do holerite?",
     example:

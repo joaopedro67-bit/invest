@@ -1,0 +1,150 @@
+---
+const { path } = Astro.props;
+const tools = [
+  [
+    "en/fertilizer-bags-calculator/",
+    "nitrogen",
+    "Fertilizer cost per pound of nitrogen",
+    "Divide bag price by bag weight × nitrogen fraction. Use the first number on the N-P-K label. This comparison gives no credit for other nutrients.",
+    "$/lb N",
+    ["Bag price ($)", 25],
+    ["Bag weight (lb)", 50],
+    ["Nitrogen (%)", 20],
+  ],
+  [
+    "en/irrigation-runtime-calculator/",
+    "rain",
+    "Roof rainwater collection calculator",
+    "Horizontal roof area × rainfall ÷ 12 × 7.48052 gallons per cubic foot × collection fraction. Adjust for losses. Tank capacity may limit storage.",
+    "gal",
+    ["Roof footprint (sq ft)", 1200],
+    ["Rainfall (in)", 1],
+    ["Collected (%)", 80],
+  ],
+  [
+    "ferramentas/calculo/comissao-vendas/",
+    "card",
+    "Taxa da maquininha: quanto cobrar para receber líquido?",
+    "Some a tarifa fixa ao líquido desejado e divida pela fração que sobra depois da taxa. O preço é arredondado para cima em centavos.",
+    "R$",
+    ["Líquido desejado (R$)", 95],
+    ["Tarifa fixa (R$)", 0.95],
+    ["Taxa (%)", 5],
+  ],
+  [
+    "ferramentas/calculo/area-por-orcamento/",
+    "slab",
+    "Volume de concreto para laje ou contrapiso",
+    "Multiplique a área pela espessura em metros e acrescente a perda informada. Para espessuras diferentes, calcule cada trecho separadamente.",
+    "m³",
+    ["Área (m²)", 30],
+    ["Espessura (cm)", 10],
+    ["Perda (%)", 5],
+  ],
+  [
+    "ferramentas/calculo/area-por-orcamento/",
+    "blocks",
+    "Quantos blocos de alvenaria comprar?",
+    "Desconte os vãos e multiplique pelo consumo por m² com juntas. Para módulo de 20 × 40 cm, use 12,5 blocos/m². O total com perdas sobe para o próximo inteiro quando necessário.",
+    "blocos",
+    ["Parede (m²)", 12],
+    ["Portas e janelas (m²)", 2],
+    ["Blocos por m²", 12.5],
+    ["Perda (%)", 5],
+  ],
+] as const;
+const active = tools.filter((row) => row[0] === path);
+---
+
+{active.map(([, key, name, note, unit, ...fields]) => (
+  <fieldset data-estimate={key}>
+    <legend>{name}</legend>
+    <p>{note}</p>
+    {fields.map(([label, value], i) => (
+      <label>
+        {label}
+        <input
+          type="number"
+          required
+          step="any"
+          min="0"
+          max={
+            i === 2 && ["rain", "nitrogen", "card"].includes(key) ? 100 : 1e9
+          }
+          value={value}
+        />
+      </label>
+    ))}
+    <strong>
+      {path.startsWith("en/") ? "Estimate" : "Estimativa"} ({unit}){" "}
+      <output aria-live="polite"></output>
+    </strong>
+  </fieldset>
+))}
+{active.length > 0 && <script is:inline>
+  for (const box of document.querySelectorAll("[data-estimate]")) {
+    const en = document.documentElement.lang.startsWith("en");
+    const update = () => {
+      const inputs = Array.from(box.querySelectorAll("input"));
+      const [a, b, c, d] = inputs.map((el) => el.valueAsNumber);
+      const key = box.dataset.estimate;
+      let result = NaN;
+      if (inputs.every((el) => el.validity.valid)) {
+        if (key === "nitrogen" && b > 0 && c > 0) result = a / ((b * c) / 100);
+        if (key === "rain") result = (((a * b) / 12) * 7.48052 * c) / 100;
+        if (key === "card" && c < 100)
+          result = Math.ceil(((a + b) * 10000) / (100 - c) - 1e-9) / 100;
+        if (key === "slab" && b > 0) result = ((a * b) / 100) * (1 + c / 100);
+        if (key === "blocks" && b <= a && c > 0)
+          result = Math.ceil((a - b) * c * (1 + d / 100) - 1e-9);
+      }
+      box.querySelector("output").textContent =
+        Number.isFinite(result) && result < 1e12
+          ? result.toLocaleString(en ? "en-US" : "pt-BR", {
+              minimumFractionDigits: key === "card" ? 2 : 0,
+              maximumFractionDigits: key === "nitrogen" ? 4 : 3,
+            })
+          : en
+            ? "Check the inputs."
+            : "Confira os valores.";
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+</script>}
+<style>
+  fieldset {
+    min-width: 0;
+    margin-block: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+  legend {
+    font-weight: 700;
+    max-width: 100%;
+  }
+  label {
+    display: inline-grid;
+    gap: 0.25rem;
+    width: min(100%, 14rem);
+    margin-block: 0.5rem;
+    padding-right: 0.6rem;
+    box-sizing: border-box;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.65rem;
+  }
+  strong {
+    display: block;
+    margin-top: 1rem;
+  }
+</style>

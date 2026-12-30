@@ -62,10 +62,25 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "Informe o consumo observado por cabeça e estime quantos litros de água o rebanho usa por dia e no período escolhido.",
   },
+  "bruto-para-liquido-alvo": {
+    title: "Salário bruto para receber o líquido desejado: simulador",
+    description:
+      "Informe o líquido que deseja e a retenção estimada. Veja o bruto necessário e quanto fica retido, sem usar uma tabela automática de folha.",
+  },
+  "preco-embalagens": {
+    title: "Qual embalagem compensa? Compare o preço por kg",
+    description:
+      "Digite preço e peso em gramas de duas embalagens. Compare o custo por quilo e veja se o pacote maior realmente economiza dinheiro.",
+  },
+  "comissao-vendas": {
+    title: "Comissão de vendas e taxa de maquininha: quanto cobrar?",
+    description:
+      "Calcule a comissão de uma venda e descubra o preço para receber um valor líquido após desconto percentual e tarifa fixa da maquininha.",
+  },
   "area-por-orcamento": {
     title: "Quantos m² posso construir com meu orçamento?",
     description:
-      "Descubra quantos metros quadrados cabem no orçamento da obra, descontando despesas adicionais.",
+      "Estime a área que cabe no orçamento. Calcule o volume de concreto para laje ou contrapiso e os blocos de uma parede descontando portas e janelas.",
   },
   "caixas-piso": {
     title: "Calculadora de caixas de piso para dois cômodos",
