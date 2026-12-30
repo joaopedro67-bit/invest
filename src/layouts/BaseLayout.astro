@@ -2,6 +2,7 @@
 import { embedTools } from "../data/embeds";
 import ToolActions from "../components/ToolActions.astro";
 import QuickEstimates from "../components/QuickEstimates.astro";
+import RelatedScenarios from "../components/RelatedScenarios.astro";
 import Icon from "../components/Icon.astro";
 import PrivacyNotice from "../components/PrivacyNotice.astro";
 import CenterNavigation from "../components/CenterNavigation.astro";
@@ -244,6 +245,7 @@ const identity = (path === "" || path === "en/") &&
 
     <main class="container page" id="conteudo" tabindex="-1">
       <slot />
+      <RelatedScenarios path={path} />
       {guide && (
         <section class="panel" data-practical-guide>
           <h2>{guide.heading}</h2>

@@ -1,0 +1,401 @@
+---
+const { path } = Astro.props;
+const en = path.startsWith("en/");
+const base = import.meta.env.BASE_URL;
+const tools: Record<
+  string,
+  [string, string, string, string, string, [string, number][], string?, string?]
+> = {
+  "en/grain-yield-calculator/": [
+    "corn",
+    "Corn yield calculator by kernels per ear",
+    "Count harvestable ears in 1/1,000 acre at several representative spots. Average the counts. Multiply rows by filled kernels per row on each sampled ear, then average the products.",
+    "30 ears × 540 kernels × 1,000 ÷ 90,000 kernels per bushel gives 180 bu/acre. A larger kernel count per bushel reduces this estimate. Check actual weight after harvest.",
+    "bu/acre",
+    [
+      ["Ears per 1/1,000 acre", 30],
+      ["Kernels per ear", 540],
+      ["Kernels per bushel", 90000],
+    ],
+    "NC State Extension",
+    "https://corn.ces.ncsu.edu/news/using-kernel-counts-to-estimate-corn-yield-potential/",
+  ],
+  "en/mortgage-calculator/": [
+    "points",
+    "Mortgage points break-even calculator",
+    "Use two quotes with the same balance and term. One point costs 1% of the loan. Enter the monthly principal and interest difference quoted by the lender, not a presumed rate cut.",
+    "On $250,000, one point costs $2,500. Saving $65 monthly recovers that fee in month 39. Compare with your likely sale or refinance date. This simple comparison excludes other fees and investment returns.",
+    "months",
+    [
+      ["Loan ($)", 250000],
+      ["Points", 1],
+      ["Monthly savings ($)", 65],
+    ],
+    "Consumer Financial Protection Bureau",
+    "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/",
+  ],
+  "en/overtime-pay-calculator/": [
+    "weighted",
+    "Weighted average overtime rate for two jobs with one employer",
+    "For a covered, nonexempt employee under the usual federal weekly rule, enter all hours at straight time. Divide combined pay by combined hours. Add half that blended rate for hours over 40 because base pay already covers those hours.",
+    "30 hours at $20 plus 15 at $26 earns $990 before the premium. The $22 regular rate adds $55 for five extra hours. Excludes bonuses, special agreements and state rules.",
+    "USD",
+    [
+      ["Hours at first rate", 30],
+      ["First rate ($/h)", 20],
+      ["Hours at second rate", 15],
+      ["Second rate ($/h)", 26],
+    ],
+    "US Department of Labor",
+    "https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate/",
+  ],
+  "ferramentas/calculo/ciclo-caixa/": [
+    "advance",
+    "Antecipação de recebíveis de cartão por parcela",
+    "Informe o total já descontado da taxa da venda. O modelo usa parcelas iguais e desconto simples proporcional aos dias até cada vencimento, com intervalos de 30 dias. Confira as regras da operadora.",
+    "Em três parcelas de R$ 400 a 2% por 30 dias, antecipar vencimentos de 30, 60 e 90 dias custa R$ 8, R$ 16 e R$ 24. Compare o líquido com a necessidade de caixa.",
+    "R$",
+    [
+      ["Total a receber (R$)", 1200],
+      ["Parcelas (até 60)", 3],
+      ["Taxa por 30 dias (%)", 2],
+      ["Dias até a primeira", 30],
+    ],
+    "Efí Bank",
+    "https://sejaefi.com.br/blog/taxa-de-antecipacao",
+  ],
+  "ferramentas/calculo/emprestimo-pessoal/": [
+    "cet",
+    "Estimativa de CET anual pelo valor líquido recebido",
+    "Use o dinheiro que entrou na conta depois dos custos antecipados. Inclua os demais encargos nas prestações iguais. A taxa anual iguala o crédito líquido à soma das parcelas descontadas pelos dias corridos, em base de 365 dias.",
+    "Receber R$ 1.000 e devolver R$ 1.100 após 365 dias equivale a 10% ao ano. Aqui o intervalo é constante, inclusive até a primeira parcela. Para datas irregulares, consulte o demonstrativo da instituição.",
+    "% ao ano",
+    [
+      ["Crédito líquido (R$)", 1000],
+      ["Valor por parcela (R$)", 1100],
+      ["Parcelas (até 600)", 1],
+      ["Intervalo em dias", 365],
+    ],
+    "Banco Central · Resolução CMN 4.881",
+    "https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf",
+  ],
+  "ferramentas/calculo/financiamento-veiculos/": [
+    "ipva",
+    "IPVA RS 2027 pelo valor venal, sem placa",
+    "Use a base tributável e a alíquota da categoria consultadas na Receita Estadual. O preço de compra e o saldo financiado não substituem essa base. Informe apenas um desconto efetivo já confirmado.",
+    "Exemplo fictício de orçamento: R$ 40.000 × 2% = R$ 800 antes de descontos. Os campos começam vazios. A estimativa não verifica isenções nem inclui licenciamento ou multas.",
+    "R$",
+    [
+      ["Base tributável (R$)", -1],
+      ["Alíquota (%)", -1],
+      ["Desconto efetivo (%)", 0],
+    ],
+    "Receita Estadual do RS · calendário e consulta",
+    "https://atendimento.receita.rs.gov.br/ipva-seu-calendario",
+  ],
+  "ferramentas/calculo/aluguel-ou-compra/": [
+    "rent",
+    "Reajuste de aluguel pelo IPCA ou IGP-M acumulado",
+    "Insira o índice acumulado no período previsto no contrato, em percentual. Não some as taxas mensais. Para uma variação negativa, confira se o contrato prevê um piso antes de usar o resultado.",
+    "Com aluguel de R$ 1.500 e índice ilustrativo de 4%, a diferença é R$ 60 por mês. Compare a nova despesa com a prestação do imóvel, mantendo condomínio e IPTU separados.",
+    "R$",
+    [
+      ["Aluguel atual (R$)", 1500],
+      ["Variação acumulada (%)", 4],
+    ],
+  ],
+  "ferramentas/calculo/divisao-despesas/": [
+    "split",
+    "Dividir gastos de viagem quando cada um pagou um valor",
+    "Digite o total pago por cada participante em ordem, inclusive zero para quem não adiantou nada. Separe os valores com ponto e vírgula. Só inclua gastos compartilhados em partes iguais.",
+    "Se três pessoas pagaram R$ 90, R$ 30 e R$ 0, cada uma deve assumir R$ 40. A segunda transfere R$ 10 à primeira e a terceira transfere R$ 40. Centavos restantes entram nas primeiras cotas.",
+    "R$",
+    [],
+  ],
+};
+const tool = tools[path];
+const links: Record<string, [string, string, string]> = {
+  "en/retirement-calculator/": [
+    "If your employer matches only part of each paycheck contribution, separate your own deposits from the match before projecting retirement income.",
+    "401k",
+    "Estimate 401(k) contributions with employer matching",
+  ],
+  "en/cattle-carcass-cost-calculator/": [
+    "A carcass price is not a sale price per head. Multiply the price per unit by saleable weight before comparing revenue with purchase and feeding costs.",
+    "cattle-profit",
+    "Find the break-even sale price per head",
+  ],
+  "en/milk-feed-breakeven-calculator/": [
+    "The milk needed to cover feed leaves out other operating costs. Compare it with actual daily yield and the full cost per liter.",
+    "dairy-production",
+    "Calculate milk yield and cost per liter",
+  ],
+  "en/farm-machinery-cost-calculator/": [
+    "Use the same operating hours and worked acreage to isolate fuel expense. Do not add diesel twice if it is already in the hourly cost.",
+    "farm-diesel-cost",
+    "Convert tractor fuel use to cost per acre",
+  ],
+  "en/farm-lease-cost-calculator/": [
+    "A lease quoted per acre must use the same area basis as your crop budget. One hectare covers about 2.471 acres, so $100 per acre is about $247.10 per hectare.",
+    "profit-per-hectare",
+    "Compare crop profit per hectare",
+  ],
+  "en/meal-prep-savings-calculator/": [
+    "If packed lunches save $18 each week, that averages $78 per month over 52 weeks. Test how long that contribution takes to fund a goal.",
+    "savings",
+    "Estimate time to reach a savings goal",
+  ],
+  "en/moving-cost-calculator/": [
+    "Subtract cash already set aside from the moving budget. A $1,200 shortfall with six paydays left requires $200 per payday before interest.",
+    "savings",
+    "Calculate how much to save each month",
+  ],
+  "ferramentas/calculo/financiamento-veiculos/": [
+    "Para comparar com uma carta de crédito, separe a taxa de administração do fundo de reserva e confira se ambos já estão na parcela anunciada.",
+    "consorcio",
+    "Simular parcela de consórcio com fundo de reserva",
+  ],
+  "ferramentas/calculo/imposto-imovel/": [
+    "A base fiscal da propriedade não é o custo da obra. Para orçar uma construção, combine a metragem projetada com um custo local por metro quadrado.",
+    "custo-construcao",
+    "Estimar o custo de obra por m²",
+  ],
+  "ferramentas/calculo/gasolina-etanol/": [
+    "Depois de escolher o combustível, some abastecimento e pedágios. Divida o total uma única vez para evitar arredondar cada despesa separadamente.",
+    "divisao-despesas",
+    "Dividir a viagem sem perder centavos",
+  ],
+  "ferramentas/calculo/armazenar-graos/": [
+    "Se parte da colheita paga o uso da terra, separe essas sacas antes de projetar quanto poderá vender depois da armazenagem.",
+    "arrendamento-rural",
+    "Converter sacas de arrendamento em reais por safra",
+  ],
+  "ferramentas/calculo/descontos-progressivos/": [
+    "Em compras de piso com desconto por quantidade, confira primeiro o número de caixas fechadas. Some as áreas dos dois ambientes apenas se usarem o mesmo revestimento.",
+    "caixas-piso",
+    "Calcular caixas de piso para dois cômodos com sobra",
+  ],
+  "ferramentas/calculo/comprometimento-renda/": [
+    "Uma carta de R$ 150 mil em 100 meses corresponde a R$ 1.500 por mês antes de taxas e reajustes. Use a parcela com encargos ao estimar a renda comprometida.",
+    "consorcio",
+    "Simular consórcio de R$ 150 mil com taxas",
+  ],
+};
+const next = links[path];
+---
+
+{tool && (
+  <section class="panel" data-scenario={tool[0]}>
+    <h2>{tool[1]}</h2>
+    <p>{tool[2]}</p>
+    <p>{tool[3]}</p>
+    {tool[0] === "split" ? (
+      <label>
+        Pagamentos em reais
+        <input type="text" maxlength="500" value="90; 30; 0" />
+      </label>
+    ) : (
+      tool[5].map(([label, v], i) => (
+        <label>
+          {label}
+          <input
+            type="number"
+            step="any"
+            required
+            min={tool[0] === "rent" && i === 1 ? -100 : 0}
+            max="1000000000"
+            value={v < 0 ? undefined : v}
+          />
+        </label>
+      ))
+    )}
+    <strong>
+      {en ? "Estimate" : "Estimativa"} ({tool[4]})
+    </strong>
+    <output aria-live="polite"></output>
+    {tool[7] && (
+      <p>
+        <a href={tool[7]} target="_blank" rel="noopener noreferrer">
+          {tool[6]} {en ? "(new tab)" : "(nova aba)"}
+        </a>
+      </p>
+    )}
+    {tool[0] === "rent" && (
+      <a href={base + "indicadores/"}>
+        Consultar índices e datas de referência
+      </a>
+    )}
+  </section>
+)}
+{next && (
+  <aside class="panel">
+    <p>{next[0]}</p>
+    <a
+      href={
+        base +
+        (en
+          ? "en/" + next[1] + "-calculator/"
+          : "ferramentas/calculo/" + next[1] + "/")
+      }
+    >
+      {next[2]} →
+    </a>
+  </aside>
+)}
+{tool && <script is:inline>
+  for (const box of document.querySelectorAll("[data-scenario]")) {
+    const inputs = Array.from(box.querySelectorAll("input")),
+      key = box.dataset.scenario,
+      en = document.documentElement.lang.startsWith("en");
+    const fmt = (n) =>
+      n.toLocaleString(en ? "en-US" : "pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    function calc() {
+      if (inputs.some((i) => !i.validity.valid)) return;
+      const [a, b, c, d] = inputs.map((i) => i.valueAsNumber);
+      if (key === "corn" && c > 0) return fmt((a * b * 1000) / c);
+      if (key === "points" && a > 0 && c > 0)
+        return String(Math.ceil((a * b) / (100 * c) - 1e-10));
+      if (key === "weighted" && a + c > 0 && a + c <= 168) {
+        const pay = a * b + c * d,
+          rate = pay / (a + c),
+          premium = (Math.max(0, a + c - 40) * rate) / 2;
+        return (
+          "Regular rate: $" +
+          fmt(rate) +
+          "/h · Extra premium: $" +
+          fmt(premium) +
+          " · Gross: $" +
+          fmt(pay + premium)
+        );
+      }
+      if (key === "rent" && a > 0) return fmt(a * (1 + b / 100));
+      if (key === "ipva" && a > 0 && b <= 100 && c <= 100)
+        return fmt(((a * b) / 100) * (1 - c / 100));
+      if (
+        key === "advance" &&
+        Number.isInteger(b) &&
+        b > 0 &&
+        b <= 60 &&
+        c * (d + 30 * (b - 1)) <= 3000
+      ) {
+        const cost = ((a * c) / 100) * (d / 30 + (b - 1) / 2);
+        return (
+          "Líquido: " +
+          fmt(a - cost) +
+          " · Custo: " +
+          fmt(cost) +
+          "\n" +
+          Array.from(
+            { length: b },
+            (_, i) =>
+              "Parcela " +
+              (i + 1) +
+              " (" +
+              (d + 30 * i) +
+              " dias): desconto de " +
+              fmt((((a / b) * c) / 100) * (d / 30 + i)),
+          ).join("\n")
+        );
+      }
+      if (
+        key === "cet" &&
+        a > 0 &&
+        b > 0 &&
+        Number.isInteger(c) &&
+        c > 0 &&
+        c <= 600 &&
+        Number.isInteger(d) &&
+        d > 0 &&
+        d <= 3650
+      ) {
+        const pv = (r) => {
+          let total = 0;
+          for (let n = 1; n <= c; n++)
+            total += b * Math.exp((-r * n * d) / 365);
+          return total;
+        };
+        let lo = -15,
+          hi = 15;
+        if (pv(lo) < a || pv(hi) > a) return "Taxa fora da faixa de simulação.";
+        for (let i = 0; i < 80; i++) {
+          const mid = (lo + hi) / 2;
+          if (pv(mid) > a) lo = mid;
+          else hi = mid;
+        }
+        return fmt(Math.expm1((lo + hi) / 2) * 100);
+      }
+      if (key === "split") {
+        const values = inputs[0].value.split(";").map((v) => v.trim());
+        if (
+          values.length < 2 ||
+          values.some((v) => !/^\d{1,9}([,.]\d{1,2})?$/.test(v))
+        )
+          return;
+        const paid = values.map((v) =>
+            Math.round(Number(v.replace(",", ".")) * 100),
+          ),
+          sum = paid.reduce((a, b) => a + b, 0);
+        const net = paid.map(
+          (x, i) =>
+            x - Math.floor(sum / paid.length) - Number(i < sum % paid.length),
+        );
+        const lines = [];
+        net.forEach((x, i) => {
+          if (x >= 0) return;
+          for (let j = 0; j < net.length && net[i] < 0; j++) {
+            if (net[j] <= 0) continue;
+            const amount = Math.min(-net[i], net[j]);
+            net[i] += amount;
+            net[j] -= amount;
+            lines.push(
+              "Pessoa " +
+                (i + 1) +
+                " paga R$ " +
+                fmt(amount / 100) +
+                " à pessoa " +
+                (j + 1),
+            );
+          }
+        });
+        return lines.join("\n") || "Tudo acertado.";
+      }
+    }
+    function update() {
+      box.querySelector("output").textContent =
+        calc() ||
+        (en ? "Check the inputs." : "Confira os valores e os limites.");
+    }
+    box.addEventListener("input", update);
+    update();
+  }
+</script>}
+<style>
+  [data-scenario] label {
+    display: inline-grid;
+    gap: 0.3rem;
+    width: min(100%, 16rem);
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+  [data-scenario] input {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.65rem;
+  }
+  [data-scenario] strong,
+  output {
+    display: block;
+    margin-block: 0.7rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+</style>

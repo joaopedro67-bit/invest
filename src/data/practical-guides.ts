@@ -9,6 +9,42 @@ type Guide = {
   conversion?: [string, string, number];
 };
 export const guides: Partial<Record<string, Guide>> = {
+  "en/cash-conversion-cycle-calculator/": {
+    heading: "What does a negative cash cycle mean?",
+    example:
+      "With 30 days of inventory, 15 days to collect and 50 days to pay suppliers, the cycle is −5 days. On average cash arrives five days before payment is due. This timing advantage does not establish profitability.",
+    description:
+      "Enter inventory, receivable and payable days to find your cash gap. Test faster collections and see when the operating cycle turns negative.",
+    target: "en/inventory-turnover-calculator/",
+    label: "Calculate inventory days from cost of goods sold",
+  },
+  "en/electricity-cost-calculator/": {
+    heading: "Which watts should you enter for a cycling appliance?",
+    example:
+      "A 1,500 W heater running for 20 minutes each hour over a six-hour evening draws power for two hours. At $0.18 per kWh, that is 3 kWh or $0.54. Use two hours at full power, not six, if the heater draws nothing between cycles.",
+    description:
+      "Estimate electricity use and cost for multiple appliances. Enter watts, daily hours, billing days and your own rate per kilowatt-hour.",
+    target: "en/led-savings-calculator/",
+    label: "Compare old and new bulb wattage",
+  },
+  "en/led-savings-calculator/": {
+    heading: "How long does a bulb upgrade take to pay back?",
+    example:
+      "Replacing 60 W with 10 W saves 0.05 kW while on. At four hours per day and $0.20 per kWh, that saves four cents daily. A $3 price difference takes 75 days to recover. Compare bulbs with similar lumen ratings.",
+    description:
+      "Compare the electricity cost of two bulbs at your rate. Turn the daily wattage difference into yearly savings and estimate replacement payback.",
+    target: "en/electricity-cost-calculator/",
+    label: "Estimate the cost of all bulbs in a room",
+  },
+  "en/solar-payback-calculator/": {
+    heading: "Why keep a utility bill after installation?",
+    example:
+      "If a $150 monthly bill falls to $40, annual bill savings are $1,320. Deduct $120 for upkeep and a $12,000 system takes ten years to recover its cost. This simple estimate holds prices constant and ignores financing.",
+    description:
+      "Estimate simple solar payback from installation cost, remaining electric bills and annual maintenance. Check how fixed utility fees affect savings.",
+    target: "en/electricity-cost-calculator/",
+    label: "Estimate electricity use before sizing a system",
+  },
   "ferramentas/calculo/bruto-para-liquido-alvo/": {
     heading: "Por que somar 20% ao líquido dá um valor menor?",
     example:

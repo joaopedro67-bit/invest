@@ -62,6 +62,11 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
     description:
       "Informe o consumo observado por cabeça e estime quantos litros de água o rebanho usa por dia e no período escolhido.",
   },
+  "ciclo-caixa": {
+    title: "Ciclo de caixa e antecipação de recebíveis por parcela",
+    description:
+      "Compare prazos de estoque, recebimento e pagamento. Simule o desconto de cada parcela do cartão para estimar o caixa disponível hoje.",
+  },
   "bruto-para-liquido-alvo": {
     title: "Salário bruto para receber o líquido desejado: simulador",
     description:
@@ -120,7 +125,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "aluguel-ou-compra": {
     title: "Simulador de aluguel ou compra de imóvel",
     description:
-      "Compare desembolsos de aluguel e compra de imóvel no mesmo horizonte com os valores da sua simulação.",
+      "Calcule o novo aluguel pelo IPCA ou IGP-M acumulado informado e compare o desembolso de alugar ou comprar no mesmo prazo.",
   },
   assinaturas: {
     title: "Calculadora de gastos com assinaturas",
@@ -190,7 +195,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "emprestimo-pessoal": {
     title: "Simulador de empréstimo pessoal",
     description:
-      "Estime a prestação e o custo total de um empréstimo pessoal pela taxa, prazo e despesas informadas.",
+      "Simule a prestação e o total pago. Confira o CET anual estimado usando o crédito líquido recebido, o valor das parcelas e o intervalo em dias.",
   },
   "energia-eletrica": {
     title: "Calculadora de consumo de energia elétrica",
@@ -215,7 +220,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "financiamento-veiculos": {
     title: "Simulador de financiamento de veículos",
     description:
-      "Calcule o valor financiado, a prestação estimada e o total de juros para comprar um veículo.",
+      "Compare prestação e juros do veículo. Para o IPVA RS 2027, informe base tributável, alíquota e desconto para estimar a despesa sem usar a placa.",
   },
   "financiamento-imobiliario": {
     title: "Simulador de financiamento imobiliário",

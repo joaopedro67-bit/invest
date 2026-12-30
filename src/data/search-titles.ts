@@ -1,4 +1,26 @@
 const titles: Record<string, string> = {
+  "en/cash-conversion-cycle-calculator/":
+    "Cash Conversion Cycle Calculator: DIO + DSO − DPO",
+  "en/electricity-cost-calculator/":
+    "Appliance Electricity Cost Calculator: Watts to kWh",
+  "en/led-savings-calculator/":
+    "LED Savings Calculator: Compare Bulb Wattage and Cost",
+  "en/solar-payback-calculator/":
+    "Solar Payback Calculator With Remaining Utility Bills",
+  "en/grain-yield-calculator/":
+    "Grain Yield Calculator and Corn Yield by Kernel Count",
+  "en/mortgage-calculator/":
+    "Mortgage Payment Calculator With Points Break-Even",
+  "en/overtime-pay-calculator/":
+    "Overtime Pay Calculator for One or Two Hourly Rates",
+  "ferramentas/calculo/ciclo-caixa/":
+    "Ciclo de caixa e antecipação de recebíveis por parcela",
+  "ferramentas/calculo/emprestimo-pessoal/":
+    "Empréstimo pessoal: simule parcelas e estime o CET anual",
+  "ferramentas/calculo/financiamento-veiculos/":
+    "Financiamento de veículos e estimativa de IPVA RS 2027",
+  "ferramentas/calculo/aluguel-ou-compra/":
+    "Alugar ou comprar? Simule o reajuste do aluguel e compare",
   "ferramentas/calculo/bruto-para-liquido-alvo/":
     "Salário bruto para receber o líquido desejado: simulador",
   "ferramentas/calculo/preco-embalagens/":
@@ -185,8 +207,6 @@ const titles: Record<string, string> = {
     "Taxa Selic histórica: meta do Copom e diferença em pontos",
   "en/indicators/fed-funds/":
     "Effective Federal Funds Rate History: Monthly Averages",
-  "en/grain-yield-calculator/":
-    "Grain Yield Calculator: Pounds per Acre and kg/ha",
   "indicadores/ipca/":
     "IPCA mensal e acumulado em 12 meses: gráfico e histórico",
   "en/indicators/us-cpi/":
