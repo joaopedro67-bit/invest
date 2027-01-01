@@ -1,0 +1,182 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import FinancialDashboard from "../../components/FinancialDashboard.astro";
+import SpanishCalculator from "../../components/SpanishCalculator.astro";
+import SpanishDirectory from "../../components/SpanishDirectory.astro";
+import SpanishLearning from "../../components/SpanishLearning.astro";
+import SpanishEconomy from "../../components/SpanishEconomy.astro";
+import { esTools } from "../../data/es-tools";
+import { spanishSections } from "../../data/spanish-content";
+
+export const getStaticPaths = (() => [
+  ...spanishSections.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  })),
+  ...esTools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } })),
+]) satisfies GetStaticPaths;
+
+const { page, tool } = Astro.props;
+const item = (page ?? tool)!;
+const base = import.meta.env.BASE_URL + "es/";
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const schema = tool && {
+  "@type": "WebApplication",
+  name: tool.title,
+  description: tool.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Web",
+  isAccessibleForFree: true,
+  url: canonical?.href,
+};
+---
+
+{page?.slug === "panel" ? (
+  <FinancialDashboard />
+) : (
+  <BaseLayout
+    title={item.title + " | Simula e Poupa"}
+    description={item.description}
+    {canonical}
+    schema={schema}
+  >
+    <Breadcrumb
+      items={[
+        { label: "Inicio", href: base },
+        ...(tool
+          ? [{ label: "Calculadoras", href: base + "calculadoras/" }]
+          : []),
+        { label: item.title },
+      ]}
+    />
+    {tool ? (
+      <>
+        <SpanishCalculator {tool} />
+      </>
+    ) : (
+      <>
+        <h1>{item.title}</h1>
+        <p>{item.description}</p>
+        {(item.slug === "calculadoras" || item.slug === "buscar") && (
+          <SpanishDirectory search={item.slug === "buscar"} />
+        )}
+        {item.slug === "academia-financiera" && <SpanishLearning academy />}
+        {item.slug === "diccionario-financiero" && <SpanishLearning />}
+        {(item.slug === "indicadores-economicos" ||
+          item.slug === "centro-del-inversor") && (
+          <SpanishEconomy investor={item.slug === "centro-del-inversor"} />
+        )}
+        {item.slug === "mis-finanzas" && (
+          <section class="panel">
+            <a class="action primary" href={base + "panel/"}>
+              Abrir el panel financiero
+            </a>
+            <h2>Empieza con tres pasos</h2>
+            <ol>
+              <li>
+                Crea categorías para distinguir la vivienda, el transporte y
+                otros gastos.
+              </li>
+              <li>
+                Anota los movimientos en USD. Para una factura mensual, indica
+                el número de vencimientos que quieres registrar.
+              </li>
+              <li>
+                Revisa el calendario y los totales del mes. Exporta una copia
+                JSON si vas a cambiar de navegador o dispositivo.
+              </li>
+            </ol>
+            <h2>Ejemplo con datos ficticios</h2>
+            <p>
+              Si ingresas 1.800 USD y registras 1.200 USD de gastos, quedan 600
+              USD antes de ahorrar. Una meta mensual de 250 USD dejaría 350 USD
+              para otros gastos o reservas.
+            </p>
+            <h2>¿Dónde se guardan los datos?</h2>
+            <p>
+              Las cuentas y las metas quedan en el almacenamiento de este
+              navegador. Puedes perderlas si borras los datos del sitio. Los
+              registros en español tienen una copia de seguridad independiente.
+            </p>
+          </section>
+        )}
+        {item.slug === "sobre" && (
+          <section class="panel">
+            <h2>Quién mantiene el sitio</h2>
+            <p>
+              Simula e Poupa es un proyecto brasileño de educación financiera.
+              El equipo editorial revisa los ejemplos, las fórmulas y las
+              referencias a fuentes públicas.
+            </p>
+            <h2>Cómo se preparan las estimaciones</h2>
+            <p>
+              Las calculadoras utilizan los datos que introduces. Revisa las
+              unidades, la frecuencia de la tasa y los cargos incluidos antes de
+              comparar números. Los ejemplos sirven para comprobar el cálculo.
+            </p>
+          </section>
+        )}
+        {item.slug === "contacto" && (
+          <section class="panel">
+            <h2>Cómo informar de un problema</h2>
+            <p>
+              Escribe a{" "}
+              <a href="mailto:simulaepoupa@gmail.com">simulaepoupa@gmail.com</a>
+              . Incluye el enlace, el paso que dio error y un ejemplo con
+              números ficticios. Evita compartir datos bancarios o documentos.
+            </p>
+          </section>
+        )}
+        {item.slug === "privacidad" && (
+          <section class="panel">
+            <h2>Datos guardados en el navegador</h2>
+            <p>
+              Las preferencias y los registros de Mis Finanzas se guardan en el
+              dispositivo. Puedes eliminarlos en el panel o en la configuración
+              del navegador. Las copias exportadas quedan bajo tu control.
+            </p>
+            <h2>Estadísticas y servicios externos</h2>
+            <p>
+              Las estadísticas de uso de Google Analytics se activan con el
+              consentimiento. El panel financiero queda excluido y los eventos
+              no incluyen los valores de las simulaciones. Puedes revisar tu
+              elección en Preferencias de privacidad. Los enlaces externos se
+              rigen por la política de cada sitio.
+            </p>
+          </section>
+        )}
+        {item.slug === "terminos-de-uso" && (
+          <section class="panel">
+            <h2>Alcance de los resultados</h2>
+            <p>
+              El sitio ofrece herramientas educativas y estimaciones. Verifica
+              los datos y costos con el proveedor antes de utilizar un resultado
+              para contratar un préstamo, declarar impuestos o tomar una
+              decisión de inversión.
+            </p>
+            <h2>Conservación de tus registros</h2>
+            <p>
+              Descarga una copia de los registros que necesites conservar. El
+              almacenamiento local puede desaparecer si se limpia el navegador,
+              si se cambia de dispositivo o si se utiliza una ventana privada.
+            </p>
+          </section>
+        )}
+        {item.slug === "derechos-de-autor" && (
+          <section class="panel">
+            <h2>Citar y compartir</h2>
+            <p>
+              Puedes enlazar a las páginas públicas y citar la fuente como
+              Simula e Poupa. El código, los textos y los recursos de terceros
+              se rigen por sus respectivas condiciones. Para reutilizar
+              materiales,{" "}
+              <a href={base + "contacto/"}>contacta con el equipo</a>.
+            </p>
+          </section>
+        )}
+      </>
+    )}
+  </BaseLayout>
+)}

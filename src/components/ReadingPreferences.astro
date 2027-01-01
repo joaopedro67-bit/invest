@@ -1,35 +1,47 @@
 ---
 const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
-const t = (pt: string, en: string) => (english ? en : pt);
+const spanish = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
 ---
 
 <details data-reading-preferences hidden>
   <summary>
     <strong>Aa</strong>
-    <span>{t("Leitura", "Reading")}</span>
+    <span>{t("Leitura", "Reading", "Lectura")}</span>
   </summary>
   <div class="controls">
-    <strong>{t("Opções de leitura", "Reading preferences")}</strong>
+    <strong>
+      {t("Opções de leitura", "Reading preferences", "Opciones de lectura")}
+    </strong>
     <small>
-      {t("Ajustes salvos neste navegador", "Preferences saved in this browser")}
+      {t(
+        "Ajustes salvos neste navegador",
+        "Preferences saved in this browser",
+        "Preferencias guardadas en este navegador",
+      )}
     </small>
     <button type="button" data-reading="light" aria-pressed="false">
-      {t("Modo claro", "Light mode")}
+      {t("Modo claro", "Light mode", "Modo claro")}
     </button>
     <button type="button" data-reading="largeText" aria-pressed="false">
-      {t("Texto maior", "Larger text")}
+      {t("Texto maior", "Larger text", "Texto más grande")}
     </button>
     <button type="button" data-reading="contrast" aria-pressed="false">
-      {t("Alto contraste", "High contrast")}
+      {t("Alto contraste", "High contrast", "Alto contraste")}
     </button>
     <button type="button" data-reading="spacing" aria-pressed="false">
-      {t("Mais espaço entre linhas", "More line spacing")}
+      {t(
+        "Mais espaço entre linhas",
+        "More line spacing",
+        "Más espacio entre líneas",
+      )}
     </button>
     <button type="button" data-reading="links" aria-pressed="false">
-      {t("Sublinhar links", "Underline links")}
+      {t("Sublinhar links", "Underline links", "Subrayar enlaces")}
     </button>
     <button type="button" class="reset">
-      {t("Restaurar padrão", "Reset defaults")}
+      {t("Restaurar padrão", "Reset defaults", "Restablecer preferencias")}
     </button>
   </div>
 </details>

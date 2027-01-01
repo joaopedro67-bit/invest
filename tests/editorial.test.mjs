@@ -3,7 +3,7 @@ import { portalLinks } from "../src/lib/portal.ts";
 import { marketPaths } from "../src/data/world-markets.ts";
 import { centers } from "../src/data/centers.ts";
 import { academyPairs } from "../src/data/academy-paths.ts";
-import { englishPaths } from "../src/lib/locales.ts";
+import { englishPaths, spanishPaths } from "../src/lib/locales.ts";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
@@ -276,6 +276,7 @@ export async function GET() {
     new Set(
       [
         ...englishPaths,
+        ...spanishPaths,
         ...dictionaryPairs.map((p) => p[0]),
         ...academyPairs.map((p) => p[0]),
         "",

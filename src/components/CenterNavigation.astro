@@ -5,61 +5,87 @@ import Icon from "./Icon.astro";
 const { mobile = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
+const spanish = Astro.url.pathname.startsWith(base + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
 const directory = base + (english ? "en/hubs/" : "centrais/");
+const sections = spanish
+  ? [
+      ["es/calculadoras/", "Calculadoras", "calculadoras"],
+      ["es/academia-financiera/", "Academia", "guias"],
+      ["es/diccionario-financiero/", "Diccionario", "glossario"],
+      ["es/mis-finanzas/", "Mis Finanzas", "orcamento-mensal"],
+      ["es/indicadores-economicos/", "Economía", "selic"],
+      ["es/centro-del-inversor/", "Centro del Inversor", "juros-compostos"],
+    ].map(([path, label, icon]) => ({ href: base + path, label, icon }))
+  : centers
+      .filter((center) => coreCenterIds.has(center.id))
+      .map(({ id, name, icon }) => ({
+        href: directory + id + "/",
+        label: english ? centerCopy[id][0] : name,
+        icon,
+      }));
+const mobileLinks = [
+  [t("", "en/", "es/"), t("Início", "Home", "Inicio"), base],
+  [
+    t("#calculadoras", "en/#calculadoras", "es/calculadoras/"),
+    t("Calcular", "Tools", "Calcular"),
+    "calculadoras",
+  ],
+  [
+    t("minhas-financas/", "en/my-finances/", "es/mis-finanzas/"),
+    t("Finanças", "Finances", "Finanzas"),
+    "orcamento-mensal",
+  ],
+  [
+    t("favoritos/", "en/favorites/", "es/academia-financiera/"),
+    t("Favoritos", "Saved", "Academia"),
+    spanish ? "guias" : "favoritos",
+  ],
+];
 ---
 
 {!mobile && (
   <details class="central-nav">
     <summary>
-      <Icon name="categorias" /> {english ? "Hubs" : "Centrais"}
+      <Icon name="categorias" /> {t("Centrais", "Hubs", "Secciones")}
     </summary>
-    <nav aria-label={english ? "Platform hubs" : "Centrais da plataforma"}>
-      {centers
-        .filter((center) => coreCenterIds.has(center.id))
-        .map((center) => {
-          const href =
-            base + (english ? "en/hubs/" : "centrais/") + center.id + "/";
-          return (
-            <a
-              href={href}
-              hreflang={english ? "en-US" : undefined}
-              aria-current={Astro.url.pathname === href ? "page" : undefined}
-            >
-              <Icon name={center.icon} />
-              <span>{english ? centerCopy[center.id][0] : center.name}</span>
-            </a>
-          );
-        })}
-      <a href={directory}>
-        <Icon name="categorias" />
-        <span>{english ? "All hubs" : "Todas"}</span>
-      </a>
+    <nav
+      aria-label={t(
+        "Centrais da plataforma",
+        "Platform hubs",
+        "Secciones de la plataforma",
+      )}
+    >
+      {sections.map(({ href, label, icon }) => (
+        <a
+          href={href}
+          hreflang={english ? "en-US" : undefined}
+          aria-current={Astro.url.pathname === href ? "page" : undefined}
+        >
+          <Icon name={icon} />
+          <span>{label}</span>
+        </a>
+      ))}
+      {!spanish && (
+        <a href={directory}>
+          <Icon name="categorias" />
+          <span>{english ? "All hubs" : "Todas"}</span>
+        </a>
+      )}
     </nav>
   </details>
 )}
 {mobile && (
   <nav
     class="central-mobile"
-    aria-label={english ? "Mobile hub navigation" : "Centrais no celular"}
+    aria-label={t(
+      "Centrais no celular",
+      "Mobile hub navigation",
+      "Navegación móvil",
+    )}
   >
-    {[
-      [english ? "en/" : "", english ? "Home" : "Início", base],
-      [
-        english ? "en/#calculadoras" : "#calculadoras",
-        english ? "Tools" : "Calcular",
-        "calculadoras",
-      ],
-      [
-        english ? "en/my-finances/" : "minhas-financas/",
-        english ? "Finances" : "Finanças",
-        "orcamento-mensal",
-      ],
-      [
-        english ? "en/favorites/" : "favoritos/",
-        english ? "Saved" : "Favoritos",
-        "favoritos",
-      ],
-    ].map(([path, label, icon]) => (
+    {mobileLinks.map(([path, label, icon]) => (
       <a
         href={base + path}
         aria-current={Astro.url.pathname === base + path ? "page" : undefined}
@@ -71,29 +97,25 @@ const directory = base + (english ? "en/hubs/" : "centrais/");
     <details>
       <summary>
         <Icon name="categorias" />
-        {english ? "Hubs" : "Centrais"}
+        {t("Centrais", "Hubs", "Secciones")}
       </summary>
-      <div class="hub-list">
-        {centers
-          .filter((center) => coreCenterIds.has(center.id))
-          .map((center) => {
-            const href =
-              base + (english ? "en/hubs/" : "centrais/") + center.id + "/";
-            return (
-              <a
-                href={href}
-                hreflang={english ? "en-US" : undefined}
-                aria-current={Astro.url.pathname === href ? "page" : undefined}
-              >
-                <Icon name={center.icon} />
-                <span>{english ? centerCopy[center.id][0] : center.name}</span>
-              </a>
-            );
-          })}
-        <a href={directory}>
-          <Icon name="categorias" />
-          <span>{english ? "All hubs" : "Todas"}</span>
-        </a>
+      <div class:list={["hub-list", !spanish && "hub-list-with-directory"]}>
+        {sections.map(({ href, label, icon }) => (
+          <a
+            href={href}
+            hreflang={english ? "en-US" : undefined}
+            aria-current={Astro.url.pathname === href ? "page" : undefined}
+          >
+            <Icon name={icon} />
+            <span>{label}</span>
+          </a>
+        ))}
+        {!spanish && (
+          <a href={directory}>
+            <Icon name="categorias" />
+            <span>{english ? "All hubs" : "Todas"}</span>
+          </a>
+        )}
       </div>
     </details>
   </nav>
@@ -215,7 +237,7 @@ const directory = base + (english ? "en/hubs/" : "centrais/");
     overflow: auto;
     overflow-wrap: anywhere;
   }
-  .hub-list a:last-child {
+  .hub-list-with-directory a:last-child {
     grid-column: 1/-1;
     border-top: 1px solid var(--border);
   }

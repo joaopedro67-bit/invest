@@ -1,3 +1,5 @@
+import { track } from "./analytics";
+
 type InstallPrompt = Event & { prompt: () => Promise<unknown> };
 const instructions =
   document.querySelector<HTMLDetailsElement>("[data-install-app]");
@@ -34,6 +36,7 @@ if (install) {
   });
   window.addEventListener("appinstalled", () => {
     if (instructions) instructions.hidden = true;
+    if (document.documentElement.lang === "es") track("pwa_install");
   });
 }
 

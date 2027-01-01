@@ -1,7 +1,9 @@
 ---
 const { featured = false } = Astro.props;
 const english = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "en/");
-const t = (pt: string, en: string) => (english ? en : pt);
+const spanish = Astro.url.pathname.startsWith(import.meta.env.BASE_URL + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
 ---
 
 <details
@@ -10,20 +12,29 @@ const t = (pt: string, en: string) => (english ? en : pt);
 >
   <summary>
     {featured
-      ? t("Instalar aplicativo grátis", "Install free app")
-      : t("Instalar aplicativo", "Install app")}
+      ? t(
+          "Instalar aplicativo grátis",
+          "Install free app",
+          "Instalar la aplicación gratis",
+        )
+      : t("Instalar aplicativo", "Install app", "Instalar la aplicación")}
     {featured && (
       <small>
         {t(
           "Acesse calculadoras e suas finanças direto da tela inicial, inclusive ferramentas compatíveis offline.",
           "Access calculators and your finances from your home screen, including compatible offline tools.",
+          "Abre las calculadoras y Mis Finanzas desde la pantalla de inicio, incluso sin conexión en herramientas compatibles.",
         )}
       </small>
     )}
   </summary>
   <div class="panel">
     <button type="button" data-native-install hidden>
-      {t("Instalar Simula e Poupa", "Install Simula e Poupa")}
+      {t(
+        "Instalar Simula e Poupa",
+        "Install Simula e Poupa",
+        "Instalar Simula e Poupa",
+      )}
     </button>
     <dl>
       <dt>Android</dt>
@@ -31,20 +42,23 @@ const t = (pt: string, en: string) => (english ? en : pt);
         {t(
           "No Chrome, abra o menu ⋮, toque em Adicionar à tela inicial e escolha Instalar.",
           "In Chrome, open the ⋮ menu, tap Add to Home screen, then Install.",
+          "En Chrome, abre el menú ⋮, toca Añadir a pantalla de inicio y elige Instalar.",
         )}
       </dd>
-      <dt>{t("iPhone e iPad", "iPhone and iPad")}</dt>
+      <dt>{t("iPhone e iPad", "iPhone and iPad", "iPhone y iPad")}</dt>
       <dd>
         {t(
           "No Safari, toque em Compartilhar, depois em Adicionar à Tela de Início. Ative Abrir como App da Web, quando disponível, e toque em Adicionar.",
           "In Safari, tap Share, then Add to Home Screen. Enable Open as Web App if available and tap Add.",
+          "En Safari, toca Compartir y luego Añadir a pantalla de inicio. Si aparece la opción Abrir como app web, actívala y toca Añadir.",
         )}
       </dd>
-      <dt>{t("Computador", "Desktop")}</dt>
+      <dt>{t("Computador", "Desktop", "Computadora")}</dt>
       <dd>
         {t(
           "No Chrome ou Edge, use o ícone de instalação na barra de endereços ou procure Instalar no menu do navegador.",
           "In Chrome or Edge, use the install icon in the address bar or find Install in the browser menu.",
+          "En Chrome o Edge, usa el icono de instalación de la barra de direcciones o busca Instalar en el menú del navegador.",
         )}
       </dd>
     </dl>
@@ -52,6 +66,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       {t(
         "Abra o site online uma vez para preparar o uso offline. Cotações e links externos precisam de conexão.",
         "Open the site online once to prepare offline access. Quotes and external links need an internet connection.",
+        "Abre el sitio una vez con conexión para preparar el acceso sin internet. Las cotizaciones y los enlaces externos necesitan conexión.",
       )}
     </p>
   </div>
@@ -60,6 +75,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
   {t(
     "Atualização pronta. Feche as abas ou janelas do Simula e Poupa e abra o aplicativo novamente quando terminar.",
     "An update is ready. Close the Simula e Poupa tabs or windows and open the app again when you are finished.",
+    "Hay una actualización disponible. Al terminar, cierra las pestañas o ventanas de Simula e Poupa y abre la aplicación de nuevo.",
   )}
 </p>
 <script>

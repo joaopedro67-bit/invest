@@ -1,0 +1,162 @@
+---
+import HistoricalChart from "./HistoricalChart.astro";
+import { assets } from "../data/investor";
+import { priceSources } from "../data/spanish-content";
+import economy from "../../public/data/economy.json";
+const { investor = false } = Astro.props;
+const base = import.meta.env.BASE_URL + "es/";
+const cpi = economy["us-cpi"];
+const rows = cpi.rows.map(
+  ([date, value]) => [String(date), Number(value)] as [string, number],
+);
+const checked = new Intl.DateTimeFormat("es", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(cpi.checkedAt));
+const categoryNames: Record<string, string> = {
+  stock: "Acción",
+  etf: "ETF",
+  reit: "REIT",
+  fii: "Fondo inmobiliario",
+};
+---
+
+{investor ? (
+  <>
+    <section class="panel">
+      <h2>Busca una ficha pública</h2>
+      <p>
+        Usa el símbolo y el mercado para identificar el activo correcto. El
+        catálogo de referencia contiene una selección de activos de Brasil y
+        Estados Unidos. Las fichas externas proporcionan los datos del emisor o
+        del regulador.
+      </p>
+      <label>
+        Filtrar por nombre o símbolo{" "}
+        <input type="search" data-investor-query maxlength="80" />
+      </label>
+      <p role="status" data-investor-status></p>
+      <ul>
+        {assets.map(({ name, ticker, market, category, source }) => (
+          <li data-investor-entry>
+            <a href={source} target="_blank" rel="noopener noreferrer">
+              {ticker} · {name}
+            </a>{" "}
+            — {categoryNames[category] ?? category},{" "}
+            {market === "BR" ? "Brasil" : "Estados Unidos"}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Qué comprobar antes de comparar</h2>
+      <ul>
+        <li>
+          <strong>Acciones.</strong> Controla que los estados financieros y el
+          precio correspondan a la misma clase y al mismo período.
+        </li>
+        <li>
+          <strong>ETF.</strong> Revisa el índice o la estrategia, la comisión
+          anual y la concentración por empresa y sector.
+        </li>
+        <li>
+          <strong>Fondos inmobiliarios.</strong> Consulta el tipo de inmuebles,
+          la ocupación, las deudas y los costos de operación.
+        </li>
+      </ul>
+      <p>
+        Un rendimiento pasado puede incluir dividendos y efectos del tipo de
+        cambio. Compara resultados con el mismo método y en una moneda común.
+      </p>
+      <p>
+        <a
+          href="https://www.investor.gov/informacion-en-espanol"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Material educativo de Investor.gov en español
+        </a>{" "}
+        ·{" "}
+        <a href={base + "academia-financiera/#riesgo"}>
+          Lección sobre riesgo y comisiones
+        </a>
+      </p>
+    </section>
+  </>
+) : (
+  <>
+    <section class="panel">
+      <h2>Dónde consultar la inflación por país</h2>
+      <p>
+        Busca el boletín mensual y verifica si informa la variación del mes, la
+        variación interanual o un nivel de índice. Las cestas y los períodos de
+        referencia pueden variar.
+      </p>
+      <ul>
+        {priceSources.map(([market, name, source]) => (
+          <li>
+            {market} ·{" "}
+            <a href={source} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={base + "calculadora-inflacion/"}>
+          Simula un ajuste de precios con tu propia tasa de inflación
+        </a>
+        .
+      </p>
+    </section>
+    <section class="panel">
+      <h2>Estados Unidos · IPC histórico</h2>
+      <p>
+        Serie CPIAUCSL ajustada estacionalmente. El gráfico muestra el nivel del
+        índice y su variación porcentual en el intervalo elegido. Consulta la
+        fecha de cada observación antes de usarla.
+      </p>
+      <p>
+        Conjunto revisado el {checked}.{" "}
+        <a href={cpi.source} target="_blank" rel="noopener noreferrer">
+          Fuente histórica · BLS vía FRED
+        </a>
+        .
+      </p>
+    </section>
+    <HistoricalChart
+      {rows}
+      credit="U.S. Bureau of Labor Statistics vía FRED, CPIAUCSL"
+      title="Índice de precios al consumidor de Estados Unidos"
+      unit="puntos"
+      monthly
+    />
+  </>
+)}
+<script>
+  const input = document.querySelector<HTMLInputElement>(
+    "[data-investor-query]",
+  );
+  const status = document.querySelector("[data-investor-status]");
+  if (input && status) {
+    const entries = [
+      ...document.querySelectorAll<HTMLElement>("[data-investor-entry]"),
+    ];
+    const normalize = (value: string) =>
+      value
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase();
+    const update = () => {
+      const query = normalize(input.value.trim());
+      let count = 0;
+      for (const entry of entries) {
+        entry.hidden = !normalize(entry.textContent ?? "").includes(query);
+        if (!entry.hidden) count++;
+      }
+      status.textContent = count === 1 ? "1 activo" : `${count} activos`;
+    };
+    input.addEventListener("input", update);
+    update();
+  }
+</script>

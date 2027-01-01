@@ -2,7 +2,7 @@ import { dictionaryPairs } from "../data/dictionary.ts";
 import { newTools } from "../data/simulators";
 import { centers } from "../data/centers";
 import { storeItems } from "../data/spreadsheet-store";
-import { englishPaths } from "./locales";
+import { englishPaths, spanishPaths } from "./locales";
 import { economyPaths } from "../data/economy";
 
 import { investorPaths } from "../data/investor";
@@ -16,6 +16,7 @@ export const coreIndexablePaths = [
     (p) => !p.match(/\/(hglg11|knri11|bova11|ivvb11|spy|voo)\/$/),
   ),
   ...englishPaths,
+  ...spanishPaths,
   "",
   "objetivos/",
   "indicadores/",

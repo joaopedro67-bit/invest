@@ -2,7 +2,9 @@
 import Icon from "./Icon.astro";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
-const t = (pt: string, en: string) => (english ? en : pt);
+const spanish = Astro.url.pathname.startsWith(base + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
 const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
   import.meta.env.GA_MEASUREMENT_ID ?? "",
 );
@@ -21,12 +23,13 @@ const siteAdsConfigured =
     <Icon name="privacidade" tile />
     <div>
       <h2 id="privacy-title" tabindex="-1">
-        {t("Sua privacidade", "Your privacy")}
+        {t("Sua privacidade", "Your privacy", "Tu privacidad")}
       </h2>
       <p>
         {t(
           "Escolha se o site pode lembrar as ferramentas que você usou recentemente neste navegador.",
           "Choose whether the site can remember the tools you recently opened in this browser.",
+          "Elige si el sitio puede recordar las herramientas que abriste recientemente en este navegador.",
         )}
       </p>
     </div>
@@ -37,6 +40,7 @@ const siteAdsConfigured =
       {t(
         "Permitir estatísticas de uso (Google Analytics)",
         "Allow usage analytics (Google Analytics)",
+        "Permitir estadísticas de uso (Google Analytics)",
       )}
     </label>
   )}
@@ -47,20 +51,30 @@ const siteAdsConfigured =
     </label>
   )}
   <details>
-    <summary>{t("Entenda as opções", "Learn about the options")}</summary>
+    <summary>
+      {t("Entenda as opções", "Learn about the options", "Conoce las opciones")}
+    </summary>
     <dl>
-      <dt>{t("Somente essenciais", "Essential only")}</dt>
+      <dt>{t("Somente essenciais", "Essential only", "Solo lo esencial")}</dt>
       <dd>
         {t(
           "Guarda sua escolha e mantém os recursos que você aciona, como favoritos, opções de leitura e registros do painel.",
           "Saves your preference and keeps features you use, such as favorites, reading preferences, and dashboard records.",
+          "Guarda tu elección y conserva las funciones que usas, como favoritos, preferencias de lectura y registros del panel.",
         )}
       </dd>
-      <dt>{t("Permitir recentes", "Allow recent tools")}</dt>
+      <dt>
+        {t(
+          "Permitir recentes",
+          "Allow recent tools",
+          "Permitir herramientas recientes",
+        )}
+      </dt>
       <dd>
         {t(
           "Também guarda os caminhos de até seis ferramentas usadas para a lista “Usadas recentemente”.",
           "Also saves up to six tool URLs for the recently used list.",
+          "También guarda las URL de hasta seis herramientas para la lista de herramientas recientes.",
         )}
       </dd>
     </dl>
@@ -68,18 +82,27 @@ const siteAdsConfigured =
       {t(
         "A opção de recentes é local. As estatísticas de uso, quando disponíveis, têm uma opção separada e não incluem os valores digitados.",
         "Recent tools are stored locally. Usage analytics, when available, has a separate setting and does not include the amounts you enter.",
+        "Las herramientas recientes se guardan en este navegador. Las estadísticas de uso, cuando están disponibles, tienen un ajuste independiente y no incluyen los importes que introduces.",
       )}
     </p>
-    <a href={base + (english ? "en/privacy/" : "privacidade/")}>
-      {t("Ler a Política de Privacidade", "Read the Privacy Policy")}
+    <a href={base + t("privacidade/", "en/privacy/", "es/privacidad/")}>
+      {t(
+        "Ler a Política de Privacidade",
+        "Read the Privacy Policy",
+        "Leer la política de privacidad",
+      )}
     </a>
   </details>
   <div class="privacy-actions">
     <button type="button" data-privacy-choice="essential">
-      {t("Somente essenciais", "Essential only")}
+      {t("Somente essenciais", "Essential only", "Solo lo esencial")}
     </button>
     <button type="button" data-privacy-choice="optional">
-      {t("Permitir recentes", "Allow recent tools")}
+      {t(
+        "Permitir recentes",
+        "Allow recent tools",
+        "Permitir herramientas recientes",
+      )}
     </button>
   </div>
   <p class="privacy-error" role="status"></p>
@@ -104,6 +127,9 @@ const siteAdsConfigured =
     "[data-open-privacy]",
   )!;
   const status = panel.querySelector("[role=status]")!;
+  const language = document.documentElement.lang;
+  const message = (pt: string, en: string, es: string) =>
+    language === "es" ? es : language === "en-US" ? en : pt;
   const analytics = panel.querySelector<HTMLInputElement>(
     "[data-analytics-consent]",
   );
@@ -114,10 +140,11 @@ const siteAdsConfigured =
         setAnalyticsConsent(analytics.checked);
       } catch {
         analytics.checked = hasAnalyticsConsent();
-        status.textContent =
-          document.documentElement.lang === "en-US"
-            ? "Could not save your analytics preference."
-            : "Não foi possível salvar sua preferência de estatísticas.";
+        status.textContent = message(
+          "Não foi possível salvar sua preferência de estatísticas.",
+          "Could not save your analytics preference.",
+          "No se pudo guardar tu preferencia de estadísticas.",
+        );
       }
     };
   }
@@ -178,10 +205,11 @@ const siteAdsConfigured =
         status.textContent = "";
         close();
       } catch {
-        status.textContent =
-          document.documentElement.lang === "en-US"
-            ? "This browser could not save your choice. Recent tools remain disabled."
-            : "O navegador não permitiu salvar esta escolha. Os recentes continuam desativados.";
+        status.textContent = message(
+          "O navegador não permitiu salvar esta escolha. Os recentes continuam desativados.",
+          "This browser could not save your choice. Recent tools remain disabled.",
+          "El navegador no pudo guardar tu elección. Las herramientas recientes siguen desactivadas.",
+        );
       }
     };
   }

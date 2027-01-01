@@ -3,82 +3,98 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 const base = import.meta.env.BASE_URL;
 const english = Astro.url.pathname.startsWith(base + "en/");
-const t = (pt: string, en: string) => (english ? en : pt);
+const spanish = Astro.url.pathname.startsWith(base + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
 ---
 
 <BaseLayout
   title={t(
     "Painel financeiro e calendário de contas | Simula e Poupa",
     "Financial Dashboard and Bill Calendar | Simula e Poupa",
+    "Panel financiero y calendario de pagos · Simula e Poupa",
   )}
   description={t(
     "Organize vencimentos, acompanhe receitas e despesas e confira seu saldo mensal neste navegador.",
     "Organize due dates, track income and expenses, and check monthly balances in this browser.",
+    "Organiza vencimientos, controla tus ingresos y gastos y consulta el saldo mensual desde este navegador.",
   )}
   canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
 >
   <Breadcrumb
     items={[
-      { label: t("Início", "Home"), href: base + (english ? "en/" : "") },
-      { label: t("Painel financeiro", "Financial dashboard") },
+      {
+        label: t("Início", "Home", "Inicio"),
+        href: base + t("", "en/", "es/"),
+      },
+      {
+        label: t(
+          "Painel financeiro",
+          "Financial dashboard",
+          "Panel financiero",
+        ),
+      },
     ]}
   />
-  <h1>{t("Minhas Finanças", "My Finances")}</h1>
+  <h1>{t("Minhas Finanças", "My Finances", "Mis Finanzas")}</h1>
   <p>
     {t(
       "Os lançamentos ficam neste navegador até você excluí-los. Quem usar este perfil poderá vê-los. Os painéis em reais e dólares ficam separados.",
       "Entries stay in this browser until you delete them. Anyone using this browser profile can see them. Leave out sensitive information. The USD calendar is stored separately from the Brazilian calendar.",
+      "Los movimientos se guardan en este navegador. Cualquier persona que use este perfil podrá verlos. Evita escribir información sensible. Este panel usa dólares estadounidenses (USD) y se guarda por separado de los paneles en otros idiomas.",
     )}
   </p>
   <p class="meta">
     {t(
       "O navegador guarda os dados neste dispositivo. Se você apagar os dados do site, perderá os registros desta seção. Exporte um backup JSON para poder recuperá-los.",
       "This browser saves your data on this device. Clearing site data removes these records. Export a JSON backup so you can restore them later.",
+      "Tus datos quedan en este dispositivo. Si borras los datos del sitio, perderás estos registros. Exporta una copia JSON para poder recuperarlos.",
     )}
   </p>
   <noscript>
     {t(
       "Ative o JavaScript para organizar suas contas.",
       "Enable JavaScript to organize your bills.",
+      "Activa JavaScript para organizar tus cuentas.",
     )}
   </noscript>
   <div class="layout" data-private-finances>
     <section class="panel">
-      <h2>{t("Novo lançamento", "New entry")}</h2>
+      <h2>{t("Novo lançamento", "New entry", "Nuevo movimiento")}</h2>
       <form id="entry">
         <label>
-          {t("Descrição", "Description")}
+          {t("Descrição", "Description", "Descripción")}
           <input
             required
             maxlength="60"
-            placeholder={t("Ex.: Aluguel", "e.g., Rent")}
+            placeholder={t("Ex.: Aluguel", "e.g., Rent", "Ej.: Alquiler")}
             id="memo"
             autocomplete="off"
           />
         </label>
         <label>
-          {t("Categoria", "Category")}
+          {t("Categoria", "Category", "Categoría")}
           <select id="entry-category"></select>
         </label>
         <label>
-          {t("Tipo", "Type")}
+          {t("Tipo", "Type", "Tipo")}
           <select id="kind">
-            <option value="out">{t("Despesa", "Expense")}</option>
-            <option value="in">{t("Receita", "Income")}</option>
+            <option value="out">{t("Despesa", "Expense", "Gasto")}</option>
+            <option value="in">{t("Receita", "Income", "Ingreso")}</option>
           </select>
         </label>
         <label>
-          {t("Valor (R$)", "Amount ($)")}
+          {t("Valor (R$)", "Amount ($)", "Importe (USD)")}
           <input
             required
             maxlength="12"
             inputmode="decimal"
-            placeholder={t("Ex.: 850,00", "e.g., 850.00")}
+            placeholder={t("Ex.: 850,00", "e.g., 850.00", "Ej.: 850,00")}
             id="amount"
           />
         </label>
         <label>
-          {t("Vencimento", "Due date")}
+          {t("Vencimento", "Due date", "Fecha de vencimiento")}
           <input
             required
             type="date"
@@ -91,6 +107,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
           {t(
             "Ocorrências mensais (inclusive assinaturas)",
             "Monthly occurrences (including subscriptions)",
+            "Repeticiones mensuales, incluidas las suscripciones",
           )}
           <input
             type="number"
@@ -102,22 +119,28 @@ const t = (pt: string, en: string) => (english ? en : pt);
           />
         </label>
         <button disabled id="add">
-          {t("Adicionar ao calendário", "Add to calendar")}
+          {t(
+            "Adicionar ao calendário",
+            "Add to calendar",
+            "Añadir al calendario",
+          )}
         </button>
         <button type="button" id="cancel-edit" hidden>
-          {t("Cancelar edição", "Cancel edit")}
+          {t("Cancelar edição", "Cancel edit", "Cancelar edición")}
         </button>
       </form>
       <p role="status" id="notice"></p>
     </section>
     <section class="panel">
-      <h2>{t("Calendário de contas", "Bill calendar")}</h2>
+      <h2>
+        {t("Calendário de contas", "Bill calendar", "Calendario de pagos")}
+      </h2>
       <label>
-        {t("Mês de referência", "Reference month")}
+        {t("Mês de referência", "Reference month", "Mes de referencia")}
         <input
           type="month"
           id="month"
-          placeholder={t("AAAA-MM", "YYYY-MM")}
+          placeholder={t("AAAA-MM", "YYYY-MM", "AAAA-MM")}
           min="1900-01"
           max="9999-12"
         />
@@ -126,23 +149,37 @@ const t = (pt: string, en: string) => (english ? en : pt);
       <ul id="agenda"></ul>
       <details>
         <summary>
-          {t("Categorias e orçamento mensal", "Categories and monthly budgets")}
+          {t(
+            "Categorias e orçamento mensal",
+            "Categories and monthly budgets",
+            "Categorías y presupuestos mensuales",
+          )}
         </summary>
         <form id="category-form">
           <label>
-            {t("Nome da categoria", "Category name")}
+            {t("Nome da categoria", "Category name", "Nombre de la categoría")}
             <input id="category-name" required maxlength="60" />
           </label>
-          <button>{t("Adicionar categoria", "Add category")}</button>
+          <button>
+            {t("Adicionar categoria", "Add category", "Añadir categoría")}
+          </button>
         </form>
         <ul id="custom-categories"></ul>
         <form id="budget-form">
           <label>
-            {t("Categoria do orçamento", "Budget category")}
+            {t(
+              "Categoria do orçamento",
+              "Budget category",
+              "Categoría del presupuesto",
+            )}
             <select id="budget-category"></select>
           </label>
           <label>
-            {t("Limite no mês selecionado", "Limit for the selected month")}
+            {t(
+              "Limite no mês selecionado",
+              "Limit for the selected month",
+              "Límite para el mes seleccionado",
+            )}
             <input
               required
               id="budget-value"
@@ -150,19 +187,21 @@ const t = (pt: string, en: string) => (english ? en : pt);
               maxlength="12"
             />
           </label>
-          <button>{t("Salvar limite", "Save limit")}</button>
+          <button>{t("Salvar limite", "Save limit", "Guardar límite")}</button>
         </form>
         <ul id="budget-list"></ul>
       </details>
       <details>
-        <summary>{t("Metas financeiras", "Savings goals")}</summary>
+        <summary>
+          {t("Metas financeiras", "Savings goals", "Metas de ahorro")}
+        </summary>
         <form id="finance-goal">
           <label>
-            {t("Nome da meta", "Goal name")}
+            {t("Nome da meta", "Goal name", "Nombre de la meta")}
             <input required id="goal-name" maxlength="60" />
           </label>
           <label>
-            {t("Valor da meta", "Target amount")}
+            {t("Valor da meta", "Target amount", "Importe de la meta")}
             <input
               required
               id="goal-target"
@@ -171,7 +210,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
             />
           </label>
           <label>
-            {t("Já guardado", "Saved so far")}
+            {t("Já guardado", "Saved so far", "Ahorrado hasta ahora")}
             <input
               required
               id="goal-saved"
@@ -181,7 +220,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
             />
           </label>
           <label>
-            {t("Prazo", "Deadline")}
+            {t("Prazo", "Deadline", "Fecha límite")}
             <input
               required
               id="goal-due"
@@ -190,65 +229,99 @@ const t = (pt: string, en: string) => (english ? en : pt);
               max="9999-12-31"
             />
           </label>
-          <button>{t("Salvar meta", "Save goal")}</button>
+          <button>{t("Salvar meta", "Save goal", "Guardar meta")}</button>
         </form>
         <ul id="finance-goals"></ul>
         <a
           href={
             base +
-            (english
-              ? "en/savings-calculator/"
-              : "ferramentas/meta-financeira/")
+            t(
+              "ferramentas/meta-financeira/",
+              "en/savings-calculator/",
+              "es/calculadora-ahorro/",
+            )
           }
         >
-          {t("Simular uma meta financeira", "Calculate a savings goal")}
+          {t(
+            "Simular uma meta financeira",
+            "Calculate a savings goal",
+            "Simular una meta de ahorro",
+          )}
         </a>
       </details>
       <details>
-        <summary>{t("Dados do calendário", "Calendar data")}</summary>
-        <button id="backup">{t("Exportar JSON", "Export JSON")}</button>
+        <summary>
+          {t("Dados do calendário", "Calendar data", "Datos del calendario")}
+        </summary>
+        <button id="backup">
+          {t("Exportar JSON", "Export JSON", "Exportar JSON")}
+        </button>
         <label>
           {t(
             "Restaurar calendário de arquivo JSON",
             "Restore calendar from JSON",
+            "Restaurar calendario desde un archivo JSON",
           )}
           <input type="file" accept=".json" id="restore" />
         </label>
         <div id="restore-preview" hidden>
           <p id="restore-status" role="status"></p>
           <button type="button" id="restore-apply">
-            {t("Substituir dados pelo backup", "Replace data with backup")}
+            {t(
+              "Substituir dados pelo backup",
+              "Replace data with backup",
+              "Reemplazar datos por la copia",
+            )}
           </button>
           <button type="button" id="restore-cancel">
-            {t("Cancelar restauração", "Cancel restore")}
+            {t(
+              "Cancelar restauração",
+              "Cancel restore",
+              "Cancelar restauración",
+            )}
           </button>
         </div>
         <button id="erase">
           {t(
             "Apagar todos os dados desta seção",
             "Delete all data in this section",
+            "Borrar todos los datos de esta sección",
           )}
         </button>
       </details>
       <details class="report">
         <summary>
-          {t("Relatório e evolução financeira", "Financial report and trends")}
+          {t(
+            "Relatório e evolução financeira",
+            "Financial report and trends",
+            "Informe y evolución financiera",
+          )}
         </summary>
         <label>
-          {t("Período de comparação", "Comparison period")}
+          {t(
+            "Período de comparação",
+            "Comparison period",
+            "Período de comparación",
+          )}
           <select id="comparison">
-            <option value="month">{t("Mês anterior", "Previous month")}</option>
+            <option value="month">
+              {t("Mês anterior", "Previous month", "Mes anterior")}
+            </option>
             <option value="year">
-              {t("Mesmo mês do ano anterior", "Same month last year")}
+              {t(
+                "Mesmo mês do ano anterior",
+                "Same month last year",
+                "Mismo mes del año anterior",
+              )}
             </option>
           </select>
         </label>
         <p id="trend"></p>
         <label>
-          {t("Período do relatório", "Report period")}
+          {t("Período do relatório", "Report period", "Período del informe")}
           <select id="report-period">
-            <option value="month">{t("Mensal", "Monthly")}</option>
-            <option value="year">{t("Anual", "Annual")}</option>
+            <option value="month">{t("Mensal", "Monthly", "Mensual")}</option>
+            <option value="year">{t("Anual", "Annual", "Anual")}</option>
           </select>
         </label>
         <p id="period-totals"></p>
@@ -257,48 +330,72 @@ const t = (pt: string, en: string) => (english ? en : pt);
             {t(
               "Evolução dos saldos previstos por mês",
               "Projected balances by month",
+              "Saldos previstos por mes",
             )}
           </caption>
           <thead>
             <tr>
-              <th>{t("Mês", "Month")}</th>
-              <th>{t("Saldo", "Balance")}</th>
-              <th>{t("Magnitude", "Magnitude")}</th>
+              <th>{t("Mês", "Month", "Mes")}</th>
+              <th>{t("Saldo", "Balance", "Saldo")}</th>
+              <th>{t("Magnitude", "Magnitude", "Magnitud")}</th>
             </tr>
           </thead>
           <tbody id="history"></tbody>
         </table>
         <button type="button" id="finance-csv">
-          {t("Baixar relatório CSV", "Download CSV report")}
+          {t(
+            "Baixar relatório CSV",
+            "Download CSV report",
+            "Descargar informe CSV",
+          )}
         </button>
         <button type="button" id="print-report">
-          {t("Imprimir relatório", "Print report")}
+          {t("Imprimir relatório", "Print report", "Imprimir informe")}
         </button>
         <button type="button" id="finance-pdf">
-          {t("Baixar relatório PDF", "Download PDF report")}
+          {t(
+            "Baixar relatório PDF",
+            "Download PDF report",
+            "Descargar informe PDF",
+          )}
         </button>
       </details>
-      <a href={base + (english ? "en/#calculadoras" : "#calculadoras")}>
-        {t("Explorar calculadoras", "Explore calculators")}
+      <a
+        href={base + t("#calculadoras", "en/#calculadoras", "es/calculadoras/")}
+      >
+        {t(
+          "Explorar calculadoras",
+          "Explore calculators",
+          "Explorar calculadoras",
+        )}
       </a>
+      {!spanish && (
+        <p>
+          <a
+            href={
+              base +
+              (english
+                ? "en/spreadsheets/financeiro-pessoal/"
+                : "planilhas/financeiro-pessoal/")
+            }
+          >
+            {english
+              ? "Preview the personal budget spreadsheet"
+              : "Ver planilha de controle financeiro"}
+          </a>
+        </p>
+      )}
       <p>
         <a
           href={
-            base +
-            (english
-              ? "en/spreadsheets/financeiro-pessoal/"
-              : "planilhas/financeiro-pessoal/")
+            base + t("minhas-financas/", "en/my-finances/", "es/mis-finanzas/")
           }
         >
           {t(
-            "Ver planilha de controle financeiro",
-            "Preview the personal budget spreadsheet",
+            "Como funciona Minhas Finanças",
+            "How My Finances works",
+            "Cómo funciona Mis Finanzas",
           )}
-        </a>
-      </p>
-      <p>
-        <a href={base + (english ? "en/my-finances/" : "minhas-financas/")}>
-          {t("Como funciona Minhas Finanças", "How My Finances works")}
         </a>
       </p>
     </section>
@@ -316,10 +413,15 @@ const t = (pt: string, en: string) => (english ? en : pt);
   } from "../lib/personal-finances";
   import { download } from "../lib/workspace";
   import { financePdf } from "../lib/finance-pdf";
-  const english = document.documentElement.lang === "en-US";
-  const t = (pt: string, en: string) => (english ? en : pt);
-  const key = english ? "sep:agenda:v1:USD" : "sep:agenda:v1";
-  const schema = english ? "agenda-v1-usd" : "agenda-v1";
+  const locale = document.documentElement.lang;
+  const english = locale === "en-US";
+  const spanish = locale === "es";
+  function t<T>(pt: T, en: T, es: T): T {
+    return spanish ? es : english ? en : pt;
+  }
+  const currency = t("BRL", "USD", "USD");
+  const key = t("sep:agenda:v1", "sep:agenda:v1:USD", "sep:agenda:v1:es:USD");
+  const schema = t("agenda-v1", "agenda-v1-usd", "agenda-v1-es-usd");
   const input = (id: string) => document.getElementById(id) as HTMLInputElement;
   const form = document.querySelector<HTMLFormElement>("#entry")!;
   const msg = document.getElementById("notice")!;
@@ -332,24 +434,42 @@ const t = (pt: string, en: string) => (english ? en : pt);
   due.value = today;
   month.value = today.slice(0, 7);
   const money = (n: number) =>
-    (n / 100).toLocaleString(english ? "en-US" : "pt-BR", {
+    (n / 100).toLocaleString(locale, {
       style: "currency",
-      currency: english ? "USD" : "BRL",
+      currency,
+      currencyDisplay: spanish ? "code" : "symbol",
     });
+  const displayPeriod = (period: string) =>
+    spanish && /^\d{4}-\d{2}$/.test(period)
+      ? new Date(period + "-15T12:00:00Z").toLocaleDateString(locale, {
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+      : period;
   let data = emptyFinances();
   let items = data.items;
   let editing: Item | undefined;
   let editingGoal: number | undefined;
-  const defaults = english
-    ? ["Housing", "Food", "Transportation", "Subscriptions", "Income", "Other"]
-    : [
-        "Moradia",
-        "Alimentação",
-        "Transporte",
-        "Assinaturas",
-        "Receitas",
-        "Outros",
-      ];
+  const defaults = t(
+    [
+      "Moradia",
+      "Alimentação",
+      "Transporte",
+      "Assinaturas",
+      "Receitas",
+      "Outros",
+    ],
+    ["Housing", "Food", "Transportation", "Subscriptions", "Income", "Other"],
+    [
+      "Vivienda",
+      "Alimentación",
+      "Transporte",
+      "Suscripciones",
+      "Ingresos",
+      "Otros",
+    ],
+  );
   const categoryNames = () => [
     ...new Set([
       ...defaults,
@@ -364,7 +484,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       ? Math.round(Number(raw.replace(",", ".")) * 100)
       : NaN;
   const editAmount = (cents: number) =>
-    (Math.abs(cents) / 100).toLocaleString(english ? "en-US" : "pt-BR", {
+    (Math.abs(cents) / 100).toLocaleString(locale, {
       useGrouping: false,
       minimumFractionDigits: 2,
     });
@@ -382,21 +502,21 @@ const t = (pt: string, en: string) => (english ? en : pt);
         : month.value;
     const report = financeTotals(items, reportPeriod);
     document.getElementById("period-totals")!.textContent =
-      reportPeriod +
+      displayPeriod(reportPeriod) +
       " · " +
-      t("Receitas", "Income") +
+      t("Receitas", "Income", "Ingresos") +
       " " +
       money(report.income) +
       " · " +
-      t("Despesas", "Expenses") +
+      t("Despesas", "Expenses", "Gastos") +
       " " +
       money(report.expenses) +
       " · " +
-      t("Saldo previsto", "Projected balance") +
+      t("Saldo previsto", "Projected balance", "Saldo previsto") +
       " " +
       money(report.projected) +
       " · " +
-      t("Saldo realizado", "Settled balance") +
+      t("Saldo realizado", "Settled balance", "Saldo confirmado") +
       " " +
       money(report.settled);
     renderPlanning();
@@ -418,13 +538,15 @@ const t = (pt: string, en: string) => (english ? en : pt);
       ? t(
           "Diferença do saldo previsto em relação a ",
           "Projected balance change from ",
+          "Cambio del saldo previsto respecto de ",
         ) +
-        previous +
+        displayPeriod(previous) +
         ": " +
         money(current - totals.get(previous)!)
       : t(
           "Sem lançamentos no período de comparação.",
           "No entries in the comparison period.",
+          "No hay movimientos en el período de comparación.",
         );
     const history = document.getElementById("history")!;
     history.replaceChildren();
@@ -445,10 +567,10 @@ const t = (pt: string, en: string) => (english ? en : pt);
     for (const p of periods) {
       const row = document.createElement("tr");
       for (const value of [
-        p,
+        displayPeriod(p),
         totals.has(p)
           ? money(totals.get(p)!)
-          : t("Sem registros", "No entries"),
+          : t("Sem registros", "No entries", "Sin movimientos"),
       ]) {
         const cell = document.createElement("td");
         cell.textContent = value;
@@ -460,7 +582,11 @@ const t = (pt: string, en: string) => (english ? en : pt);
       bar.value = Math.abs(totals.get(p) ?? 0);
       bar.setAttribute(
         "aria-label",
-        t("Magnitude do saldo em ", "Balance magnitude in ") + p,
+        t(
+          "Magnitude do saldo em ",
+          "Balance magnitude in ",
+          "Magnitud del saldo en ",
+        ) + displayPeriod(p),
       );
       cell.append(bar);
       row.append(cell);
@@ -489,13 +615,13 @@ const t = (pt: string, en: string) => (english ? en : pt);
         );
       const state = item.done
         ? item.cents > 0
-          ? t("Recebido", "Received")
-          : t("Pago", "Paid")
+          ? t("Recebido", "Received", "Recibido")
+          : t("Pago", "Paid", "Pagado")
         : item.due < today
-          ? t("Em atraso", "Overdue")
+          ? t("Em atraso", "Overdue", "Vencido")
           : item.due === today
-            ? t("Hoje", "Today")
-            : t("Pendente", "Pending");
+            ? t("Hoje", "Today", "Hoy")
+            : t("Pendente", "Pending", "Pendiente");
       label.append(
         check,
         item.due.slice(-2) +
@@ -506,15 +632,28 @@ const t = (pt: string, en: string) => (english ? en : pt);
           " · " +
           state +
           (item.category ? " · " + item.category : "") +
-          (item.series ? " · " + t("Recorrente", "Recurring") : ""),
+          (item.series
+            ? " · " + t("Recorrente", "Recurring", "Recurrente")
+            : ""),
       );
-      remove.textContent = t("Excluir", "Delete");
-      remove.setAttribute("aria-label", t("Excluir ", "Delete ") + item.memo);
+      remove.textContent = t("Excluir", "Delete", "Borrar");
+      remove.setAttribute(
+        "aria-label",
+        t("Excluir ", "Delete ", "Borrar ") + item.memo,
+      );
       remove.onclick = () => {
-        if (confirm(t("Excluir este lançamento?", "Delete this entry?")))
+        if (
+          confirm(
+            t(
+              "Excluir este lançamento?",
+              "Delete this entry?",
+              "¿Borrar este movimiento?",
+            ),
+          )
+        )
           save(items.filter((x) => x !== item));
       };
-      const edit = action(t("Editar", "Edit"), () => {
+      const edit = action(t("Editar", "Edit", "Editar"), () => {
         editing = item;
         input("memo").value = item.memo;
         input("amount").value = editAmount(item.cents);
@@ -522,29 +661,45 @@ const t = (pt: string, en: string) => (english ? en : pt);
         input("entry-category").value = item.category ?? "";
         due.value = item.due;
         input("repeat").disabled = true;
-        input("add").textContent = t("Salvar edição", "Save changes");
+        input("add").textContent = t(
+          "Salvar edição",
+          "Save changes",
+          "Guardar cambios",
+        );
         input("cancel-edit").hidden = false;
         input("memo").focus();
       });
-      edit.setAttribute("aria-label", t("Editar ", "Edit ") + item.memo);
+      edit.setAttribute(
+        "aria-label",
+        t("Editar ", "Edit ", "Editar ") + item.memo,
+      );
       row.append(label, edit, remove);
       if (item.series)
         row.append(
-          action(t("Cancelar próximas", "Cancel upcoming"), () => {
-            if (
-              confirm(
-                t(
-                  "Excluir ocorrências pendentes a partir desta data?",
-                  "Delete pending occurrences from this date onward?",
-                ),
+          action(
+            t(
+              "Cancelar próximas",
+              "Cancel upcoming",
+              "Cancelar próximas repeticiones",
+            ),
+            () => {
+              if (
+                confirm(
+                  t(
+                    "Excluir ocorrências pendentes a partir desta data?",
+                    "Delete pending occurrences from this date onward?",
+                    "¿Borrar los movimientos pendientes a partir de esta fecha?",
+                  ),
+                )
               )
-            )
-              save(
-                items.filter(
-                  (x) => x.series !== item.series || x.done || x.due < item.due,
-                ),
-              );
-          }),
+                save(
+                  items.filter(
+                    (x) =>
+                      x.series !== item.series || x.done || x.due < item.due,
+                  ),
+                );
+            },
+          ),
         );
       list.append(row);
     }
@@ -552,14 +707,16 @@ const t = (pt: string, en: string) => (english ? en : pt);
       list.textContent = t(
         "Nenhum lançamento neste mês.",
         "No entries this month.",
+        "No hay movimientos este mes.",
       );
     const summary = document.getElementById("summary")!;
     summary.replaceChildren();
     for (const [name, n] of Object.entries({
-      [t("Receitas", "Income")]: income,
-      [t("Despesas", "Expenses")]: expenses,
-      [t("Saldo previsto", "Projected balance")]: income - expenses,
-      [t("Saldo realizado", "Settled balance")]: settled,
+      [t("Receitas", "Income", "Ingresos")]: income,
+      [t("Despesas", "Expenses", "Gastos")]: expenses,
+      [t("Saldo previsto", "Projected balance", "Saldo previsto")]:
+        income - expenses,
+      [t("Saldo realizado", "Settled balance", "Saldo confirmado")]: settled,
     })) {
       const p = document.createElement("p");
       p.textContent = name + " · " + money(n);
@@ -574,6 +731,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Não foi possível salvar neste navegador.",
         "Unable to save in this browser.",
+        "No se pudo guardar en este navegador.",
       );
       render();
       return false;
@@ -586,7 +744,11 @@ const t = (pt: string, en: string) => (english ? en : pt);
     data = state;
     items = state.items;
     if (editing && !items.includes(editing)) resetEdit();
-    msg.textContent = t("Minhas Finanças atualizado.", "My Finances updated.");
+    msg.textContent = t(
+      "Minhas Finanças atualizado.",
+      "My Finances updated.",
+      "Datos de Mis Finanzas actualizados.",
+    );
     render();
     if (focus)
       document
@@ -599,7 +761,11 @@ const t = (pt: string, en: string) => (english ? en : pt);
     form.reset();
     due.value = month.value === today.slice(0, 7) ? today : month.value + "-01";
     input("repeat").disabled = false;
-    input("add").textContent = t("Adicionar ao calendário", "Add to calendar");
+    input("add").textContent = t(
+      "Adicionar ao calendário",
+      "Add to calendar",
+      "Añadir al calendario",
+    );
     input("cancel-edit").hidden = true;
   }
   input("cancel-edit").onclick = resetEdit;
@@ -609,7 +775,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       const select = input(id);
       const current = select.value;
       select.replaceChildren(
-        new Option(t("Sem categoria", "Uncategorized"), ""),
+        new Option(t("Sem categoria", "Uncategorized", "Sin categoría"), ""),
         ...categories.map((category) => new Option(category, category)),
       );
       select.value = categories.includes(current) ? current : "";
@@ -620,32 +786,36 @@ const t = (pt: string, en: string) => (english ? en : pt);
       const row = document.createElement("li");
       row.append(
         category,
-        action(t("Excluir categoria", "Delete category"), () => {
-          if (
-            !confirm(
-              t(
-                "Remover a categoria dos lançamentos e orçamentos?",
-                "Remove this category from entries and budgets?",
-              ),
+        action(
+          t("Excluir categoria", "Delete category", "Borrar categoría"),
+          () => {
+            if (
+              !confirm(
+                t(
+                  "Remover a categoria dos lançamentos e orçamentos?",
+                  "Remove this category from entries and budgets?",
+                  "¿Quitar esta categoría de los movimientos y presupuestos?",
+                ),
+              )
             )
-          )
-            return;
-          save(
-            items.map((item) =>
-              item.category === category
-                ? { ...item, category: undefined }
-                : item,
-            ),
-            undefined,
-            {
-              ...data,
-              categories: data.categories.filter((name) => name !== category),
-              budgets: data.budgets.filter(
-                (budget) => budget.category !== category,
+              return;
+            save(
+              items.map((item) =>
+                item.category === category
+                  ? { ...item, category: undefined }
+                  : item,
               ),
-            },
-          );
-        }),
+              undefined,
+              {
+                ...data,
+                categories: data.categories.filter((name) => name !== category),
+                budgets: data.budgets.filter(
+                  (budget) => budget.category !== category,
+                ),
+              },
+            );
+          },
+        ),
       );
       categoryList.append(row);
     }
@@ -666,16 +836,16 @@ const t = (pt: string, en: string) => (english ? en : pt);
       row.append(
         budget.category +
           " · " +
-          t("Previsto", "Planned") +
+          t("Previsto", "Planned", "Previsto") +
           " " +
           money(spent) +
           " / " +
           money(budget.cents) +
           " · " +
-          t("Restante", "Remaining") +
+          t("Restante", "Remaining", "Disponible") +
           " " +
           money(budget.cents - spent),
-        action(t("Excluir limite", "Delete limit"), () =>
+        action(t("Excluir limite", "Delete limit", "Borrar límite"), () =>
           save(items, undefined, {
             ...data,
             budgets: data.budgets.filter((item) => item !== budget),
@@ -699,11 +869,9 @@ const t = (pt: string, en: string) => (english ? en : pt);
           " / " +
           money(goal.target) +
           " · " +
-          new Date(goal.due + "T12:00:00").toLocaleDateString(
-            english ? "en-US" : "pt-BR",
-          ),
+          new Date(goal.due + "T12:00:00").toLocaleDateString(locale),
         progress,
-        action(t("Editar meta", "Edit goal"), () => {
+        action(t("Editar meta", "Edit goal", "Editar meta"), () => {
           editingGoal = index;
           input("goal-name").value = goal.name;
           input("goal-target").value = editAmount(goal.target);
@@ -711,7 +879,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
           input("goal-due").value = goal.due;
           input("goal-name").focus();
         }),
-        action(t("Excluir meta", "Delete goal"), () => {
+        action(t("Excluir meta", "Delete goal", "Borrar meta"), () => {
           if (
             save(items, undefined, {
               ...data,
@@ -743,6 +911,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Informe um nome de categoria novo.",
         "Enter a new category name.",
+        "Escribe un nombre nuevo para la categoría.",
       );
       return;
     }
@@ -764,6 +933,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Selecione uma categoria e informe um limite positivo.",
         "Select a category and enter a positive limit.",
+        "Selecciona una categoría e ingresa un límite mayor que cero.",
       );
       return;
     }
@@ -797,6 +967,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Confira o nome, os valores e o prazo da meta.",
         "Check the goal name, amounts, and deadline.",
+        "Revisa el nombre, los importes y la fecha límite de la meta.",
       );
       return;
     }
@@ -817,12 +988,12 @@ const t = (pt: string, en: string) => (english ? en : pt);
     const totals = financeTotals(items, period);
     const rows = [
       [
-        t("Data", "Date"),
-        t("Descrição", "Description"),
-        t("Categoria", "Category"),
-        t("Valor", "Amount"),
-        t("Situação", "Status"),
-        t("Moeda", "Currency"),
+        t("Data", "Date", "Fecha"),
+        t("Descrição", "Description", "Descripción"),
+        t("Categoria", "Category", "Categoría"),
+        t("Valor", "Amount", "Importe"),
+        t("Situação", "Status", "Estado"),
+        t("Moeda", "Currency", "Moneda"),
       ],
       ...items
         .filter((item) => item.due.startsWith(period))
@@ -831,20 +1002,22 @@ const t = (pt: string, en: string) => (english ? en : pt);
           item.memo,
           item.category ?? "",
           item.cents / 100,
-          item.done ? t("Liquidado", "Settled") : t("Pendente", "Pending"),
-          english ? "USD" : "BRL",
+          item.done
+            ? t("Liquidado", "Settled", "Confirmado")
+            : t("Pendente", "Pending", "Pendiente"),
+          currency,
         ]),
       [
         period,
-        t("Saldo previsto", "Projected balance"),
+        t("Saldo previsto", "Projected balance", "Saldo previsto"),
         "",
         totals.projected / 100,
         "",
-        english ? "USD" : "BRL",
+        currency,
       ],
     ];
     download(
-      "finances-" + period + ".csv",
+      (spanish ? "finanzas-" : "finances-") + period + ".csv",
       "\uFEFF" +
         rows
           .map((row) =>
@@ -866,14 +1039,24 @@ const t = (pt: string, en: string) => (english ? en : pt);
     const period = annual ? month.value.slice(0, 4) : month.value;
     const totals = financeTotals(items, period);
     const lines = [
-      t("Período: ", "Period: ") + period + (english ? " (USD)" : " (BRL)"),
+      t("Período: ", "Period: ", "Período: ") +
+        displayPeriod(period) +
+        " (" +
+        currency +
+        ")",
       "",
-      t("Receitas: ", "Income: ") + money(totals.income),
-      t("Despesas: ", "Expenses: ") + money(totals.expenses),
-      t("Saldo previsto: ", "Projected balance: ") + money(totals.projected),
-      t("Saldo realizado: ", "Settled balance: ") + money(totals.settled),
+      t("Receitas: ", "Income: ", "Ingresos: ") + money(totals.income),
+      t("Despesas: ", "Expenses: ", "Gastos: ") + money(totals.expenses),
+      t("Saldo previsto: ", "Projected balance: ", "Saldo previsto: ") +
+        money(totals.projected),
+      t("Saldo realizado: ", "Settled balance: ", "Saldo confirmado: ") +
+        money(totals.settled),
       "",
-      t("Evolução mensal do saldo previsto", "Monthly projected balances"),
+      t(
+        "Evolução mensal do saldo previsto",
+        "Monthly projected balances",
+        "Evolución mensual del saldo previsto",
+      ),
     ];
     const periods = annual
       ? Array.from(
@@ -883,12 +1066,18 @@ const t = (pt: string, en: string) => (english ? en : pt);
       : [period];
     for (const current of periods)
       lines.push(
-        current + "   " + money(financeTotals(items, current).projected),
+        displayPeriod(current) +
+          "   " +
+          money(financeTotals(items, current).projected),
       );
     download(
-      "finances-" + period + ".pdf",
+      (spanish ? "finanzas-" : "finances-") + period + ".pdf",
       financePdf(
-        t("Simula e Poupa - Minhas Finanças", "Simula e Poupa - My Finances"),
+        t(
+          "Simula e Poupa - Minhas Finanças",
+          "Simula e Poupa - My Finances",
+          "Simula e Poupa - Mis Finanzas",
+        ),
         lines,
       ),
       "application/pdf",
@@ -902,7 +1091,11 @@ const t = (pt: string, en: string) => (english ? en : pt);
       }),
     );
     a.href = url;
-    a.download = t("calendario.json", "calendar-usd.json");
+    a.download = t(
+      "calendario.json",
+      "calendar-usd.json",
+      "calendario-es-usd.json",
+    );
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -912,6 +1105,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
         t(
           "Apagar lançamentos, categorias, orçamentos e metas desta seção?",
           "Delete entries, categories, budgets, and goals in this section?",
+          "¿Borrar los movimientos, las categorías, los presupuestos y las metas de esta sección?",
         ),
       )
     )
@@ -926,11 +1120,13 @@ const t = (pt: string, en: string) => (english ? en : pt);
         msg.textContent = t(
           "Dados desta seção apagados.",
           "This section's data was deleted.",
+          "Se borraron los datos de esta sección.",
         );
       } catch {
         msg.textContent = t(
           "Não foi possível apagar os dados.",
           "Unable to delete the data.",
+          "No se pudieron borrar los datos.",
         );
       }
   };
@@ -967,12 +1163,14 @@ const t = (pt: string, en: string) => (english ? en : pt);
       input("restore-status").textContent = t(
         "Backup válido. A restauração substitui os dados desta seção.",
         "Valid backup. Restoring replaces this section's data.",
+        "Copia válida. Al restaurarla, se reemplazan los datos de esta sección.",
       );
       input("restore-preview").hidden = false;
     } catch {
       msg.textContent = t(
         "Arquivo de calendário inválido.",
         "Invalid calendar file or different currency.",
+        "Archivo inválido o incompatible con este panel.",
       );
     } finally {
       if (restoreVersion === version) picker.value = "";
@@ -992,6 +1190,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
     msg.textContent = t(
       "Agenda indisponível. Verifique o armazenamento local.",
       "The calendar could not load. Check local storage access.",
+      "No se pudo cargar el calendario. Comprueba el acceso al almacenamiento del navegador.",
     );
   }
   form.onsubmit = (e) => {
@@ -1002,6 +1201,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Informe uma descrição e um valor positivo sem separador de milhares.",
         "Enter a description and a positive amount without thousands separators.",
+        "Escribe una descripción y un importe mayor que cero, sin separadores de miles.",
       );
       return;
     }
@@ -1030,6 +1230,7 @@ const t = (pt: string, en: string) => (english ? en : pt);
       msg.textContent = t(
         "Prazo fora do calendário.",
         "The date is outside the supported calendar range.",
+        "La fecha está fuera del intervalo del calendario.",
       );
       return;
     }

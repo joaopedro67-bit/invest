@@ -11,7 +11,11 @@ export default {
     },
     "astro:build:done": async ({ dir }) => {
       const root = fileURLToPath(dir);
-      for (const relative of ["app.webmanifest", "en/app.webmanifest"]) {
+      for (const relative of [
+        "app.webmanifest",
+        "en/app.webmanifest",
+        "es/app.webmanifest",
+      ]) {
         const path = join(root, relative);
         const manifest = JSON.parse(await readFile(path, "utf8"));
         manifest.id = base;
@@ -30,7 +34,7 @@ export default {
         );
       const paths = files
         .filter((path) =>
-          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|(?:en\/)?(?:app\.webmanifest|offline\.html)|data\/economy\.json|.*\.png|sites\/.*\.jpg|favicon\.ico)$/.test(
+          /^(_astro\/.*\.(css|js|webp)|styles\/.*|(?:.*\/)?index\.html|(?:(?:en|es)\/)?(?:app\.webmanifest|offline\.html)|data\/economy\.json|.*\.png|sites\/.*\.jpg|favicon\.ico)$/.test(
             path,
           ),
         )

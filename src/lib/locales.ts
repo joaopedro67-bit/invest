@@ -9,6 +9,8 @@ import { economyPaths, economyEnglishPaths } from "../data/economy.ts";
 import { investorPaths, investorEnglishPaths } from "../data/investor.ts";
 import { marketPaths, marketEnglishPaths } from "../data/world-markets.ts";
 import { academyPairs } from "../data/academy-paths.ts";
+import { esTools } from "../data/es-tools.ts";
+import { spanishSections } from "../data/spanish-content.ts";
 export const localizedPairs = [
   ...dictionaryPairs,
   ...academyPairs,
@@ -113,6 +115,51 @@ export const englishPaths = [
 
 export function alternates(path: string) {
   return localizedPairs.find(([pt, en]) => pt === path || en === path);
+}
+
+export const spanishPaths = [
+  "es/",
+  ...spanishSections
+    .filter((page) => page.indexable)
+    .map((page) => `es/${page.slug}/`),
+  ...esTools.map((tool) => `es/${tool.slug}/`),
+];
+
+const spanishEquivalents = [
+  { es: "es/", pt: "", en: "en/" },
+  ...spanishSections.flatMap((page) =>
+    page.equivalents ? [{ es: `es/${page.slug}/`, ...page.equivalents }] : [],
+  ),
+  ...esTools.map((tool) => ({
+    es: `es/${tool.slug}/`,
+    pt: tool.equivalents.pt?.replace(/^\//, ""),
+    en: tool.equivalents.en?.replace(/^\//, ""),
+  })),
+].filter(({ pt, en }) => {
+  const pair = localizedPairs.find(([p, e]) => p === pt || e === en);
+  return !pair || (pair[0] === pt && pair[1] === en);
+});
+
+export function languageGroup(path: string) {
+  const pair = alternates(path);
+  const esMatch = spanishEquivalents.find((row) =>
+    [row.es, row.pt, row.en].includes(path),
+  );
+  if (path.startsWith("es/") && !esMatch) return [];
+  const pt = pair?.[0] ?? esMatch?.pt;
+  const en = pair?.[1] ?? esMatch?.en;
+  const es =
+    esMatch && (!pair || (esMatch.pt === pt && esMatch.en === en))
+      ? esMatch.es
+      : undefined;
+  const parts = [
+    ["pt-BR", pt],
+    ["en-US", en],
+    ["es", es],
+  ].filter((entry): entry is [string, string] => entry[1] !== undefined);
+  return parts.length > 1 && pt !== undefined
+    ? [...parts, ["x-default", pt] as [string, string]]
+    : parts;
 }
 
 export function englishPath(path: string) {

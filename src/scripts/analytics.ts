@@ -66,6 +66,7 @@ function loadTag() {
 export function track(
   name:
     | "page_view"
+    | "pwa_install"
     | "calculator_use"
     | "simulation_complete"
     | "simulation_share"

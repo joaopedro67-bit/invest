@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import wordmark from "../assets/simula-e-poupa-cabecalho.png";
 import ReadingPreferences from "./ReadingPreferences.astro";
 import LanguagePicker from "./LanguagePicker.astro";
+import { spanishSections } from "../data/spanish-content";
 
 interface Props {
   english?: boolean;
@@ -13,44 +14,69 @@ interface Props {
 
 const { links = [], english = false } = Astro.props;
 const home = import.meta.env.BASE_URL;
-const toolsHref = home + (english ? "en/" : "") + "#calculadoras";
 const currentPath = Astro.url.pathname;
+const spanish = currentPath.startsWith(home + "es/");
+const t = (pt: string, en: string, es: string) =>
+  spanish ? es : english ? en : pt;
+const homeHref = home + t("", "en/", "es/");
+const toolsHref = homeHref + (spanish ? "calculadoras/" : "#calculadoras");
 const academyHref =
-  home + (english ? "en/financial-academy/" : "academia-financeira/");
-const financesHref = home + (english ? "en/my-finances/" : "minhas-financas/");
+  home +
+  t("academia-financeira/", "en/financial-academy/", "es/academia-financiera/");
+const financesHref =
+  home + t("minhas-financas/", "en/my-finances/", "es/mis-finanzas/");
 const marketsHref =
-  home + (english ? "en/stock-exchanges/" : "bolsas-de-valores/");
-const menu = [
-  ...links.slice(0, 2),
-  {
-    href: academyHref,
-    label: english ? "Academy" : "Academia",
-  },
-  {
-    href: home + (english ? "en/glossary/" : "glossario/"),
-    label: english ? "Glossary" : "Dicionário",
-  },
-  { href: financesHref, label: english ? "My Finances" : "Minhas Finanças" },
-  ...links.slice(2),
-  {
-    href: home + (english ? "en/indicators/" : "indicadores/"),
-    label: english ? "Economy" : "Economia",
-  },
-  { href: marketsHref, label: english ? "Markets" : "Bolsas mundiais" },
-  {
-    href: home + (english ? "en/spreadsheets/" : "planilhas/"),
-    label: english ? "Spreadsheets" : "Planilhas",
-  },
-];
+  home +
+  t("bolsas-de-valores/", "en/stock-exchanges/", "es/centro-del-inversor/");
+const spanishLinks = [
+  ["", "Inicio", "inicio", "Acceso rápido"],
+  ["calculadoras", "Calculadoras", "calculadoras"],
+  ["academia-financiera", "Academia", "guias", "Aprender"],
+  ["diccionario-financiero", "Diccionario", "glossario"],
+  ["mis-finanzas", "Mis Finanzas", "orcamento-mensal", "Personal"],
+  ["indicadores-economicos", "Economía", "selic", "Economía e inversión"],
+  ["centro-del-inversor", "Inversor", "juros-compostos"],
+].filter(
+  ([slug]) => !slug || spanishSections.some((page) => page.slug === slug),
+);
+const menu: { href: string; label: string; icon?: string; section?: string }[] =
+  spanish
+    ? spanishLinks.map(([slug, label, icon, section]) => ({
+        href: homeHref + (slug ? slug + "/" : ""),
+        label,
+        icon,
+        section,
+      }))
+    : [
+        ...links.slice(0, 2),
+        {
+          href: academyHref,
+          label: english ? "Academy" : "Academia",
+        },
+        {
+          href: home + (english ? "en/glossary/" : "glossario/"),
+          label: english ? "Glossary" : "Dicionário",
+        },
+        {
+          href: financesHref,
+          label: english ? "My Finances" : "Minhas Finanças",
+        },
+        ...links.slice(2),
+        {
+          href: home + (english ? "en/indicators/" : "indicadores/"),
+          label: english ? "Economy" : "Economia",
+        },
+        { href: marketsHref, label: english ? "Markets" : "Bolsas mundiais" },
+        {
+          href: home + (english ? "en/spreadsheets/" : "planilhas/"),
+          label: english ? "Spreadsheets" : "Planilhas",
+        },
+      ];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a
-      class="brand"
-      href={home + (english ? "en/" : "")}
-      aria-label="Simula e Poupa"
-    >
+    <a class="brand" href={homeHref} aria-label="Simula e Poupa">
       <Image
         src={wordmark}
         alt=""
@@ -63,24 +89,29 @@ const menu = [
         loading="eager"
       />
     </a>
-    {links.length > 0 && (
+    {(spanish || links.length > 0) && (
       <nav
         class="primary-menu"
-        aria-label={english ? "Main navigation" : "Navegação principal"}
+        aria-label={t(
+          "Navegação principal",
+          "Main navigation",
+          "Navegación principal",
+        )}
       >
         <ul>
-          {menu.map(({ href, label }, index) => (
+          {menu.map(({ href, label, icon, section }, index) => (
             <li
               class:list={{
                 "in-dock": [
-                  home + (english ? "en/" : ""),
+                  homeHref,
                   toolsHref,
                   financesHref,
                   home + (english ? "en/favorites/" : "favoritos/"),
                 ].includes(href),
               }}
             >
-              {[0, 2, 4, 7].includes(index) && (
+              {section && <span class="section-name">{section}</span>}
+              {!spanish && [0, 2, 4, 7].includes(index) && (
                 <span class="section-name">
                   {
                     (english
@@ -126,7 +157,8 @@ const menu = [
               >
                 <Icon
                   name={
-                    href.endsWith("spreadsheets/") ||
+                    icon ??
+                    (href.endsWith("spreadsheets/") ||
                     href.endsWith("planilhas/")
                       ? "calculadoras"
                       : href.endsWith("indicators/") ||
@@ -148,7 +180,7 @@ const menu = [
                                       ? "objetivos"
                                       : href === home + "en/favorites/"
                                         ? "favoritos"
-                                        : href
+                                        : href)
                   }
                 />
                 {label}
@@ -160,7 +192,11 @@ const menu = [
           class="scroll-menu"
           type="button"
           hidden
-          aria-label={english ? "Scroll navigation" : "Percorrer menu"}
+          aria-label={t(
+            "Percorrer menu",
+            "Scroll navigation",
+            "Desplazar menú",
+          )}
         >
           →
         </button>
@@ -168,49 +204,68 @@ const menu = [
     )}
     <form
       role="search"
-      aria-label={english ? "Site search" : "Busca geral"}
-      action={home + (english ? "en/search/" : "busca/")}
+      aria-label={t("Busca geral", "Site search", "Buscar en el sitio")}
+      action={home + t("busca/", "en/search/", "es/buscar/")}
       data-header-search
     >
       <input
         type="search"
         aria-keyshortcuts="Control+k Meta+k"
-        title={english ? "Search the site (Ctrl+K)" : "Buscar no site (Ctrl+K)"}
-        aria-label={
-          english ? "Search the site" : "Buscar ferramentas e conteúdos"
-        }
-        placeholder={english ? "Search the site" : "Buscar no site"}
+        title={t(
+          "Buscar no site (Ctrl+K)",
+          "Search the site (Ctrl+K)",
+          "Buscar en el sitio (Ctrl+K)",
+        )}
+        aria-label={t(
+          "Buscar ferramentas e conteúdos",
+          "Search the site",
+          "Buscar herramientas y contenidos",
+        )}
+        placeholder={t(
+          "Buscar no site",
+          "Search the site",
+          "Buscar en el sitio",
+        )}
         list="global-suggestions"
         name="q"
         maxlength="100"
         autocomplete="off"
       />
       <datalist id="global-suggestions">
-        {(english
+        {(spanish
           ? [
-              "Compound interest",
-              "Mortgage",
-              "Monthly budget",
-              "Inflation",
-              "Retirement",
-              "Student loan",
-              "Spreadsheets",
+              "Interés compuesto",
+              "Hipoteca",
+              "Presupuesto mensual",
+              "Inflación",
+              "Producción de leche",
+              "Costos por hectárea",
             ]
-          : [
-              "Juros compostos",
-              "Financiamento",
-              "Orçamento mensal",
-              "Inflação",
-              "Aposentadoria",
-              "Produção leiteira",
-              "Planilhas",
-            ]
+          : english
+            ? [
+                "Compound interest",
+                "Mortgage",
+                "Monthly budget",
+                "Inflation",
+                "Retirement",
+                "Student loan",
+                "Spreadsheets",
+              ]
+            : [
+                "Juros compostos",
+                "Financiamento",
+                "Orçamento mensal",
+                "Inflação",
+                "Aposentadoria",
+                "Produção leiteira",
+                "Planilhas",
+              ]
         ).map((word) => (
           <option value={word} />
         ))}
       </datalist>
       <kbd>Ctrl K</kbd>
-      <button type="submit" aria-label={english ? "Search" : "Pesquisar"}>
+      <button type="submit" aria-label={t("Pesquisar", "Search", "Buscar")}>
         <Icon name="busca" />
       </button>
     </form>
@@ -281,6 +336,7 @@ const menu = [
     }
   });
   search?.addEventListener("submit", (event) => {
+    if (document.documentElement.lang === "es") return;
     event.preventDefault();
     const term = search.querySelector("input")!.value.trim();
     location.assign(search.action + "#q=" + encodeURIComponent(term));

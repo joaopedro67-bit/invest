@@ -1,0 +1,117 @@
+---
+import { esCategories, esTools } from "../data/es-tools";
+import { spanishSections } from "../data/spanish-content";
+const { search = false } = Astro.props;
+const base = import.meta.env.BASE_URL + "es/";
+const entries = search
+  ? [
+      ...esTools,
+      ...spanishSections
+        .filter((page) => page.indexable && page.slug !== "calculadoras")
+        .map((page) => ({ ...page, category: "contenido" })),
+    ]
+  : esTools;
+const labels: Record<string, string> = {
+  ...esCategories,
+  contenido: "Guías y secciones",
+};
+---
+
+<section data-spanish-directory aria-label="Directorio de herramientas">
+  <div class="panel filters">
+    <label>
+      Buscar{" "}
+      <input
+        data-es-query
+        type="search"
+        placeholder="Ej. hipoteca, ganado, ahorro"
+        maxlength="100"
+      />
+    </label>
+    <label>
+      Categoría
+      <select data-es-category>
+        <option value="">Todas</option>
+        {Object.entries(labels)
+          .filter(([id]) => search || id !== "contenido")
+          .map(([id, label]) => (
+            <option value={id}>{label}</option>
+          ))}
+      </select>
+    </label>
+    <p class="meta" data-es-count role="status"></p>
+  </div>
+  <div class="directory">
+    {entries.map(({ slug, title, description, category }) => (
+      <article class="panel" data-es-entry data-category={category}>
+        <p class="meta">{labels[category]}</p>
+        <h2>
+          <a href={base + slug + "/"}>{title}</a>
+        </h2>
+        <p>{description}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const normal = (text: string) =>
+    text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "");
+  for (const directory of document.querySelectorAll(
+    "[data-spanish-directory]",
+  )) {
+    const query = directory.querySelector<HTMLInputElement>("[data-es-query]")!;
+    const category =
+      directory.querySelector<HTMLSelectElement>("[data-es-category]")!;
+    const status = directory.querySelector("[data-es-count]")!;
+    const entries = [
+      ...directory.querySelectorAll<HTMLElement>("[data-es-entry]"),
+    ].map((element) => ({ element, text: normal(element.textContent ?? "") }));
+    const params = new URLSearchParams(location.search);
+    query.value = (params.get("q") ?? "").slice(0, 100);
+    const selected = params.get("categoria");
+    if (
+      selected &&
+      [...category.options].some((option) => option.value === selected)
+    )
+      category.value = selected;
+    const update = () => {
+      const terms = normal(query.value.trim()).split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const { element, text } of entries) {
+        element.hidden =
+          Boolean(
+            category.value && element.dataset.category !== category.value,
+          ) || !terms.every((term) => text.includes(term));
+        if (!element.hidden) count++;
+      }
+      status.textContent = count === 1 ? "1 resultado" : `${count} resultados`;
+    };
+    query.addEventListener("input", update);
+    category.addEventListener("change", update);
+    update();
+  }
+</script>
+<style>
+  .filters,
+  .directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .filters {
+    align-items: end;
+    margin-block: 1.5rem;
+  }
+  .filters p {
+    margin: 0;
+  }
+  [data-es-entry][hidden] {
+    display: none;
+  }
+  h2 {
+    font-size: 1.2rem;
+  }
+</style>

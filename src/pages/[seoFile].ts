@@ -8,7 +8,7 @@ import {
   getPublicEditorialEntries,
 } from "../lib/editorial-content";
 import { coreIndexablePaths, indexingEnabled } from "../lib/seo";
-import { alternates } from "../lib/locales";
+import { languageGroup } from "../lib/locales";
 
 const escapeXml = (value: string) =>
   value
@@ -70,17 +70,15 @@ export const GET: APIRoute = async ({ site, params }) => {
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([path, lastmod]) => {
       const loc = escapeXml(new URL(path, site).href);
-      const pair = alternates(path.slice(base.length));
-      const localized = pair?.every((target) => pages.has(base + target))
-        ? [
-            ["pt-BR", pair[0]],
-            ["en-US", pair[1]],
-            ["x-default", pair[0]],
-          ].map(
-            ([language, target]) =>
-              `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(new URL(base + target, site).href)}"/>`,
-          )
-        : [];
+      const group = languageGroup(path.slice(base.length));
+      const localized =
+        group.length > 1 &&
+        group.every(([, target]) => pages.has(base + target))
+          ? group.map(
+              ([language, target]) =>
+                `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(new URL(base + target, site).href)}"/>`,
+            )
+          : [];
       return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}${localized.join("")}</url>`;
     });
   return new Response(

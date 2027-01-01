@@ -15,7 +15,8 @@ import { guides } from "../data/practical-guides";
 import { searchTitle } from "../data/search-titles";
 import { toolSeo } from "../data/tool-seo";
 import { publicEditorialPathExists } from "../lib/editorial-content";
-import { alternates } from "../lib/locales";
+import { languageGroup } from "../lib/locales";
+import { spanishSections } from "../data/spanish-content";
 
 interface Props {
   title: string;
@@ -29,12 +30,15 @@ const { canonical, links, schema } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.slice(base.length);
 const english = path.startsWith("en/");
-const locale = english ? "en-US" : "pt-BR";
-const candidate = alternates(path);
-const pair =
-  candidate && (!english || (await publicEditorialPathExists(candidate[0])))
-    ? candidate
-    : undefined;
+const spanish = path.startsWith("es/");
+const locale = spanish ? "es" : english ? "en-US" : "pt-BR";
+const group = languageGroup(path);
+const portuguese = group.find(([tag]) => tag === "pt-BR")?.[1];
+const localized =
+  group.length > 1 &&
+  (portuguese === undefined || (await publicEditorialPathExists(portuguese)))
+    ? group
+    : [];
 const toolMetadata = Astro.url.pathname.startsWith(base + "ferramentas/")
   ? toolSeo[Astro.url.pathname.split("/").filter(Boolean).at(-1) ?? ""]
   : undefined;
@@ -107,7 +111,7 @@ const applicationSchema = toolMetadata && {
   offers: { "@type": "Offer", price: 0, priceCurrency: "BRL" },
   publisher: organization,
 };
-const identity = (path === "" || path === "en/") &&
+const identity = (path === "" || path === "en/" || path === "es/") &&
   canonical && {
     "@type": "WebSite",
     name: "Simula e Poupa",
@@ -132,7 +136,7 @@ const identity = (path === "" || path === "en/") &&
     {!indexable && <meta name="robots" content="noindex" />}
     <link
       rel="manifest"
-      href={base + (english ? "en/" : "") + "app.webmanifest"}
+      href={base + (spanish ? "es/" : english ? "en/" : "") + "app.webmanifest"}
     />
     <meta name="theme-color" content="#060807" />
     <title>{resultTitle}</title>
@@ -140,12 +144,7 @@ const identity = (path === "" || path === "en/") &&
     {canonical && <link rel="canonical" href={canonical.href} />}
     {canonical &&
       indexable &&
-      pair &&
-      [
-        ["pt-BR", pair[0]],
-        ["en-US", pair[1]],
-        ["x-default", pair[0]],
-      ].map(([language, target]) => (
+      localized.map(([language, target]) => (
         <link
           rel="alternate"
           hreflang={language}
@@ -161,7 +160,10 @@ const identity = (path === "" || path === "en/") &&
           property="og:type"
           content={schema?.["@type"] === "Article" ? "article" : "website"}
         />
-        <meta property="og:locale" content={locale.replace("-", "_")} />
+        <meta
+          property="og:locale"
+          content={spanish ? "es_ES" : locale.replace("-", "_")}
+        />
         <meta property="og:site_name" content="Simula e Poupa" />
         <meta property="og:image" content={socialImage} />
         <meta property="og:image:type" content="image/png" />
@@ -172,17 +174,21 @@ const identity = (path === "" || path === "en/") &&
         <meta
           name="twitter:image:alt"
           content={
-            english
-              ? "Simula e Poupa logo on a dark green background"
-              : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
+            spanish
+              ? "Logotipo de Simula e Poupa sobre fondo verde oscuro"
+              : english
+                ? "Simula e Poupa logo on a dark green background"
+                : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
           }
         />
         <meta
           property="og:image:alt"
           content={
-            english
-              ? "Simula e Poupa logo on a dark green background"
-              : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
+            spanish
+              ? "Logotipo de Simula e Poupa sobre fondo verde oscuro"
+              : english
+                ? "Simula e Poupa logo on a dark green background"
+                : "Logotipo do Simula e Poupa sobre fundo verde-escuro"
           }
         />
         <meta property="og:image:width" content="1200" />
@@ -241,7 +247,11 @@ const identity = (path === "" || path === "en/") &&
   </head>
   <body>
     <a href="#conteudo" class="skip-link">
-      {english ? "Skip to main content" : "Pular para o conteúdo principal"}
+      {spanish
+        ? "Saltar al contenido principal"
+        : english
+          ? "Skip to main content"
+          : "Pular para o conteúdo principal"}
     </a>
     <SiteHeader links={navigation} {english} />
 
@@ -469,55 +479,86 @@ const identity = (path === "" || path === "en/") &&
     </script>
     <footer class="site-footer">
       <div class="container footer-inner">
-        {path !== "" && path !== "en/" && <InstallApp />}
+        {path !== "" && path !== "en/" && path !== "es/" && <InstallApp />}
         <p>
           <strong>© 2026 Simula e Poupa</strong>
         </p>
         <p>
-          {english
-            ? "Educational information and estimates, without investment recommendations or guaranteed returns."
-            : "Conteúdo educativo e informativo, sem recomendação de investimento ou promessa de ganho."}
+          {spanish
+            ? "Información educativa y estimaciones. Sin recomendaciones de inversión ni rentabilidad garantizada."
+            : english
+              ? "Educational information and estimates, without investment recommendations or guaranteed returns."
+              : "Conteúdo educativo e informativo, sem recomendação de investimento ou promessa de ganho."}
         </p>
         <nav
           aria-label={
-            english ? "Site information" : "Informações institucionais"
+            spanish
+              ? "Información del sitio"
+              : english
+                ? "Site information"
+                : "Informações institucionais"
           }
         >
           <ul>
-            <li>
-              <a
-                href={
-                  base +
-                  (english ? "en/financial-academy/" : "academia-financeira/")
-                }
-              >
-                <Icon name="guias" />{" "}
-                {english ? "Financial Academy" : "Academia Financeira"}
-              </a>
-            </li>
-            {[
-              ["sobre", "about", "Sobre", "About"],
-              ["contato", "contact", "Contato", "Contact"],
-              [
-                "privacidade",
-                "privacy",
-                "Política de Privacidade",
-                "Privacy Policy",
-              ],
-              ["termos-de-uso", "terms", "Termos de Uso", "Terms of Use"],
-              [
-                "direitos-autorais",
-                "copyright",
-                "Direitos Autorais",
-                "Copyright",
-              ],
-            ].map(([pt, en, ptLabel, enLabel]) => (
-              <li>
-                <a href={base + (english ? "en/" + en : pt) + "/"}>
-                  <Icon name={pt} /> {english ? enLabel : ptLabel}
-                </a>
-              </li>
-            ))}
+            {spanish ? (
+              spanishSections
+                .filter(({ slug }) =>
+                  [
+                    "academia-financiera",
+                    "sobre",
+                    "contacto",
+                    "privacidad",
+                    "terminos-de-uso",
+                    "derechos-de-autor",
+                  ].includes(slug),
+                )
+                .map(({ slug, title, icon }) => (
+                  <li>
+                    <a href={base + "es/" + slug + "/"}>
+                      <Icon name={icon} /> {title}
+                    </a>
+                  </li>
+                ))
+            ) : (
+              <>
+                <li>
+                  <a
+                    href={
+                      base +
+                      (english
+                        ? "en/financial-academy/"
+                        : "academia-financeira/")
+                    }
+                  >
+                    <Icon name="guias" />{" "}
+                    {english ? "Financial Academy" : "Academia Financeira"}
+                  </a>
+                </li>
+                {[
+                  ["sobre", "about", "Sobre", "About"],
+                  ["contato", "contact", "Contato", "Contact"],
+                  [
+                    "privacidade",
+                    "privacy",
+                    "Política de Privacidade",
+                    "Privacy Policy",
+                  ],
+                  ["termos-de-uso", "terms", "Termos de Uso", "Terms of Use"],
+                  [
+                    "direitos-autorais",
+                    "copyright",
+                    "Direitos Autorais",
+                    "Copyright",
+                  ],
+                ].map(([pt, en, ptLabel, enLabel]) => (
+                  <li>
+                    <a href={base + (english ? "en/" + en : pt) + "/"}>
+                      <Icon name={pt} /> {english ? enLabel : ptLabel}
+                    </a>
+                  </li>
+                ))}
+              </>
+            )}
             <li>
               <button
                 type="button"
@@ -526,9 +567,11 @@ const identity = (path === "" || path === "en/") &&
                 hidden
               >
                 <Icon name="privacidade" />{" "}
-                {english
-                  ? "Privacy preferences"
-                  : "Preferências de privacidade"}
+                {spanish
+                  ? "Preferencias de privacidad"
+                  : english
+                    ? "Privacy preferences"
+                    : "Preferências de privacidade"}
               </button>
             </li>
           </ul>

@@ -1,0 +1,195 @@
+---
+import { glossary, lessons } from "../data/spanish-content";
+const { academy } = Astro.props;
+const base = import.meta.env.BASE_URL + "es/";
+---
+
+{academy ? (
+  <section data-es-academy>
+    <p>
+      Completa las preguntas de cada lección. El progreso se guarda en este
+      navegador.
+    </p>
+    <p role="status" data-es-progress></p>
+    {["Fundamentos", "Aplicación"].map((level) => (
+      <section class="panel">
+        <h2>{level}</h2>
+        {lessons
+          .filter((lesson) => lesson.level === level)
+          .map((lesson) => (
+            <article id={lesson.id} data-lesson={lesson.id}>
+              <h3>{lesson.title}</h3>
+              <p>{lesson.body}</p>
+              <p>
+                <strong>Ejemplo.</strong> {lesson.example}
+              </p>
+              <form data-answer={lesson.correct}>
+                <fieldset>
+                  <legend>{lesson.question}</legend>
+                  {lesson.answers.map((label, index) => (
+                    <label>
+                      <input
+                        type="radio"
+                        name="respuesta"
+                        value={index}
+                        required
+                      />{" "}
+                      {label}
+                    </label>
+                  ))}
+                </fieldset>
+                <button class="action" type="submit">
+                  Comprobar respuesta
+                </button>
+                <p data-feedback role="status"></p>
+              </form>
+            </article>
+          ))}
+      </section>
+    ))}
+    <p>
+      <a href={base + "calculadoras/"}>
+        Pon a prueba otros escenarios con las calculadoras
+      </a>
+      .
+    </p>
+  </section>
+) : (
+  <section data-es-glossary>
+    <label>
+      Buscar un término{" "}
+      <input
+        type="search"
+        data-glossary-query
+        maxlength="100"
+        placeholder="Ej. amortización"
+      />
+    </label>
+    <label>
+      Categoría
+      <select data-glossary-category>
+        <option value="">Todas</option>
+        {[...new Set(glossary.map((item) => item[1]))].map((label) => (
+          <option>{label}</option>
+        ))}
+      </select>
+    </label>
+    <p role="status" data-glossary-status></p>
+    <div class="glossary-cards">
+      {glossary.map(([term, category, definition, example]) => (
+        <article class="panel" data-term={term} data-category={category}>
+          <p class="meta">{category}</p>
+          <h2>{term}</h2>
+          <p>{definition}</p>
+          <p>
+            <strong>Ejemplo.</strong> {example}
+          </p>
+        </article>
+      ))}
+    </div>
+    <p>
+      <a href={base + "academia-financiera/"}>
+        Practica estos conceptos en la Academia Financiera
+      </a>
+      .
+    </p>
+  </section>
+)}
+<script>
+  const academy = document.querySelector("[data-es-academy]");
+  if (academy) {
+    const articles = [
+      ...academy.querySelectorAll<HTMLElement>("[data-lesson]"),
+    ];
+    const status = academy.querySelector("[data-es-progress]")!;
+    const key = "sep:academy:v1:es";
+    const completed = new Set<string>();
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (Array.isArray(value))
+        for (const article of articles) {
+          const id = article.dataset.lesson!;
+          if (value.includes(id)) completed.add(id);
+        }
+    } catch {
+      /* Progress stays in memory when storage is unavailable. */
+    }
+    const update = () => {
+      status.textContent =
+        completed.size === articles.length
+          ? "Completaste todas las lecciones."
+          : `${completed.size} de ${articles.length} lecciones completadas`;
+    };
+    for (const article of articles) {
+      const form = article.querySelector("form")!;
+      const feedback = article.querySelector("[data-feedback]")!;
+      const id = article.dataset.lesson!;
+      if (completed.has(id)) feedback.textContent = "Lección completada.";
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (new FormData(form).get("respuesta") !== form.dataset.answer) {
+          feedback.textContent = "Revisa el ejemplo e inténtalo de nuevo.";
+          return;
+        }
+        completed.add(id);
+        feedback.textContent = "Respuesta correcta.";
+        try {
+          localStorage.setItem(key, JSON.stringify([...completed]));
+        } catch {
+          /* Optional storage. */
+        }
+        update();
+      });
+    }
+    update();
+  }
+  const glossary = document.querySelector("[data-es-glossary]");
+  if (glossary) {
+    const query = glossary.querySelector<HTMLInputElement>(
+      "[data-glossary-query]",
+    )!;
+    const category = glossary.querySelector<HTMLSelectElement>(
+      "[data-glossary-category]",
+    )!;
+    const status = glossary.querySelector("[data-glossary-status]")!;
+    const items = [...glossary.querySelectorAll<HTMLElement>("[data-term]")];
+    const normal = (value: string) =>
+      value
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase();
+    const update = () => {
+      let count = 0;
+      for (const item of items) {
+        item.hidden =
+          !normal(item.dataset.term ?? "").includes(
+            normal(query.value.trim()),
+          ) ||
+          Boolean(category.value && category.value !== item.dataset.category);
+        if (!item.hidden) count++;
+      }
+      status.textContent = count === 1 ? "1 término" : `${count} términos`;
+    };
+    query.addEventListener("input", update);
+    category.addEventListener("change", update);
+    update();
+  }
+</script>
+<style>
+  .glossary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  [data-term][hidden] {
+    display: none;
+  }
+  [data-lesson] + [data-lesson] {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  fieldset {
+    border: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+</style>

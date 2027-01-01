@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import InstallApp from "../../components/InstallApp.astro";
+import { esCategories, esTools } from "../../data/es-tools";
+import { spanishSections } from "../../data/spanish-content";
+const base = import.meta.env.BASE_URL + "es/";
+const description =
+  "Calculadoras gratuitas de préstamos, ahorro, presupuesto, construcción y agricultura. Simula con tus datos y consulta guías y ejemplos en español.";
+const features = spanishSections.filter(({ slug }) =>
+  [
+    "mis-finanzas",
+    "academia-financiera",
+    "diccionario-financiero",
+    "indicadores-economicos",
+    "centro-del-inversor",
+  ].includes(slug),
+);
+const priority = [
+  "calculadora-interes-compuesto",
+  "calculadora-prestamos",
+  "calculadora-hipotecas",
+  "calculadora-produccion-leche",
+  "calculadora-rentabilidad-ganadera",
+  "calculadora-costos-hectarea",
+];
+const featured = esTools.filter(({ slug }) => priority.includes(slug));
+---
+
+<BaseLayout
+  title="Calculadoras y simuladores en español | Simula e Poupa"
+  {description}
+  canonical={Astro.site && new URL(Astro.url.pathname, Astro.site)}
+>
+  <section class="panel spanish-hero">
+    <div>
+      <p class="meta">PLANIFICACIÓN FINANCIERA EN ESPAÑOL</p>
+      <h1>Calculadoras y simuladores en español</h1>
+      <p>
+        Compara préstamos, planifica el ahorro o calcula los costos de un
+        cultivo. Trabaja con tus propios datos y revisa las fórmulas antes de
+        usar los resultados.
+      </p>
+      <a class="action primary" href={base + "calculadoras/"}>
+        <Icon name="calculadoras" /> Buscar una calculadora
+      </a>
+      <a class="action" href={base + "mis-finanzas/"}>
+        <Icon name="orcamento-mensal" /> Abrir Mis Finanzas
+      </a>
+    </div>
+    <nav aria-label="Categorías de calculadoras">
+      <h2>¿Qué quieres calcular?</h2>
+      <ul>
+        {Object.entries(esCategories).map(([id, label]) => (
+          <li>
+            <a
+              href={base + "calculadoras/?categoria=" + encodeURIComponent(id)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+  <section>
+    <h2>Calculadoras destacadas</h2>
+    <div class="spanish-cards">
+      {featured.map((tool) => (
+        <article class="panel">
+          <h3>
+            <a href={base + tool.slug + "/"}>{tool.title}</a>
+          </h3>
+          <p>{tool.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section>
+    <h2>Aprende, planifica y consulta</h2>
+    <div class="spanish-cards">
+      {features.map(({ slug, title, description, icon }) => (
+        <article class="panel">
+          <h3>
+            <a href={base + slug + "/"}>
+              <Icon name={icon} /> {title}
+            </a>
+          </h3>
+          <p>{description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <InstallApp featured />
+</BaseLayout>
+<style>
+  .spanish-hero {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 3rem);
+    padding: clamp(1.15rem, 4vw, 3.75rem);
+    background: var(--accent-soft);
+  }
+  .spanish-hero nav {
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 1.5rem;
+  }
+  .spanish-hero .action {
+    display: inline-flex;
+    margin: 0.5rem 0.5rem 0.25rem 0;
+  }
+  h1 {
+    max-width: 16ch;
+  }
+  .spanish-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  section {
+    margin-block-end: 2rem;
+  }
+  @media (max-width: 48rem) {
+    .spanish-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spanish-hero nav {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+  }
+</style>

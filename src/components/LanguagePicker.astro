@@ -1,38 +1,46 @@
 ---
 import { publicEditorialPathExists } from "../lib/editorial-content";
-import { alternates } from "../lib/locales";
+import { languageGroup } from "../lib/locales";
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname.slice(base.length);
 const english = path.startsWith("en/");
-const candidate = alternates(path);
-const pair =
-  candidate && (!english || (await publicEditorialPathExists(candidate[0])))
-    ? candidate
-    : undefined;
+const spanish = path.startsWith("es/");
+const group = Object.fromEntries(languageGroup(path));
+const pt = group["pt-BR"];
+const portuguese =
+  pt !== undefined && (await publicEditorialPathExists(pt)) ? pt : "";
 ---
 
 <div class="language-picker" data-language-picker>
   <nav aria-label={english ? "Language" : "Idioma"}>
     <a
-      href={base + (pair?.[0] ?? "")}
+      href={base + portuguese}
       lang="pt-BR"
       data-language="pt-BR"
-      aria-current={!english ? "true" : undefined}
+      aria-current={!english && !spanish ? "true" : undefined}
     >
       Português
     </a>
     <a
-      href={base + (pair?.[1] ?? "en/")}
+      href={base + (group["en-US"] ?? "en/")}
       lang="en-US"
       data-language="en-US"
       aria-current={english ? "true" : undefined}
     >
       English
     </a>
+    <a
+      href={base + (group.es ?? "es/")}
+      lang="es"
+      data-language="es"
+      aria-current={spanish ? "true" : undefined}
+    >
+      Español
+    </a>
   </nav>
-  {!english && (
+  {!english && !spanish && (
     <div lang="en-US" data-language-suggestion hidden>
-      <a href={base + (pair?.[1] ?? "en/")} data-language="en-US">
+      <a href={base + (group["en-US"] ?? "en/")} data-language="en-US">
         Browse in U.S. English
       </a>
       <button
@@ -125,6 +133,9 @@ const pair =
     }
     .language-picker nav a[lang="en-US"]:after {
       content: "EN";
+    }
+    .language-picker nav a[lang="es"]:after {
+      content: "ES";
     }
   }
 </style>

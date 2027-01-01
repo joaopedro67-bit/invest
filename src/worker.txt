@@ -57,7 +57,7 @@ self.addEventListener("fetch", (event) => {
       return await fetch(request);
     } catch (error) {
       if (!navigation) throw error;
-      const language = url.pathname.slice(scope.pathname.length).startsWith("en/") ? "en/" : "";
+      const language = url.pathname.slice(scope.pathname.length).match(/^(?:en|es)\//)?.[0] ?? "";
       const fallback = new URL(language + "offline.html", scope);
       return await caches.match(fallback, { cacheName: key }) ? Response.redirect(fallback.href) : Response.error();
     }

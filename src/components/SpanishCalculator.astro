@@ -1,0 +1,183 @@
+---
+import {
+  calculateEs,
+  esCategories,
+  esTools,
+  type EsTool,
+} from "../data/es-tools";
+import { esCurrencies, formatEsResult } from "../lib/es-number";
+
+interface Props {
+  tool: EsTool;
+}
+
+const { tool } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const hasMoney =
+  tool.fields.some((field) => field.currency) ||
+  tool.outputs.some(([, unit]) => unit === "money");
+const sample = calculateEs(
+  tool.slug,
+  tool.fields.map((f) => f.value),
+);
+const related = esTools
+  .filter((item) => item.category === tool.category && item.slug !== tool.slug)
+  .slice(0, 4);
+---
+
+<header class="es-tool-heading">
+  <p class="eyebrow">{esCategories[tool.category]}</p>
+  <h1>{tool.title}</h1>
+  <p>{tool.description}</p>
+</header>
+
+<div class="es-tool-workspace" data-es-calculator={tool.slug}>
+  <form class="panel" data-es-form aria-labelledby="es-inputs">
+    <h2 id="es-inputs">Datos del cálculo</h2>
+    <noscript>
+      <p>Activa JavaScript para calcular con tus propios valores.</p>
+    </noscript>
+    <fieldset disabled>
+      <legend>Valores de ejemplo que puedes editar</legend>
+      {hasMoney && (
+        <div class="es-tool-currency">
+          <label for="es-tool-currency">Moneda para todos los importes</label>
+          <select
+            id="es-tool-currency"
+            data-es-currency
+            aria-describedby="es-currency-help"
+          >
+            {esCurrencies.map((currency) => (
+              <option value={currency}>{currency}</option>
+            ))}
+          </select>
+          <p class="muted" id="es-currency-help">
+            La moneda cambia el formato. Los importes no se convierten.
+          </p>
+        </div>
+      )}
+      <div class="es-tool-fields">
+        {tool.fields.map(({ label, value, min, max, step }, index) => (
+          <div>
+            <label for={"es-field-" + index}>{label}</label>
+            <input
+              id={"es-field-" + index}
+              data-es-field
+              type="number"
+              inputmode={step === 1 ? "numeric" : "decimal"}
+              required
+              value={value}
+              min={min}
+              max={max}
+              step={step}
+            />
+          </div>
+        ))}
+      </div>
+      <button type="submit" class="action primary">
+        Calcular
+      </button>
+    </fieldset>
+    <p class="form-error" data-es-error role="alert" hidden></p>
+  </form>
+  <section class="panel es-tool-results" aria-labelledby="es-results">
+    <h2 id="es-results" data-es-result-title>
+      Resultado de ejemplo
+    </h2>
+    <p class="muted" data-es-status role="status" aria-atomic="true">
+      Cálculo orientativo con los valores iniciales.
+    </p>
+    <dl data-es-output>
+      {tool.outputs.map(([label, unit], index) => (
+        <div>
+          <dt>{label}</dt>
+          <dd data-es-value={unit}>
+            {formatEsResult(sample[index], unit, "USD")}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</div>
+
+<section class="panel es-tool-guide" aria-labelledby="es-guide">
+  <h2 id="es-guide">Cómo se calcula</h2>
+  <p>{tool.formula}</p>
+  <h3>Ejemplo práctico</h3>
+  <p>{tool.example}</p>
+</section>
+
+<nav class="panel es-tool-guide" aria-labelledby="es-related">
+  <h2 id="es-related">Calculadoras relacionadas</h2>
+  <ul>
+    {related.map((item) => (
+      <li>
+        <a href={base + "es/" + item.slug + "/"}>{item.title}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script src="../scripts/es-calculator.ts"></script>
+
+<style>
+  .es-tool-heading {
+    margin-block-end: 1.5rem;
+  }
+  .es-tool-workspace {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  .es-tool-workspace :is(form, section) {
+    min-inline-size: 0;
+    margin-block: 0;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  label {
+    display: block;
+    margin-block-end: 0.3rem;
+  }
+  .es-tool-currency {
+    margin-block-start: 1rem;
+  }
+  .es-tool-currency p {
+    margin-block: 0.3rem 1rem;
+  }
+  .es-tool-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: 1rem;
+    margin-block: 1rem 1.5rem;
+  }
+  .es-tool-fields input {
+    inline-size: 100%;
+  }
+  .es-tool-results dl:not([hidden]) {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .es-tool-results dl > div {
+    border-block-end: 1px solid var(--border, currentColor);
+    padding-block-end: 0.75rem;
+  }
+  .es-tool-results dd {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+  .es-tool-guide {
+    margin-block-start: 1rem;
+  }
+  [hidden] {
+    display: none;
+  }
+</style>
