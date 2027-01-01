@@ -346,6 +346,7 @@ const faq = [
 </BaseLayout>
 <script>
   import { track } from "../scripts/analytics";
+  import { copyAdClickIds, hasSiteAdsConsent } from "../scripts/site-ads";
   const studio = document.querySelector<HTMLElement>(".studio")!;
   const cards = Array.from(studio.querySelectorAll<HTMLElement>("[data-plan]"));
   const buttons = Array.from(
@@ -396,9 +397,13 @@ const faq = [
         JSON.stringify([Date.now(), link.href]),
       );
       window.setTimeout(() => {
-        location.assign(
+        const destination = new URL(
           import.meta.env.BASE_URL + "criacao-de-sites/whatsapp/",
+          location.origin,
         );
+        if (hasSiteAdsConsent())
+          copyAdClickIds(new URL(location.href), destination);
+        location.assign(destination);
       }, 150);
     } catch {
       // Storage restrictions must never prevent contact.

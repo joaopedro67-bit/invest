@@ -6,6 +6,9 @@ const t = (pt: string, en: string) => (english ? en : pt);
 const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
   import.meta.env.GA_MEASUREMENT_ID ?? "",
 );
+const siteAdsConfigured =
+  Astro.url.pathname === base + "criacao-de-sites/" &&
+  /^AW-\d+$/.test(import.meta.env.ADS_CONVERSION_ID ?? "");
 ---
 
 <section
@@ -35,6 +38,12 @@ const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
         "Permitir estatísticas de uso (Google Analytics)",
         "Allow usage analytics (Google Analytics)",
       )}
+    </label>
+  )}
+  {siteAdsConfigured && (
+    <label>
+      <input type="checkbox" data-site-ads-consent />
+      Permitir medição de conversões (Google Ads)
     </label>
   )}
   <details>
@@ -81,6 +90,11 @@ const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
     setAnalyticsConsent,
   } from "../scripts/analytics";
   import {
+    adsConfigured,
+    hasSiteAdsConsent,
+    setSiteAdsConsent,
+  } from "../scripts/site-ads";
+  import {
     getPrivacyPreference,
     savePrivacyPreference,
     type PrivacyPreference,
@@ -104,6 +118,22 @@ const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
           document.documentElement.lang === "en-US"
             ? "Could not save your analytics preference."
             : "Não foi possível salvar sua preferência de estatísticas.";
+      }
+    };
+  }
+  const siteAds = panel.querySelector<HTMLInputElement>(
+    "[data-site-ads-consent]",
+  );
+  if (siteAds) {
+    siteAds.checked = hasSiteAdsConsent();
+    siteAds.onchange = () => {
+      try {
+        setSiteAdsConsent(siteAds.checked);
+        status.textContent = "";
+      } catch {
+        siteAds.checked = hasSiteAdsConsent();
+        status.textContent =
+          "Não foi possível salvar a preferência do Google Ads.";
       }
     };
   }
@@ -136,6 +166,10 @@ const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
         if (button.dataset.privacyChoice === "essential" && analytics) {
           setAnalyticsConsent(false);
           analytics.checked = false;
+        }
+        if (button.dataset.privacyChoice === "essential" && adsConfigured) {
+          setSiteAdsConsent(false);
+          if (siteAds) siteAds.checked = false;
         }
         savePrivacyPreference(
           button.dataset.privacyChoice as PrivacyPreference,

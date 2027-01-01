@@ -36,6 +36,13 @@ export default defineConfig({
             ? "G-5C88MTKLM0"
             : ""),
       ),
+      "import.meta.env.ADS_CONVERSION_ID": JSON.stringify(
+        env.ADS_CONVERSION_ID ??
+          (indexable === "true" &&
+          site?.replace(/\/$/, "") === "https://simulaepoupa.com"
+            ? "AW-18662875578"
+            : ""),
+      ),
     },
   },
 });

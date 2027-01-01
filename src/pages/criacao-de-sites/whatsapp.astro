@@ -26,6 +26,8 @@ const back = import.meta.env.BASE_URL + "criacao-de-sites/";
       <a href={back}>Voltar aos modelos de site</a>
     </main>
     <script>
+      import { loadContactConversionTag } from "../../scripts/site-ads";
+
       function receipt() {
         try {
           const key = "sep:wa:site";
@@ -50,7 +52,9 @@ const back = import.meta.env.BASE_URL + "criacao-de-sites/";
       if (href) {
         document.querySelector<HTMLAnchorElement>("#retry")!.href = href;
         document.querySelector("section")!.hidden = false;
-        void import("../../scripts/analytics");
+        void import("../../scripts/analytics").finally(
+          loadContactConversionTag,
+        );
       } else {
         location.replace(import.meta.env.BASE_URL + "criacao-de-sites/");
       }
