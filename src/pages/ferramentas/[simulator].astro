@@ -38,7 +38,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <h1>
       <Icon tile /> {toolSeo[slug]?.title ?? tool.title}
     </h1>
-    <p>{tool.description}</p>
+    <p>
+      {slug === "custo-de-racao"
+        ? "Informe o número de animais, o consumo diário por animal, o período, o preço da ração por quilo ou saca e o ganho de peso por animal. Veja quanto o lote consome, o custo por animal e no lote e o custo da ração por quilo de peso ganho."
+        : tool.description}
+    </p>
     <FavoriteToggle id={`ferramenta:${slug}`} />
   </header>
   <form

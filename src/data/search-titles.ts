@@ -173,7 +173,7 @@ const titles: Record<string, string> = {
   "ferramentas/calculo/custo-viagem/":
     "Calculadora de viagem: combustível, pedágio e divisão",
   "ferramentas/custo-de-racao/":
-    "Custo de ração na engorda: por animal e kg de ganho",
+    "Calculadora de custo de ração por animal e lote",
   "ferramentas/calculo/produtividade-graos/":
     "Calculadora de produtividade: sacas por hectare",
   "ferramentas/calculo/plantio-hectare/":

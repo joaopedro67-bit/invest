@@ -283,9 +283,9 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
       "Veja custo, receita e lucro por hectare com os totais da safra. Confira um exemplo de quantas sacas por hectare cobrem os gastos.",
   },
   "lucro-bovinos": {
-    title: "Calculadora de lucro na criação de bovinos",
+    title: "Calculadora de lucro de bovinos por cabeça e lote",
     description:
-      "Descubra por quanto vender cada boi para cobrir compra e custeio. Compare o lucro do lote com uma queda de 5% no preço de venda e alta de 10% no custeio.",
+      "Informe o tamanho do lote, a compra e a venda por cabeça e o custeio. Veja se há lucro ou prejuízo e o preço mínimo de venda por boi para cobrir os custos.",
   },
   "maquinas-agricolas": {
     title: "Calculadora de custo de máquinas agrícolas",
@@ -380,7 +380,7 @@ export const toolSeo: Record<string, { title: string; description: string }> = {
   "custo-de-racao": {
     title: "Calculadora de custo de ração por animal e lote",
     description:
-      "Calcule consumo de ração em kg e sacas, custo por animal e por lote e gasto por kg de ganho. Compare o custo da alimentação do seu lote.",
+      "Informe o consumo diário, o número de animais, os dias e o preço por kg ou saca. Veja quanto o lote consome e quanto custa a ração por animal e no total.",
   },
   "juros-compostos": {
     title: "Calculadora de juros compostos com aportes",

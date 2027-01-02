@@ -268,7 +268,11 @@ const answer = answers[tool.slug];
     ]}
   />
   <h1>{toolSeo[tool.slug]?.title ?? titles[tool.slug] ?? tool.title}</h1>
-  <p>{tool.description}</p>
+  <p>
+    {tool.slug === "lucro-bovinos"
+      ? "Informe quantos bovinos há no lote, os preços de compra e venda por cabeça e o custeio total. A calculadora estima o lucro ou prejuízo por boi e no lote e mostra o preço de venda por cabeça necessário para cobrir os custos."
+      : tool.description}
+  </p>
   <FavoriteToggle id={"ferramenta:" + tool.slug} />
   <form class="panel" data-portal={tool.slug}>
     <h2>Dados da simulação</h2>
